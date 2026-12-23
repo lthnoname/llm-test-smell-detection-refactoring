@@ -1,0 +1,32 @@
+{
+  "mode": "REFACTOR",
+  "smells": {
+    "Assertion Roulette": {
+      "evidence": "—",
+      "method": "—",
+      "reason": "No multiple undocumented assertions.",
+      "decision": "Absent"
+    },
+    "Conditional Test Logic": {
+      "evidence": "—",
+      "method": "—",
+      "reason": "No conditional or loop control flow.",
+      "decision": "Absent"
+    },
+    "Duplicate Assert": {
+      "evidence": "—",
+      "method": "—",
+      "reason": "No repeated assertion checks the same condition.",
+      "decision": "Absent"
+    },
+    "Magic Number Test": {
+      "evidence": "assertEquals(5/6, ...)",
+      "method": "MNPositive01Test",
+      "reason": "The expected value is an unexplained numeric literal.",
+      "decision": "Present"
+    }
+  },
+  "target_smell": "Magic Number Test",
+  "refactoring_summary": "Introduced EXPECTED_SUM for the expected value 5.",
+  "java_source": "package fixture;\r\n\r\nimport org.junit.Test;\r\n\r\nimport static org.junit.Assert.assertEquals;\r\n\r\npublic class MNPositive01Test {\r\n    private static final int FIRST = 2;\r\n    private static final int SECOND = 3;\r\n    private static final int EXPECTED_SUM = 5;\r\n\r\n    @Test\r\n    public void testLiteralExpectedSum() {\r\n        assertEquals(EXPECTED_SUM, new Calculator().add(FIRST, SECOND));\r\n    }\r\n}"
+}

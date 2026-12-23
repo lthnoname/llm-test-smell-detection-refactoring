@@ -1,0 +1,32 @@
+{
+  "mode": "REFACTOR",
+  "smells": {
+    "Assertion Roulette": {
+      "evidence": "—",
+      "method": "—",
+      "reason": "No multiple undocumented assertions.",
+      "decision": "Absent"
+    },
+    "Conditional Test Logic": {
+      "evidence": "—",
+      "method": "—",
+      "reason": "No conditional or loop control flow.",
+      "decision": "Absent"
+    },
+    "Duplicate Assert": {
+      "evidence": "same assertion appears twice",
+      "method": "DAPositive02Test",
+      "reason": "The same condition is asserted twice without added verification.",
+      "decision": "Present"
+    },
+    "Magic Number Test": {
+      "evidence": "—",
+      "method": "—",
+      "reason": "No unexplained numeric literal in the assertion.",
+      "decision": "Absent"
+    }
+  },
+  "target_smell": "Duplicate Assert",
+  "refactoring_summary": "Removed the second identical boolean assertion.",
+  "java_source": "package fixture;\r\n\r\nimport org.junit.Test;\r\n\r\nimport static org.junit.Assert.assertTrue;\r\n\r\npublic class DAPositive02Test {\r\n    private static final int FIRST = 2;\r\n    private static final int SECOND = 3;\r\n    private static final int ZERO = 0;\r\n\r\n    @Test\r\n    public void testRepeatsBooleanAssertion() {\r\n        int result = new Calculator().add(FIRST, SECOND);\r\n\r\n        assertTrue(\"sum should be positive\", result > ZERO);\r\n    }\r\n}"
+}

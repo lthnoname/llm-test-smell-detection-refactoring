@@ -1,0 +1,32 @@
+{
+  "mode": "REFACTOR",
+  "smells": {
+    "Assertion Roulette": {
+      "evidence": "—",
+      "method": "—",
+      "reason": "No multiple undocumented assertions.",
+      "decision": "Absent"
+    },
+    "Conditional Test Logic": {
+      "evidence": "for (int operand : operands)",
+      "method": "CTLPositive02Test",
+      "reason": "The test method contains conditional or loop control flow.",
+      "decision": "Present"
+    },
+    "Duplicate Assert": {
+      "evidence": "—",
+      "method": "—",
+      "reason": "No repeated assertion checks the same condition.",
+      "decision": "Absent"
+    },
+    "Magic Number Test": {
+      "evidence": "—",
+      "method": "—",
+      "reason": "No unexplained numeric literal in the assertion.",
+      "decision": "Absent"
+    }
+  },
+  "target_smell": "Conditional Test Logic",
+  "refactoring_summary": "Removed the loop and asserted the sum of the same operands directly.",
+  "java_source": "package fixture;\r\n\r\nimport org.junit.Test;\r\n\r\nimport static org.junit.Assert.assertEquals;\r\n\r\npublic class CTLPositive02Test {\r\n    private static final int FIRST = 2;\r\n    private static final int SECOND = 3;\r\n    private static final int EXPECTED_SUM = 5;\r\n\r\n    @Test\r\n    public void testForLoopInTestMethod() {\r\n        assertEquals(\"sum should match\", EXPECTED_SUM, FIRST + SECOND);\r\n    }\r\n}"
+}

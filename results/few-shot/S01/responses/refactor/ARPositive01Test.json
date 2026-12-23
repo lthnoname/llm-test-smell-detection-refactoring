@@ -1,0 +1,32 @@
+{
+  "mode": "REFACTOR",
+  "smells": {
+    "Assertion Roulette": {
+      "evidence": "assertions lack descriptive failure messages",
+      "method": "ARPositive01Test",
+      "reason": "Multiple assertions have no descriptive failure messages.",
+      "decision": "Present"
+    },
+    "Conditional Test Logic": {
+      "evidence": "—",
+      "method": "—",
+      "reason": "No conditional or loop control flow.",
+      "decision": "Absent"
+    },
+    "Duplicate Assert": {
+      "evidence": "—",
+      "method": "—",
+      "reason": "No repeated assertion checks the same condition.",
+      "decision": "Absent"
+    },
+    "Magic Number Test": {
+      "evidence": "—",
+      "method": "—",
+      "reason": "No unexplained numeric literal in the assertion.",
+      "decision": "Absent"
+    }
+  },
+  "target_smell": "Assertion Roulette",
+  "refactoring_summary": "Added descriptive failure messages to both assertions.",
+  "java_source": "package fixture;\r\n\r\nimport org.junit.Test;\r\n\r\nimport static org.junit.Assert.assertEquals;\r\nimport static org.junit.Assert.assertTrue;\r\n\r\npublic class ARPositive01Test {\r\n    private static final int FIRST = 2;\r\n    private static final int SECOND = 3;\r\n    private static final int EXPECTED_SUM = 5;\r\n    private static final int ZERO = 0;\r\n\r\n    @Test\r\n    public void testAdditionHasTwoUndocumentedAssertions() {\r\n        int result = new Calculator().add(FIRST, SECOND);\r\n\r\n        assertEquals(\"sum should match\", EXPECTED_SUM, result);\r\n        assertTrue(\"sum should be positive\", result > ZERO);\r\n    }\r\n}"
+}

@@ -1,0 +1,32 @@
+{
+  "mode": "REFACTOR",
+  "smells": {
+    "Assertion Roulette": {
+      "decision": "Absent",
+      "reason": "The test has no undocumented assertion failures.",
+      "method": "—",
+      "evidence": "All assertions include a descriptive message."
+    },
+    "Conditional Test Logic": {
+      "decision": "Absent",
+      "reason": "The test method evaluates the expected behavior directly.",
+      "method": "—",
+      "evidence": "No conditional or loop control flow remains in the test method."
+    },
+    "Duplicate Assert": {
+      "decision": "Absent",
+      "reason": "Each remaining assertion checks a distinct condition.",
+      "method": "—",
+      "evidence": "No repeated assertion checks the same condition."
+    },
+    "Magic Number Test": {
+      "decision": "Absent",
+      "reason": "There are no unexplained numeric literals in assertions.",
+      "method": "—",
+      "evidence": "Numeric values used as test data/expectations are named constants."
+    }
+  },
+  "target_smell": "Magic Number Test",
+  "refactoring_summary": "Named the expected product as a constant and added a descriptive assertion message.",
+  "java_source": "package fixture;\n\nimport org.junit.Test;\n\nimport static org.junit.Assert.assertEquals;\n\npublic class MNPositive02Test {\n    private static final int FIRST = 2;\n    private static final int SECOND = 3;\n    private static final int EXPECTED_PRODUCT = 6;\n\n    @Test\n    public void testLiteralExpectedProduct() {\n        assertEquals(\"product should match\", EXPECTED_PRODUCT, new Calculator().multiply(FIRST, SECOND));\n    }\n}"
+}

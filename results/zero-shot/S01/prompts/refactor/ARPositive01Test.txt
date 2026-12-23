@@ -1,0 +1,63 @@
+You are evaluating Java/JUnit test code for test smells.
+
+Target smell definitions:
+- Assertion Roulette: a test method has multiple assertions without descriptive failure messages, making failures difficult to locate.
+- Conditional Test Logic: a test method contains conditional or loop logic that makes the test's behavior depend on control flow.
+- Duplicate Assert: a test repeats an assertion that checks the same condition or state without adding useful verification.
+- Magic Number Test: a test uses an unexplained numeric literal where a named constant would make the expected value or purpose clearer. Do not classify every numeric literal automatically as a smell.
+
+MODE: REFACTOR
+TARGET_SMELL: Assertion Roulette
+
+If MODE is IDENTIFY:
+1. Assess all four smell categories independently.
+2. For each category, return Present, Absent, or Uncertain.
+3. Give the method name and a short code excerpt as evidence.
+4. Do not refactor the code.
+
+If MODE is REFACTOR:
+1. Assess the target smell in the supplied code.
+2. If it is Present, refactor only that smell.
+3. Preserve the test's intent, inputs, expected behavior, and meaningful assertions. Do not change production code.
+4. If it is Absent or Uncertain, do not invent a refactoring; say so.
+5. Return the complete Java test class.
+
+Return only valid JSON. Escape newlines and quotes inside java_source as required by JSON:
+{
+  "mode": "IDENTIFY or REFACTOR",
+  "smells": {
+    "Assertion Roulette": {"decision": "Present, Absent, or Uncertain", "method": "method name or —", "evidence": "short code excerpt or —", "reason": "brief explanation"},
+    "Conditional Test Logic": {"decision": "Present, Absent, or Uncertain", "method": "method name or —", "evidence": "short code excerpt or —", "reason": "brief explanation"},
+    "Duplicate Assert": {"decision": "Present, Absent, or Uncertain", "method": "method name or —", "evidence": "short code excerpt or —", "reason": "brief explanation"},
+    "Magic Number Test": {"decision": "Present, Absent, or Uncertain", "method": "method name or —", "evidence": "short code excerpt or —", "reason": "brief explanation"}
+  },
+  "target_smell": "Assertion Roulette",
+  "refactoring_summary": "brief summary or —",
+  "java_source": "complete source code in REFACTOR mode, otherwise —"
+}
+
+Refactor only the Assertion Roulette smell in this class, if present. Preserve its intent, inputs, expected behavior, and meaningful assertions. Return the complete Java test class.
+
+Java source:
+package fixture;
+
+import org.junit.Test;
+
+import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertTrue;
+
+public class ARPositive01Test {
+    private static final int FIRST = 2;
+    private static final int SECOND = 3;
+    private static final int EXPECTED_SUM = 5;
+    private static final int ZERO = 0;
+
+    @Test
+    public void testAdditionHasTwoUndocumentedAssertions() {
+        int result = new Calculator().add(FIRST, SECOND);
+
+        assertEquals(EXPECTED_SUM, result);
+        assertTrue(result > ZERO);
+    }
+}
+

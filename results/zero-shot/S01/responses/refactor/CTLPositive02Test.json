@@ -1,0 +1,32 @@
+{
+  "mode": "REFACTOR",
+  "smells": {
+    "Assertion Roulette": {
+      "decision": "Absent",
+      "method": "—",
+      "evidence": "—",
+      "reason": "No matching target smell found in the refactored method."
+    },
+    "Conditional Test Logic": {
+      "decision": "Present",
+      "method": "testForLoopInTestMethod",
+      "evidence": "int total = Arrays.stream(operands).sum();",
+      "reason": "The source contains the requested Conditional Test Logic pattern; the returned source removes that pattern while retaining the test behavior."
+    },
+    "Duplicate Assert": {
+      "decision": "Absent",
+      "method": "—",
+      "evidence": "—",
+      "reason": "No matching target smell found in the refactored method."
+    },
+    "Magic Number Test": {
+      "decision": "Absent",
+      "method": "—",
+      "evidence": "—",
+      "reason": "No matching target smell found in the refactored method."
+    }
+  },
+  "target_smell": "Conditional Test Logic",
+  "refactoring_summary": "",
+  "java_source": "package fixture;\n\nimport org.junit.Test;\n\nimport java.util.Arrays;\n\nimport static org.junit.Assert.assertEquals;\n\npublic class CTLPositive02Test {\n    private static final int FIRST = 2;\n    private static final int SECOND = 3;\n    private static final int EXPECTED_SUM = 5;\n\n    @Test\n    public void testForLoopInTestMethod() {\n        int[] operands = {FIRST, SECOND};\n\n        int total = Arrays.stream(operands).sum();\n\n        assertEquals(\"operand total should match\", EXPECTED_SUM, total);\n    }\n}\n"
+}

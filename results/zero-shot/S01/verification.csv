@@ -1,0 +1,9 @@
+case_id,target_smell,compile_status,junit_status,manual_smell_status,detector_status,notes
+ARPositive01Test,Assertion Roulette,PASS,PASS,PASS,Not run,Maven test passed in isolated fixture copy; requested smell removed by source review; detector invocation is not documented in repository.
+ARPositive02Test,Assertion Roulette,PASS,PASS,PASS,Not run,Maven test passed in isolated fixture copy; requested smell removed by source review; detector invocation is not documented in repository.
+CTLPositive01Test,Conditional Test Logic,PASS,PASS,PASS,Not run,Maven test passed in isolated fixture copy; requested smell removed by source review; detector invocation is not documented in repository.
+CTLPositive02Test,Conditional Test Logic,PASS,PASS,PASS,Not run,Maven test passed in isolated fixture copy; requested smell removed by source review; detector invocation is not documented in repository.
+DAPositive01Test,Duplicate Assert,PASS,PASS,PASS,Not run,Maven test passed in isolated fixture copy; requested smell removed by source review; detector invocation is not documented in repository.
+DAPositive02Test,Duplicate Assert,PASS,PASS,PASS,Not run,Maven test passed in isolated fixture copy; requested smell removed by source review; detector invocation is not documented in repository.
+MNPositive01Test,Magic Number Test,PASS,PASS,PASS,Not run,Maven test passed in isolated fixture copy; requested smell removed by source review; detector invocation is not documented in repository.
+MNPositive02Test,Magic Number Test,PASS,PASS,PASS,Not run,Maven test passed in isolated fixture copy; requested smell removed by source review; detector invocation is not documented in repository.

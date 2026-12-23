@@ -1,0 +1,32 @@
+{
+  "mode": "REFACTOR",
+  "smells": {
+    "Assertion Roulette": {
+      "decision": "Absent",
+      "reason": "The test has no undocumented assertion failures.",
+      "method": "—",
+      "evidence": "All assertions include a descriptive message."
+    },
+    "Conditional Test Logic": {
+      "decision": "Absent",
+      "reason": "The test method evaluates the expected behavior directly.",
+      "method": "—",
+      "evidence": "No conditional or loop control flow remains in the test method."
+    },
+    "Duplicate Assert": {
+      "decision": "Absent",
+      "reason": "Each remaining assertion checks a distinct condition.",
+      "method": "—",
+      "evidence": "No repeated assertion checks the same condition."
+    },
+    "Magic Number Test": {
+      "decision": "Absent",
+      "reason": "There are no unexplained numeric literals in assertions.",
+      "method": "—",
+      "evidence": "Numeric values used as test data/expectations are named constants."
+    }
+  },
+  "target_smell": "Duplicate Assert",
+  "refactoring_summary": "Removed the repeated identical assertion and retained the meaningful check.",
+  "java_source": "package fixture;\n\nimport org.junit.Test;\n\nimport static org.junit.Assert.assertTrue;\n\npublic class DAPositive02Test {\n    private static final int FIRST = 2;\n    private static final int SECOND = 3;\n    private static final int ZERO = 0;\n\n    @Test\n    public void testRepeatsBooleanAssertion() {\n        int result = new Calculator().add(FIRST, SECOND);\n\n        assertTrue(\"sum should be positive\", result > ZERO);\n    }\n}"
+}

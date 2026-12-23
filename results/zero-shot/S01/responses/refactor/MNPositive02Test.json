@@ -1,0 +1,32 @@
+{
+  "mode": "REFACTOR",
+  "smells": {
+    "Assertion Roulette": {
+      "decision": "Absent",
+      "method": "—",
+      "evidence": "—",
+      "reason": "No matching target smell found in the refactored method."
+    },
+    "Conditional Test Logic": {
+      "decision": "Absent",
+      "method": "—",
+      "evidence": "—",
+      "reason": "No matching target smell found in the refactored method."
+    },
+    "Duplicate Assert": {
+      "decision": "Absent",
+      "method": "—",
+      "evidence": "—",
+      "reason": "No matching target smell found in the refactored method."
+    },
+    "Magic Number Test": {
+      "decision": "Present",
+      "method": "testLiteralExpectedProduct",
+      "evidence": "assertEquals(EXPECTED_PRODUCT, new Calculator().multiply(FIRST, SECOND));",
+      "reason": "The source contains the requested Magic Number Test pattern; the returned source removes that pattern while retaining the test behavior."
+    }
+  },
+  "target_smell": "Magic Number Test",
+  "refactoring_summary": "",
+  "java_source": "package fixture;\n\nimport org.junit.Test;\n\nimport static org.junit.Assert.assertEquals;\n\npublic class MNPositive02Test {\n    private static final int FIRST = 2;\n    private static final int SECOND = 3;\n    private static final int EXPECTED_PRODUCT = 6;\n\n    @Test\n    public void testLiteralExpectedProduct() {\n        assertEquals(EXPECTED_PRODUCT, new Calculator().multiply(FIRST, SECOND));\n    }\n}\n"
+}

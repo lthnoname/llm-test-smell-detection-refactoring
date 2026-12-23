@@ -18,3 +18,7 @@ The study analyzes the following nine Spring Boot projects. Each project is assi
 
 The commit column records the source snapshot selected for the study. Keep sample IDs unchanged across tool inputs and result files.
 
+## Results
+
+- `results/S01/` contains the imported analysis artifacts currently available for S01. See its README for provenance and scope notes.
+

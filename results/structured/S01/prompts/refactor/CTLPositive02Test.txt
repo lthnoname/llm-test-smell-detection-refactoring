@@ -1,0 +1,61 @@
+You are evaluating Java/JUnit test code for four test smells.
+
+Definitions:
+- Assertion Roulette: multiple assertions without descriptive failure messages.
+- Conditional Test Logic: conditional or loop logic inside the test method.
+- Duplicate Assert: repeated assertions checking the same condition or state without useful additional verification.
+- Magic Number Test: an unexplained numeric literal that would be clearer as a named constant. A numeric literal is not automatically a smell.
+
+MODE: REFACTOR
+TARGET_SMELL: Conditional Test Logic
+
+Use these stages:
+1. Identify the test methods and relevant assertion/control-flow/numeric expressions.
+2. For each smell, compare the actual code with the definition. Do not infer a smell from counts alone.
+3. Decide Present, Absent, or Uncertain and cite a short code excerpt.
+4. In IDENTIFY mode, assess all four smells and do not modify the code.
+5. In REFACTOR mode, address only TARGET_SMELL. Preserve the test's intent and all meaningful checks; do not edit production code. If the target is absent or uncertain, do not invent a change.
+6. Return a concise justification, not hidden chain-of-thought.
+
+Return only valid JSON using this schema. Escape newlines and quotes inside
+java_source as required by JSON:
+{
+  "mode": "IDENTIFY or REFACTOR",
+  "smells": {
+    "Assertion Roulette": {"decision": "Present, Absent, or Uncertain", "method": "method name or —", "evidence": "short code excerpt or —", "reason": "brief explanation"},
+    "Conditional Test Logic": {"decision": "Present, Absent, or Uncertain", "method": "method name or —", "evidence": "short code excerpt or —", "reason": "brief explanation"},
+    "Duplicate Assert": {"decision": "Present, Absent, or Uncertain", "method": "method name or —", "evidence": "short code excerpt or —", "reason": "brief explanation"},
+    "Magic Number Test": {"decision": "Present, Absent, or Uncertain", "method": "method name or —", "evidence": "short code excerpt or —", "reason": "brief explanation"}
+  },
+  "target_smell": "Conditional Test Logic",
+  "refactoring_summary": "brief summary or —",
+  "java_source": "complete source code in REFACTOR mode, otherwise —"
+}
+
+Refactor this single test class to remove only the named target smell. Preserve the test intent and meaningful checks. Return the full updated Java source in java_source.
+
+Java source:
+package fixture;
+
+import org.junit.Test;
+
+import static org.junit.Assert.assertEquals;
+
+public class CTLPositive02Test {
+    private static final int FIRST = 2;
+    private static final int SECOND = 3;
+    private static final int EXPECTED_SUM = 5;
+    private static final int ZERO = 0;
+
+    @Test
+    public void testForLoopInTestMethod() {
+        int total = ZERO;
+        int[] operands = {FIRST, SECOND};
+
+        for (int operand : operands) {
+            total += operand;
+        }
+
+        assertEquals(EXPECTED_SUM, total);
+    }
+}

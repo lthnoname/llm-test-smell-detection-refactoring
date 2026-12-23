@@ -1,0 +1,101 @@
+You are evaluating Java/JUnit test code for test smells.
+
+Target smell definitions:
+- Assertion Roulette: a test method has multiple assertions without descriptive failure messages, making failures difficult to locate.
+- Conditional Test Logic: a test method contains conditional or loop logic that makes the test's behavior depend on control flow.
+- Duplicate Assert: a test repeats an assertion that checks the same condition or state without adding useful verification.
+- Magic Number Test: a test uses an unexplained numeric literal where a named constant would make the expected value or purpose clearer. Do not classify every numeric literal automatically as a smell.
+
+MODE: REFACTOR
+TARGET_SMELL: Conditional Test Logic
+
+Examples:
+
+1. Assertion Roulette
+Input:
+assertEquals(expected, actual);
+assertTrue(actual > ZERO);
+
+Decision: Present. Both assertions lack descriptive failure messages.
+Refactoring direction: add a clear message to each assertion without changing its condition.
+
+2. Conditional Test Logic
+Input:
+if (result > ZERO) {
+    assertEquals(EXPECTED, result);
+} else {
+    assertNotEquals(EXPECTED, result);
+}
+
+Decision: Present. The test method contains conditional control flow.
+Refactoring direction: express the intended expected behavior directly as an assertion when possible.
+
+3. Duplicate Assert
+Input:
+assertEquals("sum should match", expected, actual);
+assertEquals("sum should match", expected, actual);
+
+Decision: Present. The same assertion is repeated without adding a new check.
+Refactoring direction: retain one assertion and remove only the redundant copy.
+
+4. Magic Number Test
+Input:
+assertEquals(5, calculator.add(FIRST, SECOND));
+
+Decision: Present. The expected value is an unexplained numeric literal.
+Refactoring direction: replace it with a descriptive constant, such as EXPECTED_SUM.
+
+Counterexamples:
+- Multiple assertions with clear messages are not automatically Assertion Roulette.
+- Distinct assertions that check different properties are not automatically Duplicate Assert.
+- A number already represented by a clearly named constant is not automatically a Magic Number.
+
+If MODE is IDENTIFY, assess all four categories independently and do not refactor.
+If MODE is REFACTOR, assess and refactor only TARGET_SMELL when Present. Preserve
+the test's intent, inputs, expected behavior, and meaningful assertions; do not
+change production code. If the target is Absent or Uncertain, do not invent a
+change. Return the complete Java test class.
+
+Return only valid JSON using this schema. Escape newlines and quotes inside
+java_source as required by JSON:
+{
+  "mode": "IDENTIFY or REFACTOR",
+  "smells": {
+    "Assertion Roulette": {"decision": "Present, Absent, or Uncertain", "method": "method name or —", "evidence": "short code excerpt or —", "reason": "brief explanation"},
+    "Conditional Test Logic": {"decision": "Present, Absent, or Uncertain", "method": "method name or —", "evidence": "short code excerpt or —", "reason": "brief explanation"},
+    "Duplicate Assert": {"decision": "Present, Absent, or Uncertain", "method": "method name or —", "evidence": "short code excerpt or —", "reason": "brief explanation"},
+    "Magic Number Test": {"decision": "Present, Absent, or Uncertain", "method": "method name or —", "evidence": "short code excerpt or —", "reason": "brief explanation"}
+  },
+  "target_smell": "Conditional Test Logic",
+  "refactoring_summary": "brief summary or —",
+  "java_source": "complete source code in REFACTOR mode, otherwise —"
+}
+
+Refactor only the requested target smell when Present. Return the complete Java test class in java_source.
+
+Java source:
+package fixture;
+
+import org.junit.Test;
+
+import static org.junit.Assert.assertEquals;
+
+public class CTLPositive02Test {
+    private static final int FIRST = 2;
+    private static final int SECOND = 3;
+    private static final int EXPECTED_SUM = 5;
+    private static final int ZERO = 0;
+
+    @Test
+    public void testForLoopInTestMethod() {
+        int total = ZERO;
+        int[] operands = {FIRST, SECOND};
+
+        for (int operand : operands) {
+            total += operand;
+        }
+
+        assertEquals(EXPECTED_SUM, total);
+    }
+}
+
