@@ -1,0 +1,101 @@
+﻿test_class,smell,ground_truth,reported_count,classification
+AccountServiceApplicationTests,Assertion Roulette,0,0,TN
+AccountServiceApplicationTests,Conditional Test Logic,0,0,TN
+AccountServiceApplicationTests,Duplicate Assert,0,0,TN
+AccountServiceApplicationTests,Magic Number Test,0,1,FP
+StatisticsServiceClientFallbackTest,Assertion Roulette,0,0,TN
+StatisticsServiceClientFallbackTest,Conditional Test Logic,0,0,TN
+StatisticsServiceClientFallbackTest,Duplicate Assert,0,0,TN
+StatisticsServiceClientFallbackTest,Magic Number Test,0,1,FP
+AccountControllerTest,Assertion Roulette,1,0,FN
+AccountControllerTest,Conditional Test Logic,0,0,TN
+AccountControllerTest,Duplicate Assert,0,0,TN
+AccountControllerTest,Magic Number Test,1,6,TP
+AccountRepositoryTest,Assertion Roulette,1,1,TP
+AccountRepositoryTest,Conditional Test Logic,0,0,TN
+AccountRepositoryTest,Duplicate Assert,0,0,TN
+AccountRepositoryTest,Magic Number Test,0,1,FP
+AccountServiceTest,Assertion Roulette,1,2,TP
+AccountServiceTest,Conditional Test Logic,0,0,TN
+AccountServiceTest,Duplicate Assert,0,0,TN
+AccountServiceTest,Magic Number Test,1,5,TP
+AuthServiceApplicationTests,Assertion Roulette,0,0,TN
+AuthServiceApplicationTests,Conditional Test Logic,0,0,TN
+AuthServiceApplicationTests,Duplicate Assert,0,0,TN
+AuthServiceApplicationTests,Magic Number Test,0,1,FP
+UserControllerTest,Assertion Roulette,1,0,FN
+UserControllerTest,Conditional Test Logic,0,0,TN
+UserControllerTest,Duplicate Assert,0,0,TN
+UserControllerTest,Magic Number Test,0,3,FP
+UserRepositoryTest,Assertion Roulette,1,1,TP
+UserRepositoryTest,Conditional Test Logic,0,0,TN
+UserRepositoryTest,Duplicate Assert,0,0,TN
+UserRepositoryTest,Magic Number Test,0,1,FP
+MongoUserDetailsServiceTest,Assertion Roulette,0,0,TN
+MongoUserDetailsServiceTest,Conditional Test Logic,0,0,TN
+MongoUserDetailsServiceTest,Duplicate Assert,0,0,TN
+MongoUserDetailsServiceTest,Magic Number Test,0,2,FP
+UserServiceTest,Assertion Roulette,0,0,TN
+UserServiceTest,Conditional Test Logic,0,0,TN
+UserServiceTest,Duplicate Assert,0,0,TN
+UserServiceTest,Magic Number Test,0,2,FP
+GatewayApplicationTests,Assertion Roulette,0,0,TN
+GatewayApplicationTests,Conditional Test Logic,0,0,TN
+GatewayApplicationTests,Duplicate Assert,0,0,TN
+GatewayApplicationTests,Magic Number Test,0,2,FP
+MonitoringApplicationTests,Assertion Roulette,0,0,TN
+MonitoringApplicationTests,Conditional Test Logic,0,0,TN
+MonitoringApplicationTests,Duplicate Assert,0,0,TN
+MonitoringApplicationTests,Magic Number Test,0,1,FP
+RecipientControllerTest,Assertion Roulette,1,0,FN
+RecipientControllerTest,Conditional Test Logic,0,0,TN
+RecipientControllerTest,Duplicate Assert,0,0,TN
+RecipientControllerTest,Magic Number Test,0,2,FP
+NotificationServiceApplicationTests,Assertion Roulette,0,0,TN
+NotificationServiceApplicationTests,Conditional Test Logic,0,0,TN
+NotificationServiceApplicationTests,Duplicate Assert,0,0,TN
+NotificationServiceApplicationTests,Magic Number Test,0,1,FP
+RecipientRepositoryTest,Assertion Roulette,1,1,TP
+RecipientRepositoryTest,Conditional Test Logic,0,0,TN
+RecipientRepositoryTest,Duplicate Assert,0,0,TN
+RecipientRepositoryTest,Magic Number Test,1,5,TP
+EmailServiceImplTest,Assertion Roulette,0,0,TN
+EmailServiceImplTest,Conditional Test Logic,0,0,TN
+EmailServiceImplTest,Duplicate Assert,0,0,TN
+EmailServiceImplTest,Magic Number Test,0,2,FP
+NotificationServiceImplTest,Assertion Roulette,0,0,TN
+NotificationServiceImplTest,Conditional Test Logic,0,0,TN
+NotificationServiceImplTest,Duplicate Assert,0,0,TN
+NotificationServiceImplTest,Magic Number Test,1,2,TP
+RecipientServiceImplTest,Assertion Roulette,1,1,TP
+RecipientServiceImplTest,Conditional Test Logic,0,0,TN
+RecipientServiceImplTest,Duplicate Assert,0,0,TN
+RecipientServiceImplTest,Magic Number Test,0,6,FP
+ExchangeRatesClientTest,Assertion Roulette,1,2,TP
+ExchangeRatesClientTest,Conditional Test Logic,0,0,TN
+ExchangeRatesClientTest,Duplicate Assert,0,0,TN
+ExchangeRatesClientTest,Magic Number Test,0,2,FP
+StatisticsControllerTest,Assertion Roulette,1,0,FN
+StatisticsControllerTest,Conditional Test Logic,0,0,TN
+StatisticsControllerTest,Duplicate Assert,0,0,TN
+StatisticsControllerTest,Magic Number Test,1,3,TP
+DataPointRepositoryTest,Assertion Roulette,1,2,TP
+DataPointRepositoryTest,Conditional Test Logic,0,0,TN
+DataPointRepositoryTest,Duplicate Assert,0,0,TN
+DataPointRepositoryTest,Magic Number Test,1,2,TP
+ExchangeRatesServiceImplTest,Assertion Roulette,1,1,TP
+ExchangeRatesServiceImplTest,Conditional Test Logic,0,0,TN
+ExchangeRatesServiceImplTest,Duplicate Assert,0,0,TN
+ExchangeRatesServiceImplTest,Magic Number Test,1,4,TP
+StatisticsServiceImplTest,Assertion Roulette,1,1,TP
+StatisticsServiceImplTest,Conditional Test Logic,0,0,TN
+StatisticsServiceImplTest,Duplicate Assert,0,0,TN
+StatisticsServiceImplTest,Magic Number Test,1,4,TP
+StatisticsServiceApplicationTests,Assertion Roulette,0,0,TN
+StatisticsServiceApplicationTests,Conditional Test Logic,0,0,TN
+StatisticsServiceApplicationTests,Duplicate Assert,0,0,TN
+StatisticsServiceApplicationTests,Magic Number Test,0,1,FP
+TurbineStreamServiceApplicationTests,Assertion Roulette,0,0,TN
+TurbineStreamServiceApplicationTests,Conditional Test Logic,0,0,TN
+TurbineStreamServiceApplicationTests,Duplicate Assert,0,0,TN
+TurbineStreamServiceApplicationTests,Magic Number Test,0,1,FP

@@ -1,0 +1,45 @@
+﻿test_class,smell,ground_truth,reported_count,classification
+AnalyticsIT,Assertion Roulette,1,0,FN
+AnalyticsIT,Conditional Test Logic,0,0,TN
+AnalyticsIT,Duplicate Assert,0,0,TN
+AnalyticsIT,Magic Number Test,1,0,FN
+AuthIT,Assertion Roulette,1,0,FN
+AuthIT,Conditional Test Logic,0,0,TN
+AuthIT,Duplicate Assert,0,0,TN
+AuthIT,Magic Number Test,0,0,TN
+BlogIT,Assertion Roulette,1,0,FN
+BlogIT,Conditional Test Logic,0,0,TN
+BlogIT,Duplicate Assert,0,0,TN
+BlogIT,Magic Number Test,1,0,FN
+SessionIT,Assertion Roulette,1,0,FN
+SessionIT,Conditional Test Logic,0,0,TN
+SessionIT,Duplicate Assert,0,0,TN
+SessionIT,Magic Number Test,1,0,FN
+StreakCalculatorTest,Assertion Roulette,1,0,FN
+StreakCalculatorTest,Conditional Test Logic,0,0,TN
+StreakCalculatorTest,Duplicate Assert,0,0,TN
+StreakCalculatorTest,Magic Number Test,1,0,FN
+AnalyticsServiceTest,Assertion Roulette,1,0,FN
+AnalyticsServiceTest,Conditional Test Logic,0,0,TN
+AnalyticsServiceTest,Duplicate Assert,0,0,TN
+AnalyticsServiceTest,Magic Number Test,1,0,FN
+RegisterRequestValidatorTest,Assertion Roulette,1,0,FN
+RegisterRequestValidatorTest,Conditional Test Logic,0,0,TN
+RegisterRequestValidatorTest,Duplicate Assert,0,0,TN
+RegisterRequestValidatorTest,Magic Number Test,1,0,FN
+ReadingServiceTest,Assertion Roulette,1,0,FN
+ReadingServiceTest,Conditional Test Logic,0,0,TN
+ReadingServiceTest,Duplicate Assert,0,0,TN
+ReadingServiceTest,Magic Number Test,1,0,FN
+ReadingTimeTrackerTest,Assertion Roulette,1,0,FN
+ReadingTimeTrackerTest,Conditional Test Logic,0,0,TN
+ReadingTimeTrackerTest,Duplicate Assert,0,0,TN
+ReadingTimeTrackerTest,Magic Number Test,1,0,FN
+SessionServiceTest,Assertion Roulette,1,0,FN
+SessionServiceTest,Conditional Test Logic,0,0,TN
+SessionServiceTest,Duplicate Assert,0,0,TN
+SessionServiceTest,Magic Number Test,1,0,FN
+StartSessionRequestValidatorTest,Assertion Roulette,1,0,FN
+StartSessionRequestValidatorTest,Conditional Test Logic,0,0,TN
+StartSessionRequestValidatorTest,Duplicate Assert,0,0,TN
+StartSessionRequestValidatorTest,Magic Number Test,1,0,FN
