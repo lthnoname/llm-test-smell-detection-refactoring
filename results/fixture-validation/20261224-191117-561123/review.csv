@@ -1,0 +1,65 @@
+﻿TestClass,Smell,Expected,ReportedCount,Classification
+ARNegativeControlTest,Assertion Roulette,0,0,TN
+ARNegativeControlTest,Conditional Test Logic,0,0,TN
+ARNegativeControlTest,Duplicate Assert,0,0,TN
+ARNegativeControlTest,Magic Number Test,0,1,FP
+ARPositive01Test,Assertion Roulette,1,1,TP
+ARPositive01Test,Conditional Test Logic,0,0,TN
+ARPositive01Test,Duplicate Assert,0,0,TN
+ARPositive01Test,Magic Number Test,0,1,FP
+ARPositive02Test,Assertion Roulette,1,1,TP
+ARPositive02Test,Conditional Test Logic,0,0,TN
+ARPositive02Test,Duplicate Assert,0,0,TN
+ARPositive02Test,Magic Number Test,0,1,FP
+ARPositive03Test,Assertion Roulette,1,1,TP
+ARPositive03Test,Conditional Test Logic,0,0,TN
+ARPositive03Test,Duplicate Assert,0,0,TN
+ARPositive03Test,Magic Number Test,0,1,FP
+CTLNegativeControlTest,Assertion Roulette,0,0,TN
+CTLNegativeControlTest,Conditional Test Logic,0,0,TN
+CTLNegativeControlTest,Duplicate Assert,0,0,TN
+CTLNegativeControlTest,Magic Number Test,0,1,FP
+CTLPositive01Test,Assertion Roulette,0,0,TN
+CTLPositive01Test,Conditional Test Logic,1,1,TP
+CTLPositive01Test,Duplicate Assert,0,0,TN
+CTLPositive01Test,Magic Number Test,0,1,FP
+CTLPositive02Test,Assertion Roulette,0,0,TN
+CTLPositive02Test,Conditional Test Logic,1,1,TP
+CTLPositive02Test,Duplicate Assert,0,0,TN
+CTLPositive02Test,Magic Number Test,0,1,FP
+CTLPositive03Test,Assertion Roulette,0,0,TN
+CTLPositive03Test,Conditional Test Logic,1,1,TP
+CTLPositive03Test,Duplicate Assert,0,0,TN
+CTLPositive03Test,Magic Number Test,0,1,FP
+DANegativeControlTest,Assertion Roulette,0,0,TN
+DANegativeControlTest,Conditional Test Logic,0,0,TN
+DANegativeControlTest,Duplicate Assert,0,0,TN
+DANegativeControlTest,Magic Number Test,0,1,FP
+DAPositive01Test,Assertion Roulette,0,0,TN
+DAPositive01Test,Conditional Test Logic,0,0,TN
+DAPositive01Test,Duplicate Assert,1,1,TP
+DAPositive01Test,Magic Number Test,0,1,FP
+DAPositive02Test,Assertion Roulette,0,0,TN
+DAPositive02Test,Conditional Test Logic,0,0,TN
+DAPositive02Test,Duplicate Assert,1,1,TP
+DAPositive02Test,Magic Number Test,0,1,FP
+DAPositive03Test,Assertion Roulette,0,0,TN
+DAPositive03Test,Conditional Test Logic,0,0,TN
+DAPositive03Test,Duplicate Assert,1,1,TP
+DAPositive03Test,Magic Number Test,0,1,FP
+MNNegativeControlTest,Assertion Roulette,0,0,TN
+MNNegativeControlTest,Conditional Test Logic,0,0,TN
+MNNegativeControlTest,Duplicate Assert,0,0,TN
+MNNegativeControlTest,Magic Number Test,0,1,FP
+MNPositive01Test,Assertion Roulette,0,0,TN
+MNPositive01Test,Conditional Test Logic,0,0,TN
+MNPositive01Test,Duplicate Assert,0,0,TN
+MNPositive01Test,Magic Number Test,1,1,TP
+MNPositive02Test,Assertion Roulette,0,0,TN
+MNPositive02Test,Conditional Test Logic,0,0,TN
+MNPositive02Test,Duplicate Assert,0,0,TN
+MNPositive02Test,Magic Number Test,1,1,TP
+MNPositive03Test,Assertion Roulette,0,0,TN
+MNPositive03Test,Conditional Test Logic,0,0,TN
+MNPositive03Test,Duplicate Assert,0,0,TN
+MNPositive03Test,Magic Number Test,1,1,TP

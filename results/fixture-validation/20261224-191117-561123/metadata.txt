@@ -1,0 +1,4 @@
+source_revision=a4cd0ee9b6217bad0e4ef29ca04a41f4c481af41
+jar_sha256=6a12de6d1613c7ee9e845a2b69d876834f8ee98379e85d38c0e6027f7110f7bc
+exit_code=0
+command=java -jar D:\DoAn\Kiem_Chung_Phan_Mem\LLM-Based_Test_Smell_Detection_and_Refactoring\tools\TestSmellDetector-official.jar D:\DoAn\Kiem_Chung_Phan_Mem\LLM-Based_Test_Smell_Detection_and_Refactoring\results\fixture-validation\20261224-191117-561123\input.csv
