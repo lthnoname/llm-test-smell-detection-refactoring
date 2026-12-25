@@ -1,0 +1,80 @@
+project_id,test_class,source_path,smell,label,test_method,line_start,line_end,code_excerpt,reason
+S07,SpringConfigTests,src/test/java/org/springframework/samples/petclinic/SpringConfigTests.java,Assertion Roulette,0,,,,,No test method contains two assertions without individual diagnostics.
+S07,SpringConfigTests,src/test/java/org/springframework/samples/petclinic/SpringConfigTests.java,Conditional Test Logic,0,,,,,No qualifying control-flow structure occurs in a declared test method.
+S07,SpringConfigTests,src/test/java/org/springframework/samples/petclinic/SpringConfigTests.java,Duplicate Assert,0,,,,,No repeated assertion checks the same condition on unchanged state.
+S07,SpringConfigTests,src/test/java/org/springframework/samples/petclinic/SpringConfigTests.java,Magic Number Test,0,,,,,No qualifying unnamed numeric literal occurs in a test method or its test parameters.
+S07,ValidatorTests,src/test/java/org/springframework/samples/petclinic/model/ValidatorTests.java,Assertion Roulette,1,shouldNotValidateWhenFirstNameEmpty,42,45,"assertThat(constraintViolations.size()).isEqualTo(1);
+        ConstraintViolation<Person> violation = constraintViolations.iterator().next();
+        assertThat(violation.getPropertyPath().toString()).isEqualTo(""firstName"");
+        assertThat(violation.getMessage()).isEqualTo(""must not be blank"");",Multiple assertions lack individual diagnostic messages in this method.
+S07,ValidatorTests,src/test/java/org/springframework/samples/petclinic/model/ValidatorTests.java,Conditional Test Logic,0,,,,,No qualifying control-flow structure occurs in a declared test method.
+S07,ValidatorTests,src/test/java/org/springframework/samples/petclinic/model/ValidatorTests.java,Duplicate Assert,0,,,,,No repeated assertion checks the same condition on unchanged state.
+S07,ValidatorTests,src/test/java/org/springframework/samples/petclinic/model/ValidatorTests.java,Magic Number Test,0,,,,,No qualifying unnamed numeric literal occurs in a test method or its test parameters.
+S07,OwnerRestControllerV1Tests,src/test/java/org/springframework/samples/petclinic/rest/controller/OwnerRestControllerV1Tests.java,Assertion Roulette,1,testBlankOwnerFieldShouldReturnBadRequest,162,163,".andExpect(status().isBadRequest())
+            .andExpect(jsonPath(""$.schemaValidationErrors[0].field"").value(field));",Multiple assertions lack individual diagnostic messages in this method.
+S07,OwnerRestControllerV1Tests,src/test/java/org/springframework/samples/petclinic/rest/controller/OwnerRestControllerV1Tests.java,Conditional Test Logic,1,testBlankOwnerFieldShouldReturnBadRequest,157,157,"String path = method.equals(""POST"") ? ""/api/owners"" : ""/api/owners/1"";",The test method contains a qualifying control-flow structure.
+S07,OwnerRestControllerV1Tests,src/test/java/org/springframework/samples/petclinic/rest/controller/OwnerRestControllerV1Tests.java,Duplicate Assert,0,,,,,No repeated assertion checks the same condition on unchanged state.
+S07,OwnerRestControllerV1Tests,src/test/java/org/springframework/samples/petclinic/rest/controller/OwnerRestControllerV1Tests.java,Magic Number Test,1,testCreatePetWithUnknownOwnerShouldReturnNotFound,493,493,given(this.clinicService.findOwnerById(1000000)).willReturn(null);,The unknown owner lookup uses the sample ID 1000000.
+S07,PetRestControllerV1Tests,src/test/java/org/springframework/samples/petclinic/rest/controller/PetRestControllerV1Tests.java,Assertion Roulette,1,testGetPetSuccess,115,118,".andExpect(status().isOk())
+            .andExpect(content().contentType(""application/json""))
+            .andExpect(jsonPath(""$.id"").value(3))
+            .andExpect(jsonPath(""$.name"").value(""Rosy""));",Multiple assertions lack individual diagnostic messages in this method.
+S07,PetRestControllerV1Tests,src/test/java/org/springframework/samples/petclinic/rest/controller/PetRestControllerV1Tests.java,Conditional Test Logic,0,,,,,No qualifying control-flow structure occurs in a declared test method.
+S07,PetRestControllerV1Tests,src/test/java/org/springframework/samples/petclinic/rest/controller/PetRestControllerV1Tests.java,Duplicate Assert,0,,,,,No repeated assertion checks the same condition on unchanged state.
+S07,PetRestControllerV1Tests,src/test/java/org/springframework/samples/petclinic/rest/controller/PetRestControllerV1Tests.java,Magic Number Test,1,testGetPetSuccess,112,112,given(this.clinicService.findPetById(3)).willReturn(petMapper.toPet(pets.get(0)));,The expected pet ID is 3.
+S07,PetTypeRestControllerV1Tests,src/test/java/org/springframework/samples/petclinic/rest/controller/PetTypeRestControllerV1Tests.java,Assertion Roulette,1,testBlankPetTypeNameShouldReturnBadRequest,121,122,".andExpect(status().isBadRequest())
+        .andExpect(jsonPath(""$.schemaValidationErrors[0].field"").value(""name""));",Multiple assertions lack individual diagnostic messages in this method.
+S07,PetTypeRestControllerV1Tests,src/test/java/org/springframework/samples/petclinic/rest/controller/PetTypeRestControllerV1Tests.java,Conditional Test Logic,1,testBlankPetTypeNameShouldReturnBadRequest,113,113,"String path = method.equals(""POST"") ? ""/api/pettypes"" : ""/api/pettypes/1"";",The test method contains a qualifying control-flow structure.
+S07,PetTypeRestControllerV1Tests,src/test/java/org/springframework/samples/petclinic/rest/controller/PetTypeRestControllerV1Tests.java,Duplicate Assert,0,,,,,No repeated assertion checks the same condition on unchanged state.
+S07,PetTypeRestControllerV1Tests,src/test/java/org/springframework/samples/petclinic/rest/controller/PetTypeRestControllerV1Tests.java,Magic Number Test,1,testGetAllPetTypesSuccessAsOwnerAdmin,198,198,".andExpect(jsonPath(""$.[0].id"").value(2))",The expected first pet type ID is 2.
+S07,SpecialtyRestControllerV1Tests,src/test/java/org/springframework/samples/petclinic/rest/controller/SpecialtyRestControllerV1Tests.java,Assertion Roulette,1,testBlankSpecialtyNameShouldReturnBadRequest,113,114,".andExpect(status().isBadRequest())
+            .andExpect(jsonPath(""$.schemaValidationErrors[0].field"").value(""name""));",The same response is checked for a bad request and the invalid name field without individual diagnostic messages.
+S07,SpecialtyRestControllerV1Tests,src/test/java/org/springframework/samples/petclinic/rest/controller/SpecialtyRestControllerV1Tests.java,Conditional Test Logic,1,testBlankSpecialtyNameShouldReturnBadRequest,108,108,"String path = method.equals(""POST"") ? ""/api/specialties"" : ""/api/specialties/1"";",The request path is selected with a ternary expression.
+S07,SpecialtyRestControllerV1Tests,src/test/java/org/springframework/samples/petclinic/rest/controller/SpecialtyRestControllerV1Tests.java,Duplicate Assert,0,,,,,No repeated assertion checks the same condition on unchanged state.
+S07,SpecialtyRestControllerV1Tests,src/test/java/org/springframework/samples/petclinic/rest/controller/SpecialtyRestControllerV1Tests.java,Magic Number Test,1,testCreateSpecialtyValidNameSuccess,129,129,newSpecialty.setId(999);,The test assigns the sample specialty ID 999.
+S07,UserRestControllerV1Tests,src/test/java/org/springframework/samples/petclinic/rest/controller/UserRestControllerV1Tests.java,Assertion Roulette,1,testCreateUserInvalidRoleError,82,84,"postUser(user).andExpect(status().isBadRequest())
+            .andExpect(jsonPath(""$.title"").value(""MethodArgumentNotValidException""))
+            .andExpect(jsonPath(""$.schemaValidationErrors[0].field"").value(""roles[0].name""));",Multiple assertions lack individual diagnostic messages in this method.
+S07,UserRestControllerV1Tests,src/test/java/org/springframework/samples/petclinic/rest/controller/UserRestControllerV1Tests.java,Conditional Test Logic,0,,,,,No qualifying control-flow structure occurs in a declared test method.
+S07,UserRestControllerV1Tests,src/test/java/org/springframework/samples/petclinic/rest/controller/UserRestControllerV1Tests.java,Duplicate Assert,0,,,,,No repeated assertion checks the same condition on unchanged state.
+S07,UserRestControllerV1Tests,src/test/java/org/springframework/samples/petclinic/rest/controller/UserRestControllerV1Tests.java,Magic Number Test,0,,,,,No qualifying unnamed numeric literal occurs in a test method or its test parameters.
+S07,V2RestControllersTests,src/test/java/org/springframework/samples/petclinic/rest/controller/V2RestControllersTests.java,Assertion Roulette,1,testGetOwnersPageSuccess,105,108,".andExpect(status().isOk())
+            .andExpect(content().contentType(""application/json""))
+            .andExpect(jsonPath(""$.content[0].id"").value(1))
+            .andExpect(jsonPath(""$.content[0].firstName"").value(""George""))",Multiple assertions lack individual diagnostic messages in this method.
+S07,V2RestControllersTests,src/test/java/org/springframework/samples/petclinic/rest/controller/V2RestControllersTests.java,Conditional Test Logic,0,,,,,No qualifying control-flow structure occurs in a declared test method.
+S07,V2RestControllersTests,src/test/java/org/springframework/samples/petclinic/rest/controller/V2RestControllersTests.java,Duplicate Assert,0,,,,,No repeated assertion checks the same condition on unchanged state.
+S07,V2RestControllersTests,src/test/java/org/springframework/samples/petclinic/rest/controller/V2RestControllersTests.java,Magic Number Test,1,testGetOwnersPageSuccess,99,99,"var pageRequest = PageRequest.of(0, 2, Sort.by(""id""));",The page request specifies a size of 2.
+S07,VetRestControllerV1Tests,src/test/java/org/springframework/samples/petclinic/rest/controller/VetRestControllerV1Tests.java,Assertion Roulette,1,testGetVetSuccess,101,104,".andExpect(status().isOk())
+            .andExpect(content().contentType(""application/json""))
+            .andExpect(jsonPath(""$.id"").value(1))
+            .andExpect(jsonPath(""$.firstName"").value(""James""));",Multiple assertions lack individual diagnostic messages in this method.
+S07,VetRestControllerV1Tests,src/test/java/org/springframework/samples/petclinic/rest/controller/VetRestControllerV1Tests.java,Conditional Test Logic,0,,,,,No qualifying control-flow structure occurs in a declared test method.
+S07,VetRestControllerV1Tests,src/test/java/org/springframework/samples/petclinic/rest/controller/VetRestControllerV1Tests.java,Duplicate Assert,0,,,,,No repeated assertion checks the same condition on unchanged state.
+S07,VetRestControllerV1Tests,src/test/java/org/springframework/samples/petclinic/rest/controller/VetRestControllerV1Tests.java,Magic Number Test,1,testCreateVetSuccess,144,144,newVet.setId(999);,The created vet fixture is assigned ID 999.
+S07,VisitRestControllerV1Tests,src/test/java/org/springframework/samples/petclinic/rest/controller/VisitRestControllerV1Tests.java,Assertion Roulette,1,testBlankVisitDescriptionShouldReturnBadRequest,135,136,".andExpect(status().isBadRequest())
+            .andExpect(jsonPath(""$.schemaValidationErrors[0].field"").value(""description""));",Multiple assertions lack individual diagnostic messages in this method.
+S07,VisitRestControllerV1Tests,src/test/java/org/springframework/samples/petclinic/rest/controller/VisitRestControllerV1Tests.java,Conditional Test Logic,0,,,,,No qualifying control-flow structure occurs in a declared test method.
+S07,VisitRestControllerV1Tests,src/test/java/org/springframework/samples/petclinic/rest/controller/VisitRestControllerV1Tests.java,Duplicate Assert,0,,,,,No repeated assertion checks the same condition on unchanged state.
+S07,VisitRestControllerV1Tests,src/test/java/org/springframework/samples/petclinic/rest/controller/VisitRestControllerV1Tests.java,Magic Number Test,1,testBlankVisitDescriptionShouldReturnBadRequest,127,127,given(this.clinicService.findVisitById(2)).willReturn(visits.get(0));,The visit lookup uses the sample ID 2.
+S07,AbstractClinicServiceTests,src/test/java/org/springframework/samples/petclinic/service/clinicService/AbstractClinicServiceTests.java,Assertion Roulette,1,shouldFindOwnersByLastName,65,68,"assertThat(owners.size()).isEqualTo(2);
+
+        owners = this.clinicService.findOwnerByLastName(""Daviss"");
+        assertThat(owners.isEmpty()).isTrue();",Multiple assertions lack individual diagnostic messages in this method.
+S07,AbstractClinicServiceTests,src/test/java/org/springframework/samples/petclinic/service/clinicService/AbstractClinicServiceTests.java,Conditional Test Logic,1,shouldFindSpecialtiesByNameIn,520,525,"for (Specialty expected : expectedSpecialties) {
+            assertThat(actualSpecialties.stream()
+                .anyMatch(
+                    actual -> actual.getName().equals(expected.getName())
+                    && actual.getId().equals(expected.getId()))).isTrue();
+        }",An enhanced for loop checks each expected specialty.
+S07,AbstractClinicServiceTests,src/test/java/org/springframework/samples/petclinic/service/clinicService/AbstractClinicServiceTests.java,Duplicate Assert,0,,,,,No repeated assertion checks the same condition on unchanged state.
+S07,AbstractClinicServiceTests,src/test/java/org/springframework/samples/petclinic/service/clinicService/AbstractClinicServiceTests.java,Magic Number Test,1,shouldFindOwnersPage,351,351,"Page<Owner> owners = this.clinicService.findOwners(null, PageRequest.of(0, 3, Sort.by(""id"")));",The owners page request specifies a size of 3.
+S07,AbstractUserServiceTests,src/test/java/org/springframework/samples/petclinic/service/userService/AbstractUserServiceTests.java,Assertion Roulette,1,shouldAddUser,32,33,"assertThat(user.getRoles().parallelStream().allMatch(role -> role.getName().startsWith(""ROLE_"")), is(true));
+        assertThat(user.getRoles().parallelStream().allMatch(role -> role.getUser() != null), is(true));",Multiple assertions lack individual diagnostic messages in this method.
+S07,AbstractUserServiceTests,src/test/java/org/springframework/samples/petclinic/service/userService/AbstractUserServiceTests.java,Conditional Test Logic,0,,,,,No qualifying control-flow structure occurs in a declared test method.
+S07,AbstractUserServiceTests,src/test/java/org/springframework/samples/petclinic/service/userService/AbstractUserServiceTests.java,Duplicate Assert,0,,,,,No repeated assertion checks the same condition on unchanged state.
+S07,AbstractUserServiceTests,src/test/java/org/springframework/samples/petclinic/service/userService/AbstractUserServiceTests.java,Magic Number Test,0,,,,,No qualifying unnamed numeric literal occurs in a test method or its test parameters.
+S07,PetAgeValidatorTest,src/test/java/org/springframework/validation/PetAgeValidatorTest.java,Assertion Roulette,0,,,,,No test method contains two assertions without individual diagnostics.
+S07,PetAgeValidatorTest,src/test/java/org/springframework/validation/PetAgeValidatorTest.java,Conditional Test Logic,0,,,,,No qualifying control-flow structure occurs in a declared test method.
+S07,PetAgeValidatorTest,src/test/java/org/springframework/validation/PetAgeValidatorTest.java,Duplicate Assert,0,,,,,No repeated assertion checks the same condition on unchanged state.
+S07,PetAgeValidatorTest,src/test/java/org/springframework/validation/PetAgeValidatorTest.java,Magic Number Test,1,shouldReturnFalseWhenBirthDateIsOlderThan50Years,32,32,LocalDate tooOldDate = LocalDate.now().minusYears(51);,The too-old birth date is constructed with an offset of 51 years.

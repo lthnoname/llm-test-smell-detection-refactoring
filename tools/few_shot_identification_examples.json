@@ -1,0 +1,123 @@
+{
+  "provenance": "Synthetic, independently authored Java snippets for prompt demonstrations. No evaluation-project source or labels are used.",
+  "examples": [
+    {
+      "class": "Demo01Test",
+      "source": [
+        "class Demo01Test {",
+        "    @Test void checksValue() {",
+        "        String value = \"\";",
+        "        assertNotNull(value);",
+        "        assertTrue(value.isEmpty());",
+        "    }",
+        "}"
+      ],
+      "positive_smell": "Assertion Roulette",
+      "method": "checksValue", "lines": [4, 5],
+      "reason": "Two assertions in checksValue lack individual diagnostic messages."
+    },
+    {
+      "class": "Demo02Test",
+      "source": [
+        "class Demo02Test {",
+        "    @Test void checksItems() {",
+        "        List<String> items = List.of(\"a\", \"b\");",
+        "        for (String item : items) {",
+        "            assertFalse(item.isEmpty());",
+        "        }",
+        "    }",
+        "}"
+      ],
+      "positive_smell": "Conditional Test Logic",
+      "method": "checksItems", "lines": [4, 6],
+      "reason": "The test executes its assertion inside an enhanced for loop."
+    },
+    {
+      "class": "Demo03Test",
+      "source": [
+        "class Demo03Test {",
+        "    @Test void checksValue() {",
+        "        String value = \"ok\";",
+        "        assertEquals(\"ok\", value, \"Value must match\");",
+        "        assertEquals(\"ok\", value, \"Value must match\");",
+        "    }",
+        "}"
+      ],
+      "positive_smell": "Duplicate Assert",
+      "method": "checksValue", "lines": [4, 5],
+      "reason": "The same value is checked against the same expectation twice without a state change."
+    },
+    {
+      "class": "Demo04Test",
+      "source": [
+        "class Demo04Test {",
+        "    @Test void checksCount() {",
+        "        int value = Integer.parseInt(\"5\");",
+        "        assertEquals(5, value);",
+        "    }",
+        "}"
+      ],
+      "positive_smell": "Magic Number Test",
+      "method": "checksCount", "lines": [4, 4],
+      "reason": "The expected count is written as the unnamed numeric literal 5."
+    },
+    {
+      "class": "Demo05Test",
+      "source": [
+        "class Demo05Test {",
+        "    @Test void checksValue() {",
+        "        String value = \"\";",
+        "        assertNotNull(value, \"Value must exist\");",
+        "        assertTrue(value.isEmpty(), \"Value must be empty\");",
+        "    }",
+        "}"
+      ],
+      "positive_smell": null,
+      "reason": "The checks have individual messages and verify different properties. No qualifying control flow or numeric literal appears."
+    },
+    {
+      "class": "Demo06Test",
+      "source": [
+        "class Demo06Test {",
+        "    private boolean isBlank(String value) {",
+        "        if (value == null) return true;",
+        "        return value.isBlank();",
+        "    }",
+        "    @Test void checksBlank() {",
+        "        assertTrue(isBlank(\"\"));",
+        "    }",
+        "}"
+      ],
+      "positive_smell": null,
+      "reason": "The conditional is confined to a helper. The test contains one assertion and no qualifying numeric literal."
+    },
+    {
+      "class": "Demo07Test",
+      "source": [
+        "class Demo07Test {",
+        "    @Test void checksChanges() {",
+        "        List<String> values = new ArrayList<>();",
+        "        assertTrue(values.isEmpty(), \"Initially empty\");",
+        "        values.add(\"item\");",
+        "        assertFalse(values.isEmpty(), \"Contains an item\");",
+        "    }",
+        "}"
+      ],
+      "positive_smell": null,
+      "reason": "The checks have messages and verify different states before and after mutation."
+    },
+    {
+      "class": "Demo08Test",
+      "source": [
+        "class Demo08Test {",
+        "    private static final int EXPECTED_COUNT = 5;",
+        "    @Test void checksCount() {",
+        "        assertEquals(EXPECTED_COUNT, Integer.parseInt(\"5\"));",
+        "    }",
+        "}"
+      ],
+      "positive_smell": null,
+      "reason": "The test uses a named constant; the numeric text is inside a string. It contains one assertion."
+    }
+  ]
+}

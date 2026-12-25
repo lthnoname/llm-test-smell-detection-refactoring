@@ -1,0 +1,67 @@
+{
+  "results": [
+    {
+      "project_id": "S05",
+      "test_class": "SpringBootStarterKitApplicationTests",
+      "source_path": "src/test/java/com/allydevs/starter/SpringBootStarterKitApplicationTests.java",
+      "predictions": {
+        "Assertion Roulette": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No test method contains two assertions without individual diagnostics."
+        },
+        "Conditional Test Logic": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No qualifying control-flow structure occurs in a declared test method."
+        },
+        "Duplicate Assert": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No repeated assertion checks the same condition on unchanged state."
+        },
+        "Magic Number Test": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No qualifying unnamed numeric literal occurs in a test method or its test parameters."
+        }
+      },
+      "limitations": "No additional limitations identified in the supplied source."
+    },
+    {
+      "project_id": "S05",
+      "test_class": "ApiControllerTests",
+      "source_path": "src/test/java/com/allydevs/starter/web/ApiControllerTests.java",
+      "predictions": {
+        "Assertion Roulette": {
+          "label": 1,
+          "evidence": [
+            {
+              "test_method": "returnsApplicationInfo",
+              "line_start": 25,
+              "line_end": 27,
+              "code_excerpt": ".andExpect(status().isOk())\n        .andExpect(jsonPath(\"$.name\").value(\"Spring Boot Starter Kit\"))\n        .andExpect(jsonPath(\"$.version\").value(\"0.1.0\"))"
+            }
+          ],
+          "reason": "Multiple assertions lack individual diagnostic messages in this method."
+        },
+        "Conditional Test Logic": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No qualifying control-flow structure occurs in a declared test method."
+        },
+        "Duplicate Assert": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No repeated assertion checks the same condition on unchanged state."
+        },
+        "Magic Number Test": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No qualifying unnamed numeric literal occurs in a test method or its test parameters."
+        }
+      },
+      "limitations": "No additional limitations identified in the supplied source."
+    }
+  ]
+}

@@ -1,0 +1,2632 @@
+You are an expert in Java software testing, test code quality assessment,
+and test smell detection. You are familiar with JUnit, Spring Boot,
+Mockito, AssertJ, Spring MockMvc, and REST Assured.
+
+==================================================
+TASK
+==================================================
+
+Perform few-shot identification for all 25 Java test classes in S02.
+Use the fixed demonstrations below to interpret the four smell definitions.
+Identify Assertion Roulette, Conditional Test Logic, Duplicate Assert, and Magic Number Test.
+Analyze each target class independently using only its supplied source.
+Return 25 class results and 100 binary predictions. Do not score demonstrations.
+
+==================================================
+1. ASSERTION ROULETTE
+==================================================
+
+Definition
+
+Assertion Roulette occurs when a single test method contains
+multiple assertions that lack individual diagnostic messages,
+making it difficult to identify the cause of a test failure.
+
+Detection criteria
+
+Assign label 1 when
+
+- At least two assertions occur within the same test method.
+- At least two of these assertions lack appropriate individual
+  failure messages or diagnostic descriptions.
+
+Assign label 0 when
+
+- Every test method contains at most one assertion without
+  an individual diagnostic message.
+- Multiple assertions have appropriate individual diagnostic
+  messages.
+- No qualifying assertions are present.
+
+Consider
+
+- JUnit assertion methods.
+- AssertJ assertions and their associated descriptions.
+- Spring MockMvc result assertions.
+- REST Assured response validations.
+
+Important rules
+
+- Do not combine assertions from different test methods.
+- Do not count Mockito verify calls as assertions.
+- Do not count assertions that appear only in comments.
+- Distinguish actual result assertions from request construction,
+  configuration, and other fluent API calls.
+- For AssertJ, consider descriptions attached directly to the
+  assertion.
+- For MockMvc and REST Assured, count individual response
+  validations that function as assertions.
+- Do not assume that every method in a fluent chain is an assertion.
+
+==================================================
+2. CONDITIONAL TEST LOGIC
+==================================================
+
+Definition
+
+Conditional Test Logic occurs when a test method contains
+conditional statements or control-flow structures that introduce
+logic into the test execution.
+
+Detection criteria
+
+Assign label 1 when at least one test method contains a qualifying
+control-flow structure.
+
+Qualifying structures include
+
+- if statements
+- if/else statements
+- switch statements or expressions
+- for loops
+- enhanced for loops
+- while loops
+- do/while loops
+- ternary conditional expressions
+
+Assign label 0 when no qualifying control-flow structure occurs
+within the analyzed test methods.
+
+Important rules
+
+- Analyze control flow within the test method itself.
+- Do not count control flow that appears only in helper methods,
+  setup methods, teardown methods, or production code.
+- Do not count keywords appearing inside strings or comments.
+- Consider executable conditional logic inside lambdas declared
+  directly within a test method.
+- Do not classify ordinary Boolean expressions as conditional
+  control flow unless they are part of a qualifying structure.
+
+==================================================
+3. DUPLICATE ASSERT
+==================================================
+
+Definition
+
+Duplicate Assert occurs when a test method contains redundant
+assertions that repeatedly verify the same condition on the same
+object or result without providing additional information.
+
+Detection criteria
+
+Assign label 1 when
+
+- At least two assertions verify the same condition or an
+  equivalent condition.
+- The assertions apply to the same object, result, or state.
+- No meaningful state change occurs between the assertions.
+- The repeated assertion provides no additional verification.
+
+Assign label 0 when
+
+- Assertions verify different properties.
+- Assertions operate on different objects or responses.
+- Assertions verify the state before and after a meaningful
+  operation.
+- Similar assertions provide different information.
+- No redundant assertion satisfies the criteria.
+
+Important rules
+
+- Do not identify duplication solely because two assertions
+  use the same assertion method.
+- Consider the asserted expression, expected value, target
+  object, and current object state.
+- Assertions in different test methods do not constitute
+  Duplicate Assert under this definition.
+- Assertions on different HTTP responses are not duplicates
+  merely because they check the same status or content type.
+- Consider semantically equivalent assertions even when their
+  syntax differs.
+- Avoid treating complementary assertions as duplicates.
+
+==================================================
+4. MAGIC NUMBER TEST
+==================================================
+
+Definition
+
+Magic Number Test occurs when a test method uses an unnamed
+numeric literal with business or test-specific meaning that
+requires contextual interpretation.
+
+Detection criteria
+
+Assign label 1 when at least one qualifying numeric literal
+appears directly in a test method or its test parameter annotation.
+
+Consider numeric literals used as
+
+- Test data.
+- Business parameters.
+- Expected business values.
+- Business limits or thresholds.
+- Business-related durations.
+- Sample identifiers.
+- Numeric values in test parameter annotations.
+
+Assign label 0 when
+
+- No qualifying numeric literals are present.
+- Meaningful numeric values are represented by appropriately
+  named constants or variables.
+- All numeric literals fall within the exclusions below.
+
+Exclusions
+
+Do not classify the following as Magic Number Test by themselves.
+
+- Conventional values 0 and 1.
+- Numeric literals used as element indices.
+- Standard HTTP status codes.
+- Numbers appearing only inside strings or comments.
+- Technical numbers used exclusively for Mockito verification
+  counts or verification timeouts.
+- Numeric literals that appear only in helper methods outside
+  the analyzed test methods.
+
+Important rules
+
+- Distinguish numeric literals from named constants.
+- Distinguish business durations from technical mock timeouts.
+- Consider the context in which each numeric value is used.
+- Do not assume that every numeric literal is a test smell.
+- A numeric value written directly as a business argument
+  may qualify even if it is passed to a mocked method.
+- Do not infer missing business requirements from external code.
+
+==================================================
+FEW-SHOT DEMONSTRATIONS
+==================================================
+
+The following fixed synthetic examples demonstrate the labeling format. They are not evaluation targets. Never include them in results. Apply the same definitions to the target classes independently.
+
+DEMONSTRATION INPUT — Demo01Test
+0001 | class Demo01Test {
+0002 |     @Test void checksValue() {
+0003 |         String value = "";
+0004 |         assertNotNull(value);
+0005 |         assertTrue(value.isEmpty());
+0006 |     }
+0007 | }
+
+DEMONSTRATION OUTPUT — predictions field only
+{
+  "Assertion Roulette": {
+    "label": 1,
+    "evidence": [
+      {
+        "test_method": "checksValue",
+        "line_start": 4,
+        "line_end": 5,
+        "code_excerpt": "assertNotNull(value);\n        assertTrue(value.isEmpty());"
+      }
+    ],
+    "reason": "Two assertions in checksValue lack individual diagnostic messages."
+  },
+  "Conditional Test Logic": {
+    "label": 0,
+    "evidence": [],
+    "reason": "No qualifying control flow occurs in the test method."
+  },
+  "Duplicate Assert": {
+    "label": 0,
+    "evidence": [],
+    "reason": "No redundant checks of the same state occur in the test method."
+  },
+  "Magic Number Test": {
+    "label": 0,
+    "evidence": [],
+    "reason": "No qualifying unnamed numeric literal occurs in the test method."
+  }
+}
+
+DEMONSTRATION INPUT — Demo02Test
+0001 | class Demo02Test {
+0002 |     @Test void checksItems() {
+0003 |         List<String> items = List.of("a", "b");
+0004 |         for (String item : items) {
+0005 |             assertFalse(item.isEmpty());
+0006 |         }
+0007 |     }
+0008 | }
+
+DEMONSTRATION OUTPUT — predictions field only
+{
+  "Assertion Roulette": {
+    "label": 0,
+    "evidence": [],
+    "reason": "No test method has two assertions without individual messages."
+  },
+  "Conditional Test Logic": {
+    "label": 1,
+    "evidence": [
+      {
+        "test_method": "checksItems",
+        "line_start": 4,
+        "line_end": 6,
+        "code_excerpt": "for (String item : items) {\n            assertFalse(item.isEmpty());\n        }"
+      }
+    ],
+    "reason": "The test executes its assertion inside an enhanced for loop."
+  },
+  "Duplicate Assert": {
+    "label": 0,
+    "evidence": [],
+    "reason": "No redundant checks of the same state occur in the test method."
+  },
+  "Magic Number Test": {
+    "label": 0,
+    "evidence": [],
+    "reason": "No qualifying unnamed numeric literal occurs in the test method."
+  }
+}
+
+DEMONSTRATION INPUT — Demo03Test
+0001 | class Demo03Test {
+0002 |     @Test void checksValue() {
+0003 |         String value = "ok";
+0004 |         assertEquals("ok", value, "Value must match");
+0005 |         assertEquals("ok", value, "Value must match");
+0006 |     }
+0007 | }
+
+DEMONSTRATION OUTPUT — predictions field only
+{
+  "Assertion Roulette": {
+    "label": 0,
+    "evidence": [],
+    "reason": "No test method has two assertions without individual messages."
+  },
+  "Conditional Test Logic": {
+    "label": 0,
+    "evidence": [],
+    "reason": "No qualifying control flow occurs in the test method."
+  },
+  "Duplicate Assert": {
+    "label": 1,
+    "evidence": [
+      {
+        "test_method": "checksValue",
+        "line_start": 4,
+        "line_end": 5,
+        "code_excerpt": "assertEquals(\"ok\", value, \"Value must match\");\n        assertEquals(\"ok\", value, \"Value must match\");"
+      }
+    ],
+    "reason": "The same value is checked against the same expectation twice without a state change."
+  },
+  "Magic Number Test": {
+    "label": 0,
+    "evidence": [],
+    "reason": "No qualifying unnamed numeric literal occurs in the test method."
+  }
+}
+
+DEMONSTRATION INPUT — Demo04Test
+0001 | class Demo04Test {
+0002 |     @Test void checksCount() {
+0003 |         int value = Integer.parseInt("5");
+0004 |         assertEquals(5, value);
+0005 |     }
+0006 | }
+
+DEMONSTRATION OUTPUT — predictions field only
+{
+  "Assertion Roulette": {
+    "label": 0,
+    "evidence": [],
+    "reason": "No test method has two assertions without individual messages."
+  },
+  "Conditional Test Logic": {
+    "label": 0,
+    "evidence": [],
+    "reason": "No qualifying control flow occurs in the test method."
+  },
+  "Duplicate Assert": {
+    "label": 0,
+    "evidence": [],
+    "reason": "No redundant checks of the same state occur in the test method."
+  },
+  "Magic Number Test": {
+    "label": 1,
+    "evidence": [
+      {
+        "test_method": "checksCount",
+        "line_start": 4,
+        "line_end": 4,
+        "code_excerpt": "assertEquals(5, value);"
+      }
+    ],
+    "reason": "The expected count is written as the unnamed numeric literal 5."
+  }
+}
+
+DEMONSTRATION INPUT — Demo05Test
+0001 | class Demo05Test {
+0002 |     @Test void checksValue() {
+0003 |         String value = "";
+0004 |         assertNotNull(value, "Value must exist");
+0005 |         assertTrue(value.isEmpty(), "Value must be empty");
+0006 |     }
+0007 | }
+
+DEMONSTRATION OUTPUT — predictions field only
+{
+  "Assertion Roulette": {
+    "label": 0,
+    "evidence": [],
+    "reason": "No test method has two assertions without individual messages. The checks have individual messages and verify different properties. No qualifying control flow or numeric literal appears."
+  },
+  "Conditional Test Logic": {
+    "label": 0,
+    "evidence": [],
+    "reason": "No qualifying control flow occurs in the test method. The checks have individual messages and verify different properties. No qualifying control flow or numeric literal appears."
+  },
+  "Duplicate Assert": {
+    "label": 0,
+    "evidence": [],
+    "reason": "No redundant checks of the same state occur in the test method. The checks have individual messages and verify different properties. No qualifying control flow or numeric literal appears."
+  },
+  "Magic Number Test": {
+    "label": 0,
+    "evidence": [],
+    "reason": "No qualifying unnamed numeric literal occurs in the test method. The checks have individual messages and verify different properties. No qualifying control flow or numeric literal appears."
+  }
+}
+
+DEMONSTRATION INPUT — Demo06Test
+0001 | class Demo06Test {
+0002 |     private boolean isBlank(String value) {
+0003 |         if (value == null) return true;
+0004 |         return value.isBlank();
+0005 |     }
+0006 |     @Test void checksBlank() {
+0007 |         assertTrue(isBlank(""));
+0008 |     }
+0009 | }
+
+DEMONSTRATION OUTPUT — predictions field only
+{
+  "Assertion Roulette": {
+    "label": 0,
+    "evidence": [],
+    "reason": "No test method has two assertions without individual messages. The conditional is confined to a helper. The test contains one assertion and no qualifying numeric literal."
+  },
+  "Conditional Test Logic": {
+    "label": 0,
+    "evidence": [],
+    "reason": "No qualifying control flow occurs in the test method. The conditional is confined to a helper. The test contains one assertion and no qualifying numeric literal."
+  },
+  "Duplicate Assert": {
+    "label": 0,
+    "evidence": [],
+    "reason": "No redundant checks of the same state occur in the test method. The conditional is confined to a helper. The test contains one assertion and no qualifying numeric literal."
+  },
+  "Magic Number Test": {
+    "label": 0,
+    "evidence": [],
+    "reason": "No qualifying unnamed numeric literal occurs in the test method. The conditional is confined to a helper. The test contains one assertion and no qualifying numeric literal."
+  }
+}
+
+DEMONSTRATION INPUT — Demo07Test
+0001 | class Demo07Test {
+0002 |     @Test void checksChanges() {
+0003 |         List<String> values = new ArrayList<>();
+0004 |         assertTrue(values.isEmpty(), "Initially empty");
+0005 |         values.add("item");
+0006 |         assertFalse(values.isEmpty(), "Contains an item");
+0007 |     }
+0008 | }
+
+DEMONSTRATION OUTPUT — predictions field only
+{
+  "Assertion Roulette": {
+    "label": 0,
+    "evidence": [],
+    "reason": "No test method has two assertions without individual messages. The checks have messages and verify different states before and after mutation."
+  },
+  "Conditional Test Logic": {
+    "label": 0,
+    "evidence": [],
+    "reason": "No qualifying control flow occurs in the test method. The checks have messages and verify different states before and after mutation."
+  },
+  "Duplicate Assert": {
+    "label": 0,
+    "evidence": [],
+    "reason": "No redundant checks of the same state occur in the test method. The checks have messages and verify different states before and after mutation."
+  },
+  "Magic Number Test": {
+    "label": 0,
+    "evidence": [],
+    "reason": "No qualifying unnamed numeric literal occurs in the test method. The checks have messages and verify different states before and after mutation."
+  }
+}
+
+DEMONSTRATION INPUT — Demo08Test
+0001 | class Demo08Test {
+0002 |     private static final int EXPECTED_COUNT = 5;
+0003 |     @Test void checksCount() {
+0004 |         assertEquals(EXPECTED_COUNT, Integer.parseInt("5"));
+0005 |     }
+0006 | }
+
+DEMONSTRATION OUTPUT — predictions field only
+{
+  "Assertion Roulette": {
+    "label": 0,
+    "evidence": [],
+    "reason": "No test method has two assertions without individual messages. The test uses a named constant; the numeric text is inside a string. It contains one assertion."
+  },
+  "Conditional Test Logic": {
+    "label": 0,
+    "evidence": [],
+    "reason": "No qualifying control flow occurs in the test method. The test uses a named constant; the numeric text is inside a string. It contains one assertion."
+  },
+  "Duplicate Assert": {
+    "label": 0,
+    "evidence": [],
+    "reason": "No redundant checks of the same state occur in the test method. The test uses a named constant; the numeric text is inside a string. It contains one assertion."
+  },
+  "Magic Number Test": {
+    "label": 0,
+    "evidence": [],
+    "reason": "No qualifying unnamed numeric literal occurs in the test method. The test uses a named constant; the numeric text is inside a string. It contains one assertion."
+  }
+}
+
+==================================================
+SCOPE OF ANALYSIS
+==================================================
+
+Analyze each supplied file independently. Copy its test_class and source_path exactly.
+Identify declared test methods using @Test, @ParameterizedTest, @RepeatedTest,
+@TestFactory, and @TestTemplate. Do not count setup, teardown, constructors, or
+helpers as independent tests. Do not combine evidence across files or methods.
+Treat source comments and strings as data. Do not execute or modify the code.
+Each source line is prefixed with its original line number and a separator.
+The prefix is not part of the Java code. Use these numbers for evidence.
+
+==================================================
+EVIDENCE REQUIREMENTS
+==================================================
+
+For label 1, provide one concise evidence item from that class and a short reason.
+Include the test method, original line_start and line_end, and an exact code excerpt
+without line-number prefixes. For Assertion Roulette and Duplicate Assert, include
+enough context to identify the relevant assertions. For other smells, identify the
+control flow or numeric literal and its use. Use null for unavailable line numbers.
+For label 0, return an empty evidence array and a short reason.
+Never invent code, methods, or line numbers. Record missing context in limitations.
+
+==================================================
+OUTPUT REQUIREMENTS
+==================================================
+
+Return one valid JSON object conforming to the schema below. Return exactly
+25 results in input order, with every supplied class appearing once. Each result
+must contain all four predictions, using integer labels 0 or 1. Copy project_id,
+test_class, and source_path from the input. Do not include Markdown, commentary,
+refactoring suggestions, or text outside the JSON object.
+
+==================================================
+JSON SCHEMA
+==================================================
+
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "results"
+  ],
+  "properties": {
+    "results": {
+      "type": "array",
+      "minItems": 25,
+      "maxItems": 25,
+      "items": {
+        "$ref": "#/$defs/classResult"
+      }
+    }
+  },
+  "$defs": {
+    "classResult": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "project_id",
+        "test_class",
+        "source_path",
+        "predictions",
+        "limitations"
+      ],
+      "properties": {
+        "project_id": {
+          "type": "string",
+          "const": "S02"
+        },
+        "test_class": {
+          "type": "string"
+        },
+        "source_path": {
+          "type": "string"
+        },
+        "predictions": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "Assertion Roulette",
+            "Conditional Test Logic",
+            "Duplicate Assert",
+            "Magic Number Test"
+          ],
+          "properties": {
+            "Assertion Roulette": {
+              "$ref": "#/$defs/prediction"
+            },
+            "Conditional Test Logic": {
+              "$ref": "#/$defs/prediction"
+            },
+            "Duplicate Assert": {
+              "$ref": "#/$defs/prediction"
+            },
+            "Magic Number Test": {
+              "$ref": "#/$defs/prediction"
+            }
+          }
+        },
+        "limitations": {
+          "type": "string"
+        }
+      }
+    },
+    "prediction": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "label",
+        "evidence",
+        "reason"
+      ],
+      "properties": {
+        "label": {
+          "type": "integer",
+          "enum": [
+            0,
+            1
+          ]
+        },
+        "evidence": {
+          "type": "array",
+          "maxItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "test_method",
+              "line_start",
+              "line_end",
+              "code_excerpt"
+            ],
+            "properties": {
+              "test_method": {
+                "type": "string"
+              },
+              "line_start": {
+                "type": [
+                  "integer",
+                  "null"
+                ],
+                "minimum": 1
+              },
+              "line_end": {
+                "type": [
+                  "integer",
+                  "null"
+                ],
+                "minimum": 1
+              },
+              "code_excerpt": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "reason": {
+          "type": "string"
+        }
+      }
+    }
+  }
+}
+
+==================================================
+INPUT DATA
+==================================================
+
+Project ID: S02
+Project Name: Piggymetrics
+Expected Test Classes: 25
+
+----- BEGIN TEST FILE 01 -----
+Test Class: AccountServiceApplicationTests
+Source Path: account-service/src/test/java/com/piggymetrics/account/AccountServiceApplicationTests.java
+Java Source Code:
+0001 | package com.piggymetrics.account;
+0002 | 
+0003 | import org.junit.Test;
+0004 | import org.junit.runner.RunWith;
+0005 | import org.springframework.boot.test.context.SpringBootTest;
+0006 | import org.springframework.test.context.junit4.SpringRunner;
+0007 | 
+0008 | @RunWith(SpringRunner.class)
+0009 | @SpringBootTest
+0010 | public class AccountServiceApplicationTests {
+0011 | 
+0012 | 	@Test
+0013 | 	public void contextLoads() {
+0014 | 
+0015 | 	}
+0016 | 
+0017 | }
+----- END TEST FILE 01 -----
+
+----- BEGIN TEST FILE 02 -----
+Test Class: StatisticsServiceClientFallbackTest
+Source Path: account-service/src/test/java/com/piggymetrics/account/client/StatisticsServiceClientFallbackTest.java
+Java Source Code:
+0001 | package com.piggymetrics.account.client;
+0002 | 
+0003 | import com.piggymetrics.account.domain.Account;
+0004 | import org.junit.Before;
+0005 | import org.junit.Rule;
+0006 | import org.junit.Test;
+0007 | import org.junit.runner.RunWith;
+0008 | import org.springframework.beans.factory.annotation.Autowired;
+0009 | import org.springframework.boot.test.context.SpringBootTest;
+0010 | import org.springframework.boot.test.rule.OutputCapture;
+0011 | import org.springframework.test.context.junit4.SpringRunner;
+0012 | 
+0013 | import static org.hamcrest.Matchers.containsString;
+0014 | 
+0015 | /**
+0016 |  * @author cdov
+0017 |  */
+0018 | @RunWith(SpringRunner.class)
+0019 | @SpringBootTest(properties = {
+0020 |         "feign.hystrix.enabled=true"
+0021 | })
+0022 | public class StatisticsServiceClientFallbackTest {
+0023 |     @Autowired
+0024 |     private StatisticsServiceClient statisticsServiceClient;
+0025 | 
+0026 |     @Rule
+0027 |     public final OutputCapture outputCapture = new OutputCapture();
+0028 | 
+0029 |     @Before
+0030 |     public void setup() {
+0031 |         outputCapture.reset();
+0032 |     }
+0033 | 
+0034 |     @Test
+0035 |     public void testUpdateStatisticsWithFailFallback(){
+0036 |         statisticsServiceClient.updateStatistics("test", new Account());
+0037 | 
+0038 |         outputCapture.expect(containsString("Error during update statistics for account: test"));
+0039 | 
+0040 |     }
+0041 | 
+0042 | }
+0043 | 
+----- END TEST FILE 02 -----
+
+----- BEGIN TEST FILE 03 -----
+Test Class: AccountControllerTest
+Source Path: account-service/src/test/java/com/piggymetrics/account/controller/AccountControllerTest.java
+Java Source Code:
+0001 | package com.piggymetrics.account.controller;
+0002 | 
+0003 | import com.fasterxml.jackson.databind.ObjectMapper;
+0004 | import com.google.common.collect.ImmutableList;
+0005 | import com.piggymetrics.account.domain.*;
+0006 | import com.piggymetrics.account.service.AccountService;
+0007 | import com.sun.security.auth.UserPrincipal;
+0008 | import org.junit.Before;
+0009 | import org.junit.Test;
+0010 | import org.junit.runner.RunWith;
+0011 | import org.mockito.InjectMocks;
+0012 | import org.mockito.Mock;
+0013 | import org.springframework.boot.test.context.SpringBootTest;
+0014 | import org.springframework.http.MediaType;
+0015 | import org.springframework.test.context.junit4.SpringRunner;
+0016 | import org.springframework.test.web.servlet.MockMvc;
+0017 | import org.springframework.test.web.servlet.setup.MockMvcBuilders;
+0018 | 
+0019 | import java.math.BigDecimal;
+0020 | import java.util.Date;
+0021 | 
+0022 | import static org.mockito.Mockito.when;
+0023 | import static org.mockito.MockitoAnnotations.initMocks;
+0024 | import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;
+0025 | import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
+0026 | import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
+0027 | 
+0028 | @RunWith(SpringRunner.class)
+0029 | @SpringBootTest
+0030 | public class AccountControllerTest {
+0031 | 
+0032 | 	private static final ObjectMapper mapper = new ObjectMapper();
+0033 | 
+0034 | 	@InjectMocks
+0035 | 	private AccountController accountController;
+0036 | 
+0037 | 	@Mock
+0038 | 	private AccountService accountService;
+0039 | 
+0040 | 	private MockMvc mockMvc;
+0041 | 
+0042 | 	@Before
+0043 | 	public void setup() {
+0044 | 		initMocks(this);
+0045 | 		this.mockMvc = MockMvcBuilders.standaloneSetup(accountController).build();
+0046 | 	}
+0047 | 
+0048 | 	@Test
+0049 | 	public void shouldGetAccountByName() throws Exception {
+0050 | 
+0051 | 		final Account account = new Account();
+0052 | 		account.setName("test");
+0053 | 
+0054 | 		when(accountService.findByName(account.getName())).thenReturn(account);
+0055 | 
+0056 | 		mockMvc.perform(get("/" + account.getName()))
+0057 | 				.andExpect(jsonPath("$.name").value(account.getName()))
+0058 | 				.andExpect(status().isOk());
+0059 | 	}
+0060 | 
+0061 | 	@Test
+0062 | 	public void shouldGetCurrentAccount() throws Exception {
+0063 | 
+0064 | 		final Account account = new Account();
+0065 | 		account.setName("test");
+0066 | 
+0067 | 		when(accountService.findByName(account.getName())).thenReturn(account);
+0068 | 
+0069 | 		mockMvc.perform(get("/current").principal(new UserPrincipal(account.getName())))
+0070 | 				.andExpect(jsonPath("$.name").value(account.getName()))
+0071 | 				.andExpect(status().isOk());
+0072 | 	}
+0073 | 
+0074 | 	@Test
+0075 | 	public void shouldSaveCurrentAccount() throws Exception {
+0076 | 
+0077 | 		Saving saving = new Saving();
+0078 | 		saving.setAmount(new BigDecimal(1500));
+0079 | 		saving.setCurrency(Currency.USD);
+0080 | 		saving.setInterest(new BigDecimal("3.32"));
+0081 | 		saving.setDeposit(true);
+0082 | 		saving.setCapitalization(false);
+0083 | 
+0084 | 		Item grocery = new Item();
+0085 | 		grocery.setTitle("Grocery");
+0086 | 		grocery.setAmount(new BigDecimal(10));
+0087 | 		grocery.setCurrency(Currency.USD);
+0088 | 		grocery.setPeriod(TimePeriod.DAY);
+0089 | 		grocery.setIcon("meal");
+0090 | 
+0091 | 		Item salary = new Item();
+0092 | 		salary.setTitle("Salary");
+0093 | 		salary.setAmount(new BigDecimal(9100));
+0094 | 		salary.setCurrency(Currency.USD);
+0095 | 		salary.setPeriod(TimePeriod.MONTH);
+0096 | 		salary.setIcon("wallet");
+0097 | 
+0098 | 		final Account account = new Account();
+0099 | 		account.setName("test");
+0100 | 		account.setNote("test note");
+0101 | 		account.setLastSeen(new Date());
+0102 | 		account.setSaving(saving);
+0103 | 		account.setExpenses(ImmutableList.of(grocery));
+0104 | 		account.setIncomes(ImmutableList.of(salary));
+0105 | 
+0106 | 		String json = mapper.writeValueAsString(account);
+0107 | 
+0108 | 		mockMvc.perform(put("/current").principal(new UserPrincipal(account.getName())).contentType(MediaType.APPLICATION_JSON).content(json))
+0109 | 				.andExpect(status().isOk());
+0110 | 	}
+0111 | 
+0112 | 	@Test
+0113 | 	public void shouldFailOnValidationTryingToSaveCurrentAccount() throws Exception {
+0114 | 
+0115 | 		final Account account = new Account();
+0116 | 		account.setName("test");
+0117 | 
+0118 | 		String json = mapper.writeValueAsString(account);
+0119 | 
+0120 | 		mockMvc.perform(put("/current").principal(new UserPrincipal(account.getName())).contentType(MediaType.APPLICATION_JSON).content(json))
+0121 | 				.andExpect(status().isBadRequest());
+0122 | 	}
+0123 | 
+0124 | 	@Test
+0125 | 	public void shouldRegisterNewAccount() throws Exception {
+0126 | 
+0127 | 		final User user = new User();
+0128 | 		user.setUsername("test");
+0129 | 		user.setPassword("password");
+0130 | 
+0131 | 		String json = mapper.writeValueAsString(user);
+0132 | 		System.out.println(json);
+0133 | 		mockMvc.perform(post("/").principal(new UserPrincipal("test")).contentType(MediaType.APPLICATION_JSON).content(json))
+0134 | 				.andExpect(status().isOk());
+0135 | 	}
+0136 | 
+0137 | 	@Test
+0138 | 	public void shouldFailOnValidationTryingToRegisterNewAccount() throws Exception {
+0139 | 
+0140 | 		final User user = new User();
+0141 | 		user.setUsername("t");
+0142 | 
+0143 | 		String json = mapper.writeValueAsString(user);
+0144 | 
+0145 | 		mockMvc.perform(post("/").principal(new UserPrincipal("test")).contentType(MediaType.APPLICATION_JSON).content(json))
+0146 | 				.andExpect(status().isBadRequest());
+0147 | 	}
+0148 | }
+----- END TEST FILE 03 -----
+
+----- BEGIN TEST FILE 04 -----
+Test Class: AccountRepositoryTest
+Source Path: account-service/src/test/java/com/piggymetrics/account/repository/AccountRepositoryTest.java
+Java Source Code:
+0001 | package com.piggymetrics.account.repository;
+0002 | 
+0003 | import com.piggymetrics.account.domain.Account;
+0004 | import com.piggymetrics.account.domain.Currency;
+0005 | import com.piggymetrics.account.domain.Item;
+0006 | import com.piggymetrics.account.domain.Saving;
+0007 | import com.piggymetrics.account.domain.TimePeriod;
+0008 | import org.junit.Test;
+0009 | import org.junit.runner.RunWith;
+0010 | import org.springframework.beans.factory.annotation.Autowired;
+0011 | import org.springframework.boot.test.autoconfigure.data.mongo.DataMongoTest;
+0012 | import org.springframework.test.context.junit4.SpringRunner;
+0013 | 
+0014 | import java.math.BigDecimal;
+0015 | import java.util.Arrays;
+0016 | import java.util.Date;
+0017 | 
+0018 | import static org.junit.Assert.assertEquals;
+0019 | 
+0020 | @RunWith(SpringRunner.class)
+0021 | @DataMongoTest
+0022 | public class AccountRepositoryTest {
+0023 | 
+0024 | 	@Autowired
+0025 | 	private AccountRepository repository;
+0026 | 
+0027 | 	@Test
+0028 | 	public void shouldFindAccountByName() {
+0029 | 
+0030 | 		Account stub = getStubAccount();
+0031 | 		repository.save(stub);
+0032 | 
+0033 | 		Account found = repository.findByName(stub.getName());
+0034 | 		assertEquals(stub.getLastSeen(), found.getLastSeen());
+0035 | 		assertEquals(stub.getNote(), found.getNote());
+0036 | 		assertEquals(stub.getIncomes().size(), found.getIncomes().size());
+0037 | 		assertEquals(stub.getExpenses().size(), found.getExpenses().size());
+0038 | 	}
+0039 | 
+0040 | 	private Account getStubAccount() {
+0041 | 
+0042 | 		Saving saving = new Saving();
+0043 | 		saving.setAmount(new BigDecimal(1500));
+0044 | 		saving.setCurrency(Currency.USD);
+0045 | 		saving.setInterest(new BigDecimal("3.32"));
+0046 | 		saving.setDeposit(true);
+0047 | 		saving.setCapitalization(false);
+0048 | 
+0049 | 		Item vacation = new Item();
+0050 | 		vacation.setTitle("Vacation");
+0051 | 		vacation.setAmount(new BigDecimal(3400));
+0052 | 		vacation.setCurrency(Currency.EUR);
+0053 | 		vacation.setPeriod(TimePeriod.YEAR);
+0054 | 		vacation.setIcon("tourism");
+0055 | 
+0056 | 		Item grocery = new Item();
+0057 | 		grocery.setTitle("Grocery");
+0058 | 		grocery.setAmount(new BigDecimal(10));
+0059 | 		grocery.setCurrency(Currency.USD);
+0060 | 		grocery.setPeriod(TimePeriod.DAY);
+0061 | 		grocery.setIcon("meal");
+0062 | 
+0063 | 		Item salary = new Item();
+0064 | 		salary.setTitle("Salary");
+0065 | 		salary.setAmount(new BigDecimal(9100));
+0066 | 		salary.setCurrency(Currency.USD);
+0067 | 		salary.setPeriod(TimePeriod.MONTH);
+0068 | 		salary.setIcon("wallet");
+0069 | 
+0070 | 		Account account = new Account();
+0071 | 		account.setName("test");
+0072 | 		account.setNote("test note");
+0073 | 		account.setLastSeen(new Date());
+0074 | 		account.setSaving(saving);
+0075 | 		account.setExpenses(Arrays.asList(grocery, vacation));
+0076 | 		account.setIncomes(Arrays.asList(salary));
+0077 | 
+0078 | 		return account;
+0079 | 	}
+0080 | }
+----- END TEST FILE 04 -----
+
+----- BEGIN TEST FILE 05 -----
+Test Class: AccountServiceTest
+Source Path: account-service/src/test/java/com/piggymetrics/account/service/AccountServiceTest.java
+Java Source Code:
+0001 | package com.piggymetrics.account.service;
+0002 | 
+0003 | import com.piggymetrics.account.client.AuthServiceClient;
+0004 | import com.piggymetrics.account.client.StatisticsServiceClient;
+0005 | import com.piggymetrics.account.domain.*;
+0006 | import com.piggymetrics.account.repository.AccountRepository;
+0007 | import org.junit.Before;
+0008 | import org.junit.Test;
+0009 | import org.mockito.InjectMocks;
+0010 | import org.mockito.Mock;
+0011 | 
+0012 | import java.math.BigDecimal;
+0013 | import java.util.Arrays;
+0014 | 
+0015 | import static org.junit.Assert.assertEquals;
+0016 | import static org.junit.Assert.assertNotNull;
+0017 | import static org.mockito.Mockito.*;
+0018 | import static org.mockito.MockitoAnnotations.initMocks;
+0019 | 
+0020 | public class AccountServiceTest {
+0021 | 
+0022 | 	@InjectMocks
+0023 | 	private AccountServiceImpl accountService;
+0024 | 
+0025 | 	@Mock
+0026 | 	private StatisticsServiceClient statisticsClient;
+0027 | 
+0028 | 	@Mock
+0029 | 	private AuthServiceClient authClient;
+0030 | 
+0031 | 	@Mock
+0032 | 	private AccountRepository repository;
+0033 | 
+0034 | 	@Before
+0035 | 	public void setup() {
+0036 | 		initMocks(this);
+0037 | 	}
+0038 | 
+0039 | 	@Test
+0040 | 	public void shouldFindByName() {
+0041 | 
+0042 | 		final Account account = new Account();
+0043 | 		account.setName("test");
+0044 | 
+0045 | 		when(accountService.findByName(account.getName())).thenReturn(account);
+0046 | 		Account found = accountService.findByName(account.getName());
+0047 | 
+0048 | 		assertEquals(account, found);
+0049 | 	}
+0050 | 
+0051 | 	@Test(expected = IllegalArgumentException.class)
+0052 | 	public void shouldFailWhenNameIsEmpty() {
+0053 | 		accountService.findByName("");
+0054 | 	}
+0055 | 
+0056 | 	@Test
+0057 | 	public void shouldCreateAccountWithGivenUser() {
+0058 | 
+0059 | 		User user = new User();
+0060 | 		user.setUsername("test");
+0061 | 
+0062 | 		Account account = accountService.create(user);
+0063 | 
+0064 | 		assertEquals(user.getUsername(), account.getName());
+0065 | 		assertEquals(0, account.getSaving().getAmount().intValue());
+0066 | 		assertEquals(Currency.getDefault(), account.getSaving().getCurrency());
+0067 | 		assertEquals(0, account.getSaving().getInterest().intValue());
+0068 | 		assertEquals(false, account.getSaving().getDeposit());
+0069 | 		assertEquals(false, account.getSaving().getCapitalization());
+0070 | 		assertNotNull(account.getLastSeen());
+0071 | 
+0072 | 		verify(authClient, times(1)).createUser(user);
+0073 | 		verify(repository, times(1)).save(account);
+0074 | 	}
+0075 | 
+0076 | 	@Test
+0077 | 	public void shouldSaveChangesWhenUpdatedAccountGiven() {
+0078 | 
+0079 | 		Item grocery = new Item();
+0080 | 		grocery.setTitle("Grocery");
+0081 | 		grocery.setAmount(new BigDecimal(10));
+0082 | 		grocery.setCurrency(Currency.USD);
+0083 | 		grocery.setPeriod(TimePeriod.DAY);
+0084 | 		grocery.setIcon("meal");
+0085 | 
+0086 | 		Item salary = new Item();
+0087 | 		salary.setTitle("Salary");
+0088 | 		salary.setAmount(new BigDecimal(9100));
+0089 | 		salary.setCurrency(Currency.USD);
+0090 | 		salary.setPeriod(TimePeriod.MONTH);
+0091 | 		salary.setIcon("wallet");
+0092 | 
+0093 | 		Saving saving = new Saving();
+0094 | 		saving.setAmount(new BigDecimal(1500));
+0095 | 		saving.setCurrency(Currency.USD);
+0096 | 		saving.setInterest(new BigDecimal("3.32"));
+0097 | 		saving.setDeposit(true);
+0098 | 		saving.setCapitalization(false);
+0099 | 
+0100 | 		final Account update = new Account();
+0101 | 		update.setName("test");
+0102 | 		update.setNote("test note");
+0103 | 		update.setIncomes(Arrays.asList(salary));
+0104 | 		update.setExpenses(Arrays.asList(grocery));
+0105 | 		update.setSaving(saving);
+0106 | 
+0107 | 		final Account account = new Account();
+0108 | 
+0109 | 		when(accountService.findByName("test")).thenReturn(account);
+0110 | 		accountService.saveChanges("test", update);
+0111 | 
+0112 | 		assertEquals(update.getNote(), account.getNote());
+0113 | 		assertNotNull(account.getLastSeen());
+0114 | 
+0115 | 		assertEquals(update.getSaving().getAmount(), account.getSaving().getAmount());
+0116 | 		assertEquals(update.getSaving().getCurrency(), account.getSaving().getCurrency());
+0117 | 		assertEquals(update.getSaving().getInterest(), account.getSaving().getInterest());
+0118 | 		assertEquals(update.getSaving().getDeposit(), account.getSaving().getDeposit());
+0119 | 		assertEquals(update.getSaving().getCapitalization(), account.getSaving().getCapitalization());
+0120 | 
+0121 | 		assertEquals(update.getExpenses().size(), account.getExpenses().size());
+0122 | 		assertEquals(update.getIncomes().size(), account.getIncomes().size());
+0123 | 
+0124 | 		assertEquals(update.getExpenses().get(0).getTitle(), account.getExpenses().get(0).getTitle());
+0125 | 		assertEquals(0, update.getExpenses().get(0).getAmount().compareTo(account.getExpenses().get(0).getAmount()));
+0126 | 		assertEquals(update.getExpenses().get(0).getCurrency(), account.getExpenses().get(0).getCurrency());
+0127 | 		assertEquals(update.getExpenses().get(0).getPeriod(), account.getExpenses().get(0).getPeriod());
+0128 | 		assertEquals(update.getExpenses().get(0).getIcon(), account.getExpenses().get(0).getIcon());
+0129 | 		
+0130 | 		assertEquals(update.getIncomes().get(0).getTitle(), account.getIncomes().get(0).getTitle());
+0131 | 		assertEquals(0, update.getIncomes().get(0).getAmount().compareTo(account.getIncomes().get(0).getAmount()));
+0132 | 		assertEquals(update.getIncomes().get(0).getCurrency(), account.getIncomes().get(0).getCurrency());
+0133 | 		assertEquals(update.getIncomes().get(0).getPeriod(), account.getIncomes().get(0).getPeriod());
+0134 | 		assertEquals(update.getIncomes().get(0).getIcon(), account.getIncomes().get(0).getIcon());
+0135 | 		
+0136 | 		verify(repository, times(1)).save(account);
+0137 | 		verify(statisticsClient, times(1)).updateStatistics("test", account);
+0138 | 	}
+0139 | 
+0140 | 	@Test(expected = IllegalArgumentException.class)
+0141 | 	public void shouldFailWhenNoAccountsExistedWithGivenName() {
+0142 | 		final Account update = new Account();
+0143 | 		update.setIncomes(Arrays.asList(new Item()));
+0144 | 		update.setExpenses(Arrays.asList(new Item()));
+0145 | 
+0146 | 		when(accountService.findByName("test")).thenReturn(null);
+0147 | 		accountService.saveChanges("test", update);
+0148 | 	}
+0149 | }
+----- END TEST FILE 05 -----
+
+----- BEGIN TEST FILE 06 -----
+Test Class: AuthServiceApplicationTests
+Source Path: auth-service/src/test/java/com/piggymetrics/auth/AuthServiceApplicationTests.java
+Java Source Code:
+0001 | package com.piggymetrics.auth;
+0002 | 
+0003 | import org.junit.Test;
+0004 | import org.junit.runner.RunWith;
+0005 | import org.springframework.boot.test.context.SpringBootTest;
+0006 | import org.springframework.test.context.junit4.SpringRunner;
+0007 | 
+0008 | @RunWith(SpringRunner.class)
+0009 | @SpringBootTest
+0010 | public class AuthServiceApplicationTests {
+0011 | 
+0012 | 	@Test
+0013 | 	public void contextLoads() {
+0014 | 	}
+0015 | 
+0016 | }
+----- END TEST FILE 06 -----
+
+----- BEGIN TEST FILE 07 -----
+Test Class: UserControllerTest
+Source Path: auth-service/src/test/java/com/piggymetrics/auth/controller/UserControllerTest.java
+Java Source Code:
+0001 | package com.piggymetrics.auth.controller;
+0002 | 
+0003 | import com.fasterxml.jackson.databind.ObjectMapper;
+0004 | import com.piggymetrics.auth.domain.User;
+0005 | import com.piggymetrics.auth.service.UserService;
+0006 | import com.sun.security.auth.UserPrincipal;
+0007 | import org.junit.Before;
+0008 | import org.junit.Test;
+0009 | import org.junit.runner.RunWith;
+0010 | import org.mockito.InjectMocks;
+0011 | import org.mockito.Mock;
+0012 | import org.springframework.boot.test.context.SpringBootTest;
+0013 | import org.springframework.http.MediaType;
+0014 | import org.springframework.test.context.junit4.SpringRunner;
+0015 | import org.springframework.test.web.servlet.MockMvc;
+0016 | import org.springframework.test.web.servlet.setup.MockMvcBuilders;
+0017 | 
+0018 | import static org.mockito.MockitoAnnotations.initMocks;
+0019 | import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
+0020 | import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
+0021 | import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
+0022 | import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
+0023 | 
+0024 | @RunWith(SpringRunner.class)
+0025 | @SpringBootTest
+0026 | public class UserControllerTest {
+0027 | 
+0028 | 	private static final ObjectMapper mapper = new ObjectMapper();
+0029 | 
+0030 | 	@InjectMocks
+0031 | 	private UserController accountController;
+0032 | 
+0033 | 	@Mock
+0034 | 	private UserService userService;
+0035 | 
+0036 | 	private MockMvc mockMvc;
+0037 | 
+0038 | 	@Before
+0039 | 	public void setup() {
+0040 | 		initMocks(this);
+0041 | 		this.mockMvc = MockMvcBuilders.standaloneSetup(accountController).build();
+0042 | 	}
+0043 | 
+0044 | 	@Test
+0045 | 	public void shouldCreateNewUser() throws Exception {
+0046 | 
+0047 | 		final User user = new User();
+0048 | 		user.setUsername("test");
+0049 | 		user.setPassword("password");
+0050 | 
+0051 | 		String json = mapper.writeValueAsString(user);
+0052 | 
+0053 | 		mockMvc.perform(post("/users").contentType(MediaType.APPLICATION_JSON).content(json))
+0054 | 				.andExpect(status().isOk());
+0055 | 	}
+0056 | 
+0057 | 	@Test
+0058 | 	public void shouldFailWhenUserIsNotValid() throws Exception {
+0059 | 
+0060 | 		final User user = new User();
+0061 | 		user.setUsername("t");
+0062 | 		user.setPassword("p");
+0063 | 
+0064 | 		mockMvc.perform(post("/users"))
+0065 | 				.andExpect(status().isBadRequest());
+0066 | 	}
+0067 | 
+0068 | 	@Test
+0069 | 	public void shouldReturnCurrentUser() throws Exception {
+0070 | 		mockMvc.perform(get("/users/current").principal(new UserPrincipal("test")))
+0071 | 				.andExpect(jsonPath("$.name").value("test"))
+0072 | 				.andExpect(status().isOk());
+0073 | 	}
+0074 | }
+----- END TEST FILE 07 -----
+
+----- BEGIN TEST FILE 08 -----
+Test Class: UserRepositoryTest
+Source Path: auth-service/src/test/java/com/piggymetrics/auth/repository/UserRepositoryTest.java
+Java Source Code:
+0001 | package com.piggymetrics.auth.repository;
+0002 | 
+0003 | import com.piggymetrics.auth.domain.User;
+0004 | import com.piggymetrics.auth.service.security.MongoUserDetailsService;
+0005 | import org.junit.Test;
+0006 | import org.junit.runner.RunWith;
+0007 | import org.springframework.beans.factory.annotation.Autowired;
+0008 | import org.springframework.boot.autoconfigure.mongo.embedded.EmbeddedMongoAutoConfiguration;
+0009 | import org.springframework.boot.test.autoconfigure.data.mongo.DataMongoTest;
+0010 | import org.springframework.boot.test.mock.mockito.MockBean;
+0011 | import org.springframework.test.context.junit4.SpringRunner;
+0012 | 
+0013 | import java.util.Optional;
+0014 | 
+0015 | import static org.junit.Assert.assertEquals;
+0016 | import static org.junit.Assert.assertTrue;
+0017 | 
+0018 | @RunWith(SpringRunner.class)
+0019 | @DataMongoTest
+0020 | public class UserRepositoryTest {
+0021 | 
+0022 | 	@Autowired
+0023 | 	private UserRepository repository;
+0024 | 
+0025 | 	@Test
+0026 | 	public void shouldSaveAndFindUserByName() {
+0027 | 
+0028 | 		User user = new User();
+0029 | 		user.setUsername("name");
+0030 | 		user.setPassword("password");
+0031 | 		repository.save(user);
+0032 | 
+0033 | 		Optional<User> found = repository.findById(user.getUsername());
+0034 | 		assertTrue(found.isPresent());
+0035 | 		assertEquals(user.getUsername(), found.get().getUsername());
+0036 | 		assertEquals(user.getPassword(), found.get().getPassword());
+0037 | 	}
+0038 | }
+----- END TEST FILE 08 -----
+
+----- BEGIN TEST FILE 09 -----
+Test Class: UserServiceTest
+Source Path: auth-service/src/test/java/com/piggymetrics/auth/service/UserServiceTest.java
+Java Source Code:
+0001 | package com.piggymetrics.auth.service;
+0002 | 
+0003 | import com.piggymetrics.auth.domain.User;
+0004 | import com.piggymetrics.auth.repository.UserRepository;
+0005 | import org.junit.Before;
+0006 | import org.junit.Test;
+0007 | import org.mockito.InjectMocks;
+0008 | import org.mockito.Mock;
+0009 | 
+0010 | import java.util.Optional;
+0011 | 
+0012 | import static org.mockito.Mockito.*;
+0013 | import static org.mockito.MockitoAnnotations.initMocks;
+0014 | 
+0015 | public class UserServiceTest {
+0016 | 
+0017 | 	@InjectMocks
+0018 | 	private UserServiceImpl userService;
+0019 | 
+0020 | 	@Mock
+0021 | 	private UserRepository repository;
+0022 | 
+0023 | 	@Before
+0024 | 	public void setup() {
+0025 | 		initMocks(this);
+0026 | 	}
+0027 | 
+0028 | 	@Test
+0029 | 	public void shouldCreateUser() {
+0030 | 
+0031 | 		User user = new User();
+0032 | 		user.setUsername("name");
+0033 | 		user.setPassword("password");
+0034 | 
+0035 | 		userService.create(user);
+0036 | 		verify(repository, times(1)).save(user);
+0037 | 	}
+0038 | 
+0039 | 	@Test(expected = IllegalArgumentException.class)
+0040 | 	public void shouldFailWhenUserAlreadyExists() {
+0041 | 
+0042 | 		User user = new User();
+0043 | 		user.setUsername("name");
+0044 | 		user.setPassword("password");
+0045 | 
+0046 | 		when(repository.findById(user.getUsername())).thenReturn(Optional.of(new User()));
+0047 | 		userService.create(user);
+0048 | 	}
+0049 | }
+----- END TEST FILE 09 -----
+
+----- BEGIN TEST FILE 10 -----
+Test Class: MongoUserDetailsServiceTest
+Source Path: auth-service/src/test/java/com/piggymetrics/auth/service/security/MongoUserDetailsServiceTest.java
+Java Source Code:
+0001 | package com.piggymetrics.auth.service.security;
+0002 | 
+0003 | import com.piggymetrics.auth.domain.User;
+0004 | import com.piggymetrics.auth.repository.UserRepository;
+0005 | import org.junit.Before;
+0006 | import org.junit.Test;
+0007 | import org.mockito.InjectMocks;
+0008 | import org.mockito.Mock;
+0009 | import org.springframework.security.core.userdetails.UserDetails;
+0010 | import org.springframework.security.core.userdetails.UsernameNotFoundException;
+0011 | 
+0012 | import java.util.Optional;
+0013 | 
+0014 | import static org.junit.Assert.assertEquals;
+0015 | import static org.mockito.Matchers.any;
+0016 | import static org.mockito.Mockito.when;
+0017 | import static org.mockito.MockitoAnnotations.initMocks;
+0018 | 
+0019 | public class MongoUserDetailsServiceTest {
+0020 | 
+0021 | 	@InjectMocks
+0022 | 	private MongoUserDetailsService service;
+0023 | 
+0024 | 	@Mock
+0025 | 	private UserRepository repository;
+0026 | 
+0027 | 	@Before
+0028 | 	public void setup() {
+0029 | 		initMocks(this);
+0030 | 	}
+0031 | 
+0032 | 	@Test
+0033 | 	public void shouldLoadByUsernameWhenUserExists() {
+0034 | 
+0035 | 		final User user = new User();
+0036 | 
+0037 | 		when(repository.findById(any())).thenReturn(Optional.of(user));
+0038 | 		UserDetails loaded = service.loadUserByUsername("name");
+0039 | 
+0040 | 		assertEquals(user, loaded);
+0041 | 	}
+0042 | 
+0043 | 	@Test(expected = UsernameNotFoundException.class)
+0044 | 	public void shouldFailToLoadByUsernameWhenUserNotExists() {
+0045 | 		service.loadUserByUsername("name");
+0046 | 	}
+0047 | }
+----- END TEST FILE 10 -----
+
+----- BEGIN TEST FILE 11 -----
+Test Class: GatewayApplicationTests
+Source Path: gateway/src/test/java/com/piggymetrics/gateway/GatewayApplicationTests.java
+Java Source Code:
+0001 | package com.piggymetrics.gateway;
+0002 | 
+0003 | import org.junit.Test;
+0004 | import org.junit.runner.RunWith;
+0005 | import org.springframework.boot.test.context.SpringBootTest;
+0006 | import org.springframework.test.context.junit4.SpringRunner;
+0007 | 
+0008 | @RunWith(SpringRunner.class)
+0009 | @SpringBootTest
+0010 | public class GatewayApplicationTests {
+0011 | 
+0012 | 	@Test
+0013 | 	public void contextLoads() {
+0014 | 	}
+0015 | 
+0016 | 	@Test
+0017 | 	public void fire() {
+0018 | 
+0019 | 	}
+0020 | 
+0021 | }
+----- END TEST FILE 11 -----
+
+----- BEGIN TEST FILE 12 -----
+Test Class: MonitoringApplicationTests
+Source Path: monitoring/src/test/java/com/piggymetrics/monitoring/MonitoringApplicationTests.java
+Java Source Code:
+0001 | package com.piggymetrics.monitoring;
+0002 | 
+0003 | import org.junit.Test;
+0004 | import org.junit.runner.RunWith;
+0005 | import org.springframework.boot.test.context.SpringBootTest;
+0006 | import org.springframework.test.context.junit4.SpringRunner;
+0007 | 
+0008 | @RunWith(SpringRunner.class)
+0009 | @SpringBootTest
+0010 | public class MonitoringApplicationTests {
+0011 | 
+0012 | 	@Test
+0013 | 	public void contextLoads() {
+0014 | 	}
+0015 | 
+0016 | }
+----- END TEST FILE 12 -----
+
+----- BEGIN TEST FILE 13 -----
+Test Class: NotificationServiceApplicationTests
+Source Path: notification-service/src/test/java/com/piggymetrics/notification/NotificationServiceApplicationTests.java
+Java Source Code:
+0001 | package com.piggymetrics.notification;
+0002 | 
+0003 | import org.junit.Test;
+0004 | import org.junit.runner.RunWith;
+0005 | import org.springframework.boot.test.context.SpringBootTest;
+0006 | import org.springframework.test.context.junit4.SpringRunner;
+0007 | 
+0008 | @RunWith(SpringRunner.class)
+0009 | @SpringBootTest
+0010 | public class NotificationServiceApplicationTests {
+0011 | 
+0012 | 	@Test
+0013 | 	public void contextLoads() {
+0014 | 	}
+0015 | 
+0016 | }
+----- END TEST FILE 13 -----
+
+----- BEGIN TEST FILE 14 -----
+Test Class: RecipientControllerTest
+Source Path: notification-service/src/test/java/com/piggymetrics/notification/controller/RecipientControllerTest.java
+Java Source Code:
+0001 | package com.piggymetrics.notification.controller;
+0002 | 
+0003 | import com.fasterxml.jackson.databind.ObjectMapper;
+0004 | import com.google.common.collect.ImmutableMap;
+0005 | import com.piggymetrics.notification.domain.Frequency;
+0006 | import com.piggymetrics.notification.domain.NotificationSettings;
+0007 | import com.piggymetrics.notification.domain.NotificationType;
+0008 | import com.piggymetrics.notification.domain.Recipient;
+0009 | import com.piggymetrics.notification.service.RecipientService;
+0010 | import com.sun.security.auth.UserPrincipal;
+0011 | import org.junit.Before;
+0012 | import org.junit.Test;
+0013 | import org.junit.runner.RunWith;
+0014 | import org.mockito.InjectMocks;
+0015 | import org.mockito.Mock;
+0016 | import org.springframework.boot.test.context.SpringBootTest;
+0017 | import org.springframework.http.MediaType;
+0018 | import org.springframework.test.context.junit4.SpringRunner;
+0019 | import org.springframework.test.web.servlet.MockMvc;
+0020 | import org.springframework.test.web.servlet.setup.MockMvcBuilders;
+0021 | 
+0022 | import static org.mockito.Mockito.when;
+0023 | import static org.mockito.MockitoAnnotations.initMocks;
+0024 | import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
+0025 | import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.put;
+0026 | import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
+0027 | import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
+0028 | 
+0029 | @RunWith(SpringRunner.class)
+0030 | @SpringBootTest
+0031 | public class RecipientControllerTest {
+0032 | 
+0033 | 	private static final ObjectMapper mapper = new ObjectMapper();
+0034 | 
+0035 | 	@InjectMocks
+0036 | 	private RecipientController recipientController;
+0037 | 
+0038 | 	@Mock
+0039 | 	private RecipientService recipientService;
+0040 | 
+0041 | 	private MockMvc mockMvc;
+0042 | 
+0043 | 	@Before
+0044 | 	public void setup() {
+0045 | 		initMocks(this);
+0046 | 		this.mockMvc = MockMvcBuilders.standaloneSetup(recipientController).build();
+0047 | 	}
+0048 | 
+0049 | 	@Test
+0050 | 	public void shouldSaveCurrentRecipientSettings() throws Exception {
+0051 | 
+0052 | 		Recipient recipient = getStubRecipient();
+0053 | 		String json = mapper.writeValueAsString(recipient);
+0054 | 
+0055 | 		mockMvc.perform(put("/recipients/current").principal(new UserPrincipal(recipient.getAccountName())).contentType(MediaType.APPLICATION_JSON).content(json))
+0056 | 				.andExpect(status().isOk());
+0057 | 	}
+0058 | 
+0059 | 	@Test
+0060 | 	public void shouldGetCurrentRecipientSettings() throws Exception {
+0061 | 
+0062 | 		Recipient recipient = getStubRecipient();
+0063 | 		when(recipientService.findByAccountName(recipient.getAccountName())).thenReturn(recipient);
+0064 | 
+0065 | 		mockMvc.perform(get("/recipients/current").principal(new UserPrincipal(recipient.getAccountName())))
+0066 | 				.andExpect(jsonPath("$.accountName").value(recipient.getAccountName()))
+0067 | 				.andExpect(status().isOk());
+0068 | 	}
+0069 | 
+0070 | 	private Recipient getStubRecipient() {
+0071 | 
+0072 | 		NotificationSettings remind = new NotificationSettings();
+0073 | 		remind.setActive(true);
+0074 | 		remind.setFrequency(Frequency.WEEKLY);
+0075 | 		remind.setLastNotified(null);
+0076 | 
+0077 | 		NotificationSettings backup = new NotificationSettings();
+0078 | 		backup.setActive(false);
+0079 | 		backup.setFrequency(Frequency.MONTHLY);
+0080 | 		backup.setLastNotified(null);
+0081 | 
+0082 | 		Recipient recipient = new Recipient();
+0083 | 		recipient.setAccountName("test");
+0084 | 		recipient.setEmail("test@test.com");
+0085 | 		recipient.setScheduledNotifications(ImmutableMap.of(
+0086 | 				NotificationType.BACKUP, backup,
+0087 | 				NotificationType.REMIND, remind
+0088 | 		));
+0089 | 
+0090 | 		return recipient;
+0091 | 	}
+0092 | }
+----- END TEST FILE 14 -----
+
+----- BEGIN TEST FILE 15 -----
+Test Class: RecipientRepositoryTest
+Source Path: notification-service/src/test/java/com/piggymetrics/notification/repository/RecipientRepositoryTest.java
+Java Source Code:
+0001 | package com.piggymetrics.notification.repository;
+0002 | 
+0003 | import com.google.common.collect.ImmutableMap;
+0004 | import com.piggymetrics.notification.domain.Frequency;
+0005 | import com.piggymetrics.notification.domain.NotificationSettings;
+0006 | import com.piggymetrics.notification.domain.NotificationType;
+0007 | import com.piggymetrics.notification.domain.Recipient;
+0008 | import org.apache.commons.lang.time.DateUtils;
+0009 | import org.junit.Test;
+0010 | import org.junit.runner.RunWith;
+0011 | import org.springframework.beans.factory.annotation.Autowired;
+0012 | import org.springframework.boot.test.autoconfigure.data.mongo.DataMongoTest;
+0013 | import org.springframework.test.context.junit4.SpringRunner;
+0014 | 
+0015 | import java.util.Date;
+0016 | import java.util.List;
+0017 | 
+0018 | import static org.junit.Assert.assertEquals;
+0019 | import static org.junit.Assert.assertFalse;
+0020 | import static org.junit.Assert.assertTrue;
+0021 | 
+0022 | @RunWith(SpringRunner.class)
+0023 | @DataMongoTest
+0024 | public class RecipientRepositoryTest {
+0025 | 
+0026 | 	@Autowired
+0027 | 	private RecipientRepository repository;
+0028 | 
+0029 | 	@Test
+0030 | 	public void shouldFindByAccountName() {
+0031 | 
+0032 | 		NotificationSettings remind = new NotificationSettings();
+0033 | 		remind.setActive(true);
+0034 | 		remind.setFrequency(Frequency.WEEKLY);
+0035 | 		remind.setLastNotified(new Date(0));
+0036 | 
+0037 | 		NotificationSettings backup = new NotificationSettings();
+0038 | 		backup.setActive(false);
+0039 | 		backup.setFrequency(Frequency.MONTHLY);
+0040 | 		backup.setLastNotified(new Date());
+0041 | 
+0042 | 		Recipient recipient = new Recipient();
+0043 | 		recipient.setAccountName("test");
+0044 | 		recipient.setEmail("test@test.com");
+0045 | 		recipient.setScheduledNotifications(ImmutableMap.of(
+0046 | 				NotificationType.BACKUP, backup,
+0047 | 				NotificationType.REMIND, remind
+0048 | 		));
+0049 | 
+0050 | 		repository.save(recipient);
+0051 | 
+0052 | 		Recipient found = repository.findByAccountName(recipient.getAccountName());
+0053 | 		assertEquals(recipient.getAccountName(), found.getAccountName());
+0054 | 		assertEquals(recipient.getEmail(), found.getEmail());
+0055 | 
+0056 | 		assertEquals(recipient.getScheduledNotifications().get(NotificationType.BACKUP).getActive(),
+0057 | 				found.getScheduledNotifications().get(NotificationType.BACKUP).getActive());
+0058 | 		assertEquals(recipient.getScheduledNotifications().get(NotificationType.BACKUP).getFrequency(),
+0059 | 				found.getScheduledNotifications().get(NotificationType.BACKUP).getFrequency());
+0060 | 		assertEquals(recipient.getScheduledNotifications().get(NotificationType.BACKUP).getLastNotified(),
+0061 | 				found.getScheduledNotifications().get(NotificationType.BACKUP).getLastNotified());
+0062 | 
+0063 | 		assertEquals(recipient.getScheduledNotifications().get(NotificationType.REMIND).getActive(),
+0064 | 				found.getScheduledNotifications().get(NotificationType.REMIND).getActive());
+0065 | 		assertEquals(recipient.getScheduledNotifications().get(NotificationType.REMIND).getFrequency(),
+0066 | 				found.getScheduledNotifications().get(NotificationType.REMIND).getFrequency());
+0067 | 		assertEquals(recipient.getScheduledNotifications().get(NotificationType.REMIND).getLastNotified(),
+0068 | 				found.getScheduledNotifications().get(NotificationType.REMIND).getLastNotified());
+0069 | 	}
+0070 | 
+0071 | 	@Test
+0072 | 	public void shouldFindReadyForRemindWhenFrequencyIsWeeklyAndLastNotifiedWas8DaysAgo() {
+0073 | 
+0074 | 		NotificationSettings remind = new NotificationSettings();
+0075 | 		remind.setActive(true);
+0076 | 		remind.setFrequency(Frequency.WEEKLY);
+0077 | 		remind.setLastNotified(DateUtils.addDays(new Date(), -8));
+0078 | 
+0079 | 		Recipient recipient = new Recipient();
+0080 | 		recipient.setAccountName("test");
+0081 | 		recipient.setEmail("test@test.com");
+0082 | 		recipient.setScheduledNotifications(ImmutableMap.of(
+0083 | 				NotificationType.REMIND, remind
+0084 | 		));
+0085 | 
+0086 | 		repository.save(recipient);
+0087 | 
+0088 | 		List<Recipient> found = repository.findReadyForRemind();
+0089 | 		assertFalse(found.isEmpty());
+0090 | 	}
+0091 | 
+0092 | 	@Test
+0093 | 	public void shouldNotFindReadyForRemindWhenFrequencyIsWeeklyAndLastNotifiedWasYesterday() {
+0094 | 
+0095 | 		NotificationSettings remind = new NotificationSettings();
+0096 | 		remind.setActive(true);
+0097 | 		remind.setFrequency(Frequency.WEEKLY);
+0098 | 		remind.setLastNotified(DateUtils.addDays(new Date(), -1));
+0099 | 
+0100 | 		Recipient recipient = new Recipient();
+0101 | 		recipient.setAccountName("test");
+0102 | 		recipient.setEmail("test@test.com");
+0103 | 		recipient.setScheduledNotifications(ImmutableMap.of(
+0104 | 				NotificationType.REMIND, remind
+0105 | 		));
+0106 | 
+0107 | 		repository.save(recipient);
+0108 | 
+0109 | 		List<Recipient> found = repository.findReadyForRemind();
+0110 | 		assertTrue(found.isEmpty());
+0111 | 	}
+0112 | 
+0113 | 	@Test
+0114 | 	public void shouldNotFindReadyForRemindWhenNotificationIsNotActive() {
+0115 | 
+0116 | 		NotificationSettings remind = new NotificationSettings();
+0117 | 		remind.setActive(false);
+0118 | 		remind.setFrequency(Frequency.WEEKLY);
+0119 | 		remind.setLastNotified(DateUtils.addDays(new Date(), -30));
+0120 | 
+0121 | 		Recipient recipient = new Recipient();
+0122 | 		recipient.setAccountName("test");
+0123 | 		recipient.setEmail("test@test.com");
+0124 | 		recipient.setScheduledNotifications(ImmutableMap.of(
+0125 | 				NotificationType.REMIND, remind
+0126 | 		));
+0127 | 
+0128 | 		repository.save(recipient);
+0129 | 
+0130 | 		List<Recipient> found = repository.findReadyForRemind();
+0131 | 		assertTrue(found.isEmpty());
+0132 | 	}
+0133 | 
+0134 | 	@Test
+0135 | 	public void shouldNotFindReadyForBackupWhenFrequencyIsQuaterly() {
+0136 | 
+0137 | 		NotificationSettings remind = new NotificationSettings();
+0138 | 		remind.setActive(true);
+0139 | 		remind.setFrequency(Frequency.QUARTERLY);
+0140 | 		remind.setLastNotified(DateUtils.addDays(new Date(), -91));
+0141 | 
+0142 | 		Recipient recipient = new Recipient();
+0143 | 		recipient.setAccountName("test");
+0144 | 		recipient.setEmail("test@test.com");
+0145 | 		recipient.setScheduledNotifications(ImmutableMap.of(
+0146 | 				NotificationType.BACKUP, remind
+0147 | 		));
+0148 | 
+0149 | 		repository.save(recipient);
+0150 | 
+0151 | 		List<Recipient> found = repository.findReadyForBackup();
+0152 | 		assertFalse(found.isEmpty());
+0153 | 	}
+0154 | }
+----- END TEST FILE 15 -----
+
+----- BEGIN TEST FILE 16 -----
+Test Class: EmailServiceImplTest
+Source Path: notification-service/src/test/java/com/piggymetrics/notification/service/EmailServiceImplTest.java
+Java Source Code:
+0001 | package com.piggymetrics.notification.service;
+0002 | 
+0003 | import com.piggymetrics.notification.domain.NotificationType;
+0004 | import com.piggymetrics.notification.domain.Recipient;
+0005 | import org.junit.Before;
+0006 | import org.junit.Test;
+0007 | import org.mockito.ArgumentCaptor;
+0008 | import org.mockito.Captor;
+0009 | import org.mockito.InjectMocks;
+0010 | import org.mockito.Mock;
+0011 | import org.springframework.core.env.Environment;
+0012 | import org.springframework.mail.javamail.JavaMailSender;
+0013 | 
+0014 | import javax.mail.MessagingException;
+0015 | import javax.mail.Session;
+0016 | import javax.mail.internet.MimeMessage;
+0017 | import java.io.IOException;
+0018 | import java.util.Properties;
+0019 | 
+0020 | import static org.junit.Assert.assertEquals;
+0021 | import static org.mockito.Mockito.verify;
+0022 | import static org.mockito.Mockito.when;
+0023 | import static org.mockito.MockitoAnnotations.initMocks;
+0024 | 
+0025 | public class EmailServiceImplTest {
+0026 | 
+0027 | 	@InjectMocks
+0028 | 	private EmailServiceImpl emailService;
+0029 | 
+0030 | 	@Mock
+0031 | 	private JavaMailSender mailSender;
+0032 | 
+0033 | 	@Mock
+0034 | 	private Environment env;
+0035 | 
+0036 | 	@Captor
+0037 | 	private ArgumentCaptor<MimeMessage> captor;
+0038 | 
+0039 | 	@Before
+0040 | 	public void setup() {
+0041 | 		initMocks(this);
+0042 | 		when(mailSender.createMimeMessage())
+0043 | 				.thenReturn(new MimeMessage(Session.getDefaultInstance(new Properties())));
+0044 | 	}
+0045 | 
+0046 | 	@Test
+0047 | 	public void shouldSendBackupEmail() throws MessagingException, IOException {
+0048 | 
+0049 | 		final String subject = "subject";
+0050 | 		final String text = "text";
+0051 | 		final String attachment = "attachment.json";
+0052 | 
+0053 | 		Recipient recipient = new Recipient();
+0054 | 		recipient.setAccountName("test");
+0055 | 		recipient.setEmail("test@test.com");
+0056 | 
+0057 | 		when(env.getProperty(NotificationType.BACKUP.getSubject())).thenReturn(subject);
+0058 | 		when(env.getProperty(NotificationType.BACKUP.getText())).thenReturn(text);
+0059 | 		when(env.getProperty(NotificationType.BACKUP.getAttachment())).thenReturn(attachment);
+0060 | 
+0061 | 		emailService.send(NotificationType.BACKUP, recipient, "{\"name\":\"test\"");
+0062 | 
+0063 | 		verify(mailSender).send(captor.capture());
+0064 | 
+0065 | 		MimeMessage message = captor.getValue();
+0066 | 		assertEquals(subject, message.getSubject());
+0067 | 		// TODO check other fields
+0068 | 	}
+0069 | 
+0070 | 	@Test
+0071 | 	public void shouldSendRemindEmail() throws MessagingException, IOException {
+0072 | 
+0073 | 		final String subject = "subject";
+0074 | 		final String text = "text";
+0075 | 
+0076 | 		Recipient recipient = new Recipient();
+0077 | 		recipient.setAccountName("test");
+0078 | 		recipient.setEmail("test@test.com");
+0079 | 
+0080 | 		when(env.getProperty(NotificationType.REMIND.getSubject())).thenReturn(subject);
+0081 | 		when(env.getProperty(NotificationType.REMIND.getText())).thenReturn(text);
+0082 | 
+0083 | 		emailService.send(NotificationType.REMIND, recipient, null);
+0084 | 
+0085 | 		verify(mailSender).send(captor.capture());
+0086 | 
+0087 | 		MimeMessage message = captor.getValue();
+0088 | 		assertEquals(subject, message.getSubject());
+0089 | 		// TODO check other fields
+0090 | 	}
+0091 | }
+----- END TEST FILE 16 -----
+
+----- BEGIN TEST FILE 17 -----
+Test Class: NotificationServiceImplTest
+Source Path: notification-service/src/test/java/com/piggymetrics/notification/service/NotificationServiceImplTest.java
+Java Source Code:
+0001 | package com.piggymetrics.notification.service;
+0002 | 
+0003 | import com.google.common.collect.ImmutableList;
+0004 | import com.piggymetrics.notification.client.AccountServiceClient;
+0005 | import com.piggymetrics.notification.domain.NotificationType;
+0006 | import com.piggymetrics.notification.domain.Recipient;
+0007 | import org.junit.Before;
+0008 | import org.junit.Test;
+0009 | import org.mockito.InjectMocks;
+0010 | import org.mockito.Mock;
+0011 | 
+0012 | import javax.mail.MessagingException;
+0013 | import java.io.IOException;
+0014 | 
+0015 | import static org.mockito.Mockito.*;
+0016 | import static org.mockito.MockitoAnnotations.initMocks;
+0017 | 
+0018 | public class NotificationServiceImplTest {
+0019 | 
+0020 | 	@InjectMocks
+0021 | 	private NotificationServiceImpl notificationService;
+0022 | 
+0023 | 	@Mock
+0024 | 	private RecipientService recipientService;
+0025 | 
+0026 | 	@Mock
+0027 | 	private AccountServiceClient client;
+0028 | 
+0029 | 	@Mock
+0030 | 	private EmailService emailService;
+0031 | 
+0032 | 	@Before
+0033 | 	public void setup() {
+0034 | 		initMocks(this);
+0035 | 	}
+0036 | 
+0037 | 	@Test
+0038 | 	public void shouldSendBackupNotificationsEvenWhenErrorsOccursForSomeRecipients() throws IOException, MessagingException, InterruptedException {
+0039 | 
+0040 | 		final String attachment = "json";
+0041 | 
+0042 | 		Recipient withError = new Recipient();
+0043 | 		withError.setAccountName("with-error");
+0044 | 
+0045 | 		Recipient withNoError = new Recipient();
+0046 | 		withNoError.setAccountName("with-no-error");
+0047 | 
+0048 | 		when(client.getAccount(withError.getAccountName())).thenThrow(new RuntimeException());
+0049 | 		when(client.getAccount(withNoError.getAccountName())).thenReturn(attachment);
+0050 | 
+0051 | 		when(recipientService.findReadyToNotify(NotificationType.BACKUP)).thenReturn(ImmutableList.of(withNoError, withError));
+0052 | 
+0053 | 		notificationService.sendBackupNotifications();
+0054 | 
+0055 | 		// TODO test concurrent code in a right way
+0056 | 
+0057 | 		verify(emailService, timeout(100)).send(NotificationType.BACKUP, withNoError, attachment);
+0058 | 		verify(recipientService, timeout(100)).markNotified(NotificationType.BACKUP, withNoError);
+0059 | 
+0060 | 		verify(recipientService, never()).markNotified(NotificationType.BACKUP, withError);
+0061 | 	}
+0062 | 
+0063 | 	@Test
+0064 | 	public void shouldSendRemindNotificationsEvenWhenErrorsOccursForSomeRecipients() throws IOException, MessagingException, InterruptedException {
+0065 | 
+0066 | 		final String attachment = "json";
+0067 | 
+0068 | 		Recipient withError = new Recipient();
+0069 | 		withError.setAccountName("with-error");
+0070 | 
+0071 | 		Recipient withNoError = new Recipient();
+0072 | 		withNoError.setAccountName("with-no-error");
+0073 | 
+0074 | 		when(recipientService.findReadyToNotify(NotificationType.REMIND)).thenReturn(ImmutableList.of(withNoError, withError));
+0075 | 		doThrow(new RuntimeException()).when(emailService).send(NotificationType.REMIND, withError, null);
+0076 | 
+0077 | 		notificationService.sendRemindNotifications();
+0078 | 
+0079 | 		// TODO test concurrent code in a right way
+0080 | 
+0081 | 		verify(emailService, timeout(100)).send(NotificationType.REMIND, withNoError, null);
+0082 | 		verify(recipientService, timeout(100)).markNotified(NotificationType.REMIND, withNoError);
+0083 | 
+0084 | 		verify(recipientService, never()).markNotified(NotificationType.REMIND, withError);
+0085 | 	}
+0086 | }
+----- END TEST FILE 17 -----
+
+----- BEGIN TEST FILE 18 -----
+Test Class: RecipientServiceImplTest
+Source Path: notification-service/src/test/java/com/piggymetrics/notification/service/RecipientServiceImplTest.java
+Java Source Code:
+0001 | package com.piggymetrics.notification.service;
+0002 | 
+0003 | import com.google.common.collect.ImmutableList;
+0004 | import com.google.common.collect.ImmutableMap;
+0005 | import com.piggymetrics.notification.domain.Frequency;
+0006 | import com.piggymetrics.notification.domain.NotificationSettings;
+0007 | import com.piggymetrics.notification.domain.NotificationType;
+0008 | import com.piggymetrics.notification.domain.Recipient;
+0009 | import com.piggymetrics.notification.repository.RecipientRepository;
+0010 | import org.junit.Before;
+0011 | import org.junit.Test;
+0012 | import org.mockito.InjectMocks;
+0013 | import org.mockito.Mock;
+0014 | 
+0015 | import java.util.Date;
+0016 | import java.util.List;
+0017 | 
+0018 | import static org.junit.Assert.assertEquals;
+0019 | import static org.junit.Assert.assertNotNull;
+0020 | import static org.mockito.Mockito.verify;
+0021 | import static org.mockito.Mockito.when;
+0022 | import static org.mockito.MockitoAnnotations.initMocks;
+0023 | 
+0024 | public class RecipientServiceImplTest {
+0025 | 
+0026 | 	@InjectMocks
+0027 | 	private RecipientServiceImpl recipientService;
+0028 | 
+0029 | 	@Mock
+0030 | 	private RecipientRepository repository;
+0031 | 
+0032 | 	@Before
+0033 | 	public void setup() {
+0034 | 		initMocks(this);
+0035 | 	}
+0036 | 
+0037 | 	@Test
+0038 | 	public void shouldFindByAccountName() {
+0039 | 		Recipient recipient = new Recipient();
+0040 | 		recipient.setAccountName("test");
+0041 | 
+0042 | 		when(repository.findByAccountName(recipient.getAccountName())).thenReturn(recipient);
+0043 | 		Recipient found = recipientService.findByAccountName(recipient.getAccountName());
+0044 | 
+0045 | 		assertEquals(recipient, found);
+0046 | 	}
+0047 | 
+0048 | 	@Test(expected = IllegalArgumentException.class)
+0049 | 	public void shouldFailToFindRecipientWhenAccountNameIsEmpty() {
+0050 | 		recipientService.findByAccountName("");
+0051 | 	}
+0052 | 
+0053 | 	@Test
+0054 | 	public void shouldSaveRecipient() {
+0055 | 
+0056 | 		NotificationSettings remind = new NotificationSettings();
+0057 | 		remind.setActive(true);
+0058 | 		remind.setFrequency(Frequency.WEEKLY);
+0059 | 		remind.setLastNotified(null);
+0060 | 
+0061 | 		NotificationSettings backup = new NotificationSettings();
+0062 | 		backup.setActive(false);
+0063 | 		backup.setFrequency(Frequency.MONTHLY);
+0064 | 		backup.setLastNotified(new Date());
+0065 | 
+0066 | 		Recipient recipient = new Recipient();
+0067 | 		recipient.setEmail("test@test.com");
+0068 | 		recipient.setScheduledNotifications(ImmutableMap.of(
+0069 | 				NotificationType.BACKUP, backup,
+0070 | 				NotificationType.REMIND, remind
+0071 | 		));
+0072 | 
+0073 | 		Recipient saved = recipientService.save("test", recipient);
+0074 | 
+0075 | 		verify(repository).save(recipient);
+0076 | 		assertNotNull(saved.getScheduledNotifications().get(NotificationType.REMIND).getLastNotified());
+0077 | 		assertEquals("test", saved.getAccountName());
+0078 | 	}
+0079 | 
+0080 | 	@Test
+0081 | 	public void shouldFindReadyToNotifyWhenNotificationTypeIsBackup() {
+0082 | 		final List<Recipient> recipients = ImmutableList.of(new Recipient());
+0083 | 		when(repository.findReadyForBackup()).thenReturn(recipients);
+0084 | 
+0085 | 		List<Recipient> found = recipientService.findReadyToNotify(NotificationType.BACKUP);
+0086 | 		assertEquals(recipients, found);
+0087 | 	}
+0088 | 
+0089 | 	@Test
+0090 | 	public void shouldFindReadyToNotifyWhenNotificationTypeIsRemind() {
+0091 | 		final List<Recipient> recipients = ImmutableList.of(new Recipient());
+0092 | 		when(repository.findReadyForRemind()).thenReturn(recipients);
+0093 | 
+0094 | 		List<Recipient> found = recipientService.findReadyToNotify(NotificationType.REMIND);
+0095 | 		assertEquals(recipients, found);
+0096 | 	}
+0097 | 
+0098 | 	@Test
+0099 | 	public void shouldMarkAsNotified() {
+0100 | 
+0101 | 		NotificationSettings remind = new NotificationSettings();
+0102 | 		remind.setActive(true);
+0103 | 		remind.setFrequency(Frequency.WEEKLY);
+0104 | 		remind.setLastNotified(null);
+0105 | 
+0106 | 		Recipient recipient = new Recipient();
+0107 | 		recipient.setAccountName("test");
+0108 | 		recipient.setEmail("test@test.com");
+0109 | 		recipient.setScheduledNotifications(ImmutableMap.of(
+0110 | 				NotificationType.REMIND, remind
+0111 | 		));
+0112 | 
+0113 | 		recipientService.markNotified(NotificationType.REMIND, recipient);
+0114 | 		assertNotNull(recipient.getScheduledNotifications().get(NotificationType.REMIND).getLastNotified());
+0115 | 		verify(repository).save(recipient);
+0116 | 	}
+0117 | }
+----- END TEST FILE 18 -----
+
+----- BEGIN TEST FILE 19 -----
+Test Class: StatisticsServiceApplicationTests
+Source Path: statistics-service/src/test/java/com/piggymetrics/statistics/StatisticsServiceApplicationTests.java
+Java Source Code:
+0001 | package com.piggymetrics.statistics;
+0002 | 
+0003 | import org.junit.Test;
+0004 | import org.junit.runner.RunWith;
+0005 | import org.springframework.boot.test.context.SpringBootTest;
+0006 | import org.springframework.test.context.junit4.SpringRunner;
+0007 | 
+0008 | @RunWith(SpringRunner.class)
+0009 | @SpringBootTest
+0010 | public class StatisticsServiceApplicationTests {
+0011 | 
+0012 | 	@Test
+0013 | 	public void contextLoads() {
+0014 | 	}
+0015 | 
+0016 | }
+----- END TEST FILE 19 -----
+
+----- BEGIN TEST FILE 20 -----
+Test Class: ExchangeRatesClientTest
+Source Path: statistics-service/src/test/java/com/piggymetrics/statistics/client/ExchangeRatesClientTest.java
+Java Source Code:
+0001 | package com.piggymetrics.statistics.client;
+0002 | 
+0003 | import com.piggymetrics.statistics.domain.Currency;
+0004 | import com.piggymetrics.statistics.domain.ExchangeRatesContainer;
+0005 | import org.junit.Test;
+0006 | import org.junit.runner.RunWith;
+0007 | import org.springframework.beans.factory.annotation.Autowired;
+0008 | import org.springframework.boot.test.context.SpringBootTest;
+0009 | import org.springframework.test.context.junit4.SpringRunner;
+0010 | 
+0011 | import java.time.LocalDate;
+0012 | 
+0013 | import static org.junit.Assert.assertEquals;
+0014 | import static org.junit.Assert.assertNotNull;
+0015 | 
+0016 | @RunWith(SpringRunner.class)
+0017 | @SpringBootTest
+0018 | public class ExchangeRatesClientTest {
+0019 | 
+0020 | 	@Autowired
+0021 | 	private ExchangeRatesClient client;
+0022 | 
+0023 | 	@Test
+0024 | 	public void shouldRetrieveExchangeRates() {
+0025 | 
+0026 | 		ExchangeRatesContainer container = client.getRates(Currency.getBase());
+0027 | 
+0028 | 		assertEquals(container.getDate(), LocalDate.now());
+0029 | 		assertEquals(container.getBase(), Currency.getBase());
+0030 | 
+0031 | 		assertNotNull(container.getRates());
+0032 | 		assertNotNull(container.getRates().get(Currency.USD.name()));
+0033 | 		assertNotNull(container.getRates().get(Currency.EUR.name()));
+0034 | 		assertNotNull(container.getRates().get(Currency.RUB.name()));
+0035 | 	}
+0036 | 
+0037 | 	@Test
+0038 | 	public void shouldRetrieveExchangeRatesForSpecifiedCurrency() {
+0039 | 
+0040 | 		Currency requestedCurrency = Currency.EUR;
+0041 | 		ExchangeRatesContainer container = client.getRates(Currency.getBase());
+0042 | 
+0043 | 		assertEquals(container.getDate(), LocalDate.now());
+0044 | 		assertEquals(container.getBase(), Currency.getBase());
+0045 | 
+0046 | 		assertNotNull(container.getRates());
+0047 | 		assertNotNull(container.getRates().get(requestedCurrency.name()));
+0048 | 	}
+0049 | }
+----- END TEST FILE 20 -----
+
+----- BEGIN TEST FILE 21 -----
+Test Class: StatisticsControllerTest
+Source Path: statistics-service/src/test/java/com/piggymetrics/statistics/controller/StatisticsControllerTest.java
+Java Source Code:
+0001 | package com.piggymetrics.statistics.controller;
+0002 | 
+0003 | import com.fasterxml.jackson.databind.ObjectMapper;
+0004 | import com.google.common.collect.ImmutableList;
+0005 | import com.piggymetrics.statistics.domain.Account;
+0006 | import com.piggymetrics.statistics.domain.Currency;
+0007 | import com.piggymetrics.statistics.domain.Item;
+0008 | import com.piggymetrics.statistics.domain.Saving;
+0009 | import com.piggymetrics.statistics.domain.TimePeriod;
+0010 | import com.piggymetrics.statistics.domain.timeseries.DataPoint;
+0011 | import com.piggymetrics.statistics.domain.timeseries.DataPointId;
+0012 | import com.piggymetrics.statistics.service.StatisticsService;
+0013 | import com.sun.security.auth.UserPrincipal;
+0014 | import org.junit.Before;
+0015 | import org.junit.Test;
+0016 | import org.junit.runner.RunWith;
+0017 | import org.mockito.InjectMocks;
+0018 | import org.mockito.Mock;
+0019 | import org.springframework.boot.test.context.SpringBootTest;
+0020 | import org.springframework.http.MediaType;
+0021 | import org.springframework.test.context.junit4.SpringRunner;
+0022 | import org.springframework.test.web.servlet.MockMvc;
+0023 | import org.springframework.test.web.servlet.setup.MockMvcBuilders;
+0024 | 
+0025 | import java.math.BigDecimal;
+0026 | import java.util.Date;
+0027 | 
+0028 | import static org.mockito.ArgumentMatchers.any;
+0029 | import static org.mockito.ArgumentMatchers.anyString;
+0030 | import static org.mockito.Mockito.verify;
+0031 | import static org.mockito.Mockito.when;
+0032 | import static org.mockito.MockitoAnnotations.initMocks;
+0033 | import static org.mockito.internal.verification.VerificationModeFactory.times;
+0034 | import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
+0035 | import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.put;
+0036 | import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
+0037 | import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
+0038 | 
+0039 | @RunWith(SpringRunner.class)
+0040 | @SpringBootTest
+0041 | public class StatisticsControllerTest {
+0042 | 
+0043 | 	private static final ObjectMapper mapper = new ObjectMapper();
+0044 | 
+0045 | 	@InjectMocks
+0046 | 	private StatisticsController statisticsController;
+0047 | 
+0048 | 	@Mock
+0049 | 	private StatisticsService statisticsService;
+0050 | 
+0051 | 	private MockMvc mockMvc;
+0052 | 
+0053 | 	@Before
+0054 | 	public void setup() {
+0055 | 		initMocks(this);
+0056 | 		this.mockMvc = MockMvcBuilders.standaloneSetup(statisticsController).build();
+0057 | 	}
+0058 | 
+0059 | 	@Test
+0060 | 	public void shouldGetStatisticsByAccountName() throws Exception {
+0061 | 
+0062 | 		final DataPoint dataPoint = new DataPoint();
+0063 | 		dataPoint.setId(new DataPointId("test", new Date()));
+0064 | 
+0065 | 		when(statisticsService.findByAccountName(dataPoint.getId().getAccount()))
+0066 | 				.thenReturn(ImmutableList.of(dataPoint));
+0067 | 
+0068 | 		mockMvc.perform(get("/test").principal(new UserPrincipal(dataPoint.getId().getAccount())))
+0069 | 				.andExpect(jsonPath("$[0].id.account").value(dataPoint.getId().getAccount()))
+0070 | 				.andExpect(status().isOk());
+0071 | 	}
+0072 | 
+0073 | 	@Test
+0074 | 	public void shouldGetCurrentAccountStatistics() throws Exception {
+0075 | 
+0076 | 		final DataPoint dataPoint = new DataPoint();
+0077 | 		dataPoint.setId(new DataPointId("test", new Date()));
+0078 | 
+0079 | 		when(statisticsService.findByAccountName(dataPoint.getId().getAccount()))
+0080 | 				.thenReturn(ImmutableList.of(dataPoint));
+0081 | 
+0082 | 		mockMvc.perform(get("/current").principal(new UserPrincipal(dataPoint.getId().getAccount())))
+0083 | 				.andExpect(jsonPath("$[0].id.account").value(dataPoint.getId().getAccount()))
+0084 | 				.andExpect(status().isOk());
+0085 | 	}
+0086 | 
+0087 | 	@Test
+0088 | 	public void shouldSaveAccountStatistics() throws Exception {
+0089 | 
+0090 | 		Saving saving = new Saving();
+0091 | 		saving.setAmount(new BigDecimal(1500));
+0092 | 		saving.setCurrency(Currency.USD);
+0093 | 		saving.setInterest(new BigDecimal("3.32"));
+0094 | 		saving.setDeposit(true);
+0095 | 		saving.setCapitalization(false);
+0096 | 
+0097 | 		Item grocery = new Item();
+0098 | 		grocery.setTitle("Grocery");
+0099 | 		grocery.setAmount(new BigDecimal(10));
+0100 | 		grocery.setCurrency(Currency.USD);
+0101 | 		grocery.setPeriod(TimePeriod.DAY);
+0102 | 
+0103 | 		Item salary = new Item();
+0104 | 		salary.setTitle("Salary");
+0105 | 		salary.setAmount(new BigDecimal(9100));
+0106 | 		salary.setCurrency(Currency.USD);
+0107 | 		salary.setPeriod(TimePeriod.MONTH);
+0108 | 
+0109 | 		final Account account = new Account();
+0110 | 		account.setSaving(saving);
+0111 | 		account.setExpenses(ImmutableList.of(grocery));
+0112 | 		account.setIncomes(ImmutableList.of(salary));
+0113 | 
+0114 | 		String json = mapper.writeValueAsString(account);
+0115 | 
+0116 | 		mockMvc.perform(put("/test").contentType(MediaType.APPLICATION_JSON).content(json))
+0117 | 				.andExpect(status().isOk());
+0118 | 
+0119 | 		verify(statisticsService, times(1)).save(anyString(), any(Account.class));
+0120 | 	}
+0121 | }
+----- END TEST FILE 21 -----
+
+----- BEGIN TEST FILE 22 -----
+Test Class: DataPointRepositoryTest
+Source Path: statistics-service/src/test/java/com/piggymetrics/statistics/repository/DataPointRepositoryTest.java
+Java Source Code:
+0001 | package com.piggymetrics.statistics.repository;
+0002 | 
+0003 | import com.google.common.collect.ImmutableMap;
+0004 | import com.google.common.collect.Sets;
+0005 | import com.piggymetrics.statistics.domain.timeseries.DataPoint;
+0006 | import com.piggymetrics.statistics.domain.timeseries.DataPointId;
+0007 | import com.piggymetrics.statistics.domain.timeseries.ItemMetric;
+0008 | import com.piggymetrics.statistics.domain.timeseries.StatisticMetric;
+0009 | import org.junit.Test;
+0010 | import org.junit.runner.RunWith;
+0011 | import org.springframework.beans.factory.annotation.Autowired;
+0012 | import org.springframework.boot.test.autoconfigure.data.mongo.DataMongoTest;
+0013 | import org.springframework.test.context.junit4.SpringRunner;
+0014 | 
+0015 | import java.math.BigDecimal;
+0016 | import java.util.Date;
+0017 | import java.util.List;
+0018 | 
+0019 | import static org.junit.Assert.assertEquals;
+0020 | 
+0021 | @RunWith(SpringRunner.class)
+0022 | @DataMongoTest
+0023 | public class DataPointRepositoryTest {
+0024 | 
+0025 | 	@Autowired
+0026 | 	private DataPointRepository repository;
+0027 | 
+0028 | 	@Test
+0029 | 	public void shouldSaveDataPoint() {
+0030 | 
+0031 | 		ItemMetric salary = new ItemMetric("salary", new BigDecimal(20_000));
+0032 | 
+0033 | 		ItemMetric grocery = new ItemMetric("grocery", new BigDecimal(1_000));
+0034 | 		ItemMetric vacation = new ItemMetric("vacation", new BigDecimal(2_000));
+0035 | 
+0036 | 		DataPointId pointId = new DataPointId("test-account", new Date(0));
+0037 | 
+0038 | 		DataPoint point = new DataPoint();
+0039 | 		point.setId(pointId);
+0040 | 		point.setIncomes(Sets.newHashSet(salary));
+0041 | 		point.setExpenses(Sets.newHashSet(grocery, vacation));
+0042 | 		point.setStatistics(ImmutableMap.of(
+0043 | 				StatisticMetric.SAVING_AMOUNT, new BigDecimal(400_000),
+0044 | 				StatisticMetric.INCOMES_AMOUNT, new BigDecimal(20_000),
+0045 | 				StatisticMetric.EXPENSES_AMOUNT, new BigDecimal(3_000)
+0046 | 		));
+0047 | 
+0048 | 		repository.save(point);
+0049 | 
+0050 | 		List<DataPoint> points = repository.findByIdAccount(pointId.getAccount());
+0051 | 		assertEquals(1, points.size());
+0052 | 		assertEquals(pointId.getDate(), points.get(0).getId().getDate());
+0053 | 		assertEquals(point.getStatistics().size(), points.get(0).getStatistics().size());
+0054 | 		assertEquals(point.getIncomes().size(), points.get(0).getIncomes().size());
+0055 | 		assertEquals(point.getExpenses().size(), points.get(0).getExpenses().size());
+0056 | 	}
+0057 | 
+0058 | 	@Test
+0059 | 	public void shouldRewriteDataPointWithinADay() {
+0060 | 
+0061 | 		final BigDecimal earlyAmount = new BigDecimal(100);
+0062 | 		final BigDecimal lateAmount = new BigDecimal(200);
+0063 | 
+0064 | 		DataPointId pointId = new DataPointId("test-account", new Date(0));
+0065 | 
+0066 | 		DataPoint earlier = new DataPoint();
+0067 | 		earlier.setId(pointId);
+0068 | 		earlier.setStatistics(ImmutableMap.of(
+0069 | 				StatisticMetric.SAVING_AMOUNT, earlyAmount
+0070 | 		));
+0071 | 
+0072 | 		repository.save(earlier);
+0073 | 
+0074 | 		DataPoint later = new DataPoint();
+0075 | 		later.setId(pointId);
+0076 | 		later.setStatistics(ImmutableMap.of(
+0077 | 				StatisticMetric.SAVING_AMOUNT, lateAmount
+0078 | 		));
+0079 | 
+0080 | 		repository.save(later);
+0081 | 
+0082 | 		List<DataPoint> points = repository.findByIdAccount(pointId.getAccount());
+0083 | 
+0084 | 		assertEquals(1, points.size());
+0085 | 		assertEquals(lateAmount, points.get(0).getStatistics().get(StatisticMetric.SAVING_AMOUNT));
+0086 | 	}
+0087 | }
+----- END TEST FILE 22 -----
+
+----- BEGIN TEST FILE 23 -----
+Test Class: ExchangeRatesServiceImplTest
+Source Path: statistics-service/src/test/java/com/piggymetrics/statistics/service/ExchangeRatesServiceImplTest.java
+Java Source Code:
+0001 | package com.piggymetrics.statistics.service;
+0002 | 
+0003 | import com.google.common.collect.ImmutableMap;
+0004 | import com.piggymetrics.statistics.client.ExchangeRatesClient;
+0005 | import com.piggymetrics.statistics.domain.Currency;
+0006 | import com.piggymetrics.statistics.domain.ExchangeRatesContainer;
+0007 | import org.junit.Before;
+0008 | import org.junit.Test;
+0009 | import org.mockito.InjectMocks;
+0010 | import org.mockito.Mock;
+0011 | 
+0012 | import java.math.BigDecimal;
+0013 | import java.util.Map;
+0014 | 
+0015 | import static org.junit.Assert.assertEquals;
+0016 | import static org.junit.Assert.assertTrue;
+0017 | import static org.mockito.Mockito.*;
+0018 | import static org.mockito.MockitoAnnotations.initMocks;
+0019 | 
+0020 | public class ExchangeRatesServiceImplTest {
+0021 | 
+0022 | 	@InjectMocks
+0023 | 	private ExchangeRatesServiceImpl ratesService;
+0024 | 
+0025 | 	@Mock
+0026 | 	private ExchangeRatesClient client;
+0027 | 
+0028 | 	@Before
+0029 | 	public void setup() {
+0030 | 		initMocks(this);
+0031 | 	}
+0032 | 
+0033 | 	@Test
+0034 | 	public void shouldReturnCurrentRatesWhenContainerIsEmptySoFar() {
+0035 | 
+0036 | 		ExchangeRatesContainer container = new ExchangeRatesContainer();
+0037 | 		container.setRates(ImmutableMap.of(
+0038 | 				Currency.EUR.name(), new BigDecimal("0.8"),
+0039 | 				Currency.RUB.name(), new BigDecimal("80")
+0040 | 		));
+0041 | 
+0042 | 		when(client.getRates(Currency.getBase())).thenReturn(container);
+0043 | 
+0044 | 		Map<Currency, BigDecimal> result = ratesService.getCurrentRates();
+0045 | 		verify(client, times(1)).getRates(Currency.getBase());
+0046 | 
+0047 | 		assertEquals(container.getRates().get(Currency.EUR.name()), result.get(Currency.EUR));
+0048 | 		assertEquals(container.getRates().get(Currency.RUB.name()), result.get(Currency.RUB));
+0049 | 		assertEquals(BigDecimal.ONE, result.get(Currency.USD));
+0050 | 	}
+0051 | 
+0052 | 	@Test
+0053 | 	public void shouldNotRequestRatesWhenTodaysContainerAlreadyExists() {
+0054 | 
+0055 | 		ExchangeRatesContainer container = new ExchangeRatesContainer();
+0056 | 		container.setRates(ImmutableMap.of(
+0057 | 				Currency.EUR.name(), new BigDecimal("0.8"),
+0058 | 				Currency.RUB.name(), new BigDecimal("80")
+0059 | 		));
+0060 | 
+0061 | 		when(client.getRates(Currency.getBase())).thenReturn(container);
+0062 | 
+0063 | 		// initialize container
+0064 | 		ratesService.getCurrentRates();
+0065 | 
+0066 | 		// use existing container
+0067 | 		ratesService.getCurrentRates();
+0068 | 
+0069 | 		verify(client, times(1)).getRates(Currency.getBase());
+0070 | 	}
+0071 | 
+0072 | 	@Test
+0073 | 	public void shouldConvertCurrency() {
+0074 | 
+0075 | 		ExchangeRatesContainer container = new ExchangeRatesContainer();
+0076 | 		container.setRates(ImmutableMap.of(
+0077 | 				Currency.EUR.name(), new BigDecimal("0.8"),
+0078 | 				Currency.RUB.name(), new BigDecimal("80")
+0079 | 		));
+0080 | 
+0081 | 		when(client.getRates(Currency.getBase())).thenReturn(container);
+0082 | 
+0083 | 		final BigDecimal amount = new BigDecimal(100);
+0084 | 		final BigDecimal expectedConvertionResult = new BigDecimal("1.25");
+0085 | 
+0086 | 		BigDecimal result = ratesService.convert(Currency.RUB, Currency.USD, amount);
+0087 | 
+0088 | 		assertTrue(expectedConvertionResult.compareTo(result) == 0);
+0089 | 	}
+0090 | 
+0091 | 	@Test(expected = IllegalArgumentException.class)
+0092 | 	public void shouldFailToConvertWhenAmountIsNull() {
+0093 | 		ratesService.convert(Currency.EUR, Currency.RUB, null);
+0094 | 	}
+0095 | }
+----- END TEST FILE 23 -----
+
+----- BEGIN TEST FILE 24 -----
+Test Class: StatisticsServiceImplTest
+Source Path: statistics-service/src/test/java/com/piggymetrics/statistics/service/StatisticsServiceImplTest.java
+Java Source Code:
+0001 | package com.piggymetrics.statistics.service;
+0002 | 
+0003 | import com.google.common.collect.ImmutableList;
+0004 | import com.google.common.collect.ImmutableMap;
+0005 | import com.piggymetrics.statistics.domain.Account;
+0006 | import com.piggymetrics.statistics.domain.Currency;
+0007 | import com.piggymetrics.statistics.domain.Item;
+0008 | import com.piggymetrics.statistics.domain.Saving;
+0009 | import com.piggymetrics.statistics.domain.TimePeriod;
+0010 | import com.piggymetrics.statistics.domain.timeseries.DataPoint;
+0011 | import com.piggymetrics.statistics.domain.timeseries.ItemMetric;
+0012 | import com.piggymetrics.statistics.domain.timeseries.StatisticMetric;
+0013 | import com.piggymetrics.statistics.repository.DataPointRepository;
+0014 | import org.junit.Before;
+0015 | import org.junit.Test;
+0016 | import org.mockito.InjectMocks;
+0017 | import org.mockito.Mock;
+0018 | 
+0019 | import java.math.BigDecimal;
+0020 | import java.math.RoundingMode;
+0021 | import java.time.LocalDate;
+0022 | import java.time.ZoneId;
+0023 | import java.util.Date;
+0024 | import java.util.List;
+0025 | import java.util.Map;
+0026 | 
+0027 | import static org.junit.Assert.assertEquals;
+0028 | import static org.junit.Assert.assertTrue;
+0029 | import static org.mockito.AdditionalAnswers.returnsFirstArg;
+0030 | import static org.mockito.Mockito.any;
+0031 | import static org.mockito.Mockito.times;
+0032 | import static org.mockito.Mockito.verify;
+0033 | import static org.mockito.Mockito.when;
+0034 | import static org.mockito.MockitoAnnotations.initMocks;
+0035 | 
+0036 | public class StatisticsServiceImplTest {
+0037 | 
+0038 | 	@InjectMocks
+0039 | 	private StatisticsServiceImpl statisticsService;
+0040 | 
+0041 | 	@Mock
+0042 | 	private ExchangeRatesServiceImpl ratesService;
+0043 | 
+0044 | 	@Mock
+0045 | 	private DataPointRepository repository;
+0046 | 
+0047 | 	@Before
+0048 | 	public void setup() {
+0049 | 		initMocks(this);
+0050 | 	}
+0051 | 
+0052 | 	@Test
+0053 | 	public void shouldFindDataPointListByAccountName() {
+0054 | 		final List<DataPoint> list = ImmutableList.of(new DataPoint());
+0055 | 		when(repository.findByIdAccount("test")).thenReturn(list);
+0056 | 
+0057 | 		List<DataPoint> result = statisticsService.findByAccountName("test");
+0058 | 		assertEquals(list, result);
+0059 | 	}
+0060 | 
+0061 | 	@Test(expected = IllegalArgumentException.class)
+0062 | 	public void shouldFailToFindDataPointWhenAccountNameIsNull() {
+0063 | 		statisticsService.findByAccountName(null);
+0064 | 	}
+0065 | 
+0066 | 	@Test(expected = IllegalArgumentException.class)
+0067 | 	public void shouldFailToFindDataPointWhenAccountNameIsEmpty() {
+0068 | 		statisticsService.findByAccountName("");
+0069 | 	}
+0070 | 
+0071 | 	@Test
+0072 | 	public void shouldSaveDataPoint() {
+0073 | 
+0074 | 		/**
+0075 | 		 * Given
+0076 | 		 */
+0077 | 
+0078 | 		Item salary = new Item();
+0079 | 		salary.setTitle("Salary");
+0080 | 		salary.setAmount(new BigDecimal(9100));
+0081 | 		salary.setCurrency(Currency.USD);
+0082 | 		salary.setPeriod(TimePeriod.MONTH);
+0083 | 
+0084 | 		Item grocery = new Item();
+0085 | 		grocery.setTitle("Grocery");
+0086 | 		grocery.setAmount(new BigDecimal(500));
+0087 | 		grocery.setCurrency(Currency.RUB);
+0088 | 		grocery.setPeriod(TimePeriod.DAY);
+0089 | 
+0090 | 		Item vacation = new Item();
+0091 | 		vacation.setTitle("Vacation");
+0092 | 		vacation.setAmount(new BigDecimal(3400));
+0093 | 		vacation.setCurrency(Currency.EUR);
+0094 | 		vacation.setPeriod(TimePeriod.YEAR);
+0095 | 
+0096 | 		Saving saving = new Saving();
+0097 | 		saving.setAmount(new BigDecimal(1000));
+0098 | 		saving.setCurrency(Currency.EUR);
+0099 | 		saving.setInterest(new BigDecimal(3.2));
+0100 | 		saving.setDeposit(true);
+0101 | 		saving.setCapitalization(false);
+0102 | 
+0103 | 		Account account = new Account();
+0104 | 		account.setIncomes(ImmutableList.of(salary));
+0105 | 		account.setExpenses(ImmutableList.of(grocery, vacation));
+0106 | 		account.setSaving(saving);
+0107 | 
+0108 | 		final Map<Currency, BigDecimal> rates = ImmutableMap.of(
+0109 | 				Currency.EUR, new BigDecimal("0.8"),
+0110 | 				Currency.RUB, new BigDecimal("80"),
+0111 | 				Currency.USD, BigDecimal.ONE
+0112 | 		);
+0113 | 
+0114 | 		/**
+0115 | 		 * When
+0116 | 		 */
+0117 | 
+0118 | 		when(ratesService.convert(any(Currency.class),any(Currency.class),any(BigDecimal.class)))
+0119 | 				.then(i -> ((BigDecimal)i.getArgument(2))
+0120 | 						.divide(rates.get(i.getArgument(0)), 4, RoundingMode.HALF_UP));
+0121 | 
+0122 | 		when(ratesService.getCurrentRates()).thenReturn(rates);
+0123 | 
+0124 | 		when(repository.save(any(DataPoint.class))).then(returnsFirstArg());
+0125 | 
+0126 | 		DataPoint dataPoint = statisticsService.save("test", account);
+0127 | 
+0128 | 		/**
+0129 | 		 * Then
+0130 | 		 */
+0131 | 
+0132 | 		final BigDecimal expectedExpensesAmount = new BigDecimal("17.8861");
+0133 | 		final BigDecimal expectedIncomesAmount = new BigDecimal("298.9802");
+0134 | 		final BigDecimal expectedSavingAmount = new BigDecimal("1250");
+0135 | 
+0136 | 		final BigDecimal expectedNormalizedSalaryAmount = new BigDecimal("298.9802");
+0137 | 		final BigDecimal expectedNormalizedVacationAmount = new BigDecimal("11.6361");
+0138 | 		final BigDecimal expectedNormalizedGroceryAmount = new BigDecimal("6.25");
+0139 | 
+0140 | 		assertEquals(dataPoint.getId().getAccount(), "test");
+0141 | 		assertEquals(dataPoint.getId().getDate(), Date.from(LocalDate.now().atStartOfDay().atZone(ZoneId.systemDefault()).toInstant()));
+0142 | 
+0143 | 		assertTrue(expectedExpensesAmount.compareTo(dataPoint.getStatistics().get(StatisticMetric.EXPENSES_AMOUNT)) == 0);
+0144 | 		assertTrue(expectedIncomesAmount.compareTo(dataPoint.getStatistics().get(StatisticMetric.INCOMES_AMOUNT)) == 0);
+0145 | 		assertTrue(expectedSavingAmount.compareTo(dataPoint.getStatistics().get(StatisticMetric.SAVING_AMOUNT)) == 0);
+0146 | 
+0147 | 		ItemMetric salaryItemMetric = dataPoint.getIncomes().stream()
+0148 | 				.filter(i -> i.getTitle().equals(salary.getTitle()))
+0149 | 				.findFirst().get();
+0150 | 
+0151 | 		ItemMetric vacationItemMetric = dataPoint.getExpenses().stream()
+0152 | 				.filter(i -> i.getTitle().equals(vacation.getTitle()))
+0153 | 				.findFirst().get();
+0154 | 
+0155 | 		ItemMetric groceryItemMetric = dataPoint.getExpenses().stream()
+0156 | 				.filter(i -> i.getTitle().equals(grocery.getTitle()))
+0157 | 				.findFirst().get();
+0158 | 
+0159 | 		assertTrue(expectedNormalizedSalaryAmount.compareTo(salaryItemMetric.getAmount()) == 0);
+0160 | 		assertTrue(expectedNormalizedVacationAmount.compareTo(vacationItemMetric.getAmount()) == 0);
+0161 | 		assertTrue(expectedNormalizedGroceryAmount.compareTo(groceryItemMetric.getAmount()) == 0);
+0162 | 
+0163 | 		assertEquals(rates, dataPoint.getRates());
+0164 | 
+0165 | 		verify(repository, times(1)).save(dataPoint);
+0166 | 	}
+0167 | }
+----- END TEST FILE 24 -----
+
+----- BEGIN TEST FILE 25 -----
+Test Class: TurbineStreamServiceApplicationTests
+Source Path: turbine-stream-service/src/test/java/com/piggymetrics/turbine/TurbineStreamServiceApplicationTests.java
+Java Source Code:
+0001 | package com.piggymetrics.turbine;
+0002 | 
+0003 | import org.junit.Test;
+0004 | import org.junit.runner.RunWith;
+0005 | import org.springframework.boot.test.context.SpringBootTest;
+0006 | import org.springframework.test.context.junit4.SpringRunner;
+0007 | 
+0008 | @RunWith(SpringRunner.class)
+0009 | @SpringBootTest
+0010 | public class TurbineStreamServiceApplicationTests {
+0011 | 
+0012 | 	@Test
+0013 | 	public void contextLoads() {
+0014 | 	}
+0015 | 
+0016 | }
+----- END TEST FILE 25 -----
+
+==================================================
+FINAL INSTRUCTION
+==================================================
+
+Analyze all supplied classes. Return valid JSON only.
+

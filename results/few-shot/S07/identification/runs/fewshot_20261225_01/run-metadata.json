@@ -1,0 +1,22 @@
+{
+  "project_id": "S07",
+  "strategy": "few-shot",
+  "task": "identification",
+  "run_id": "fewshot_20261225_01",
+  "execution_mode": "single_master_prompt",
+  "batch_size": 13,
+  "expected_predictions": 52,
+  "actual_predictions": 52,
+  "source_commit": "476026ae8bc519b197bc70d55f936b3c6449972d",
+  "input_prompt_path": "results/few-shot/S07/identification/prompt.txt",
+  "input_prompt_sha256": "db0ba2a51bffe6f7fd0131d3b876ea81f33beb7e8fb7d6ac34b834af30e4f799",
+  "example_count": 8,
+  "examples_sha256": "9fde7501c2a0d14d2c1204d0ad3de0d9bdec46f662f11f8ea14ae5d929d7f159",
+  "model": null,
+  "model_version": null,
+  "generation_settings": null,
+  "status": "complete",
+  "substantive_corrections": [
+    "Source review identified an enhanced for loop in target 11; added its Conditional Test Logic prediction. Corrected evidence locations for targets 5 and 6."
+  ]
+}

@@ -1,0 +1,107 @@
+project_id,test_class,source_path,smell,label,test_method,line_start,line_end,code_excerpt,reason
+S04,RealworldApplicationTests,src/test/java/io/spring/RealworldApplicationTests.java,Assertion Roulette,0,,,,,No test method contains two assertions without individual diagnostics.
+S04,RealworldApplicationTests,src/test/java/io/spring/RealworldApplicationTests.java,Conditional Test Logic,0,,,,,No qualifying control-flow structure occurs in a declared test method.
+S04,RealworldApplicationTests,src/test/java/io/spring/RealworldApplicationTests.java,Duplicate Assert,0,,,,,No repeated assertion checks the same condition on unchanged state.
+S04,RealworldApplicationTests,src/test/java/io/spring/RealworldApplicationTests.java,Magic Number Test,0,,,,,No qualifying unnamed numeric literal occurs in a test method or its test parameters.
+S04,ArticleApiTest,src/test/java/io/spring/api/ArticleApiTest.java,Assertion Roulette,1,should_read_article_success,74,76,".statusCode(200)
+        .body(""article.slug"", equalTo(slug))
+        .body(""article.body"", equalTo(articleData.getBody()))",Multiple assertions lack individual diagnostic messages in this method.
+S04,ArticleApiTest,src/test/java/io/spring/api/ArticleApiTest.java,Conditional Test Logic,0,,,,,No qualifying control-flow structure occurs in a declared test method.
+S04,ArticleApiTest,src/test/java/io/spring/api/ArticleApiTest.java,Duplicate Assert,0,,,,,No repeated assertion checks the same condition on unchanged state.
+S04,ArticleApiTest,src/test/java/io/spring/api/ArticleApiTest.java,Magic Number Test,0,,,,,No qualifying unnamed numeric literal occurs in a test method or its test parameters.
+S04,ArticleFavoriteApiTest,src/test/java/io/spring/api/ArticleFavoriteApiTest.java,Assertion Roulette,1,should_favorite_an_article_success,83,84,".statusCode(200)
+        .body(""article.id"", equalTo(article.getId()));",Multiple assertions lack individual diagnostic messages in this method.
+S04,ArticleFavoriteApiTest,src/test/java/io/spring/api/ArticleFavoriteApiTest.java,Conditional Test Logic,0,,,,,No qualifying control-flow structure occurs in a declared test method.
+S04,ArticleFavoriteApiTest,src/test/java/io/spring/api/ArticleFavoriteApiTest.java,Duplicate Assert,0,,,,,No repeated assertion checks the same condition on unchanged state.
+S04,ArticleFavoriteApiTest,src/test/java/io/spring/api/ArticleFavoriteApiTest.java,Magic Number Test,0,,,,,No qualifying unnamed numeric literal occurs in a test method or its test parameters.
+S04,ArticlesApiTest,src/test/java/io/spring/api/ArticlesApiTest.java,Assertion Roulette,1,should_create_article_success,86,88,".statusCode(200)
+        .body(""article.title"", equalTo(title))
+        .body(""article.favorited"", equalTo(false))",Multiple assertions lack individual diagnostic messages in this method.
+S04,ArticlesApiTest,src/test/java/io/spring/api/ArticlesApiTest.java,Conditional Test Logic,0,,,,,No qualifying control-flow structure occurs in a declared test method.
+S04,ArticlesApiTest,src/test/java/io/spring/api/ArticlesApiTest.java,Duplicate Assert,0,,,,,No repeated assertion checks the same condition on unchanged state.
+S04,ArticlesApiTest,src/test/java/io/spring/api/ArticlesApiTest.java,Magic Number Test,0,,,,,No qualifying unnamed numeric literal occurs in a test method or its test parameters.
+S04,CommentsApiTest,src/test/java/io/spring/api/CommentsApiTest.java,Assertion Roulette,1,should_create_comment_success,89,90,".statusCode(201)
+        .body(""comment.body"", equalTo(commentData.getBody()));",Multiple assertions lack individual diagnostic messages in this method.
+S04,CommentsApiTest,src/test/java/io/spring/api/CommentsApiTest.java,Conditional Test Logic,0,,,,,No qualifying control-flow structure occurs in a declared test method.
+S04,CommentsApiTest,src/test/java/io/spring/api/CommentsApiTest.java,Duplicate Assert,0,,,,,No repeated assertion checks the same condition on unchanged state.
+S04,CommentsApiTest,src/test/java/io/spring/api/CommentsApiTest.java,Magic Number Test,0,,,,,No qualifying unnamed numeric literal occurs in a test method or its test parameters.
+S04,CurrentUserApiTest,src/test/java/io/spring/api/CurrentUserApiTest.java,Assertion Roulette,1,should_get_current_user_with_token,59,61,".statusCode(200)
+        .body(""user.email"", equalTo(email))
+        .body(""user.username"", equalTo(username))",Multiple assertions lack individual diagnostic messages in this method.
+S04,CurrentUserApiTest,src/test/java/io/spring/api/CurrentUserApiTest.java,Conditional Test Logic,0,,,,,No qualifying control-flow structure occurs in a declared test method.
+S04,CurrentUserApiTest,src/test/java/io/spring/api/CurrentUserApiTest.java,Duplicate Assert,0,,,,,No repeated assertion checks the same condition on unchanged state.
+S04,CurrentUserApiTest,src/test/java/io/spring/api/CurrentUserApiTest.java,Magic Number Test,0,,,,,No qualifying unnamed numeric literal occurs in a test method or its test parameters.
+S04,ListArticleApiTest,src/test/java/io/spring/api/ListArticleApiTest.java,Assertion Roulette,0,,,,,No test method contains two assertions without individual diagnostics.
+S04,ListArticleApiTest,src/test/java/io/spring/api/ListArticleApiTest.java,Conditional Test Logic,0,,,,,No qualifying control-flow structure occurs in a declared test method.
+S04,ListArticleApiTest,src/test/java/io/spring/api/ListArticleApiTest.java,Duplicate Assert,0,,,,,No repeated assertion checks the same condition on unchanged state.
+S04,ListArticleApiTest,src/test/java/io/spring/api/ListArticleApiTest.java,Magic Number Test,1,should_get_default_article_list,49,49,"eq(null), eq(null), eq(null), eq(new Page(0, 20)), eq(null)))",The mocked page request specifies a page size of 20.
+S04,ProfileApiTest,src/test/java/io/spring/api/ProfileApiTest.java,Assertion Roulette,1,should_get_user_profile_success,60,61,".statusCode(200)
+        .body(""profile.username"", equalTo(profileData.getUsername()));",Multiple assertions lack individual diagnostic messages in this method.
+S04,ProfileApiTest,src/test/java/io/spring/api/ProfileApiTest.java,Conditional Test Logic,0,,,,,No qualifying control-flow structure occurs in a declared test method.
+S04,ProfileApiTest,src/test/java/io/spring/api/ProfileApiTest.java,Duplicate Assert,0,,,,,No repeated assertion checks the same condition on unchanged state.
+S04,ProfileApiTest,src/test/java/io/spring/api/ProfileApiTest.java,Magic Number Test,0,,,,,No qualifying unnamed numeric literal occurs in a test method or its test parameters.
+S04,UsersApiTest,src/test/java/io/spring/api/UsersApiTest.java,Assertion Roulette,1,should_create_user_success,84,86,".statusCode(201)
+        .body(""user.email"", equalTo(email))
+        .body(""user.username"", equalTo(username))",Multiple assertions lack individual diagnostic messages in this method.
+S04,UsersApiTest,src/test/java/io/spring/api/UsersApiTest.java,Conditional Test Logic,0,,,,,No qualifying control-flow structure occurs in a declared test method.
+S04,UsersApiTest,src/test/java/io/spring/api/UsersApiTest.java,Duplicate Assert,0,,,,,No repeated assertion checks the same condition on unchanged state.
+S04,UsersApiTest,src/test/java/io/spring/api/UsersApiTest.java,Magic Number Test,0,,,,,No qualifying unnamed numeric literal occurs in a test method or its test parameters.
+S04,ArticleQueryServiceTest,src/test/java/io/spring/application/article/ArticleQueryServiceTest.java,Assertion Roulette,1,should_fetch_article_success,62,65,"Assertions.assertTrue(optional.isPresent());
+
+    ArticleData fetched = optional.get();
+    Assertions.assertEquals(fetched.getFavoritesCount(), 0);",Multiple assertions lack individual diagnostic messages in this method.
+S04,ArticleQueryServiceTest,src/test/java/io/spring/application/article/ArticleQueryServiceTest.java,Conditional Test Logic,0,,,,,No qualifying control-flow structure occurs in a declared test method.
+S04,ArticleQueryServiceTest,src/test/java/io/spring/application/article/ArticleQueryServiceTest.java,Duplicate Assert,0,,,,,No repeated assertion checks the same condition on unchanged state.
+S04,ArticleQueryServiceTest,src/test/java/io/spring/application/article/ArticleQueryServiceTest.java,Magic Number Test,1,should_get_default_article_list,100,100,"Assertions.assertEquals(recentArticles.getCount(), 2);",The expected recent article count is written as 2.
+S04,CommentQueryServiceTest,src/test/java/io/spring/application/comment/CommentQueryServiceTest.java,Assertion Roulette,1,should_read_comment_success,54,56,"Assertions.assertTrue(optional.isPresent());
+    CommentData commentData = optional.get();
+    Assertions.assertEquals(commentData.getProfileData().getUsername(), user.getUsername());",Multiple assertions lack individual diagnostic messages in this method.
+S04,CommentQueryServiceTest,src/test/java/io/spring/application/comment/CommentQueryServiceTest.java,Conditional Test Logic,0,,,,,No qualifying control-flow structure occurs in a declared test method.
+S04,CommentQueryServiceTest,src/test/java/io/spring/application/comment/CommentQueryServiceTest.java,Duplicate Assert,0,,,,,No repeated assertion checks the same condition on unchanged state.
+S04,CommentQueryServiceTest,src/test/java/io/spring/application/comment/CommentQueryServiceTest.java,Magic Number Test,0,,,,,No qualifying unnamed numeric literal occurs in a test method or its test parameters.
+S04,ProfileQueryServiceTest,src/test/java/io/spring/application/profile/ProfileQueryServiceTest.java,Assertion Roulette,0,,,,,No test method contains two assertions without individual diagnostics.
+S04,ProfileQueryServiceTest,src/test/java/io/spring/application/profile/ProfileQueryServiceTest.java,Conditional Test Logic,0,,,,,No qualifying control-flow structure occurs in a declared test method.
+S04,ProfileQueryServiceTest,src/test/java/io/spring/application/profile/ProfileQueryServiceTest.java,Duplicate Assert,0,,,,,No repeated assertion checks the same condition on unchanged state.
+S04,ProfileQueryServiceTest,src/test/java/io/spring/application/profile/ProfileQueryServiceTest.java,Magic Number Test,0,,,,,No qualifying unnamed numeric literal occurs in a test method or its test parameters.
+S04,TagsQueryServiceTest,src/test/java/io/spring/application/tag/TagsQueryServiceTest.java,Assertion Roulette,0,,,,,No test method contains two assertions without individual diagnostics.
+S04,TagsQueryServiceTest,src/test/java/io/spring/application/tag/TagsQueryServiceTest.java,Conditional Test Logic,0,,,,,No qualifying control-flow structure occurs in a declared test method.
+S04,TagsQueryServiceTest,src/test/java/io/spring/application/tag/TagsQueryServiceTest.java,Duplicate Assert,0,,,,,No repeated assertion checks the same condition on unchanged state.
+S04,TagsQueryServiceTest,src/test/java/io/spring/application/tag/TagsQueryServiceTest.java,Magic Number Test,0,,,,,No qualifying unnamed numeric literal occurs in a test method or its test parameters.
+S04,ArticleTest,src/test/java/io/spring/core/article/ArticleTest.java,Assertion Roulette,0,,,,,No test method contains two assertions without individual diagnostics.
+S04,ArticleTest,src/test/java/io/spring/core/article/ArticleTest.java,Conditional Test Logic,0,,,,,No qualifying control-flow structure occurs in a declared test method.
+S04,ArticleTest,src/test/java/io/spring/core/article/ArticleTest.java,Duplicate Assert,0,,,,,No repeated assertion checks the same condition on unchanged state.
+S04,ArticleTest,src/test/java/io/spring/core/article/ArticleTest.java,Magic Number Test,0,,,,,No qualifying unnamed numeric literal occurs in a test method or its test parameters.
+S04,ArticleRepositoryTransactionTest,src/test/java/io/spring/infrastructure/article/ArticleRepositoryTransactionTest.java,Assertion Roulette,0,,,,,No test method contains two assertions without individual diagnostics.
+S04,ArticleRepositoryTransactionTest,src/test/java/io/spring/infrastructure/article/ArticleRepositoryTransactionTest.java,Conditional Test Logic,0,,,,,No qualifying control-flow structure occurs in a declared test method.
+S04,ArticleRepositoryTransactionTest,src/test/java/io/spring/infrastructure/article/ArticleRepositoryTransactionTest.java,Duplicate Assert,0,,,,,No repeated assertion checks the same condition on unchanged state.
+S04,ArticleRepositoryTransactionTest,src/test/java/io/spring/infrastructure/article/ArticleRepositoryTransactionTest.java,Magic Number Test,0,,,,,No qualifying unnamed numeric literal occurs in a test method or its test parameters.
+S04,MyBatisArticleRepositoryTest,src/test/java/io/spring/infrastructure/article/MyBatisArticleRepositoryTest.java,Assertion Roulette,1,should_create_and_fetch_article_success,38,41,"Assertions.assertTrue(optional.isPresent());
+    Assertions.assertEquals(optional.get(), article);
+    Assertions.assertTrue(optional.get().getTags().contains(new Tag(""java"")));
+    Assertions.assertTrue(optional.get().getTags().contains(new Tag(""spring"")));",Multiple assertions lack individual diagnostic messages in this method.
+S04,MyBatisArticleRepositoryTest,src/test/java/io/spring/infrastructure/article/MyBatisArticleRepositoryTest.java,Conditional Test Logic,0,,,,,No qualifying control-flow structure occurs in a declared test method.
+S04,MyBatisArticleRepositoryTest,src/test/java/io/spring/infrastructure/article/MyBatisArticleRepositoryTest.java,Duplicate Assert,0,,,,,No repeated assertion checks the same condition on unchanged state.
+S04,MyBatisArticleRepositoryTest,src/test/java/io/spring/infrastructure/article/MyBatisArticleRepositoryTest.java,Magic Number Test,0,,,,,No qualifying unnamed numeric literal occurs in a test method or its test parameters.
+S04,MyBatisCommentRepositoryTest,src/test/java/io/spring/infrastructure/comment/MyBatisCommentRepositoryTest.java,Assertion Roulette,1,should_create_and_fetch_comment_success,23,24,"Assertions.assertTrue(optional.isPresent());
+    Assertions.assertEquals(optional.get(), comment);",Multiple assertions lack individual diagnostic messages in this method.
+S04,MyBatisCommentRepositoryTest,src/test/java/io/spring/infrastructure/comment/MyBatisCommentRepositoryTest.java,Conditional Test Logic,0,,,,,No qualifying control-flow structure occurs in a declared test method.
+S04,MyBatisCommentRepositoryTest,src/test/java/io/spring/infrastructure/comment/MyBatisCommentRepositoryTest.java,Duplicate Assert,0,,,,,No repeated assertion checks the same condition on unchanged state.
+S04,MyBatisCommentRepositoryTest,src/test/java/io/spring/infrastructure/comment/MyBatisCommentRepositoryTest.java,Magic Number Test,0,,,,,No qualifying unnamed numeric literal occurs in a test method or its test parameters.
+S04,MyBatisArticleFavoriteRepositoryTest,src/test/java/io/spring/infrastructure/favorite/MyBatisArticleFavoriteRepositoryTest.java,Assertion Roulette,0,,,,,No test method contains two assertions without individual diagnostics.
+S04,MyBatisArticleFavoriteRepositoryTest,src/test/java/io/spring/infrastructure/favorite/MyBatisArticleFavoriteRepositoryTest.java,Conditional Test Logic,0,,,,,No qualifying control-flow structure occurs in a declared test method.
+S04,MyBatisArticleFavoriteRepositoryTest,src/test/java/io/spring/infrastructure/favorite/MyBatisArticleFavoriteRepositoryTest.java,Duplicate Assert,0,,,,,No repeated assertion checks the same condition on unchanged state.
+S04,MyBatisArticleFavoriteRepositoryTest,src/test/java/io/spring/infrastructure/favorite/MyBatisArticleFavoriteRepositoryTest.java,Magic Number Test,0,,,,,No qualifying unnamed numeric literal occurs in a test method or its test parameters.
+S04,DefaultJwtServiceTest,src/test/java/io/spring/infrastructure/service/DefaultJwtServiceTest.java,Assertion Roulette,1,should_generate_and_parse_token,23,26,"Assertions.assertNotNull(token);
+    Optional<String> optional = jwtService.getSubFromToken(token);
+    Assertions.assertTrue(optional.isPresent());
+    Assertions.assertEquals(optional.get(), user.getId());",Multiple assertions lack individual diagnostic messages in this method.
+S04,DefaultJwtServiceTest,src/test/java/io/spring/infrastructure/service/DefaultJwtServiceTest.java,Conditional Test Logic,0,,,,,No qualifying control-flow structure occurs in a declared test method.
+S04,DefaultJwtServiceTest,src/test/java/io/spring/infrastructure/service/DefaultJwtServiceTest.java,Duplicate Assert,0,,,,,No repeated assertion checks the same condition on unchanged state.
+S04,DefaultJwtServiceTest,src/test/java/io/spring/infrastructure/service/DefaultJwtServiceTest.java,Magic Number Test,0,,,,,No qualifying unnamed numeric literal occurs in a test method or its test parameters.
+S04,MyBatisUserRepositoryTest,src/test/java/io/spring/infrastructure/user/MyBatisUserRepositoryTest.java,Assertion Roulette,1,should_save_and_fetch_user_success,28,31,"Optional<User> userOptional = userRepository.findByUsername(""aisensiy"");
+    Assertions.assertEquals(userOptional.get(), user);
+    Optional<User> userOptional2 = userRepository.findByEmail(""aisensiy@163.com"");
+    Assertions.assertEquals(userOptional2.get(), user);",Multiple assertions lack individual diagnostic messages in this method.
+S04,MyBatisUserRepositoryTest,src/test/java/io/spring/infrastructure/user/MyBatisUserRepositoryTest.java,Conditional Test Logic,0,,,,,No qualifying control-flow structure occurs in a declared test method.
+S04,MyBatisUserRepositoryTest,src/test/java/io/spring/infrastructure/user/MyBatisUserRepositoryTest.java,Duplicate Assert,0,,,,,No repeated assertion checks the same condition on unchanged state.
+S04,MyBatisUserRepositoryTest,src/test/java/io/spring/infrastructure/user/MyBatisUserRepositoryTest.java,Magic Number Test,0,,,,,No qualifying unnamed numeric literal occurs in a test method or its test parameters.

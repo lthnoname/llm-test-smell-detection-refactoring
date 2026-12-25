@@ -1,0 +1,11 @@
+project_id,test_class,source_path,smell,label,test_method,line_start,line_end,code_excerpt,reason
+S05,SpringBootStarterKitApplicationTests,src/test/java/com/allydevs/starter/SpringBootStarterKitApplicationTests.java,Assertion Roulette,0,,,,,No test method contains two assertions without individual diagnostics.
+S05,SpringBootStarterKitApplicationTests,src/test/java/com/allydevs/starter/SpringBootStarterKitApplicationTests.java,Conditional Test Logic,0,,,,,No qualifying control-flow structure occurs in a declared test method.
+S05,SpringBootStarterKitApplicationTests,src/test/java/com/allydevs/starter/SpringBootStarterKitApplicationTests.java,Duplicate Assert,0,,,,,No repeated assertion checks the same condition on unchanged state.
+S05,SpringBootStarterKitApplicationTests,src/test/java/com/allydevs/starter/SpringBootStarterKitApplicationTests.java,Magic Number Test,0,,,,,No qualifying unnamed numeric literal occurs in a test method or its test parameters.
+S05,ApiControllerTests,src/test/java/com/allydevs/starter/web/ApiControllerTests.java,Assertion Roulette,1,returnsApplicationInfo,25,27,".andExpect(status().isOk())
+        .andExpect(jsonPath(""$.name"").value(""Spring Boot Starter Kit""))
+        .andExpect(jsonPath(""$.version"").value(""0.1.0""))",Multiple assertions lack individual diagnostic messages in this method.
+S05,ApiControllerTests,src/test/java/com/allydevs/starter/web/ApiControllerTests.java,Conditional Test Logic,0,,,,,No qualifying control-flow structure occurs in a declared test method.
+S05,ApiControllerTests,src/test/java/com/allydevs/starter/web/ApiControllerTests.java,Duplicate Assert,0,,,,,No repeated assertion checks the same condition on unchanged state.
+S05,ApiControllerTests,src/test/java/com/allydevs/starter/web/ApiControllerTests.java,Magic Number Test,0,,,,,No qualifying unnamed numeric literal occurs in a test method or its test parameters.

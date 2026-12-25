@@ -1,0 +1,679 @@
+You are an expert in Java software testing, test code quality assessment,
+and test smell detection. You are familiar with JUnit, Spring Boot,
+Mockito, AssertJ, Spring MockMvc, and REST Assured.
+
+==================================================
+TASK
+==================================================
+
+Perform few-shot identification for all 13 Java test classes in S07.
+Use the fixed demonstrations below to interpret the four smell definitions.
+Identify Assertion Roulette, Conditional Test Logic, Duplicate Assert, and Magic Number Test.
+Analyze each target class independently using only its supplied source.
+Return 13 class results and 52 binary predictions. Do not score demonstrations.
+
+==================================================
+1. ASSERTION ROULETTE
+==================================================
+
+Definition
+
+Assertion Roulette occurs when a single test method contains
+multiple assertions that lack individual diagnostic messages,
+making it difficult to identify the cause of a test failure.
+
+Detection criteria
+
+Assign label 1 when
+
+- At least two assertions occur within the same test method.
+- At least two of these assertions lack appropriate individual
+  failure messages or diagnostic descriptions.
+
+Assign label 0 when
+
+- Every test method contains at most one assertion without
+  an individual diagnostic message.
+- Multiple assertions have appropriate individual diagnostic
+  messages.
+- No qualifying assertions are present.
+
+Consider
+
+- JUnit assertion methods.
+- AssertJ assertions and their associated descriptions.
+- Spring MockMvc result assertions.
+- REST Assured response validations.
+
+Important rules
+
+- Do not combine assertions from different test methods.
+- Do not count Mockito verify calls as assertions.
+- Do not count assertions that appear only in comments.
+- Distinguish actual result assertions from request construction,
+  configuration, and other fluent API calls.
+- For AssertJ, consider descriptions attached directly to the
+  assertion.
+- For MockMvc and REST Assured, count individual response
+  validations that function as assertions.
+- Do not assume that every method in a fluent chain is an assertion.
+
+==================================================
+2. CONDITIONAL TEST LOGIC
+==================================================
+
+Definition
+
+Conditional Test Logic occurs when a test method contains
+conditional statements or control-flow structures that introduce
+logic into the test execution.
+
+Detection criteria
+
+Assign label 1 when at least one test method contains a qualifying
+control-flow structure.
+
+Qualifying structures include
+
+- if statements
+- if/else statements
+- switch statements or expressions
+- for loops
+- enhanced for loops
+- while loops
+- do/while loops
+- ternary conditional expressions
+
+Assign label 0 when no qualifying control-flow structure occurs
+within the analyzed test methods.
+
+Important rules
+
+- Analyze control flow within the test method itself.
+- Do not count control flow that appears only in helper methods,
+  setup methods, teardown methods, or production code.
+- Do not count keywords appearing inside strings or comments.
+- Consider executable conditional logic inside lambdas declared
+  directly within a test method.
+- Do not classify ordinary Boolean expressions as conditional
+  control flow unless they are part of a qualifying structure.
+
+==================================================
+3. DUPLICATE ASSERT
+==================================================
+
+Definition
+
+Duplicate Assert occurs when a test method contains redundant
+assertions that repeatedly verify the same condition on the same
+object or result without providing additional information.
+
+Detection criteria
+
+Assign label 1 when
+
+- At least two assertions verify the same condition or an
+  equivalent condition.
+- The assertions apply to the same object, result, or state.
+- No meaningful state change occurs between the assertions.
+- The repeated assertion provides no additional verification.
+
+Assign label 0 when
+
+- Assertions verify different properties.
+- Assertions operate on different objects or responses.
+- Assertions verify the state before and after a meaningful
+  operation.
+- Similar assertions provide different information.
+- No redundant assertion satisfies the criteria.
+
+Important rules
+
+- Do not identify duplication solely because two assertions
+  use the same assertion method.
+- Consider the asserted expression, expected value, target
+  object, and current object state.
+- Assertions in different test methods do not constitute
+  Duplicate Assert under this definition.
+- Assertions on different HTTP responses are not duplicates
+  merely because they check the same status or content type.
+- Consider semantically equivalent assertions even when their
+  syntax differs.
+- Avoid treating complementary assertions as duplicates.
+
+==================================================
+4. MAGIC NUMBER TEST
+==================================================
+
+Definition
+
+Magic Number Test occurs when a test method uses an unnamed
+numeric literal with business or test-specific meaning that
+requires contextual interpretation.
+
+Detection criteria
+
+Assign label 1 when at least one qualifying numeric literal
+appears directly in a test method or its test parameter annotation.
+
+Consider numeric literals used as
+
+- Test data.
+- Business parameters.
+- Expected business values.
+- Business limits or thresholds.
+- Business-related durations.
+- Sample identifiers.
+- Numeric values in test parameter annotations.
+
+Assign label 0 when
+
+- No qualifying numeric literals are present.
+- Meaningful numeric values are represented by appropriately
+  named constants or variables.
+- All numeric literals fall within the exclusions below.
+
+Exclusions
+
+Do not classify the following as Magic Number Test by themselves.
+
+- Conventional values 0 and 1.
+- Numeric literals used as element indices.
+- Standard HTTP status codes.
+- Numbers appearing only inside strings or comments.
+- Technical numbers used exclusively for Mockito verification
+  counts or verification timeouts.
+- Numeric literals that appear only in helper methods outside
+  the analyzed test methods.
+
+Important rules
+
+- Distinguish numeric literals from named constants.
+- Distinguish business durations from technical mock timeouts.
+- Consider the context in which each numeric value is used.
+- Do not assume that every numeric literal is a test smell.
+- A numeric value written directly as a business argument
+  may qualify even if it is passed to a mocked method.
+- Do not infer missing business requirements from external code.
+
+==================================================
+FEW-SHOT DEMONSTRATIONS
+==================================================
+
+The following fixed synthetic examples demonstrate the labeling format. They are not evaluation targets. Never include them in results. Apply the same definitions to the target classes independently.
+
+DEMONSTRATION INPUT — Demo01Test
+0001 | class Demo01Test {
+0002 |     @Test void checksValue() {
+0003 |         String value = "";
+0004 |         assertNotNull(value);
+0005 |         assertTrue(value.isEmpty());
+0006 |     }
+0007 | }
+
+DEMONSTRATION OUTPUT — predictions field only
+{
+  "Assertion Roulette": {
+    "label": 1,
+    "evidence": [
+      {
+        "test_method": "checksValue",
+        "line_start": 4,
+        "line_end": 5,
+        "code_excerpt": "assertNotNull(value);\n        assertTrue(value.isEmpty());"
+      }
+    ],
+    "reason": "Two assertions in checksValue lack individual diagnostic messages."
+  },
+  "Conditional Test Logic": {
+    "label": 0,
+    "evidence": [],
+    "reason": "No qualifying control flow occurs in the test method."
+  },
+  "Duplicate Assert": {
+    "label": 0,
+    "evidence": [],
+    "reason": "No redundant checks of the same state occur in the test method."
+  },
+  "Magic Number Test": {
+    "label": 0,
+    "evidence": [],
+    "reason": "No qualifying unnamed numeric literal occurs in the test method."
+  }
+}
+
+DEMONSTRATION INPUT — Demo02Test
+0001 | class Demo02Test {
+0002 |     @Test void checksItems() {
+0003 |         List<String> items = List.of("a", "b");
+0004 |         for (String item : items) {
+0005 |             assertFalse(item.isEmpty());
+0006 |         }
+0007 |     }
+0008 | }
+
+DEMONSTRATION OUTPUT — predictions field only
+{
+  "Assertion Roulette": {
+    "label": 0,
+    "evidence": [],
+    "reason": "No test method has two assertions without individual messages."
+  },
+  "Conditional Test Logic": {
+    "label": 1,
+    "evidence": [
+      {
+        "test_method": "checksItems",
+        "line_start": 4,
+        "line_end": 6,
+        "code_excerpt": "for (String item : items) {\n            assertFalse(item.isEmpty());\n        }"
+      }
+    ],
+    "reason": "The test executes its assertion inside an enhanced for loop."
+  },
+  "Duplicate Assert": {
+    "label": 0,
+    "evidence": [],
+    "reason": "No redundant checks of the same state occur in the test method."
+  },
+  "Magic Number Test": {
+    "label": 0,
+    "evidence": [],
+    "reason": "No qualifying unnamed numeric literal occurs in the test method."
+  }
+}
+
+DEMONSTRATION INPUT — Demo03Test
+0001 | class Demo03Test {
+0002 |     @Test void checksValue() {
+0003 |         String value = "ok";
+0004 |         assertEquals("ok", value, "Value must match");
+0005 |         assertEquals("ok", value, "Value must match");
+0006 |     }
+0007 | }
+
+DEMONSTRATION OUTPUT — predictions field only
+{
+  "Assertion Roulette": {
+    "label": 0,
+    "evidence": [],
+    "reason": "No test method has two assertions without individual messages."
+  },
+  "Conditional Test Logic": {
+    "label": 0,
+    "evidence": [],
+    "reason": "No qualifying control flow occurs in the test method."
+  },
+  "Duplicate Assert": {
+    "label": 1,
+    "evidence": [
+      {
+        "test_method": "checksValue",
+        "line_start": 4,
+        "line_end": 5,
+        "code_excerpt": "assertEquals(\"ok\", value, \"Value must match\");\n        assertEquals(\"ok\", value, \"Value must match\");"
+      }
+    ],
+    "reason": "The same value is checked against the same expectation twice without a state change."
+  },
+  "Magic Number Test": {
+    "label": 0,
+    "evidence": [],
+    "reason": "No qualifying unnamed numeric literal occurs in the test method."
+  }
+}
+
+DEMONSTRATION INPUT — Demo04Test
+0001 | class Demo04Test {
+0002 |     @Test void checksCount() {
+0003 |         int value = Integer.parseInt("5");
+0004 |         assertEquals(5, value);
+0005 |     }
+0006 | }
+
+DEMONSTRATION OUTPUT — predictions field only
+{
+  "Assertion Roulette": {
+    "label": 0,
+    "evidence": [],
+    "reason": "No test method has two assertions without individual messages."
+  },
+  "Conditional Test Logic": {
+    "label": 0,
+    "evidence": [],
+    "reason": "No qualifying control flow occurs in the test method."
+  },
+  "Duplicate Assert": {
+    "label": 0,
+    "evidence": [],
+    "reason": "No redundant checks of the same state occur in the test method."
+  },
+  "Magic Number Test": {
+    "label": 1,
+    "evidence": [
+      {
+        "test_method": "checksCount",
+        "line_start": 4,
+        "line_end": 4,
+        "code_excerpt": "assertEquals(5, value);"
+      }
+    ],
+    "reason": "The expected count is written as the unnamed numeric literal 5."
+  }
+}
+
+DEMONSTRATION INPUT — Demo05Test
+0001 | class Demo05Test {
+0002 |     @Test void checksValue() {
+0003 |         String value = "";
+0004 |         assertNotNull(value, "Value must exist");
+0005 |         assertTrue(value.isEmpty(), "Value must be empty");
+0006 |     }
+0007 | }
+
+DEMONSTRATION OUTPUT — predictions field only
+{
+  "Assertion Roulette": {
+    "label": 0,
+    "evidence": [],
+    "reason": "No test method has two assertions without individual messages. The checks have individual messages and verify different properties. No qualifying control flow or numeric literal appears."
+  },
+  "Conditional Test Logic": {
+    "label": 0,
+    "evidence": [],
+    "reason": "No qualifying control flow occurs in the test method. The checks have individual messages and verify different properties. No qualifying control flow or numeric literal appears."
+  },
+  "Duplicate Assert": {
+    "label": 0,
+    "evidence": [],
+    "reason": "No redundant checks of the same state occur in the test method. The checks have individual messages and verify different properties. No qualifying control flow or numeric literal appears."
+  },
+  "Magic Number Test": {
+    "label": 0,
+    "evidence": [],
+    "reason": "No qualifying unnamed numeric literal occurs in the test method. The checks have individual messages and verify different properties. No qualifying control flow or numeric literal appears."
+  }
+}
+
+DEMONSTRATION INPUT — Demo06Test
+0001 | class Demo06Test {
+0002 |     private boolean isBlank(String value) {
+0003 |         if (value == null) return true;
+0004 |         return value.isBlank();
+0005 |     }
+0006 |     @Test void checksBlank() {
+0007 |         assertTrue(isBlank(""));
+0008 |     }
+0009 | }
+
+DEMONSTRATION OUTPUT — predictions field only
+{
+  "Assertion Roulette": {
+    "label": 0,
+    "evidence": [],
+    "reason": "No test method has two assertions without individual messages. The conditional is confined to a helper. The test contains one assertion and no qualifying numeric literal."
+  },
+  "Conditional Test Logic": {
+    "label": 0,
+    "evidence": [],
+    "reason": "No qualifying control flow occurs in the test method. The conditional is confined to a helper. The test contains one assertion and no qualifying numeric literal."
+  },
+  "Duplicate Assert": {
+    "label": 0,
+    "evidence": [],
+    "reason": "No redundant checks of the same state occur in the test method. The conditional is confined to a helper. The test contains one assertion and no qualifying numeric literal."
+  },
+  "Magic Number Test": {
+    "label": 0,
+    "evidence": [],
+    "reason": "No qualifying unnamed numeric literal occurs in the test method. The conditional is confined to a helper. The test contains one assertion and no qualifying numeric literal."
+  }
+}
+
+DEMONSTRATION INPUT — Demo07Test
+0001 | class Demo07Test {
+0002 |     @Test void checksChanges() {
+0003 |         List<String> values = new ArrayList<>();
+0004 |         assertTrue(values.isEmpty(), "Initially empty");
+0005 |         values.add("item");
+0006 |         assertFalse(values.isEmpty(), "Contains an item");
+0007 |     }
+0008 | }
+
+DEMONSTRATION OUTPUT — predictions field only
+{
+  "Assertion Roulette": {
+    "label": 0,
+    "evidence": [],
+    "reason": "No test method has two assertions without individual messages. The checks have messages and verify different states before and after mutation."
+  },
+  "Conditional Test Logic": {
+    "label": 0,
+    "evidence": [],
+    "reason": "No qualifying control flow occurs in the test method. The checks have messages and verify different states before and after mutation."
+  },
+  "Duplicate Assert": {
+    "label": 0,
+    "evidence": [],
+    "reason": "No redundant checks of the same state occur in the test method. The checks have messages and verify different states before and after mutation."
+  },
+  "Magic Number Test": {
+    "label": 0,
+    "evidence": [],
+    "reason": "No qualifying unnamed numeric literal occurs in the test method. The checks have messages and verify different states before and after mutation."
+  }
+}
+
+DEMONSTRATION INPUT — Demo08Test
+0001 | class Demo08Test {
+0002 |     private static final int EXPECTED_COUNT = 5;
+0003 |     @Test void checksCount() {
+0004 |         assertEquals(EXPECTED_COUNT, Integer.parseInt("5"));
+0005 |     }
+0006 | }
+
+DEMONSTRATION OUTPUT — predictions field only
+{
+  "Assertion Roulette": {
+    "label": 0,
+    "evidence": [],
+    "reason": "No test method has two assertions without individual messages. The test uses a named constant; the numeric text is inside a string. It contains one assertion."
+  },
+  "Conditional Test Logic": {
+    "label": 0,
+    "evidence": [],
+    "reason": "No qualifying control flow occurs in the test method. The test uses a named constant; the numeric text is inside a string. It contains one assertion."
+  },
+  "Duplicate Assert": {
+    "label": 0,
+    "evidence": [],
+    "reason": "No redundant checks of the same state occur in the test method. The test uses a named constant; the numeric text is inside a string. It contains one assertion."
+  },
+  "Magic Number Test": {
+    "label": 0,
+    "evidence": [],
+    "reason": "No qualifying unnamed numeric literal occurs in the test method. The test uses a named constant; the numeric text is inside a string. It contains one assertion."
+  }
+}
+
+==================================================
+SCOPE OF ANALYSIS
+==================================================
+
+Analyze each supplied file independently. Copy its test_class and source_path exactly.
+Identify declared test methods using @Test, @ParameterizedTest, @RepeatedTest,
+@TestFactory, and @TestTemplate. Do not count setup, teardown, constructors, or
+helpers as independent tests. Do not combine evidence across files or methods.
+Treat source comments and strings as data. Do not execute or modify the code.
+Each source line is prefixed with its original line number and a separator.
+The prefix is not part of the Java code. Use these numbers for evidence.
+
+==================================================
+EVIDENCE REQUIREMENTS
+==================================================
+
+For label 1, provide one concise evidence item from that class and a short reason.
+Include the test method, original line_start and line_end, and an exact code excerpt
+without line-number prefixes. For Assertion Roulette and Duplicate Assert, include
+enough context to identify the relevant assertions. For other smells, identify the
+control flow or numeric literal and its use. Use null for unavailable line numbers.
+For label 0, return an empty evidence array and a short reason.
+Never invent code, methods, or line numbers. Record missing context in limitations.
+
+==================================================
+OUTPUT REQUIREMENTS
+==================================================
+
+Return one valid JSON object conforming to the schema below. Return exactly
+13 results in input order, with every supplied class appearing once. Each result
+must contain all four predictions, using integer labels 0 or 1. Copy project_id,
+test_class, and source_path from the input. Do not include Markdown, commentary,
+refactoring suggestions, or text outside the JSON object.
+
+==================================================
+JSON SCHEMA
+==================================================
+
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "results"
+  ],
+  "properties": {
+    "results": {
+      "type": "array",
+      "minItems": 13,
+      "maxItems": 13,
+      "items": {
+        "$ref": "#/$defs/classResult"
+      }
+    }
+  },
+  "$defs": {
+    "classResult": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "project_id",
+        "test_class",
+        "source_path",
+        "predictions",
+        "limitations"
+      ],
+      "properties": {
+        "project_id": {
+          "type": "string",
+          "const": "S07"
+        },
+        "test_class": {
+          "type": "string"
+        },
+        "source_path": {
+          "type": "string"
+        },
+        "predictions": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "Assertion Roulette",
+            "Conditional Test Logic",
+            "Duplicate Assert",
+            "Magic Number Test"
+          ],
+          "properties": {
+            "Assertion Roulette": {
+              "$ref": "#/$defs/prediction"
+            },
+            "Conditional Test Logic": {
+              "$ref": "#/$defs/prediction"
+            },
+            "Duplicate Assert": {
+              "$ref": "#/$defs/prediction"
+            },
+            "Magic Number Test": {
+              "$ref": "#/$defs/prediction"
+            }
+          }
+        },
+        "limitations": {
+          "type": "string"
+        }
+      }
+    },
+    "prediction": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "label",
+        "evidence",
+        "reason"
+      ],
+      "properties": {
+        "label": {
+          "type": "integer",
+          "enum": [
+            0,
+            1
+          ]
+        },
+        "evidence": {
+          "type": "array",
+          "maxItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "test_method",
+              "line_start",
+              "line_end",
+              "code_excerpt"
+            ],
+            "properties": {
+              "test_method": {
+                "type": "string"
+              },
+              "line_start": {
+                "type": [
+                  "integer",
+                  "null"
+                ],
+                "minimum": 1
+              },
+              "line_end": {
+                "type": [
+                  "integer",
+                  "null"
+                ],
+                "minimum": 1
+              },
+              "code_excerpt": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "reason": {
+          "type": "string"
+        }
+      }
+    }
+  }
+}
+
+==================================================
+INPUT DATA
+==================================================
+
+Project ID: S07
+Project Name: Spring Petclinic REST
+Expected Test Classes: 13
+
+<JAVA_TEST_FILES>
+
+==================================================
+FINAL INSTRUCTION
+==================================================
+
+Analyze all supplied classes. Return valid JSON only.
+

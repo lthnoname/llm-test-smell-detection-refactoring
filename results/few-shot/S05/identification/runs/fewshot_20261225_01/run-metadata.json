@@ -1,0 +1,19 @@
+{
+  "project_id": "S05",
+  "strategy": "few-shot",
+  "task": "identification",
+  "run_id": "fewshot_20261225_01",
+  "execution_mode": "single_master_prompt",
+  "batch_size": 2,
+  "expected_predictions": 8,
+  "actual_predictions": 8,
+  "source_commit": "45891c8f24c79fff062e09941a0b96b1848ee632",
+  "input_prompt_path": "results/few-shot/S05/identification/prompt.txt",
+  "input_prompt_sha256": "bab814fc778cfc77ebb76e1cfa7ee6549947d3c6d84f3635a56bdea2b626d9ad",
+  "example_count": 8,
+  "examples_sha256": "9fde7501c2a0d14d2c1204d0ad3de0d9bdec46f662f11f8ea14ae5d929d7f159",
+  "model": null,
+  "model_version": null,
+  "generation_settings": null,
+  "status": "complete"
+}

@@ -1,0 +1,38 @@
+project_id,test_class,source_path,smell,label,test_method,line_start,line_end,code_excerpt,reason
+S09,SbEcomApplicationTests,sb-ecom/src/test/java/com/ecommerce/project/SbEcomApplicationTests.java,Assertion Roulette,0,,,,,No test method contains two assertions without individual diagnostics.
+S09,SbEcomApplicationTests,sb-ecom/src/test/java/com/ecommerce/project/SbEcomApplicationTests.java,Conditional Test Logic,0,,,,,No qualifying control-flow structure occurs in a declared test method.
+S09,SbEcomApplicationTests,sb-ecom/src/test/java/com/ecommerce/project/SbEcomApplicationTests.java,Duplicate Assert,0,,,,,No repeated assertion checks the same condition on unchanged state.
+S09,SbEcomApplicationTests,sb-ecom/src/test/java/com/ecommerce/project/SbEcomApplicationTests.java,Magic Number Test,0,,,,,No qualifying unnamed numeric literal occurs in a test method or its test parameters.
+S09,CartServiceImplTest,sb-ecom/src/test/java/com/ecommerce/project/service/CartServiceImplTest.java,Assertion Roulette,1,addToCart_ShouldFail_WhenInsufficientStock,203,208,"BadRequestException exception = assertThrows(
+            BadRequestException.class,
+            () -> cartServ.addToCart(""U0001"", addToCartReqDTO)
+        );
+        
+        assertTrue(exception.getMessage().contains(""Insufficient stock""));",Multiple assertions lack individual diagnostic messages in this method.
+S09,CartServiceImplTest,sb-ecom/src/test/java/com/ecommerce/project/service/CartServiceImplTest.java,Conditional Test Logic,0,,,,,No qualifying control-flow structure occurs in a declared test method.
+S09,CartServiceImplTest,sb-ecom/src/test/java/com/ecommerce/project/service/CartServiceImplTest.java,Duplicate Assert,0,,,,,No repeated assertion checks the same condition on unchanged state.
+S09,CartServiceImplTest,sb-ecom/src/test/java/com/ecommerce/project/service/CartServiceImplTest.java,Magic Number Test,1,addToCart_ShouldUpdateQuantity_WhenProductExists,164,164,"assertEquals(4, cartItem.getQuantity());",The updated cart quantity is expected to be 4.
+S09,CategoryServiceImplTest,sb-ecom/src/test/java/com/ecommerce/project/service/CategoryServiceImplTest.java,Assertion Roulette,1,testGetAllcategories_ReturnsListOfCategories,68,71,"assertNotNull(result);
+		assertEquals(2, result.size());
+		assertEquals(""Electronics"", result.get(0).getCategoryName());
+		assertEquals(""Books"", result.get(1).getCategoryName());",Multiple assertions lack individual diagnostic messages in this method.
+S09,CategoryServiceImplTest,sb-ecom/src/test/java/com/ecommerce/project/service/CategoryServiceImplTest.java,Conditional Test Logic,0,,,,,No qualifying control-flow structure occurs in a declared test method.
+S09,CategoryServiceImplTest,sb-ecom/src/test/java/com/ecommerce/project/service/CategoryServiceImplTest.java,Duplicate Assert,0,,,,,No repeated assertion checks the same condition on unchanged state.
+S09,CategoryServiceImplTest,sb-ecom/src/test/java/com/ecommerce/project/service/CategoryServiceImplTest.java,Magic Number Test,1,testGetAllcategories_ReturnsListOfCategories,69,69,"assertEquals(2, result.size());",The category list is expected to contain 2 entries.
+S09,OrderServiceImplTest,sb-ecom/src/test/java/com/ecommerce/project/service/OrderServiceImplTest.java,Assertion Roulette,1,placeOrder_ShouldSuccess,140,141,"assertNotNull(result);
+        assertEquals(""ORD-test-uuid"", result.getOrderId());",Multiple assertions lack individual diagnostic messages in this method.
+S09,OrderServiceImplTest,sb-ecom/src/test/java/com/ecommerce/project/service/OrderServiceImplTest.java,Conditional Test Logic,0,,,,,No qualifying control-flow structure occurs in a declared test method.
+S09,OrderServiceImplTest,sb-ecom/src/test/java/com/ecommerce/project/service/OrderServiceImplTest.java,Duplicate Assert,0,,,,,No repeated assertion checks the same condition on unchanged state.
+S09,OrderServiceImplTest,sb-ecom/src/test/java/com/ecommerce/project/service/OrderServiceImplTest.java,Magic Number Test,1,cancelOrder_ShouldSuccess,328,328,"assertEquals(50, product.getStockQuantity());  // Stock restored (48 + 2 = 50)",The restored stock quantity is expected to be 50.
+S09,ProductServiceImplTest,sb-ecom/src/test/java/com/ecommerce/project/service/ProductServiceImplTest.java,Assertion Roulette,1,getAllProducts_ShouldReturnList,98,100,"assertNotNull(result);
+		assertEquals(2, result.size());
+		assertEquals(""MacBook Pro"", result.get(0).getProductName());",Multiple assertions lack individual diagnostic messages in this method.
+S09,ProductServiceImplTest,sb-ecom/src/test/java/com/ecommerce/project/service/ProductServiceImplTest.java,Conditional Test Logic,0,,,,,No qualifying control-flow structure occurs in a declared test method.
+S09,ProductServiceImplTest,sb-ecom/src/test/java/com/ecommerce/project/service/ProductServiceImplTest.java,Duplicate Assert,0,,,,,No repeated assertion checks the same condition on unchanged state.
+S09,ProductServiceImplTest,sb-ecom/src/test/java/com/ecommerce/project/service/ProductServiceImplTest.java,Magic Number Test,1,getProductById_ShouldReturnProduct,113,113,"assertEquals(1001L, res.getProductId());",The product ID is expected to be 1001.
+S09,UserServiceImplTest,sb-ecom/src/test/java/com/ecommerce/project/service/UserServiceImplTest.java,Assertion Roulette,1,registerUser_ShouldSuccess,104,106,"assertNotNull(res);
+		assertEquals(""U0003"", res.getUserId());
+		assertEquals(""alice@example.com"", res.getEmail());",Multiple assertions lack individual diagnostic messages in this method.
+S09,UserServiceImplTest,sb-ecom/src/test/java/com/ecommerce/project/service/UserServiceImplTest.java,Conditional Test Logic,0,,,,,No qualifying control-flow structure occurs in a declared test method.
+S09,UserServiceImplTest,sb-ecom/src/test/java/com/ecommerce/project/service/UserServiceImplTest.java,Duplicate Assert,0,,,,,No repeated assertion checks the same condition on unchanged state.
+S09,UserServiceImplTest,sb-ecom/src/test/java/com/ecommerce/project/service/UserServiceImplTest.java,Magic Number Test,1,registerUser_ShouldSuccess,87,87,savedUser.setId(3L);,The saved user fixture is assigned ID 3.

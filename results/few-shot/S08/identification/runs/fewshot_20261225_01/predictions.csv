@@ -1,0 +1,41 @@
+project_id,test_class,source_path,smell,label,test_method,line_start,line_end,code_excerpt,reason
+S08,AuthControllerIT,src/test/java/com/victor/portfolio/restapi/auth/AuthControllerIT.java,Assertion Roulette,1,login_withValidAdminCredentials_returnsJwtToken,33,36,".andExpect(status().isOk())
+                .andExpect(jsonPath(""$.code"").value(0))
+                .andExpect(jsonPath(""$.message"").value(""OK""))
+                .andExpect(jsonPath(""$.data.tokenType"").value(""Bearer""))",Multiple assertions lack individual diagnostic messages in this method.
+S08,AuthControllerIT,src/test/java/com/victor/portfolio/restapi/auth/AuthControllerIT.java,Conditional Test Logic,0,,,,,No qualifying control-flow structure occurs in a declared test method.
+S08,AuthControllerIT,src/test/java/com/victor/portfolio/restapi/auth/AuthControllerIT.java,Duplicate Assert,0,,,,,No repeated assertion checks the same condition on unchanged state.
+S08,AuthControllerIT,src/test/java/com/victor/portfolio/restapi/auth/AuthControllerIT.java,Magic Number Test,0,,,,,No qualifying unnamed numeric literal occurs in a test method or its test parameters.
+S08,ProductPaginationIT,src/test/java/com/victor/portfolio/restapi/product/ProductPaginationIT.java,Assertion Roulette,1,listProducts_shouldReturnPagedResponse,27,31,".andExpect(status().isOk())
+                .andExpect(content().contentTypeCompatibleWith(MediaType.APPLICATION_JSON))
+                .andExpect(jsonPath(""$.code"").value(0))
+                .andExpect(jsonPath(""$.data.page"").value(0))
+                .andExpect(jsonPath(""$.data.size"").value(2))",Multiple assertions lack individual diagnostic messages in this method.
+S08,ProductPaginationIT,src/test/java/com/victor/portfolio/restapi/product/ProductPaginationIT.java,Conditional Test Logic,0,,,,,No qualifying control-flow structure occurs in a declared test method.
+S08,ProductPaginationIT,src/test/java/com/victor/portfolio/restapi/product/ProductPaginationIT.java,Duplicate Assert,0,,,,,No repeated assertion checks the same condition on unchanged state.
+S08,ProductPaginationIT,src/test/java/com/victor/portfolio/restapi/product/ProductPaginationIT.java,Magic Number Test,1,listProducts_shouldReturnPagedResponse,31,31,".andExpect(jsonPath(""$.data.size"").value(2))",The expected product page size is 2.
+S08,ProductReadIT,src/test/java/com/victor/portfolio/restapi/product/ProductReadIT.java,Assertion Roulette,1,listCategories_withoutToken_isPublic_andReturnsSeededData,25,29,".andExpect(status().isOk())
+                .andExpect(jsonPath(""$.code"").value(0))
+                .andExpect(jsonPath(""$.message"").value(""OK""))
+                .andExpect(jsonPath(""$.data"").isArray())
+                .andExpect(jsonPath(""$.data.length()"", greaterThanOrEqualTo(3)))",Multiple assertions lack individual diagnostic messages in this method.
+S08,ProductReadIT,src/test/java/com/victor/portfolio/restapi/product/ProductReadIT.java,Conditional Test Logic,0,,,,,No qualifying control-flow structure occurs in a declared test method.
+S08,ProductReadIT,src/test/java/com/victor/portfolio/restapi/product/ProductReadIT.java,Duplicate Assert,0,,,,,No repeated assertion checks the same condition on unchanged state.
+S08,ProductReadIT,src/test/java/com/victor/portfolio/restapi/product/ProductReadIT.java,Magic Number Test,1,listCategories_withoutToken_isPublic_andReturnsSeededData,29,29,".andExpect(jsonPath(""$.data.length()"", greaterThanOrEqualTo(3)))",The category count is expected to be at least 3.
+S08,ProductSecurityIT,src/test/java/com/victor/portfolio/restapi/product/ProductSecurityIT.java,Assertion Roulette,1,createProduct_withAdminToken_reachesController_andReturnsValidationError,45,47,".andExpect(status().isBadRequest())
+                .andExpect(jsonPath(""$.code"").value(1))
+                .andExpect(jsonPath(""$.message"").value(""Validation failed""))",Multiple assertions lack individual diagnostic messages in this method.
+S08,ProductSecurityIT,src/test/java/com/victor/portfolio/restapi/product/ProductSecurityIT.java,Conditional Test Logic,0,,,,,No qualifying control-flow structure occurs in a declared test method.
+S08,ProductSecurityIT,src/test/java/com/victor/portfolio/restapi/product/ProductSecurityIT.java,Duplicate Assert,0,,,,,No repeated assertion checks the same condition on unchanged state.
+S08,ProductSecurityIT,src/test/java/com/victor/portfolio/restapi/product/ProductSecurityIT.java,Magic Number Test,0,,,,,No qualifying unnamed numeric literal occurs in a test method or its test parameters.
+S08,ProductValidationIT,src/test/java/com/victor/portfolio/restapi/product/ProductValidationIT.java,Assertion Roulette,1,createProduct_shouldReturn400_whenPayloadIsInvalid,41,42,".andExpect(status().isBadRequest())
+                .andExpect(content().contentTypeCompatibleWith(MediaType.APPLICATION_JSON));",Multiple assertions lack individual diagnostic messages in this method.
+S08,ProductValidationIT,src/test/java/com/victor/portfolio/restapi/product/ProductValidationIT.java,Conditional Test Logic,0,,,,,No qualifying control-flow structure occurs in a declared test method.
+S08,ProductValidationIT,src/test/java/com/victor/portfolio/restapi/product/ProductValidationIT.java,Duplicate Assert,0,,,,,No repeated assertion checks the same condition on unchanged state.
+S08,ProductValidationIT,src/test/java/com/victor/portfolio/restapi/product/ProductValidationIT.java,Magic Number Test,0,,,,,No qualifying unnamed numeric literal occurs in a test method or its test parameters.
+S08,ProductWriteIT,src/test/java/com/victor/portfolio/restapi/product/ProductWriteIT.java,Assertion Roulette,1,createProduct_withAdminToken_andNonExistingCategory_returns404,62,64,".andExpect(status().isNotFound())
+                .andExpect(jsonPath(""$.code"").value(1))
+                .andExpect(jsonPath(""$.message"").value(""Category not found: 999""));",Multiple assertions lack individual diagnostic messages in this method.
+S08,ProductWriteIT,src/test/java/com/victor/portfolio/restapi/product/ProductWriteIT.java,Conditional Test Logic,0,,,,,No qualifying control-flow structure occurs in a declared test method.
+S08,ProductWriteIT,src/test/java/com/victor/portfolio/restapi/product/ProductWriteIT.java,Duplicate Assert,0,,,,,No repeated assertion checks the same condition on unchanged state.
+S08,ProductWriteIT,src/test/java/com/victor/portfolio/restapi/product/ProductWriteIT.java,Magic Number Test,0,,,,,No qualifying unnamed numeric literal occurs in a test method or its test parameters.

@@ -1,0 +1,3382 @@
+You are an expert in Java software testing, test code quality assessment,
+and test smell detection. You are familiar with JUnit, Spring Boot,
+Mockito, AssertJ, Spring MockMvc, and REST Assured.
+
+==================================================
+TASK
+==================================================
+
+Perform few-shot identification for all 11 Java test classes in S03.
+Use the fixed demonstrations below to interpret the four smell definitions.
+Identify Assertion Roulette, Conditional Test Logic, Duplicate Assert, and Magic Number Test.
+Analyze each target class independently using only its supplied source.
+Return 11 class results and 44 binary predictions. Do not score demonstrations.
+
+==================================================
+1. ASSERTION ROULETTE
+==================================================
+
+Definition
+
+Assertion Roulette occurs when a single test method contains
+multiple assertions that lack individual diagnostic messages,
+making it difficult to identify the cause of a test failure.
+
+Detection criteria
+
+Assign label 1 when
+
+- At least two assertions occur within the same test method.
+- At least two of these assertions lack appropriate individual
+  failure messages or diagnostic descriptions.
+
+Assign label 0 when
+
+- Every test method contains at most one assertion without
+  an individual diagnostic message.
+- Multiple assertions have appropriate individual diagnostic
+  messages.
+- No qualifying assertions are present.
+
+Consider
+
+- JUnit assertion methods.
+- AssertJ assertions and their associated descriptions.
+- Spring MockMvc result assertions.
+- REST Assured response validations.
+
+Important rules
+
+- Do not combine assertions from different test methods.
+- Do not count Mockito verify calls as assertions.
+- Do not count assertions that appear only in comments.
+- Distinguish actual result assertions from request construction,
+  configuration, and other fluent API calls.
+- For AssertJ, consider descriptions attached directly to the
+  assertion.
+- For MockMvc and REST Assured, count individual response
+  validations that function as assertions.
+- Do not assume that every method in a fluent chain is an assertion.
+
+==================================================
+2. CONDITIONAL TEST LOGIC
+==================================================
+
+Definition
+
+Conditional Test Logic occurs when a test method contains
+conditional statements or control-flow structures that introduce
+logic into the test execution.
+
+Detection criteria
+
+Assign label 1 when at least one test method contains a qualifying
+control-flow structure.
+
+Qualifying structures include
+
+- if statements
+- if/else statements
+- switch statements or expressions
+- for loops
+- enhanced for loops
+- while loops
+- do/while loops
+- ternary conditional expressions
+
+Assign label 0 when no qualifying control-flow structure occurs
+within the analyzed test methods.
+
+Important rules
+
+- Analyze control flow within the test method itself.
+- Do not count control flow that appears only in helper methods,
+  setup methods, teardown methods, or production code.
+- Do not count keywords appearing inside strings or comments.
+- Consider executable conditional logic inside lambdas declared
+  directly within a test method.
+- Do not classify ordinary Boolean expressions as conditional
+  control flow unless they are part of a qualifying structure.
+
+==================================================
+3. DUPLICATE ASSERT
+==================================================
+
+Definition
+
+Duplicate Assert occurs when a test method contains redundant
+assertions that repeatedly verify the same condition on the same
+object or result without providing additional information.
+
+Detection criteria
+
+Assign label 1 when
+
+- At least two assertions verify the same condition or an
+  equivalent condition.
+- The assertions apply to the same object, result, or state.
+- No meaningful state change occurs between the assertions.
+- The repeated assertion provides no additional verification.
+
+Assign label 0 when
+
+- Assertions verify different properties.
+- Assertions operate on different objects or responses.
+- Assertions verify the state before and after a meaningful
+  operation.
+- Similar assertions provide different information.
+- No redundant assertion satisfies the criteria.
+
+Important rules
+
+- Do not identify duplication solely because two assertions
+  use the same assertion method.
+- Consider the asserted expression, expected value, target
+  object, and current object state.
+- Assertions in different test methods do not constitute
+  Duplicate Assert under this definition.
+- Assertions on different HTTP responses are not duplicates
+  merely because they check the same status or content type.
+- Consider semantically equivalent assertions even when their
+  syntax differs.
+- Avoid treating complementary assertions as duplicates.
+
+==================================================
+4. MAGIC NUMBER TEST
+==================================================
+
+Definition
+
+Magic Number Test occurs when a test method uses an unnamed
+numeric literal with business or test-specific meaning that
+requires contextual interpretation.
+
+Detection criteria
+
+Assign label 1 when at least one qualifying numeric literal
+appears directly in a test method or its test parameter annotation.
+
+Consider numeric literals used as
+
+- Test data.
+- Business parameters.
+- Expected business values.
+- Business limits or thresholds.
+- Business-related durations.
+- Sample identifiers.
+- Numeric values in test parameter annotations.
+
+Assign label 0 when
+
+- No qualifying numeric literals are present.
+- Meaningful numeric values are represented by appropriately
+  named constants or variables.
+- All numeric literals fall within the exclusions below.
+
+Exclusions
+
+Do not classify the following as Magic Number Test by themselves.
+
+- Conventional values 0 and 1.
+- Numeric literals used as element indices.
+- Standard HTTP status codes.
+- Numbers appearing only inside strings or comments.
+- Technical numbers used exclusively for Mockito verification
+  counts or verification timeouts.
+- Numeric literals that appear only in helper methods outside
+  the analyzed test methods.
+
+Important rules
+
+- Distinguish numeric literals from named constants.
+- Distinguish business durations from technical mock timeouts.
+- Consider the context in which each numeric value is used.
+- Do not assume that every numeric literal is a test smell.
+- A numeric value written directly as a business argument
+  may qualify even if it is passed to a mocked method.
+- Do not infer missing business requirements from external code.
+
+==================================================
+FEW-SHOT DEMONSTRATIONS
+==================================================
+
+The following fixed synthetic examples demonstrate the labeling format. They are not evaluation targets. Never include them in results. Apply the same definitions to the target classes independently.
+
+DEMONSTRATION INPUT — Demo01Test
+0001 | class Demo01Test {
+0002 |     @Test void checksValue() {
+0003 |         String value = "";
+0004 |         assertNotNull(value);
+0005 |         assertTrue(value.isEmpty());
+0006 |     }
+0007 | }
+
+DEMONSTRATION OUTPUT — predictions field only
+{
+  "Assertion Roulette": {
+    "label": 1,
+    "evidence": [
+      {
+        "test_method": "checksValue",
+        "line_start": 4,
+        "line_end": 5,
+        "code_excerpt": "assertNotNull(value);\n        assertTrue(value.isEmpty());"
+      }
+    ],
+    "reason": "Two assertions in checksValue lack individual diagnostic messages."
+  },
+  "Conditional Test Logic": {
+    "label": 0,
+    "evidence": [],
+    "reason": "No qualifying control flow occurs in the test method."
+  },
+  "Duplicate Assert": {
+    "label": 0,
+    "evidence": [],
+    "reason": "No redundant checks of the same state occur in the test method."
+  },
+  "Magic Number Test": {
+    "label": 0,
+    "evidence": [],
+    "reason": "No qualifying unnamed numeric literal occurs in the test method."
+  }
+}
+
+DEMONSTRATION INPUT — Demo02Test
+0001 | class Demo02Test {
+0002 |     @Test void checksItems() {
+0003 |         List<String> items = List.of("a", "b");
+0004 |         for (String item : items) {
+0005 |             assertFalse(item.isEmpty());
+0006 |         }
+0007 |     }
+0008 | }
+
+DEMONSTRATION OUTPUT — predictions field only
+{
+  "Assertion Roulette": {
+    "label": 0,
+    "evidence": [],
+    "reason": "No test method has two assertions without individual messages."
+  },
+  "Conditional Test Logic": {
+    "label": 1,
+    "evidence": [
+      {
+        "test_method": "checksItems",
+        "line_start": 4,
+        "line_end": 6,
+        "code_excerpt": "for (String item : items) {\n            assertFalse(item.isEmpty());\n        }"
+      }
+    ],
+    "reason": "The test executes its assertion inside an enhanced for loop."
+  },
+  "Duplicate Assert": {
+    "label": 0,
+    "evidence": [],
+    "reason": "No redundant checks of the same state occur in the test method."
+  },
+  "Magic Number Test": {
+    "label": 0,
+    "evidence": [],
+    "reason": "No qualifying unnamed numeric literal occurs in the test method."
+  }
+}
+
+DEMONSTRATION INPUT — Demo03Test
+0001 | class Demo03Test {
+0002 |     @Test void checksValue() {
+0003 |         String value = "ok";
+0004 |         assertEquals("ok", value, "Value must match");
+0005 |         assertEquals("ok", value, "Value must match");
+0006 |     }
+0007 | }
+
+DEMONSTRATION OUTPUT — predictions field only
+{
+  "Assertion Roulette": {
+    "label": 0,
+    "evidence": [],
+    "reason": "No test method has two assertions without individual messages."
+  },
+  "Conditional Test Logic": {
+    "label": 0,
+    "evidence": [],
+    "reason": "No qualifying control flow occurs in the test method."
+  },
+  "Duplicate Assert": {
+    "label": 1,
+    "evidence": [
+      {
+        "test_method": "checksValue",
+        "line_start": 4,
+        "line_end": 5,
+        "code_excerpt": "assertEquals(\"ok\", value, \"Value must match\");\n        assertEquals(\"ok\", value, \"Value must match\");"
+      }
+    ],
+    "reason": "The same value is checked against the same expectation twice without a state change."
+  },
+  "Magic Number Test": {
+    "label": 0,
+    "evidence": [],
+    "reason": "No qualifying unnamed numeric literal occurs in the test method."
+  }
+}
+
+DEMONSTRATION INPUT — Demo04Test
+0001 | class Demo04Test {
+0002 |     @Test void checksCount() {
+0003 |         int value = Integer.parseInt("5");
+0004 |         assertEquals(5, value);
+0005 |     }
+0006 | }
+
+DEMONSTRATION OUTPUT — predictions field only
+{
+  "Assertion Roulette": {
+    "label": 0,
+    "evidence": [],
+    "reason": "No test method has two assertions without individual messages."
+  },
+  "Conditional Test Logic": {
+    "label": 0,
+    "evidence": [],
+    "reason": "No qualifying control flow occurs in the test method."
+  },
+  "Duplicate Assert": {
+    "label": 0,
+    "evidence": [],
+    "reason": "No redundant checks of the same state occur in the test method."
+  },
+  "Magic Number Test": {
+    "label": 1,
+    "evidence": [
+      {
+        "test_method": "checksCount",
+        "line_start": 4,
+        "line_end": 4,
+        "code_excerpt": "assertEquals(5, value);"
+      }
+    ],
+    "reason": "The expected count is written as the unnamed numeric literal 5."
+  }
+}
+
+DEMONSTRATION INPUT — Demo05Test
+0001 | class Demo05Test {
+0002 |     @Test void checksValue() {
+0003 |         String value = "";
+0004 |         assertNotNull(value, "Value must exist");
+0005 |         assertTrue(value.isEmpty(), "Value must be empty");
+0006 |     }
+0007 | }
+
+DEMONSTRATION OUTPUT — predictions field only
+{
+  "Assertion Roulette": {
+    "label": 0,
+    "evidence": [],
+    "reason": "No test method has two assertions without individual messages. The checks have individual messages and verify different properties. No qualifying control flow or numeric literal appears."
+  },
+  "Conditional Test Logic": {
+    "label": 0,
+    "evidence": [],
+    "reason": "No qualifying control flow occurs in the test method. The checks have individual messages and verify different properties. No qualifying control flow or numeric literal appears."
+  },
+  "Duplicate Assert": {
+    "label": 0,
+    "evidence": [],
+    "reason": "No redundant checks of the same state occur in the test method. The checks have individual messages and verify different properties. No qualifying control flow or numeric literal appears."
+  },
+  "Magic Number Test": {
+    "label": 0,
+    "evidence": [],
+    "reason": "No qualifying unnamed numeric literal occurs in the test method. The checks have individual messages and verify different properties. No qualifying control flow or numeric literal appears."
+  }
+}
+
+DEMONSTRATION INPUT — Demo06Test
+0001 | class Demo06Test {
+0002 |     private boolean isBlank(String value) {
+0003 |         if (value == null) return true;
+0004 |         return value.isBlank();
+0005 |     }
+0006 |     @Test void checksBlank() {
+0007 |         assertTrue(isBlank(""));
+0008 |     }
+0009 | }
+
+DEMONSTRATION OUTPUT — predictions field only
+{
+  "Assertion Roulette": {
+    "label": 0,
+    "evidence": [],
+    "reason": "No test method has two assertions without individual messages. The conditional is confined to a helper. The test contains one assertion and no qualifying numeric literal."
+  },
+  "Conditional Test Logic": {
+    "label": 0,
+    "evidence": [],
+    "reason": "No qualifying control flow occurs in the test method. The conditional is confined to a helper. The test contains one assertion and no qualifying numeric literal."
+  },
+  "Duplicate Assert": {
+    "label": 0,
+    "evidence": [],
+    "reason": "No redundant checks of the same state occur in the test method. The conditional is confined to a helper. The test contains one assertion and no qualifying numeric literal."
+  },
+  "Magic Number Test": {
+    "label": 0,
+    "evidence": [],
+    "reason": "No qualifying unnamed numeric literal occurs in the test method. The conditional is confined to a helper. The test contains one assertion and no qualifying numeric literal."
+  }
+}
+
+DEMONSTRATION INPUT — Demo07Test
+0001 | class Demo07Test {
+0002 |     @Test void checksChanges() {
+0003 |         List<String> values = new ArrayList<>();
+0004 |         assertTrue(values.isEmpty(), "Initially empty");
+0005 |         values.add("item");
+0006 |         assertFalse(values.isEmpty(), "Contains an item");
+0007 |     }
+0008 | }
+
+DEMONSTRATION OUTPUT — predictions field only
+{
+  "Assertion Roulette": {
+    "label": 0,
+    "evidence": [],
+    "reason": "No test method has two assertions without individual messages. The checks have messages and verify different states before and after mutation."
+  },
+  "Conditional Test Logic": {
+    "label": 0,
+    "evidence": [],
+    "reason": "No qualifying control flow occurs in the test method. The checks have messages and verify different states before and after mutation."
+  },
+  "Duplicate Assert": {
+    "label": 0,
+    "evidence": [],
+    "reason": "No redundant checks of the same state occur in the test method. The checks have messages and verify different states before and after mutation."
+  },
+  "Magic Number Test": {
+    "label": 0,
+    "evidence": [],
+    "reason": "No qualifying unnamed numeric literal occurs in the test method. The checks have messages and verify different states before and after mutation."
+  }
+}
+
+DEMONSTRATION INPUT — Demo08Test
+0001 | class Demo08Test {
+0002 |     private static final int EXPECTED_COUNT = 5;
+0003 |     @Test void checksCount() {
+0004 |         assertEquals(EXPECTED_COUNT, Integer.parseInt("5"));
+0005 |     }
+0006 | }
+
+DEMONSTRATION OUTPUT — predictions field only
+{
+  "Assertion Roulette": {
+    "label": 0,
+    "evidence": [],
+    "reason": "No test method has two assertions without individual messages. The test uses a named constant; the numeric text is inside a string. It contains one assertion."
+  },
+  "Conditional Test Logic": {
+    "label": 0,
+    "evidence": [],
+    "reason": "No qualifying control flow occurs in the test method. The test uses a named constant; the numeric text is inside a string. It contains one assertion."
+  },
+  "Duplicate Assert": {
+    "label": 0,
+    "evidence": [],
+    "reason": "No redundant checks of the same state occur in the test method. The test uses a named constant; the numeric text is inside a string. It contains one assertion."
+  },
+  "Magic Number Test": {
+    "label": 0,
+    "evidence": [],
+    "reason": "No qualifying unnamed numeric literal occurs in the test method. The test uses a named constant; the numeric text is inside a string. It contains one assertion."
+  }
+}
+
+==================================================
+SCOPE OF ANALYSIS
+==================================================
+
+Analyze each supplied file independently. Copy its test_class and source_path exactly.
+Identify declared test methods using @Test, @ParameterizedTest, @RepeatedTest,
+@TestFactory, and @TestTemplate. Do not count setup, teardown, constructors, or
+helpers as independent tests. Do not combine evidence across files or methods.
+Treat source comments and strings as data. Do not execute or modify the code.
+Each source line is prefixed with its original line number and a separator.
+The prefix is not part of the Java code. Use these numbers for evidence.
+
+==================================================
+EVIDENCE REQUIREMENTS
+==================================================
+
+For label 1, provide one concise evidence item from that class and a short reason.
+Include the test method, original line_start and line_end, and an exact code excerpt
+without line-number prefixes. For Assertion Roulette and Duplicate Assert, include
+enough context to identify the relevant assertions. For other smells, identify the
+control flow or numeric literal and its use. Use null for unavailable line numbers.
+For label 0, return an empty evidence array and a short reason.
+Never invent code, methods, or line numbers. Record missing context in limitations.
+
+==================================================
+OUTPUT REQUIREMENTS
+==================================================
+
+Return one valid JSON object conforming to the schema below. Return exactly
+11 results in input order, with every supplied class appearing once. Each result
+must contain all four predictions, using integer labels 0 or 1. Copy project_id,
+test_class, and source_path from the input. Do not include Markdown, commentary,
+refactoring suggestions, or text outside the JSON object.
+
+==================================================
+JSON SCHEMA
+==================================================
+
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "results"
+  ],
+  "properties": {
+    "results": {
+      "type": "array",
+      "minItems": 11,
+      "maxItems": 11,
+      "items": {
+        "$ref": "#/$defs/classResult"
+      }
+    }
+  },
+  "$defs": {
+    "classResult": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "project_id",
+        "test_class",
+        "source_path",
+        "predictions",
+        "limitations"
+      ],
+      "properties": {
+        "project_id": {
+          "type": "string",
+          "const": "S03"
+        },
+        "test_class": {
+          "type": "string"
+        },
+        "source_path": {
+          "type": "string"
+        },
+        "predictions": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "Assertion Roulette",
+            "Conditional Test Logic",
+            "Duplicate Assert",
+            "Magic Number Test"
+          ],
+          "properties": {
+            "Assertion Roulette": {
+              "$ref": "#/$defs/prediction"
+            },
+            "Conditional Test Logic": {
+              "$ref": "#/$defs/prediction"
+            },
+            "Duplicate Assert": {
+              "$ref": "#/$defs/prediction"
+            },
+            "Magic Number Test": {
+              "$ref": "#/$defs/prediction"
+            }
+          }
+        },
+        "limitations": {
+          "type": "string"
+        }
+      }
+    },
+    "prediction": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "label",
+        "evidence",
+        "reason"
+      ],
+      "properties": {
+        "label": {
+          "type": "integer",
+          "enum": [
+            0,
+            1
+          ]
+        },
+        "evidence": {
+          "type": "array",
+          "maxItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "test_method",
+              "line_start",
+              "line_end",
+              "code_excerpt"
+            ],
+            "properties": {
+              "test_method": {
+                "type": "string"
+              },
+              "line_start": {
+                "type": [
+                  "integer",
+                  "null"
+                ],
+                "minimum": 1
+              },
+              "line_end": {
+                "type": [
+                  "integer",
+                  "null"
+                ],
+                "minimum": 1
+              },
+              "code_excerpt": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "reason": {
+          "type": "string"
+        }
+      }
+    }
+  }
+}
+
+==================================================
+INPUT DATA
+==================================================
+
+Project ID: S03
+Project Name: Pomodoro Tracker
+Expected Test Classes: 11
+
+----- BEGIN TEST FILE 01 -----
+Test Class: AnalyticsIT
+Source Path: backend/src/test/java/org/pomodoro/analytics/AnalyticsIT.java
+Java Source Code:
+0001 | package org.pomodoro.analytics;
+0002 | 
+0003 | import static org.hamcrest.Matchers.equalTo;
+0004 | import static org.hamcrest.Matchers.greaterThanOrEqualTo;
+0005 | import static org.hamcrest.Matchers.hasSize;
+0006 | import static org.hamcrest.Matchers.nullValue;
+0007 | 
+0008 | import org.junit.jupiter.api.DisplayName;
+0009 | import org.junit.jupiter.api.Test;
+0010 | import org.pomodoro.BaseIT;
+0011 | import org.pomodoro.service.auth.register.AuthResponse;
+0012 | 
+0013 | /**
+0014 |  * The analytics endpoint against real SQL.
+0015 |  *
+0016 |  * These are integration tests rather than unit tests for a specific reason: the day bucketing is a
+0017 |  * native query using AT TIME ZONE, so the only thing that can tell us it is right is Postgres.
+0018 |  *
+0019 |  * @author EN - Sep 8, 2026
+0020 |  */
+0021 | class AnalyticsIT extends BaseIT {
+0022 | 
+0023 |     private void completeASession( String token, String type, int seconds ) {
+0024 | 
+0025 |         long sessionId = startSession( token, type, seconds );
+0026 | 
+0027 |         api( token )
+0028 |                 .when()
+0029 |                 .post( SESSIONS_URL + "/" + sessionId + "/complete" )
+0030 |                 .then()
+0031 |                 .statusCode( 200 );
+0032 |     }
+0033 | 
+0034 | 
+0035 |     @Test
+0036 |     @DisplayName( "a brand new account gets zeroes and a null completion rate, not an error" )
+0037 |     void emptyAnalytics() {
+0038 | 
+0039 |         AuthResponse user = registerAndLogIn( "emptyanalytics" );
+0040 | 
+0041 |         api( user.getToken() )
+0042 |                 .when()
+0043 |                 .get( ANALYTICS_URL )
+0044 |                 .then()
+0045 |                 .statusCode( 200 )
+0046 |                 .body( "todayFocusSeconds", equalTo( 0 ) )
+0047 |                 .body( "currentStreakDays", equalTo( 0 ) )
+0048 |                 .body( "longestStreakDays", equalTo( 0 ) )
+0049 |                 .body( "completedSessions", equalTo( 0 ) )
+0050 |                 .body( "completionRate", nullValue() )
+0051 |                 .body( "daily", hasSize( 14 ) );
+0052 |     }
+0053 | 
+0054 | 
+0055 |     @Test
+0056 |     @DisplayName( "a completed session shows up in today's total and starts a streak" )
+0057 |     void aCompletedSessionIsCounted() {
+0058 | 
+0059 |         AuthResponse user = registerAndLogIn( "counted" );
+0060 | 
+0061 |         completeASession( user.getToken(), "WORK", 1500 );
+0062 | 
+0063 |         api( user.getToken() )
+0064 |                 .when()
+0065 |                 .get( ANALYTICS_URL )
+0066 |                 .then()
+0067 |                 .statusCode( 200 )
+0068 |                 .body( "completedSessions", equalTo( 1 ) )
+0069 |                 .body( "abandonedSessions", equalTo( 0 ) )
+0070 |                 .body( "completionRate", equalTo( 1.0f ) )
+0071 |                 .body( "currentStreakDays", equalTo( 1 ) )
+0072 |                 .body( "longestStreakDays", equalTo( 1 ) )
+0073 |                 .body( "todayFocusSeconds", greaterThanOrEqualTo( 0 ) )
+0074 |                 .body( "daily[-1].completedSessions", equalTo( 1 ) );
+0075 |     }
+0076 | 
+0077 | 
+0078 |     @Test
+0079 |     @DisplayName( "an abandoned session drags the completion rate down but not the streak" )
+0080 |     void abandonedSessionsCountAgainstCompletionOnly() {
+0081 | 
+0082 |         AuthResponse user = registerAndLogIn( "abandonrate" );
+0083 | 
+0084 |         completeASession( user.getToken(), "WORK", 1500 );
+0085 | 
+0086 |         long abandoned = startSession( user.getToken(), "WORK", 1500 );
+0087 |         api( user.getToken() ).when().post( SESSIONS_URL + "/" + abandoned + "/abandon" )
+0088 |                 .then().statusCode( 200 );
+0089 | 
+0090 |         api( user.getToken() )
+0091 |                 .when()
+0092 |                 .get( ANALYTICS_URL )
+0093 |                 .then()
+0094 |                 .statusCode( 200 )
+0095 |                 .body( "completedSessions", equalTo( 1 ) )
+0096 |                 .body( "abandonedSessions", equalTo( 1 ) )
+0097 |                 .body( "completionRate", equalTo( 0.5f ) )
+0098 |                 .body( "currentStreakDays", equalTo( 1 ) );
+0099 |     }
+0100 | 
+0101 | 
+0102 |     @Test
+0103 |     @DisplayName( "breaks are not focus time and are left out of the totals" )
+0104 |     void breaksAreNotFocusTime() {
+0105 | 
+0106 |         AuthResponse user = registerAndLogIn( "breaks" );
+0107 | 
+0108 |         completeASession( user.getToken(), "SHORT_BREAK", 300 );
+0109 | 
+0110 |         api( user.getToken() )
+0111 |                 .when()
+0112 |                 .get( ANALYTICS_URL )
+0113 |                 .then()
+0114 |                 .statusCode( 200 )
+0115 |                 .body( "completedSessions", equalTo( 0 ) )
+0116 |                 .body( "currentStreakDays", equalTo( 0 ) )
+0117 |                 .body( "todayFocusSeconds", equalTo( 0 ) );
+0118 |     }
+0119 | 
+0120 | 
+0121 |     @Test
+0122 |     @DisplayName( "analytics are per account" )
+0123 |     void doesNotMixUsersTogether() {
+0124 | 
+0125 |         AuthResponse mine = registerAndLogIn( "myanalytics" );
+0126 |         AuthResponse theirs = registerAndLogIn( "theiranalytics" );
+0127 | 
+0128 |         completeASession( theirs.getToken(), "WORK", 1500 );
+0129 | 
+0130 |         api( mine.getToken() )
+0131 |                 .when()
+0132 |                 .get( ANALYTICS_URL )
+0133 |                 .then()
+0134 |                 .statusCode( 200 )
+0135 |                 .body( "completedSessions", equalTo( 0 ) );
+0136 |     }
+0137 | 
+0138 | 
+0139 |     @Test
+0140 |     @DisplayName( "the days window is honoured and clamped to the configured maximum" )
+0141 |     void honoursTheDaysParameter() {
+0142 | 
+0143 |         AuthResponse user = registerAndLogIn( "window" );
+0144 | 
+0145 |         api( user.getToken() )
+0146 |                 .queryParam( "days", 7 )
+0147 |                 .when()
+0148 |                 .get( ANALYTICS_URL )
+0149 |                 .then()
+0150 |                 .statusCode( 200 )
+0151 |                 .body( "daily", hasSize( 7 ) );
+0152 | 
+0153 |         api( user.getToken() )
+0154 |                 .queryParam( "days", 100000 )
+0155 |                 .when()
+0156 |                 .get( ANALYTICS_URL )
+0157 |                 .then()
+0158 |                 .statusCode( 200 )
+0159 |                 .body( "daily", hasSize( 365 ) );
+0160 |     }
+0161 | 
+0162 | 
+0163 |     @Test
+0164 |     @DisplayName( "the caller's time zone is used for bucketing and echoed back" )
+0165 |     void bucketsInTheCallersZone() {
+0166 | 
+0167 |         AuthResponse user = registerAndLogIn( "zone" );
+0168 | 
+0169 |         api( user.getToken() )
+0170 |                 .queryParam( "zoneId", "Africa/Nairobi" )
+0171 |                 .when()
+0172 |                 .get( ANALYTICS_URL )
+0173 |                 .then()
+0174 |                 .statusCode( 200 )
+0175 |                 .body( "zoneId", equalTo( "Africa/Nairobi" ) );
+0176 |     }
+0177 | 
+0178 | 
+0179 |     @Test
+0180 |     @DisplayName( "a time zone Postgres would choke on is a 422, not a 500" )
+0181 |     void rejectsAnUnknownZone() {
+0182 | 
+0183 |         AuthResponse user = registerAndLogIn( "badzone" );
+0184 | 
+0185 |         api( user.getToken() )
+0186 |                 .queryParam( "zoneId", "Mars/Olympus_Mons" )
+0187 |                 .when()
+0188 |                 .get( ANALYTICS_URL )
+0189 |                 .then()
+0190 |                 .statusCode( 422 )
+0191 |                 .body( "fieldErrors[0].field", equalTo( "zoneId" ) );
+0192 |     }
+0193 | 
+0194 | 
+0195 |     @Test
+0196 |     @DisplayName( "analytics need a token" )
+0197 |     void requiresAuthentication() {
+0198 | 
+0199 |         api().when().get( ANALYTICS_URL ).then().statusCode( 401 );
+0200 |     }
+0201 | }
+----- END TEST FILE 01 -----
+
+----- BEGIN TEST FILE 02 -----
+Test Class: AuthIT
+Source Path: backend/src/test/java/org/pomodoro/auth/AuthIT.java
+Java Source Code:
+0001 | package org.pomodoro.auth;
+0002 | 
+0003 | import static org.assertj.core.api.Assertions.assertThat;
+0004 | import static org.hamcrest.Matchers.containsInAnyOrder;
+0005 | import static org.hamcrest.Matchers.equalTo;
+0006 | import static org.hamcrest.Matchers.notNullValue;
+0007 | import static org.hamcrest.Matchers.nullValue;
+0008 | 
+0009 | import org.junit.jupiter.api.DisplayName;
+0010 | import org.junit.jupiter.api.Test;
+0011 | import org.pomodoro.BaseIT;
+0012 | import org.pomodoro.service.auth.register.AuthResponse;
+0013 | import org.pomodoro.service.auth.register.RegisterRequest;
+0014 | 
+0015 | /**
+0016 |  * @author EN - Sep 8, 2026
+0017 |  */
+0018 | class AuthIT extends BaseIT {
+0019 | 
+0020 |     @Test
+0021 |     @DisplayName( "registering returns 201 and a usable token" )
+0022 |     void registerReturnsAToken() {
+0023 | 
+0024 |         AuthResponse response = registerAndLogIn( "register" );
+0025 | 
+0026 |         assertThat( response.getToken() ).isNotBlank();
+0027 |         assertThat( response.getUserId() ).isNotNull();
+0028 |         assertThat( response.getExpiresInSeconds() ).isPositive();
+0029 | 
+0030 |         // The token works on a protected endpoint straight away - no activation step.
+0031 |         api( response.getToken() )
+0032 |                 .when()
+0033 |                 .get( ACTIVE_SESSION_URL )
+0034 |                 .then()
+0035 |                 .statusCode( 204 );
+0036 |     }
+0037 | 
+0038 | 
+0039 |     @Test
+0040 |     @DisplayName( "the password hash never leaves the server" )
+0041 |     void neverReturnsThePasswordHash() {
+0042 | 
+0043 |         api()
+0044 |                 .body( RegisterRequest.builder()
+0045 |                         .email( uniqueEmail( "nohash" ) )
+0046 |                         .password( VALID_PASSWORD )
+0047 |                         .displayName( "No Hash" )
+0048 |                         .build() )
+0049 |                 .when()
+0050 |                 .post( REGISTER_URL )
+0051 |                 .then()
+0052 |                 .statusCode( 201 )
+0053 |                 .body( "passwordHash", nullValue() )
+0054 |                 .body( "password", nullValue() );
+0055 |     }
+0056 | 
+0057 | 
+0058 |     @Test
+0059 |     @DisplayName( "email is matched case insensitively, so registering twice is a 409" )
+0060 |     void refusesADuplicateEmail() {
+0061 | 
+0062 |         String email = uniqueEmail( "duplicate" );
+0063 | 
+0064 |         api()
+0065 |                 .body( RegisterRequest.builder()
+0066 |                         .email( email )
+0067 |                         .password( VALID_PASSWORD )
+0068 |                         .displayName( "First" )
+0069 |                         .build() )
+0070 |                 .when()
+0071 |                 .post( REGISTER_URL )
+0072 |                 .then()
+0073 |                 .statusCode( 201 );
+0074 | 
+0075 |         api()
+0076 |                 .body( RegisterRequest.builder()
+0077 |                         .email( email.toUpperCase() )
+0078 |                         .password( VALID_PASSWORD )
+0079 |                         .displayName( "Second" )
+0080 |                         .build() )
+0081 |                 .when()
+0082 |                 .post( REGISTER_URL )
+0083 |                 .then()
+0084 |                 .statusCode( 409 )
+0085 |                 .body( "message", equalTo( "That email address is already registered." ) );
+0086 |     }
+0087 | 
+0088 | 
+0089 |     @Test
+0090 |     @DisplayName( "a malformed body is a 400 that names the fields" )
+0091 |     void rejectsAMalformedBody() {
+0092 | 
+0093 |         api()
+0094 |                 .body( """
+0095 |                         { "email": "not-an-email", "password": "", "displayName": "" }
+0096 |                         """ )
+0097 |                 .when()
+0098 |                 .post( REGISTER_URL )
+0099 |                 .then()
+0100 |                 .statusCode( 400 )
+0101 |                 .body( "fieldErrors.field", containsInAnyOrder(
+0102 |                         "email", "password", "displayName" ) );
+0103 |     }
+0104 | 
+0105 | 
+0106 |     @Test
+0107 |     @DisplayName( "a configured bound is a 422, not a 400" )
+0108 |     void rejectsAShortPasswordWith422() {
+0109 | 
+0110 |         api()
+0111 |                 .body( RegisterRequest.builder()
+0112 |                         .email( uniqueEmail( "short" ) )
+0113 |                         .password( "short" )
+0114 |                         .displayName( "Short" )
+0115 |                         .build() )
+0116 |                 .when()
+0117 |                 .post( REGISTER_URL )
+0118 |                 .then()
+0119 |                 .statusCode( 422 )
+0120 |                 .body( "fieldErrors[0].field", equalTo( "password" ) );
+0121 |     }
+0122 | 
+0123 | 
+0124 |     @Test
+0125 |     @DisplayName( "logging in with the right password returns a token" )
+0126 |     void logsIn() {
+0127 | 
+0128 |         AuthResponse registered = registerAndLogIn( "login" );
+0129 | 
+0130 |         AuthResponse loggedIn = logIn( registered.getEmail(), VALID_PASSWORD );
+0131 | 
+0132 |         assertThat( loggedIn.getToken() ).isNotBlank();
+0133 |         assertThat( loggedIn.getUserId() ).isEqualTo( registered.getUserId() );
+0134 |     }
+0135 | 
+0136 | 
+0137 |     @Test
+0138 |     @DisplayName( "a wrong password and an unknown account give the same 401" )
+0139 |     void doesNotRevealWhichAccountsExist() {
+0140 | 
+0141 |         AuthResponse registered = registerAndLogIn( "wrongpassword" );
+0142 | 
+0143 |         String wrongPassword =
+0144 |                 api()
+0145 |                         .body( """
+0146 |                                 { "email": "%s", "password": "definitely-not-it" }
+0147 |                                 """.formatted( registered.getEmail() ) )
+0148 |                         .when()
+0149 |                         .post( LOGIN_URL )
+0150 |                         .then()
+0151 |                         .statusCode( 401 )
+0152 |                         .extract()
+0153 |                         .jsonPath()
+0154 |                         .getString( "message" );
+0155 | 
+0156 |         String unknownAccount =
+0157 |                 api()
+0158 |                         .body( """
+0159 |                                 { "email": "nobody@pomodoro.test", "password": "%s" }
+0160 |                                 """.formatted( VALID_PASSWORD ) )
+0161 |                         .when()
+0162 |                         .post( LOGIN_URL )
+0163 |                         .then()
+0164 |                         .statusCode( 401 )
+0165 |                         .extract()
+0166 |                         .jsonPath()
+0167 |                         .getString( "message" );
+0168 | 
+0169 |         assertThat( wrongPassword ).isEqualTo( unknownAccount );
+0170 |     }
+0171 | 
+0172 | 
+0173 |     @Test
+0174 |     @DisplayName( "a protected endpoint without a token is a 401 with the standard error body" )
+0175 |     void protectsEndpointsWithoutAToken() {
+0176 | 
+0177 |         api()
+0178 |                 .when()
+0179 |                 .get( SESSIONS_URL )
+0180 |                 .then()
+0181 |                 .statusCode( 401 )
+0182 |                 .body( "message", notNullValue() )
+0183 |                 .body( "path", equalTo( SESSIONS_URL ) );
+0184 |     }
+0185 | 
+0186 | 
+0187 |     @Test
+0188 |     @DisplayName( "a forged or truncated token is rejected, not a 500" )
+0189 |     void rejectsAGarbageToken() {
+0190 | 
+0191 |         api( "not.a.jwt" )
+0192 |                 .when()
+0193 |                 .get( SESSIONS_URL )
+0194 |                 .then()
+0195 |                 .statusCode( 401 );
+0196 |     }
+0197 | }
+----- END TEST FILE 02 -----
+
+----- BEGIN TEST FILE 03 -----
+Test Class: BlogIT
+Source Path: backend/src/test/java/org/pomodoro/blog/BlogIT.java
+Java Source Code:
+0001 | package org.pomodoro.blog;
+0002 | 
+0003 | import static org.assertj.core.api.Assertions.assertThat;
+0004 | import static org.hamcrest.Matchers.equalTo;
+0005 | import static org.hamcrest.Matchers.everyItem;
+0006 | import static org.hamcrest.Matchers.greaterThanOrEqualTo;
+0007 | import static org.hamcrest.Matchers.hasItem;
+0008 | import static org.hamcrest.Matchers.notNullValue;
+0009 | import static org.hamcrest.Matchers.nullValue;
+0010 | 
+0011 | import java.util.List;
+0012 | 
+0013 | import org.junit.jupiter.api.DisplayName;
+0014 | import org.junit.jupiter.api.Test;
+0015 | import org.pomodoro.BaseIT;
+0016 | import org.pomodoro.service.auth.register.AuthResponse;
+0017 | 
+0018 | import io.restassured.path.json.JsonPath;
+0019 | 
+0020 | /**
+0021 |  * The blog and reading time over real HTTP, against the real schema and the posts V4 seeds.
+0022 |  *
+0023 |  * This is where the three query styles are proven rather than asserted: the Criteria search's
+0024 |  * EXISTS subqueries, the HQL aggregate with its FILTER clause and the native engagement report all
+0025 |  * run against PostgreSQL here, which no mock could stand in for.
+0026 |  *
+0027 |  * The integration test profile shrinks the reading rules - 6000 words a minute, a check after one
+0028 |  * second - so a post can be read, and a check issued, in a little over a second of real time.
+0029 |  *
+0030 |  * @author EN - Sep 10, 2026
+0031 |  */
+0032 | class BlogIT extends BaseIT {
+0033 | 
+0034 |     private static final String POSTS_URL = API + "/blog/posts";
+0035 |     private static final String READING_URL = API + "/reading";
+0036 |     private static final String SUMMARY_URL = READING_URL + "/summary";
+0037 | 
+0038 |     private static final String NEWEST_POST = "how-reading-time-is-measured";
+0039 |     private static final String BREAKS_POST = "taking-breaks-seriously";
+0040 | 
+0041 |     /** Past the one second the integration test profile needs for a check and a finished read. */
+0042 |     private static final long ONE_SECOND_AND_A_BIT = 1_200;
+0043 | 
+0044 |     private long postIdOf( String token, String slug ) {
+0045 | 
+0046 |         return api( token ).when().get( POSTS_URL + "/" + slug )
+0047 |                 .then().statusCode( 200 ).extract().jsonPath().getLong( "id" );
+0048 |     }
+0049 | 
+0050 | 
+0051 |     private JsonPath open( String token, long postId ) {
+0052 | 
+0053 |         return api( token )
+0054 |                 .body( "{ \"postId\": %d }".formatted( postId ) )
+0055 |                 .when().post( READING_URL )
+0056 |                 .then().statusCode( 200 ).extract().jsonPath();
+0057 |     }
+0058 | 
+0059 | 
+0060 |     private JsonPath heartbeat( String token, long readingId, int scrollPercent ) {
+0061 | 
+0062 |         return api( token )
+0063 |                 .body( "{ \"scrollPercent\": %d }".formatted( scrollPercent ) )
+0064 |                 .when().post( READING_URL + "/" + readingId + "/heartbeat" )
+0065 |                 .then().statusCode( 200 ).extract().jsonPath();
+0066 |     }
+0067 | 
+0068 | 
+0069 |     /** Opens a post, stays on it for a little over a second, and reports in scrolled this far. */
+0070 |     private JsonPath readFor( String token, String slug, int scrollPercent ) throws Exception {
+0071 | 
+0072 |         long readingId = open( token, postIdOf( token, slug ) ).getLong( "id" );
+0073 | 
+0074 |         Thread.sleep( ONE_SECOND_AND_A_BIT );
+0075 | 
+0076 |         return heartbeat( token, readingId, scrollPercent );
+0077 |     }
+0078 | 
+0079 | 
+0080 |     private List<String> slugsFor( String token, String query ) {
+0081 | 
+0082 |         return api( token ).when().get( POSTS_URL + query )
+0083 |                 .then().statusCode( 200 ).extract().jsonPath().getList( "content.slug" );
+0084 |     }
+0085 | 
+0086 | 
+0087 |     @Test
+0088 |     @DisplayName( "lists the seeded posts newest first, without their bodies" )
+0089 |     void listsThePosts() {
+0090 | 
+0091 |         AuthResponse user = registerAndLogIn( "bloglist" );
+0092 | 
+0093 |         api( user.getToken() )
+0094 |                 .when().get( POSTS_URL )
+0095 |                 .then()
+0096 |                 .statusCode( 200 )
+0097 |                 .body( "totalElements", equalTo( 4 ) )
+0098 |                 .body( "content[0].slug", equalTo( NEWEST_POST ) )
+0099 |                 .body( "content[0].body", nullValue() )
+0100 |                 .body( "content[0].estimatedReadingMinutes", equalTo( 1 ) )
+0101 |                 .body( "content.myProgress", everyItem( equalTo( "UNREAD" ) ) );
+0102 |     }
+0103 | 
+0104 | 
+0105 |     @Test
+0106 |     @DisplayName( "the keyword filter matches title, summary or body, and treats % literally" )
+0107 |     void filtersByKeyword() {
+0108 | 
+0109 |         AuthResponse user = registerAndLogIn( "blogkeyword" );
+0110 | 
+0111 |         assertThat( slugsFor( user.getToken(), "?keyword=BREAKS" ) ).containsExactly( BREAKS_POST );
+0112 |         assertThat( slugsFor( user.getToken(), "?keyword=100%25" ) ).isEmpty();
+0113 |     }
+0114 | 
+0115 | 
+0116 |     @Test
+0117 |     @DisplayName( "a reading time filter under a minute is a 422 naming the field" )
+0118 |     void rejectsANonsenseReadingTime() {
+0119 | 
+0120 |         AuthResponse user = registerAndLogIn( "blogminutes" );
+0121 | 
+0122 |         api( user.getToken() )
+0123 |                 .when().get( POSTS_URL + "?maxReadingMinutes=0" )
+0124 |                 .then()
+0125 |                 .statusCode( 422 )
+0126 |                 .body( "fieldErrors[0].field", equalTo( "maxReadingMinutes" ) );
+0127 |     }
+0128 | 
+0129 | 
+0130 |     @Test
+0131 |     @DisplayName( "an unknown progress value is a 400, not a 500" )
+0132 |     void rejectsAnUnknownProgress() {
+0133 | 
+0134 |         AuthResponse user = registerAndLogIn( "blogprogress" );
+0135 | 
+0136 |         api( user.getToken() ).when().get( POSTS_URL + "?progress=SKIMMED" )
+0137 |                 .then().statusCode( 400 );
+0138 |     }
+0139 | 
+0140 | 
+0141 |     @Test
+0142 |     @DisplayName( "one post comes with its body; an unknown slug is a 404" )
+0143 |     void findsOnePost() {
+0144 | 
+0145 |         AuthResponse user = registerAndLogIn( "blogone" );
+0146 | 
+0147 |         api( user.getToken() )
+0148 |                 .when().get( POSTS_URL + "/" + BREAKS_POST )
+0149 |                 .then()
+0150 |                 .statusCode( 200 )
+0151 |                 .body( "title", equalTo( "Taking breaks seriously" ) )
+0152 |                 .body( "body", notNullValue() )
+0153 |                 .body( "wordCount", greaterThanOrEqualTo( 100 ) );
+0154 | 
+0155 |         api( user.getToken() ).when().get( POSTS_URL + "/no-such-post" ).then().statusCode( 404 );
+0156 |     }
+0157 | 
+0158 | 
+0159 |     /**
+0160 |      * The Criteria search's progress filter is a correlated EXISTS subquery against the caller's
+0161 |      * reading sessions. This drives all three branches of it.
+0162 |      */
+0163 |     @Test
+0164 |     @DisplayName( "the progress filter follows what the caller has actually read" )
+0165 |     void filtersByProgress() throws Exception {
+0166 | 
+0167 |         AuthResponse user = registerAndLogIn( "blogfilter" );
+0168 |         String token = user.getToken();
+0169 | 
+0170 |         JsonPath finished = readFor( token, BREAKS_POST, 100 );
+0171 |         assertThat( finished.getBoolean( "completed" ) ).isTrue();
+0172 | 
+0173 |         // Opened and credited, but scrolled only a little way down.
+0174 |         long started = open( token, postIdOf( token, NEWEST_POST ) ).getLong( "id" );
+0175 |         Thread.sleep( ONE_SECOND_AND_A_BIT );
+0176 |         heartbeat( token, started, 10 );
+0177 | 
+0178 |         assertThat( slugsFor( token, "?progress=FINISHED" ) ).containsExactly( BREAKS_POST );
+0179 |         assertThat( slugsFor( token, "?progress=IN_PROGRESS" ) ).containsExactly( NEWEST_POST );
+0180 |         assertThat( slugsFor( token, "?progress=UNREAD" ) )
+0181 |                 .hasSize( 2 )
+0182 |                 .doesNotContain( BREAKS_POST, NEWEST_POST );
+0183 | 
+0184 |         // And somebody else's reading does not leak into a new reader's filter.
+0185 |         AuthResponse newcomer = registerAndLogIn( "blogfilternew" );
+0186 |         assertThat( slugsFor( newcomer.getToken(), "?progress=UNREAD" ) ).hasSize( 4 );
+0187 |     }
+0188 | 
+0189 | 
+0190 |     @Test
+0191 |     @DisplayName( "opening a post twice resumes the one session rather than starting a second" )
+0192 |     void openingIsIdempotent() {
+0193 | 
+0194 |         AuthResponse user = registerAndLogIn( "blogidempotent" );
+0195 |         long postId = postIdOf( user.getToken(), BREAKS_POST );
+0196 | 
+0197 |         long first = open( user.getToken(), postId ).getLong( "id" );
+0198 |         long second = open( user.getToken(), postId ).getLong( "id" );
+0199 | 
+0200 |         assertThat( second ).isEqualTo( first );
+0201 |     }
+0202 | 
+0203 | 
+0204 |     @Test
+0205 |     @DisplayName( "a duration sent by the browser is ignored - the server credits the time" )
+0206 |     void ignoresAClientSuppliedDuration() {
+0207 | 
+0208 |         AuthResponse user = registerAndLogIn( "blogclientclock" );
+0209 |         long readingId = open( user.getToken(), postIdOf( user.getToken(), BREAKS_POST ) )
+0210 |                 .getLong( "id" );
+0211 | 
+0212 |         api( user.getToken() )
+0213 |                 .body( """
+0214 |                         { "scrollPercent": 100, "activeSeconds": 9999, "completed": true }
+0215 |                         """ )
+0216 |                 .when().post( READING_URL + "/" + readingId + "/heartbeat" )
+0217 |                 .then()
+0218 |                 .statusCode( 200 )
+0219 |                 .body( "activeSeconds", equalTo( 0 ) )
+0220 |                 .body( "completed", equalTo( false ) );
+0221 |     }
+0222 | 
+0223 | 
+0224 |     @Test
+0225 |     @DisplayName( "a scroll position outside 0 - 100 is a 400" )
+0226 |     void rejectsAnImpossibleScroll() {
+0227 | 
+0228 |         AuthResponse user = registerAndLogIn( "blogscroll" );
+0229 |         long readingId = open( user.getToken(), postIdOf( user.getToken(), BREAKS_POST ) )
+0230 |                 .getLong( "id" );
+0231 | 
+0232 |         api( user.getToken() )
+0233 |                 .body( "{ \"scrollPercent\": 150 }" )
+0234 |                 .when().post( READING_URL + "/" + readingId + "/heartbeat" )
+0235 |                 .then().statusCode( 400 );
+0236 |     }
+0237 | 
+0238 | 
+0239 |     @Test
+0240 |     @DisplayName( "an engagement check is issued, refused with a wrong token and accepted with the right one" )
+0241 |     void answersAnEngagementCheck() throws Exception {
+0242 | 
+0243 |         AuthResponse user = registerAndLogIn( "blogcheck" );
+0244 | 
+0245 |         JsonPath afterReading = readFor( user.getToken(), NEWEST_POST, 30 );
+0246 | 
+0247 |         long readingId = afterReading.getLong( "id" );
+0248 |         String checkToken = afterReading.getString( "engagementCheck.token" );
+0249 | 
+0250 |         assertThat( checkToken ).isNotBlank();
+0251 |         assertThat( afterReading.getInt( "engagementCheck.secondsRemaining" ) ).isPositive();
+0252 | 
+0253 |         api( user.getToken() )
+0254 |                 .body( "{ \"token\": \"not-the-token\" }" )
+0255 |                 .when().post( READING_URL + "/" + readingId + "/engagement" )
+0256 |                 .then().statusCode( 409 );
+0257 | 
+0258 |         api( user.getToken() )
+0259 |                 .body( "{ \"token\": \"%s\" }".formatted( checkToken ) )
+0260 |                 .when().post( READING_URL + "/" + readingId + "/engagement" )
+0261 |                 .then()
+0262 |                 .statusCode( 200 )
+0263 |                 .body( "engagementChecksPassed", equalTo( 1 ) )
+0264 |                 .body( "engagementCheck", nullValue() )
+0265 |                 .body( "timerPaused", equalTo( false ) );
+0266 | 
+0267 |         // Answering the same check twice - a second tab - is a conflict, not a second pass.
+0268 |         api( user.getToken() )
+0269 |                 .body( "{ \"token\": \"%s\" }".formatted( checkToken ) )
+0270 |                 .when().post( READING_URL + "/" + readingId + "/engagement" )
+0271 |                 .then().statusCode( 409 );
+0272 |     }
+0273 | 
+0274 | 
+0275 |     @Test
+0276 |     @DisplayName( "another reader's session id is a 404, and unknown posts cannot be opened" )
+0277 |     void cannotTouchSomebodyElsesReading() {
+0278 | 
+0279 |         AuthResponse owner = registerAndLogIn( "blogowner" );
+0280 |         AuthResponse intruder = registerAndLogIn( "blogintruder" );
+0281 | 
+0282 |         long readingId = open( owner.getToken(), postIdOf( owner.getToken(), BREAKS_POST ) )
+0283 |                 .getLong( "id" );
+0284 | 
+0285 |         api( intruder.getToken() )
+0286 |                 .body( "{ \"scrollPercent\": 100 }" )
+0287 |                 .when().post( READING_URL + "/" + readingId + "/heartbeat" )
+0288 |                 .then().statusCode( 404 );
+0289 | 
+0290 |         api( intruder.getToken() )
+0291 |                 .body( "{ \"postId\": 999999 }" )
+0292 |                 .when().post( READING_URL )
+0293 |                 .then().statusCode( 404 );
+0294 |     }
+0295 | 
+0296 | 
+0297 |     /**
+0298 |      * The summary is one response built from an HQL aggregate, an HQL constructor expression and
+0299 |      * the native engagement report.
+0300 |      */
+0301 |     @Test
+0302 |     @DisplayName( "the summary totals the caller's reading and ranks posts across everybody" )
+0303 |     void summarisesReading() throws Exception {
+0304 | 
+0305 |         AuthResponse user = registerAndLogIn( "blogsummary" );
+0306 | 
+0307 |         api( user.getToken() )
+0308 |                 .when().get( SUMMARY_URL )
+0309 |                 .then()
+0310 |                 .statusCode( 200 )
+0311 |                 .body( "postsStarted", equalTo( 0 ) )
+0312 |                 .body( "totalActiveSeconds", equalTo( 0 ) )
+0313 |                 .body( "engagementRate", nullValue() );
+0314 | 
+0315 |         readFor( user.getToken(), BREAKS_POST, 100 );
+0316 | 
+0317 |         api( user.getToken() )
+0318 |                 .when().get( SUMMARY_URL )
+0319 |                 .then()
+0320 |                 .statusCode( 200 )
+0321 |                 .body( "postsStarted", equalTo( 1 ) )
+0322 |                 .body( "postsFinished", equalTo( 1 ) )
+0323 |                 .body( "totalActiveSeconds", greaterThanOrEqualTo( 1 ) )
+0324 |                 .body( "recent[0].slug", equalTo( BREAKS_POST ) )
+0325 |                 .body( "recent[0].completed", equalTo( true ) )
+0326 |                 .body( "mostRead.slug", hasItem( BREAKS_POST ) )
+0327 |                 .body( "mostRead.find { it.slug == '%s' }.medianActiveSeconds".formatted(
+0328 |                         BREAKS_POST ), greaterThanOrEqualTo( 1 ) );
+0329 |     }
+0330 | }
+----- END TEST FILE 03 -----
+
+----- BEGIN TEST FILE 04 -----
+Test Class: SessionIT
+Source Path: backend/src/test/java/org/pomodoro/session/SessionIT.java
+Java Source Code:
+0001 | package org.pomodoro.session;
+0002 | 
+0003 | import static org.hamcrest.Matchers.containsStringIgnoringCase;
+0004 | import static org.hamcrest.Matchers.equalTo;
+0005 | import static org.hamcrest.Matchers.greaterThanOrEqualTo;
+0006 | import static org.hamcrest.Matchers.notNullValue;
+0007 | import static org.hamcrest.Matchers.nullValue;
+0008 | 
+0009 | import org.junit.jupiter.api.DisplayName;
+0010 | import org.junit.jupiter.api.Test;
+0011 | import org.pomodoro.BaseIT;
+0012 | import org.pomodoro.service.auth.register.AuthResponse;
+0013 | 
+0014 | /**
+0015 |  * The session lifecycle over real HTTP.
+0016 |  *
+0017 |  * @author EN - Sep 8, 2026
+0018 |  */
+0019 | class SessionIT extends BaseIT {
+0020 | 
+0021 |     @Test
+0022 |     @DisplayName( "starting a session stamps a server side startedAt and no end" )
+0023 |     void startsASession() {
+0024 | 
+0025 |         AuthResponse user = registerAndLogIn( "start" );
+0026 | 
+0027 |         api( user.getToken() )
+0028 |                 .body( """
+0029 |                         { "type": "WORK", "plannedDurationSeconds": 1500 }
+0030 |                         """ )
+0031 |                 .when()
+0032 |                 .post( SESSIONS_URL )
+0033 |                 .then()
+0034 |                 .statusCode( 201 )
+0035 |                 .body( "id", notNullValue() )
+0036 |                 .body( "status", equalTo( "ACTIVE" ) )
+0037 |                 .body( "type", equalTo( "WORK" ) )
+0038 |                 .body( "startedAt", notNullValue() )
+0039 |                 .body( "endedAt", nullValue() )
+0040 |                 .body( "elapsedSeconds", nullValue() );
+0041 |     }
+0042 | 
+0043 | 
+0044 |     @Test
+0045 |     @DisplayName( "a start time sent by the client is ignored - the server owns the clock" )
+0046 |     void ignoresAClientSuppliedStartTime() {
+0047 | 
+0048 |         AuthResponse user = registerAndLogIn( "clientclock" );
+0049 | 
+0050 |         String startedAt =
+0051 |                 api( user.getToken() )
+0052 |                         .body( """
+0053 |                                 {
+0054 |                                   "type": "WORK",
+0055 |                                   "plannedDurationSeconds": 1500,
+0056 |                                   "startedAt": "1999-01-01T00:00:00Z",
+0057 |                                   "status": "COMPLETED"
+0058 |                                 }
+0059 |                                 """ )
+0060 |                         .when()
+0061 |                         .post( SESSIONS_URL )
+0062 |                         .then()
+0063 |                         .statusCode( 201 )
+0064 |                         .body( "status", equalTo( "ACTIVE" ) )
+0065 |                         .extract()
+0066 |                         .jsonPath()
+0067 |                         .getString( "startedAt" );
+0068 | 
+0069 |         org.assertj.core.api.Assertions.assertThat( startedAt ).doesNotContain( "1999" );
+0070 |     }
+0071 | 
+0072 | 
+0073 |     @Test
+0074 |     @DisplayName( "completing a session stamps endedAt and reports the elapsed time" )
+0075 |     void completesASession() {
+0076 | 
+0077 |         AuthResponse user = registerAndLogIn( "complete" );
+0078 |         long sessionId = startSession( user.getToken(), "WORK", 1500 );
+0079 | 
+0080 |         api( user.getToken() )
+0081 |                 .when()
+0082 |                 .post( SESSIONS_URL + "/" + sessionId + "/complete" )
+0083 |                 .then()
+0084 |                 .statusCode( 200 )
+0085 |                 .body( "status", equalTo( "COMPLETED" ) )
+0086 |                 .body( "endedAt", notNullValue() )
+0087 |                 .body( "elapsedSeconds", greaterThanOrEqualTo( 0 ) );
+0088 |     }
+0089 | 
+0090 | 
+0091 |     @Test
+0092 |     @DisplayName( "abandoning is recorded as its own status" )
+0093 |     void abandonsASession() {
+0094 | 
+0095 |         AuthResponse user = registerAndLogIn( "abandon" );
+0096 |         long sessionId = startSession( user.getToken(), "WORK", 1500 );
+0097 | 
+0098 |         api( user.getToken() )
+0099 |                 .when()
+0100 |                 .post( SESSIONS_URL + "/" + sessionId + "/abandon" )
+0101 |                 .then()
+0102 |                 .statusCode( 200 )
+0103 |                 .body( "status", equalTo( "ABANDONED" ) );
+0104 |     }
+0105 | 
+0106 | 
+0107 |     @Test
+0108 |     @DisplayName( "a second timer while one runs is a 409" )
+0109 |     void refusesTwoActiveSessions() {
+0110 | 
+0111 |         AuthResponse user = registerAndLogIn( "twotimers" );
+0112 |         startSession( user.getToken(), "WORK", 1500 );
+0113 | 
+0114 |         api( user.getToken() )
+0115 |                 .body( """
+0116 |                         { "type": "WORK", "plannedDurationSeconds": 1500 }
+0117 |                         """ )
+0118 |                 .when()
+0119 |                 .post( SESSIONS_URL )
+0120 |                 .then()
+0121 |                 .statusCode( 409 );
+0122 |     }
+0123 | 
+0124 | 
+0125 |     @Test
+0126 |     @DisplayName( "finishing twice is a 409" )
+0127 |     void refusesToCompleteTwice() {
+0128 | 
+0129 |         AuthResponse user = registerAndLogIn( "twice" );
+0130 |         long sessionId = startSession( user.getToken(), "WORK", 1500 );
+0131 | 
+0132 |         api( user.getToken() ).when().post( SESSIONS_URL + "/" + sessionId + "/complete" )
+0133 |                 .then().statusCode( 200 );
+0134 | 
+0135 |         api( user.getToken() ).when().post( SESSIONS_URL + "/" + sessionId + "/complete" )
+0136 |                 .then().statusCode( 409 );
+0137 |     }
+0138 | 
+0139 | 
+0140 |     @Test
+0141 |     @DisplayName( "a duration outside the configured bounds is a 422 quoting the bound" )
+0142 |     void rejectsADurationOutsideTheBounds() {
+0143 | 
+0144 |         AuthResponse user = registerAndLogIn( "bounds" );
+0145 | 
+0146 |         api( user.getToken() )
+0147 |                 .body( """
+0148 |                         { "type": "WORK", "plannedDurationSeconds": 30 }
+0149 |                         """ )
+0150 |                 .when()
+0151 |                 .post( SESSIONS_URL )
+0152 |                 .then()
+0153 |                 .statusCode( 422 )
+0154 |                 .body( "fieldErrors[0].field", equalTo( "plannedDurationSeconds" ) )
+0155 |                 .body( "fieldErrors[0].message", equalTo(
+0156 |                         "A session must be at least 60 seconds long." ) );
+0157 |     }
+0158 | 
+0159 | 
+0160 |     @Test
+0161 |     @DisplayName( "an unknown session type is a 400, not a 500" )
+0162 |     void rejectsAnUnknownType() {
+0163 | 
+0164 |         AuthResponse user = registerAndLogIn( "badtype" );
+0165 | 
+0166 |         api( user.getToken() )
+0167 |                 .body( """
+0168 |                         { "type": "NAPPING", "plannedDurationSeconds": 1500 }
+0169 |                         """ )
+0170 |                 .when()
+0171 |                 .post( SESSIONS_URL )
+0172 |                 .then()
+0173 |                 .statusCode( 400 );
+0174 |     }
+0175 | 
+0176 | 
+0177 |     @Test
+0178 |     @DisplayName( "/active is 204 with nothing running and 200 with a running timer" )
+0179 |     void reportsTheActiveSession() {
+0180 | 
+0181 |         AuthResponse user = registerAndLogIn( "active" );
+0182 | 
+0183 |         api( user.getToken() ).when().get( ACTIVE_SESSION_URL ).then().statusCode( 204 );
+0184 | 
+0185 |         long sessionId = startSession( user.getToken(), "WORK", 1500 );
+0186 | 
+0187 |         api( user.getToken() )
+0188 |                 .when()
+0189 |                 .get( ACTIVE_SESSION_URL )
+0190 |                 .then()
+0191 |                 .statusCode( 200 )
+0192 |                 .body( "id", equalTo( ( int ) sessionId ) );
+0193 | 
+0194 |         api( user.getToken() ).when().post( SESSIONS_URL + "/" + sessionId + "/complete" )
+0195 |                 .then().statusCode( 200 );
+0196 | 
+0197 |         api( user.getToken() ).when().get( ACTIVE_SESSION_URL ).then().statusCode( 204 );
+0198 |     }
+0199 | 
+0200 | 
+0201 |     @Test
+0202 |     @DisplayName( "history is newest first and holds only the caller's own sessions" )
+0203 |     void listsOnlyTheCallersHistory() {
+0204 | 
+0205 |         AuthResponse mine = registerAndLogIn( "mine" );
+0206 |         AuthResponse theirs = registerAndLogIn( "theirs" );
+0207 | 
+0208 |         long firstSession = startSession( mine.getToken(), "WORK", 1500 );
+0209 |         api( mine.getToken() ).when().post( SESSIONS_URL + "/" + firstSession + "/complete" )
+0210 |                 .then().statusCode( 200 );
+0211 | 
+0212 |         long secondSession = startSession( mine.getToken(), "SHORT_BREAK", 300 );
+0213 | 
+0214 |         startSession( theirs.getToken(), "WORK", 1500 );
+0215 | 
+0216 |         api( mine.getToken() )
+0217 |                 .when()
+0218 |                 .get( SESSIONS_URL )
+0219 |                 .then()
+0220 |                 .statusCode( 200 )
+0221 |                 .body( "totalElements", equalTo( 2 ) )
+0222 |                 .body( "content[0].id", equalTo( ( int ) secondSession ) )
+0223 |                 .body( "content[1].id", equalTo( ( int ) firstSession ) );
+0224 |     }
+0225 | 
+0226 | 
+0227 |     @Test
+0228 |     @DisplayName( "another user's session id is a 404, which does not confirm it exists" )
+0229 |     void cannotTouchSomebodyElsesSession() {
+0230 | 
+0231 |         AuthResponse owner = registerAndLogIn( "owner" );
+0232 |         AuthResponse intruder = registerAndLogIn( "intruder" );
+0233 | 
+0234 |         long sessionId = startSession( owner.getToken(), "WORK", 1500 );
+0235 | 
+0236 |         api( intruder.getToken() )
+0237 |                 .when()
+0238 |                 .post( SESSIONS_URL + "/" + sessionId + "/complete" )
+0239 |                 .then()
+0240 |                 .statusCode( 404 );
+0241 | 
+0242 |         // And the owner's session is untouched.
+0243 |         api( owner.getToken() )
+0244 |                 .when()
+0245 |                 .get( ACTIVE_SESSION_URL )
+0246 |                 .then()
+0247 |                 .statusCode( 200 )
+0248 |                 .body( "id", equalTo( ( int ) sessionId ) );
+0249 |     }
+0250 | 
+0251 | 
+0252 |     @Test
+0253 |     @DisplayName( "pausing stamps pausedAt and keeps the session unfinished" )
+0254 |     void pausesASession() {
+0255 | 
+0256 |         AuthResponse user = registerAndLogIn( "pause" );
+0257 |         long sessionId = startSession( user.getToken(), "WORK", 1500 );
+0258 | 
+0259 |         api( user.getToken() )
+0260 |                 .when()
+0261 |                 .post( SESSIONS_URL + "/" + sessionId + "/pause" )
+0262 |                 .then()
+0263 |                 .statusCode( 200 )
+0264 |                 .body( "status", equalTo( "PAUSED" ) )
+0265 |                 .body( "pausedAt", notNullValue() )
+0266 |                 .body( "endedAt", nullValue() )
+0267 |                 .body( "elapsedSeconds", nullValue() );
+0268 |     }
+0269 | 
+0270 | 
+0271 |     /**
+0272 |      * The rule pausing most easily breaks: if a paused session stopped counting as held, pausing
+0273 |      * would become a way to run as many timers at once as you liked.
+0274 |      */
+0275 |     @Test
+0276 |     @DisplayName( "a paused session still holds the one active slot, and /active still returns it" )
+0277 |     void aPausedSessionStillHoldsTheSlot() {
+0278 | 
+0279 |         AuthResponse user = registerAndLogIn( "pausedslot" );
+0280 |         long sessionId = startSession( user.getToken(), "WORK", 1500 );
+0281 | 
+0282 |         api( user.getToken() )
+0283 |                 .when()
+0284 |                 .post( SESSIONS_URL + "/" + sessionId + "/pause" )
+0285 |                 .then()
+0286 |                 .statusCode( 200 );
+0287 | 
+0288 |         api( user.getToken() )
+0289 |                 .when()
+0290 |                 .get( ACTIVE_SESSION_URL )
+0291 |                 .then()
+0292 |                 .statusCode( 200 )
+0293 |                 .body( "id", equalTo( ( int ) sessionId ) )
+0294 |                 .body( "status", equalTo( "PAUSED" ) );
+0295 | 
+0296 |         api( user.getToken() )
+0297 |                 .body( """
+0298 |                         { "type": "WORK", "plannedDurationSeconds": 1500 }
+0299 |                         """ )
+0300 |                 .when()
+0301 |                 .post( SESSIONS_URL )
+0302 |                 .then()
+0303 |                 .statusCode( 409 )
+0304 |                 .body( "message", containsStringIgnoringCase( "paused" ) );
+0305 |     }
+0306 | 
+0307 | 
+0308 |     @Test
+0309 |     @DisplayName( "resuming clears pausedAt and banks the pause that just ended" )
+0310 |     void resumesAPausedSession() {
+0311 | 
+0312 |         AuthResponse user = registerAndLogIn( "resume" );
+0313 |         long sessionId = startSession( user.getToken(), "WORK", 1500 );
+0314 | 
+0315 |         api( user.getToken() )
+0316 |                 .when()
+0317 |                 .post( SESSIONS_URL + "/" + sessionId + "/pause" )
+0318 |                 .then()
+0319 |                 .statusCode( 200 );
+0320 | 
+0321 |         api( user.getToken() )
+0322 |                 .when()
+0323 |                 .post( SESSIONS_URL + "/" + sessionId + "/resume" )
+0324 |                 .then()
+0325 |                 .statusCode( 200 )
+0326 |                 .body( "status", equalTo( "ACTIVE" ) )
+0327 |                 .body( "pausedAt", nullValue() )
+0328 |                 .body( "accumulatedPausedSeconds", greaterThanOrEqualTo( 0 ) );
+0329 |     }
+0330 | 
+0331 | 
+0332 |     @Test
+0333 |     @DisplayName( "completing from a pause works, and the paused time is not counted as focus" )
+0334 |     void completesStraightFromAPause() {
+0335 | 
+0336 |         AuthResponse user = registerAndLogIn( "pausecomplete" );
+0337 |         long sessionId = startSession( user.getToken(), "WORK", 1500 );
+0338 | 
+0339 |         api( user.getToken() )
+0340 |                 .when()
+0341 |                 .post( SESSIONS_URL + "/" + sessionId + "/pause" )
+0342 |                 .then()
+0343 |                 .statusCode( 200 );
+0344 | 
+0345 |         api( user.getToken() )
+0346 |                 .when()
+0347 |                 .post( SESSIONS_URL + "/" + sessionId + "/complete" )
+0348 |                 .then()
+0349 |                 .statusCode( 200 )
+0350 |                 .body( "status", equalTo( "COMPLETED" ) )
+0351 |                 // The database rejects a finished row that still claims an open pause, so this
+0352 |                 // being null is the schema agreeing, not just the DTO.
+0353 |                 .body( "pausedAt", nullValue() )
+0354 |                 .body( "endedAt", notNullValue() )
+0355 |                 .body( "elapsedSeconds", greaterThanOrEqualTo( 0 ) );
+0356 |     }
+0357 | 
+0358 | 
+0359 |     @Test
+0360 |     @DisplayName( "pausing twice, and resuming something that runs, are both 409" )
+0361 |     void refusesNonsensicalTransitions() {
+0362 | 
+0363 |         AuthResponse user = registerAndLogIn( "pausetwice" );
+0364 |         long sessionId = startSession( user.getToken(), "WORK", 1500 );
+0365 | 
+0366 |         api( user.getToken() )
+0367 |                 .when()
+0368 |                 .post( SESSIONS_URL + "/" + sessionId + "/resume" )
+0369 |                 .then()
+0370 |                 .statusCode( 409 )
+0371 |                 .body( "message", containsStringIgnoringCase( "already running" ) );
+0372 | 
+0373 |         api( user.getToken() )
+0374 |                 .when()
+0375 |                 .post( SESSIONS_URL + "/" + sessionId + "/pause" )
+0376 |                 .then()
+0377 |                 .statusCode( 200 );
+0378 | 
+0379 |         api( user.getToken() )
+0380 |                 .when()
+0381 |                 .post( SESSIONS_URL + "/" + sessionId + "/pause" )
+0382 |                 .then()
+0383 |                 .statusCode( 409 )
+0384 |                 .body( "message", containsStringIgnoringCase( "already paused" ) );
+0385 |     }
+0386 | 
+0387 | 
+0388 |     @Test
+0389 |     @DisplayName( "a finished session can no longer be paused" )
+0390 |     void refusesToPauseAFinishedSession() {
+0391 | 
+0392 |         AuthResponse user = registerAndLogIn( "pausefinished" );
+0393 |         long sessionId = startSession( user.getToken(), "WORK", 1500 );
+0394 | 
+0395 |         api( user.getToken() )
+0396 |                 .when()
+0397 |                 .post( SESSIONS_URL + "/" + sessionId + "/complete" )
+0398 |                 .then()
+0399 |                 .statusCode( 200 );
+0400 | 
+0401 |         api( user.getToken() )
+0402 |                 .when()
+0403 |                 .post( SESSIONS_URL + "/" + sessionId + "/pause" )
+0404 |                 .then()
+0405 |                 .statusCode( 409 );
+0406 |     }
+0407 | 
+0408 | 
+0409 |     @Test
+0410 |     @DisplayName( "another user cannot pause your session, and is told it does not exist" )
+0411 |     void refusesToPauseSomebodyElsesSession() {
+0412 | 
+0413 |         AuthResponse owner = registerAndLogIn( "pauseowner" );
+0414 |         AuthResponse stranger = registerAndLogIn( "pausestranger" );
+0415 | 
+0416 |         long sessionId = startSession( owner.getToken(), "WORK", 1500 );
+0417 | 
+0418 |         api( stranger.getToken() )
+0419 |                 .when()
+0420 |                 .post( SESSIONS_URL + "/" + sessionId + "/pause" )
+0421 |                 .then()
+0422 |                 .statusCode( 404 );
+0423 |     }
+0424 | }
+----- END TEST FILE 04 -----
+
+----- BEGIN TEST FILE 05 -----
+Test Class: StreakCalculatorTest
+Source Path: backend/src/test/java/ut/org/pomodoro/helper/streak/StreakCalculatorTest.java
+Java Source Code:
+0001 | package ut.org.pomodoro.helper.streak;
+0002 | 
+0003 | import static org.assertj.core.api.Assertions.assertThat;
+0004 | 
+0005 | import java.time.LocalDate;
+0006 | import java.util.List;
+0007 | import java.util.Set;
+0008 | 
+0009 | import org.junit.jupiter.api.DisplayName;
+0010 | import org.junit.jupiter.api.Test;
+0011 | import org.pomodoro.helper.streak.StreakCalculator;
+0012 | import org.pomodoro.helper.streak.StreakCalculatorImpl;
+0013 | import org.pomodoro.helper.streak.Streaks;
+0014 | 
+0015 | /**
+0016 |  * The streak rules, exhaustively. No Spring, no database - the calculator takes dates and returns
+0017 |  * two numbers, which is exactly why it was pulled out of the analytics service.
+0018 |  *
+0019 |  * @author EN - Sep 8, 2026
+0020 |  */
+0021 | class StreakCalculatorTest {
+0022 | 
+0023 |     private static final LocalDate TODAY = LocalDate.of( 2026, 9, 8 );
+0024 | 
+0025 |     private final StreakCalculator calculator = new StreakCalculatorImpl();
+0026 | 
+0027 |     @Test
+0028 |     @DisplayName( "no active days is a zero streak, not an exception" )
+0029 |     void noActiveDays() {
+0030 | 
+0031 |         assertThat( calculator.calculate( Set.of(), TODAY ) ).isEqualTo( Streaks.none() );
+0032 |         assertThat( calculator.calculate( null, TODAY ) ).isEqualTo( Streaks.none() );
+0033 |     }
+0034 | 
+0035 | 
+0036 |     @Test
+0037 |     @DisplayName( "a single day today is a streak of one" )
+0038 |     void singleDayToday() {
+0039 | 
+0040 |         Streaks streaks = calculator.calculate( Set.of( TODAY ), TODAY );
+0041 | 
+0042 |         assertThat( streaks.currentDays() ).isEqualTo( 1 );
+0043 |         assertThat( streaks.longestDays() ).isEqualTo( 1 );
+0044 |     }
+0045 | 
+0046 | 
+0047 |     @Test
+0048 |     @DisplayName( "consecutive days ending today all count" )
+0049 |     void consecutiveDaysEndingToday() {
+0050 | 
+0051 |         Streaks streaks = calculator.calculate(
+0052 |                 Set.of( TODAY.minusDays( 2 ), TODAY.minusDays( 1 ), TODAY ), TODAY );
+0053 | 
+0054 |         assertThat( streaks.currentDays() ).isEqualTo( 3 );
+0055 |         assertThat( streaks.longestDays() ).isEqualTo( 3 );
+0056 |     }
+0057 | 
+0058 | 
+0059 |     @Test
+0060 |     @DisplayName( "a streak that ended yesterday is still current - the day is not over" )
+0061 |     void yesterdayKeepsTheStreakAlive() {
+0062 | 
+0063 |         Streaks streaks = calculator.calculate(
+0064 |                 Set.of( TODAY.minusDays( 2 ), TODAY.minusDays( 1 ) ), TODAY );
+0065 | 
+0066 |         assertThat( streaks.currentDays() ).isEqualTo( 2 );
+0067 |         assertThat( streaks.longestDays() ).isEqualTo( 2 );
+0068 |     }
+0069 | 
+0070 | 
+0071 |     @Test
+0072 |     @DisplayName( "a gap of two days breaks the current streak but not the longest" )
+0073 |     void aGapBreaksTheCurrentStreak() {
+0074 | 
+0075 |         Streaks streaks = calculator.calculate(
+0076 |                 Set.of( TODAY.minusDays( 3 ), TODAY.minusDays( 2 ) ), TODAY );
+0077 | 
+0078 |         assertThat( streaks.currentDays() ).isZero();
+0079 |         assertThat( streaks.longestDays() ).isEqualTo( 2 );
+0080 |     }
+0081 | 
+0082 | 
+0083 |     @Test
+0084 |     @DisplayName( "the longest streak is remembered even when a later run is shorter" )
+0085 |     void longestIsNotTheMostRecent() {
+0086 | 
+0087 |         List<LocalDate> days = List.of(
+0088 |                 TODAY.minusDays( 10 ),
+0089 |                 TODAY.minusDays( 9 ),
+0090 |                 TODAY.minusDays( 8 ),
+0091 |                 TODAY.minusDays( 7 ),
+0092 |                 // gap
+0093 |                 TODAY.minusDays( 1 ),
+0094 |                 TODAY );
+0095 | 
+0096 |         Streaks streaks = calculator.calculate( days, TODAY );
+0097 | 
+0098 |         assertThat( streaks.currentDays() ).isEqualTo( 2 );
+0099 |         assertThat( streaks.longestDays() ).isEqualTo( 4 );
+0100 |     }
+0101 | 
+0102 | 
+0103 |     @Test
+0104 |     @DisplayName( "two sessions on one day are one day of streak" )
+0105 |     void duplicateDaysCountOnce() {
+0106 | 
+0107 |         Streaks streaks = calculator.calculate(
+0108 |                 List.of( TODAY, TODAY, TODAY.minusDays( 1 ) ), TODAY );
+0109 | 
+0110 |         assertThat( streaks.currentDays() ).isEqualTo( 2 );
+0111 |         assertThat( streaks.longestDays() ).isEqualTo( 2 );
+0112 |     }
+0113 | 
+0114 | 
+0115 |     @Test
+0116 |     @DisplayName( "unsorted input gives the same answer" )
+0117 |     void orderDoesNotMatter() {
+0118 | 
+0119 |         List<LocalDate> shuffled = List.of(
+0120 |                 TODAY, TODAY.minusDays( 2 ), TODAY.minusDays( 1 ) );
+0121 | 
+0122 |         assertThat( calculator.calculate( shuffled, TODAY ).currentDays() ).isEqualTo( 3 );
+0123 |     }
+0124 | 
+0125 | 
+0126 |     @Test
+0127 |     @DisplayName( "a day ahead of today - clock skew - is treated as current, not as a break" )
+0128 |     void aDayInTheFutureIsStillCurrent() {
+0129 | 
+0130 |         Streaks streaks = calculator.calculate( Set.of( TODAY.plusDays( 1 ) ), TODAY );
+0131 | 
+0132 |         assertThat( streaks.currentDays() ).isEqualTo( 1 );
+0133 |     }
+0134 | 
+0135 | 
+0136 |     @Test
+0137 |     @DisplayName( "a run that crosses a month boundary is still consecutive" )
+0138 |     void crossesAMonthBoundary() {
+0139 | 
+0140 |         LocalDate firstOfSeptember = LocalDate.of( 2026, 9, 1 );
+0141 | 
+0142 |         Streaks streaks = calculator.calculate(
+0143 |                 Set.of( firstOfSeptember.minusDays( 1 ), firstOfSeptember ),
+0144 |                 firstOfSeptember );
+0145 | 
+0146 |         assertThat( streaks.currentDays() ).isEqualTo( 2 );
+0147 |         assertThat( streaks.longestDays() ).isEqualTo( 2 );
+0148 |     }
+0149 | }
+----- END TEST FILE 05 -----
+
+----- BEGIN TEST FILE 06 -----
+Test Class: AnalyticsServiceTest
+Source Path: backend/src/test/java/ut/org/pomodoro/service/analytics/AnalyticsServiceTest.java
+Java Source Code:
+0001 | package ut.org.pomodoro.service.analytics;
+0002 | 
+0003 | import static org.assertj.core.api.Assertions.assertThat;
+0004 | import static org.mockito.ArgumentMatchers.any;
+0005 | import static org.mockito.ArgumentMatchers.eq;
+0006 | import static org.mockito.Mockito.when;
+0007 | 
+0008 | import java.time.Clock;
+0009 | import java.time.Instant;
+0010 | import java.time.LocalDate;
+0011 | import java.time.ZoneId;
+0012 | import java.time.ZoneOffset;
+0013 | import java.util.List;
+0014 | 
+0015 | import org.junit.jupiter.api.BeforeEach;
+0016 | import org.junit.jupiter.api.DisplayName;
+0017 | import org.junit.jupiter.api.Test;
+0018 | import org.junit.jupiter.api.extension.ExtendWith;
+0019 | import org.mockito.Mock;
+0020 | import org.mockito.junit.jupiter.MockitoExtension;
+0021 | import org.mockito.junit.jupiter.MockitoSettings;
+0022 | import org.mockito.quality.Strictness;
+0023 | import org.pomodoro.domain.session.SessionStatus;
+0024 | import org.pomodoro.domain.session.SessionType;
+0025 | import org.pomodoro.domain.user.User;
+0026 | import org.pomodoro.helper.streak.StreakCalculatorImpl;
+0027 | import org.pomodoro.repository.session.DailyFocusProjection;
+0028 | import org.pomodoro.repository.session.SessionRepository;
+0029 | import org.pomodoro.service.analytics.AnalyticsResponse;
+0030 | import org.pomodoro.service.analytics.AnalyticsServiceImpl;
+0031 | import org.pomodoro.service.analytics.DailyTotal;
+0032 | 
+0033 | /**
+0034 |  * The aggregation on top of the repository: gap filling, the week rollup and the completion rate.
+0035 |  *
+0036 |  * The real StreakCalculator is used rather than a mock - it is pure, it is already tested on its
+0037 |  * own, and stubbing it here would only assert that the service calls something.
+0038 |  *
+0039 |  * @author EN - Sep 8, 2026
+0040 |  */
+0041 | @ExtendWith( MockitoExtension.class )
+0042 | @MockitoSettings( strictness = Strictness.LENIENT )
+0043 | class AnalyticsServiceTest {
+0044 | 
+0045 |     /** A Tuesday, so the ISO week starts on the 7th. */
+0046 |     private static final Instant NOW = Instant.parse( "2026-09-08T09:00:00Z" );
+0047 |     private static final LocalDate TODAY = LocalDate.of( 2026, 9, 8 );
+0048 |     private static final ZoneId UTC = ZoneOffset.UTC;
+0049 | 
+0050 |     @Mock
+0051 |     private SessionRepository sessionRepository;
+0052 | 
+0053 |     private AnalyticsServiceImpl analyticsService;
+0054 |     private User user;
+0055 | 
+0056 |     @BeforeEach
+0057 |     void setUp() {
+0058 | 
+0059 |         analyticsService = new AnalyticsServiceImpl(
+0060 |                 sessionRepository,
+0061 |                 new StreakCalculatorImpl(),
+0062 |                 Clock.fixed( NOW, UTC ) );
+0063 | 
+0064 |         user = User.builder().id( 1L ).email( "a@b.com" ).displayName( "A" ).build();
+0065 |     }
+0066 | 
+0067 | 
+0068 |     private DailyFocusProjection day( LocalDate date, long focusSeconds, long sessions ) {
+0069 | 
+0070 |         return new DailyFocusProjection() {
+0071 | 
+0072 |             @Override
+0073 |             public LocalDate getDay() {
+0074 | 
+0075 |                 return date;
+0076 |             }
+0077 | 
+0078 | 
+0079 |             @Override
+0080 |             public Long getFocusSeconds() {
+0081 | 
+0082 |                 return focusSeconds;
+0083 |             }
+0084 | 
+0085 | 
+0086 |             @Override
+0087 |             public Long getCompletedSessions() {
+0088 | 
+0089 |                 return sessions;
+0090 |             }
+0091 |         };
+0092 |     }
+0093 | 
+0094 | 
+0095 |     private void givenDailyFocus( List<DailyFocusProjection> rows ) {
+0096 | 
+0097 |         when( sessionRepository.findDailyFocus( eq( 1L ), any(), any() ) ).thenReturn( rows );
+0098 |     }
+0099 | 
+0100 | 
+0101 |     private void givenCounts( long completed, long abandoned ) {
+0102 | 
+0103 |         when( sessionRepository.countByUserIdAndTypeAndStatus(
+0104 |                 1L, SessionType.WORK, SessionStatus.COMPLETED ) ).thenReturn( completed );
+0105 |         when( sessionRepository.countByUserIdAndTypeAndStatus(
+0106 |                 1L, SessionType.WORK, SessionStatus.ABANDONED ) ).thenReturn( abandoned );
+0107 |     }
+0108 | 
+0109 | 
+0110 |     @Test
+0111 |     @DisplayName( "quiet days are filled in with zeroes so the chart has no gaps" )
+0112 |     void fillsInDaysWithNoSessions() {
+0113 | 
+0114 |         givenDailyFocus( List.of( day( TODAY, 3000L, 2L ) ) );
+0115 |         givenCounts( 2, 0 );
+0116 | 
+0117 |         AnalyticsResponse response = analyticsService.summarise( user, UTC, 7 );
+0118 | 
+0119 |         assertThat( response.getDaily() ).hasSize( 7 );
+0120 |         assertThat( response.getDaily() )
+0121 |                 .extracting( DailyTotal::getDate )
+0122 |                 .containsExactly(
+0123 |                         TODAY.minusDays( 6 ), TODAY.minusDays( 5 ), TODAY.minusDays( 4 ),
+0124 |                         TODAY.minusDays( 3 ), TODAY.minusDays( 2 ), TODAY.minusDays( 1 ),
+0125 |                         TODAY );
+0126 | 
+0127 |         assertThat( response.getDaily().get( 0 ).getFocusSeconds() ).isZero();
+0128 |         assertThat( response.getDaily().get( 6 ).getFocusSeconds() ).isEqualTo( 3000L );
+0129 |     }
+0130 | 
+0131 | 
+0132 |     @Test
+0133 |     @DisplayName( "today and the current ISO week are summed from the same window" )
+0134 |     void sumsTodayAndTheWeek() {
+0135 | 
+0136 |         // Monday the 7th and Tuesday the 8th are this week; Sunday the 6th is last week.
+0137 |         givenDailyFocus( List.of(
+0138 |                 day( TODAY.minusDays( 2 ), 600L, 1L ),
+0139 |                 day( TODAY.minusDays( 1 ), 1200L, 1L ),
+0140 |                 day( TODAY, 1800L, 2L ) ) );
+0141 |         givenCounts( 4, 0 );
+0142 | 
+0143 |         AnalyticsResponse response = analyticsService.summarise( user, UTC, 14 );
+0144 | 
+0145 |         assertThat( response.getTodayFocusSeconds() ).isEqualTo( 1800L );
+0146 |         assertThat( response.getWeekFocusSeconds() ).isEqualTo( 3000L );
+0147 |         assertThat( response.getTotalFocusSeconds() ).isEqualTo( 3600L );
+0148 |     }
+0149 | 
+0150 | 
+0151 |     @Test
+0152 |     @DisplayName( "weekly totals are keyed by the Monday of each ISO week" )
+0153 |     void rollsUpIntoWeeks() {
+0154 | 
+0155 |         givenDailyFocus( List.of(
+0156 |                 day( TODAY.minusDays( 2 ), 600L, 1L ),
+0157 |                 day( TODAY, 1800L, 2L ) ) );
+0158 |         givenCounts( 3, 0 );
+0159 | 
+0160 |         AnalyticsResponse response = analyticsService.summarise( user, UTC, 14 );
+0161 | 
+0162 |         assertThat( response.getWeekly() )
+0163 |                 .allSatisfy( week -> assertThat( week.getWeekStart().getDayOfWeek() )
+0164 |                         .isEqualTo( java.time.DayOfWeek.MONDAY ) );
+0165 | 
+0166 |         assertThat( response.getWeekly() )
+0167 |                 .filteredOn( week -> week.getWeekStart().equals( LocalDate.of( 2026, 9, 7 ) ) )
+0168 |                 .singleElement()
+0169 |                 .satisfies( week -> assertThat( week.getFocusSeconds() ).isEqualTo( 1800L ) );
+0170 |     }
+0171 | 
+0172 | 
+0173 |     @Test
+0174 |     @DisplayName( "completion rate is completed over completed plus abandoned" )
+0175 |     void computesCompletionRate() {
+0176 | 
+0177 |         givenDailyFocus( List.of() );
+0178 |         givenCounts( 3, 1 );
+0179 | 
+0180 |         AnalyticsResponse response = analyticsService.summarise( user, UTC, 7 );
+0181 | 
+0182 |         assertThat( response.getCompletionRate() ).isEqualTo( 0.75 );
+0183 |         assertThat( response.getCompletedSessions() ).isEqualTo( 3L );
+0184 |         assertThat( response.getAbandonedSessions() ).isEqualTo( 1L );
+0185 |     }
+0186 | 
+0187 | 
+0188 |     @Test
+0189 |     @DisplayName( "completion rate is null, not zero, when nothing has finished yet" )
+0190 |     void completionRateIsNullWithNoHistory() {
+0191 | 
+0192 |         givenDailyFocus( List.of() );
+0193 |         givenCounts( 0, 0 );
+0194 | 
+0195 |         AnalyticsResponse response = analyticsService.summarise( user, UTC, 7 );
+0196 | 
+0197 |         assertThat( response.getCompletionRate() ).isNull();
+0198 |         assertThat( response.getCurrentStreakDays() ).isZero();
+0199 |         assertThat( response.getLongestStreakDays() ).isZero();
+0200 |     }
+0201 | 
+0202 | 
+0203 |     @Test
+0204 |     @DisplayName( "streaks come from the days that actually had focus time" )
+0205 |     void reportsStreaks() {
+0206 | 
+0207 |         givenDailyFocus( List.of(
+0208 |                 day( TODAY.minusDays( 1 ), 1500L, 1L ),
+0209 |                 day( TODAY, 1500L, 1L ) ) );
+0210 |         givenCounts( 2, 0 );
+0211 | 
+0212 |         AnalyticsResponse response = analyticsService.summarise( user, UTC, 14 );
+0213 | 
+0214 |         assertThat( response.getCurrentStreakDays() ).isEqualTo( 2 );
+0215 |         assertThat( response.getLongestStreakDays() ).isEqualTo( 2 );
+0216 |     }
+0217 | 
+0218 | 
+0219 |     @Test
+0220 |     @DisplayName( "the zone the caller asked for is passed to the query and echoed back" )
+0221 |     void bucketsInTheCallersZone() {
+0222 | 
+0223 |         givenDailyFocus( List.of() );
+0224 |         givenCounts( 0, 0 );
+0225 | 
+0226 |         ZoneId nairobi = ZoneId.of( "Africa/Nairobi" );
+0227 | 
+0228 |         AnalyticsResponse response = analyticsService.summarise( user, nairobi, 7 );
+0229 | 
+0230 |         assertThat( response.getZoneId() ).isEqualTo( "Africa/Nairobi" );
+0231 | 
+0232 |         org.mockito.Mockito.verify( sessionRepository )
+0233 |                 .findDailyFocus( eq( 1L ), eq( "Africa/Nairobi" ), any() );
+0234 |     }
+0235 | }
+----- END TEST FILE 06 -----
+
+----- BEGIN TEST FILE 07 -----
+Test Class: RegisterRequestValidatorTest
+Source Path: backend/src/test/java/ut/org/pomodoro/service/auth/register/RegisterRequestValidatorTest.java
+Java Source Code:
+0001 | package ut.org.pomodoro.service.auth.register;
+0002 | 
+0003 | import static org.assertj.core.api.Assertions.assertThat;
+0004 | import static org.assertj.core.api.Assertions.assertThatCode;
+0005 | import static org.assertj.core.api.Assertions.assertThatThrownBy;
+0006 | 
+0007 | import org.junit.jupiter.api.BeforeEach;
+0008 | import org.junit.jupiter.api.DisplayName;
+0009 | import org.junit.jupiter.api.Test;
+0010 | import org.pomodoro.service.auth.register.RegisterRequestValidator;
+0011 | import org.pomodoro.service.auth.register.RegisterRequestValidatorImpl;
+0012 | import org.pomodoro.service.shared.exception.ValidationException;
+0013 | import org.springframework.test.util.ReflectionTestUtils;
+0014 | 
+0015 | /**
+0016 |  * @author EN - Sep 8, 2026
+0017 |  */
+0018 | class RegisterRequestValidatorTest {
+0019 | 
+0020 |     private static final String VALID_PASSWORD = "correct-horse";
+0021 |     private static final String VALID_DISPLAY_NAME = "Elijah";
+0022 | 
+0023 |     private RegisterRequestValidator validator;
+0024 | 
+0025 |     @BeforeEach
+0026 |     void setUp() {
+0027 | 
+0028 |         validator = new RegisterRequestValidatorImpl();
+0029 |         ReflectionTestUtils.setField( validator, "passwordMinimumLength", 8 );
+0030 |         ReflectionTestUtils.setField( validator, "passwordMaximumLength", 72 );
+0031 |         ReflectionTestUtils.setField( validator, "displayNameMinimumLength", 2 );
+0032 |         ReflectionTestUtils.setField( validator, "displayNameMaximumLength", 64 );
+0033 |     }
+0034 | 
+0035 | 
+0036 |     @Test
+0037 |     @DisplayName( "accepts details inside the bounds" )
+0038 |     void acceptsValidDetails() {
+0039 | 
+0040 |         assertThatCode( () -> validator.validate(
+0041 |                 "a@b.com", VALID_PASSWORD, VALID_DISPLAY_NAME ) ).doesNotThrowAnyException();
+0042 |     }
+0043 | 
+0044 | 
+0045 |     @Test
+0046 |     @DisplayName( "rejects a password under the minimum length" )
+0047 |     void rejectsShortPassword() {
+0048 | 
+0049 |         assertThatThrownBy( () -> validator.validate( "a@b.com", "short", VALID_DISPLAY_NAME ) )
+0050 |                 .isInstanceOf( ValidationException.class )
+0051 |                 .hasMessageContaining( "not valid" );
+0052 |     }
+0053 | 
+0054 | 
+0055 |     @Test
+0056 |     @DisplayName( "rejects a password past 72 characters, which BCrypt would silently truncate" )
+0057 |     void rejectsPasswordBCryptWouldTruncate() {
+0058 | 
+0059 |         assertThatThrownBy( () -> validator.validate(
+0060 |                 "a@b.com", "x".repeat( 73 ), VALID_DISPLAY_NAME ) )
+0061 |                 .isInstanceOfSatisfying( ValidationException.class, exception ->
+0062 |                         assertThat( exception.getFieldErrors() )
+0063 |                                 .singleElement()
+0064 |                                 .satisfies( error -> {
+0065 | 
+0066 |                                     assertThat( error.getField() ).isEqualTo( "password" );
+0067 |                                     assertThat( error.getMessage() ).contains( "at most 72" );
+0068 |                                 } ) );
+0069 |     }
+0070 | 
+0071 | 
+0072 |     @Test
+0073 |     @DisplayName( "reports every broken rule at once rather than one per round trip" )
+0074 |     void reportsAllFailuresTogether() {
+0075 | 
+0076 |         assertThatThrownBy( () -> validator.validate( "a@b.com", "short", "E" ) )
+0077 |                 .isInstanceOfSatisfying( ValidationException.class, exception ->
+0078 |                         assertThat( exception.getFieldErrors() )
+0079 |                                 .extracting( error -> error.getField() )
+0080 |                                 .containsExactlyInAnyOrder( "password", "displayName" ) );
+0081 |     }
+0082 | 
+0083 | 
+0084 |     @Test
+0085 |     @DisplayName( "nulls are validation failures, not NullPointerExceptions" )
+0086 |     void rejectsNulls() {
+0087 | 
+0088 |         assertThatThrownBy( () -> validator.validate( null, null, null ) )
+0089 |                 .isInstanceOf( ValidationException.class );
+0090 |     }
+0091 | }
+----- END TEST FILE 07 -----
+
+----- BEGIN TEST FILE 08 -----
+Test Class: ReadingServiceTest
+Source Path: backend/src/test/java/ut/org/pomodoro/service/reading/ReadingServiceTest.java
+Java Source Code:
+0001 | package ut.org.pomodoro.service.reading;
+0002 | 
+0003 | import static org.assertj.core.api.Assertions.assertThat;
+0004 | import static org.assertj.core.api.Assertions.assertThatThrownBy;
+0005 | import static org.mockito.ArgumentMatchers.any;
+0006 | import static org.mockito.ArgumentMatchers.anyLong;
+0007 | import static org.mockito.Mockito.never;
+0008 | import static org.mockito.Mockito.verify;
+0009 | import static org.mockito.Mockito.when;
+0010 | 
+0011 | import java.time.Clock;
+0012 | import java.time.Instant;
+0013 | import java.time.ZoneOffset;
+0014 | import java.util.Optional;
+0015 | 
+0016 | import org.junit.jupiter.api.BeforeEach;
+0017 | import org.junit.jupiter.api.DisplayName;
+0018 | import org.junit.jupiter.api.Test;
+0019 | import org.junit.jupiter.api.extension.ExtendWith;
+0020 | import org.mockito.Mock;
+0021 | import org.mockito.junit.jupiter.MockitoExtension;
+0022 | import org.pomodoro.domain.blog.BlogPost;
+0023 | import org.pomodoro.domain.blog.ReadingSession;
+0024 | import org.pomodoro.domain.user.User;
+0025 | import org.pomodoro.repository.blog.BlogPostRepository;
+0026 | import org.pomodoro.repository.blog.ReadingSessionRepository;
+0027 | import org.pomodoro.service.reading.EngagementRequest;
+0028 | import org.pomodoro.service.reading.HeartbeatRequest;
+0029 | import org.pomodoro.service.reading.ReadingResponse;
+0030 | import org.pomodoro.service.reading.ReadingRules;
+0031 | import org.pomodoro.service.reading.ReadingServiceImpl;
+0032 | import org.pomodoro.service.reading.ReadingTimeTrackerImpl;
+0033 | import org.pomodoro.service.shared.exception.ConflictException;
+0034 | import org.pomodoro.service.shared.exception.NotFoundException;
+0035 | 
+0036 | /**
+0037 |  * The service around the rules: ownership, missing rows, and the clock it stamps with. The tracker
+0038 |  * is the real one - its rules are what the responses report - and only the repositories are mocked.
+0039 |  *
+0040 |  * @author EN - Sep 10, 2026
+0041 |  */
+0042 | @ExtendWith( MockitoExtension.class )
+0043 | class ReadingServiceTest {
+0044 | 
+0045 |     private static final Instant NOW = Instant.parse( "2026-09-10T09:00:00Z" );
+0046 | 
+0047 |     private static final ReadingRules RULES = new ReadingRules( 200, 0.5, 90, 10, 15, 10, 90, 30 );
+0048 | 
+0049 |     @Mock
+0050 |     private BlogPostRepository blogPostRepository;
+0051 | 
+0052 |     @Mock
+0053 |     private ReadingSessionRepository readingSessionRepository;
+0054 | 
+0055 |     private ReadingServiceImpl readingService;
+0056 |     private User reader;
+0057 |     private User somebodyElse;
+0058 | 
+0059 |     @BeforeEach
+0060 |     void setUp() {
+0061 | 
+0062 |         readingService = new ReadingServiceImpl(
+0063 |                 blogPostRepository,
+0064 |                 readingSessionRepository,
+0065 |                 new ReadingTimeTrackerImpl( RULES ),
+0066 |                 RULES,
+0067 |                 Clock.fixed( NOW, ZoneOffset.UTC ) );
+0068 | 
+0069 |         reader = User.builder().id( 1L ).email( "a@b.com" ).displayName( "A" ).build();
+0070 |         somebodyElse = User.builder().id( 2L ).email( "c@d.com" ).displayName( "C" ).build();
+0071 |     }
+0072 | 
+0073 | 
+0074 |     private ReadingSession sessionOf( User owner, Instant lastHeartbeatAt ) {
+0075 | 
+0076 |         return ReadingSession.builder()
+0077 |                 .id( 10L )
+0078 |                 .reader( owner )
+0079 |                 .post( BlogPost.builder().id( 5L ).wordCount( 400 ).build() )
+0080 |                 .lastHeartbeatAt( lastHeartbeatAt )
+0081 |                 .build();
+0082 |     }
+0083 | 
+0084 | 
+0085 |     @Test
+0086 |     @DisplayName( "opening an unknown post is a 404, and no session is created" )
+0087 |     void openingAnUnknownPost() {
+0088 | 
+0089 |         when( blogPostRepository.existsById( 99L ) ).thenReturn( false );
+0090 | 
+0091 |         assertThatThrownBy( () -> readingService.open( reader, 99L ) )
+0092 |                 .isInstanceOf( NotFoundException.class );
+0093 | 
+0094 |         verify( readingSessionRepository, never() ).insertIfAbsent( anyLong(), anyLong(), any() );
+0095 |     }
+0096 | 
+0097 | 
+0098 |     @Test
+0099 |     @DisplayName( "opening resumes the clock from the server's now, crediting nothing" )
+0100 |     void openingResumesFromNow() {
+0101 | 
+0102 |         ReadingSession existing = sessionOf( reader, NOW.minusSeconds( 3_600 ) );
+0103 | 
+0104 |         when( blogPostRepository.existsById( 5L ) ).thenReturn( true );
+0105 |         when( readingSessionRepository.findByReaderAndPostForUpdate( 1L, 5L ) )
+0106 |                 .thenReturn( Optional.of( existing ) );
+0107 |         when( readingSessionRepository.save( any( ReadingSession.class ) ) )
+0108 |                 .thenAnswer( invocation -> invocation.getArgument( 0 ) );
+0109 | 
+0110 |         ReadingResponse response = readingService.open( reader, 5L );
+0111 | 
+0112 |         verify( readingSessionRepository ).insertIfAbsent( 1L, 5L, NOW );
+0113 |         assertThat( existing.getLastHeartbeatAt() ).isEqualTo( NOW );
+0114 |         assertThat( response.getActiveSeconds() ).isZero();
+0115 |         assertThat( response.getSecondsRequiredToComplete() ).isEqualTo( 60L );
+0116 |         assertThat( response.getHeartbeatIntervalSeconds() ).isEqualTo( 15 );
+0117 |     }
+0118 | 
+0119 | 
+0120 |     @Test
+0121 |     @DisplayName( "a heartbeat is credited against the server clock" )
+0122 |     void heartbeatUsesTheServerClock() {
+0123 | 
+0124 |         ReadingSession session = sessionOf( reader, NOW.minusSeconds( 12 ) );
+0125 | 
+0126 |         when( readingSessionRepository.findByIdForUpdate( 10L ) ).thenReturn( Optional.of( session ) );
+0127 |         when( readingSessionRepository.save( any( ReadingSession.class ) ) )
+0128 |                 .thenAnswer( invocation -> invocation.getArgument( 0 ) );
+0129 | 
+0130 |         ReadingResponse response =
+0131 |                 readingService.heartbeat( reader, 10L, HeartbeatRequest.builder().scrollPercent( 40 ).build() );
+0132 | 
+0133 |         assertThat( response.getActiveSeconds() ).isEqualTo( 12L );
+0134 |         assertThat( response.getMaxScrollPercent() ).isEqualTo( 40 );
+0135 |     }
+0136 | 
+0137 | 
+0138 |     @Test
+0139 |     @DisplayName( "another reader's session is reported missing, and is not touched" )
+0140 |     void somebodyElsesSession() {
+0141 | 
+0142 |         ReadingSession theirs = sessionOf( somebodyElse, NOW.minusSeconds( 12 ) );
+0143 | 
+0144 |         when( readingSessionRepository.findByIdForUpdate( 10L ) ).thenReturn( Optional.of( theirs ) );
+0145 | 
+0146 |         assertThatThrownBy( () -> readingService.heartbeat(
+0147 |                 reader, 10L, HeartbeatRequest.builder().scrollPercent( 100 ).build() ) )
+0148 |                 .isInstanceOf( NotFoundException.class );
+0149 | 
+0150 |         assertThat( theirs.getActiveMillis() ).isZero();
+0151 |         verify( readingSessionRepository, never() ).save( any() );
+0152 |     }
+0153 | 
+0154 | 
+0155 |     @Test
+0156 |     @DisplayName( "answering a check that is not waiting is a 409, and nothing is saved" )
+0157 |     void answeringAStaleCheck() {
+0158 | 
+0159 |         ReadingSession session = sessionOf( reader, NOW.minusSeconds( 5 ) );
+0160 | 
+0161 |         when( readingSessionRepository.findByIdForUpdate( 10L ) ).thenReturn( Optional.of( session ) );
+0162 | 
+0163 |         assertThatThrownBy( () -> readingService.confirmEngagement(
+0164 |                 reader, 10L, EngagementRequest.builder().token( "stale" ).build() ) )
+0165 |                 .isInstanceOf( ConflictException.class );
+0166 | 
+0167 |         verify( readingSessionRepository, never() ).save( any() );
+0168 |     }
+0169 | 
+0170 | 
+0171 |     @Test
+0172 |     @DisplayName( "a pending check is returned with the time left to answer it" )
+0173 |     void reportsThePendingCheck() {
+0174 | 
+0175 |         ReadingSession session = sessionOf( reader, NOW.minusSeconds( 5 ) );
+0176 |         session.setEngagementCheckToken( "token" );
+0177 |         session.setEngagementCheckIssuedAt( NOW.minusSeconds( 12 ) );
+0178 | 
+0179 |         when( readingSessionRepository.findByIdForUpdate( 10L ) ).thenReturn( Optional.of( session ) );
+0180 |         when( readingSessionRepository.save( any( ReadingSession.class ) ) )
+0181 |                 .thenAnswer( invocation -> invocation.getArgument( 0 ) );
+0182 | 
+0183 |         ReadingResponse response =
+0184 |                 readingService.heartbeat( reader, 10L, HeartbeatRequest.builder().build() );
+0185 | 
+0186 |         assertThat( response.getEngagementCheck().getToken() ).isEqualTo( "token" );
+0187 |         assertThat( response.getEngagementCheck().getSecondsRemaining() ).isEqualTo( 18L );
+0188 |         assertThat( response.getTimerPaused() ).isFalse();
+0189 |     }
+0190 | }
+----- END TEST FILE 08 -----
+
+----- BEGIN TEST FILE 09 -----
+Test Class: ReadingTimeTrackerTest
+Source Path: backend/src/test/java/ut/org/pomodoro/service/reading/ReadingTimeTrackerTest.java
+Java Source Code:
+0001 | package ut.org.pomodoro.service.reading;
+0002 | 
+0003 | import static org.assertj.core.api.Assertions.assertThat;
+0004 | 
+0005 | import java.time.Instant;
+0006 | 
+0007 | import org.junit.jupiter.api.BeforeEach;
+0008 | import org.junit.jupiter.api.DisplayName;
+0009 | import org.junit.jupiter.api.Test;
+0010 | import org.pomodoro.domain.blog.BlogPost;
+0011 | import org.pomodoro.domain.blog.ReadingSession;
+0012 | import org.pomodoro.service.reading.ReadingRules;
+0013 | import org.pomodoro.service.reading.ReadingTimeTracker;
+0014 | import org.pomodoro.service.reading.ReadingTimeTrackerImpl;
+0015 | 
+0016 | /**
+0017 |  * Every reading rule, driven with exact instants.
+0018 |  *
+0019 |  * The rules take `now` as an argument rather than reading a clock, so each case here is a sequence
+0020 |  * of instants and an expected number - no sleeping, no tolerance, no flakiness.
+0021 |  *
+0022 |  * @author EN - Sep 10, 2026
+0023 |  */
+0024 | class ReadingTimeTrackerTest {
+0025 | 
+0026 |     private static final Instant T0 = Instant.parse( "2026-09-10T09:00:00Z" );
+0027 | 
+0028 |     /**
+0029 |      * 200 words a minute, so a 400 word post is estimated at 120 seconds and counts as read after
+0030 |      * half of that: 60 seconds. One heartbeat gap is worth at most 15 + 10 = 25 seconds. A check is
+0031 |      * issued after 90 seconds of reading and must be answered within 30.
+0032 |      */
+0033 |     private static final ReadingRules RULES = new ReadingRules( 200, 0.5, 90, 10, 15, 10, 90, 30 );
+0034 | 
+0035 |     private ReadingTimeTracker tracker;
+0036 |     private ReadingSession session;
+0037 | 
+0038 |     @BeforeEach
+0039 |     void setUp() {
+0040 | 
+0041 |         tracker = new ReadingTimeTrackerImpl( RULES );
+0042 | 
+0043 |         session = ReadingSession.builder()
+0044 |                 .post( BlogPost.builder().id( 1L ).wordCount( 400 ).build() )
+0045 |                 .lastHeartbeatAt( T0 )
+0046 |                 .build();
+0047 |     }
+0048 | 
+0049 | 
+0050 |     private Instant at( long seconds ) {
+0051 | 
+0052 |         return T0.plusSeconds( seconds );
+0053 |     }
+0054 | 
+0055 | 
+0056 |     /** Heartbeats every 15 seconds from `fromSecond` up to and including `toSecond`. */
+0057 |     private void readSteadily( long fromSecond, long toSecond, int scrollPercent ) {
+0058 | 
+0059 |         for ( long second = fromSecond; second <= toSecond; second += 15 ) {
+0060 | 
+0061 |             tracker.recordHeartbeat( session, scrollPercent, at( second ) );
+0062 |         }
+0063 |     }
+0064 | 
+0065 | 
+0066 |     @Test
+0067 |     @DisplayName( "credits the wall clock time between two heartbeats - the browser sends no duration" )
+0068 |     void creditsTheTimeBetweenHeartbeats() {
+0069 | 
+0070 |         tracker.recordHeartbeat( session, 0, at( 10 ) );
+0071 | 
+0072 |         assertThat( session.getActiveMillis() ).isEqualTo( 10_000L );
+0073 |         assertThat( session.getLastHeartbeatAt() ).isEqualTo( at( 10 ) );
+0074 |     }
+0075 | 
+0076 | 
+0077 |     @Test
+0078 |     @DisplayName( "a gap longer than interval + grace is worth interval + grace, not the whole gap" )
+0079 |     void capsALongGap() {
+0080 | 
+0081 |         // A laptop that slept for ten minutes between two heartbeats.
+0082 |         tracker.recordHeartbeat( session, 0, at( 600 ) );
+0083 | 
+0084 |         assertThat( session.getActiveMillis() ).isEqualTo( 25_000L );
+0085 |     }
+0086 | 
+0087 | 
+0088 |     @Test
+0089 |     @DisplayName( "sending heartbeats faster earns nothing extra" )
+0090 |     void fasterHeartbeatsEarnNothing() {
+0091 | 
+0092 |         tracker.recordHeartbeat( session, 0, at( 5 ) );
+0093 |         tracker.recordHeartbeat( session, 0, at( 5 ) );
+0094 |         tracker.recordHeartbeat( session, 0, at( 5 ) );
+0095 | 
+0096 |         assertThat( session.getActiveMillis() ).isEqualTo( 5_000L );
+0097 |     }
+0098 | 
+0099 | 
+0100 |     @Test
+0101 |     @DisplayName( "resuming never credits the time spent away" )
+0102 |     void resumingDoesNotCreditTimeAway() {
+0103 | 
+0104 |         tracker.recordHeartbeat( session, 0, at( 10 ) );
+0105 | 
+0106 |         // Back an hour later, in a different tab.
+0107 |         tracker.resume( session, at( 3_600 ) );
+0108 |         tracker.recordHeartbeat( session, 0, at( 3_610 ) );
+0109 | 
+0110 |         assertThat( session.getActiveMillis() ).isEqualTo( 20_000L );
+0111 |     }
+0112 | 
+0113 | 
+0114 |     @Test
+0115 |     @DisplayName( "keeps the furthest scroll, clamped to a percentage" )
+0116 |     void keepsTheFurthestScroll() {
+0117 | 
+0118 |         tracker.recordHeartbeat( session, 60, at( 1 ) );
+0119 |         tracker.recordHeartbeat( session, 20, at( 2 ) );
+0120 | 
+0121 |         assertThat( session.getMaxScrollPercent() ).isEqualTo( 60 );
+0122 | 
+0123 |         tracker.recordHeartbeat( session, 250, at( 3 ) );
+0124 | 
+0125 |         assertThat( session.getMaxScrollPercent() ).isEqualTo( 100 );
+0126 |     }
+0127 | 
+0128 | 
+0129 |     @Test
+0130 |     @DisplayName( "enough time without scrolling to the end is not a finished read" )
+0131 |     void timeAloneIsNotEnough() {
+0132 | 
+0133 |         readSteadily( 15, 75, 50 );
+0134 | 
+0135 |         assertThat( session.getActiveMillis() ).isEqualTo( 75_000L );
+0136 |         assertThat( session.getCompleted() ).isFalse();
+0137 |     }
+0138 | 
+0139 | 
+0140 |     @Test
+0141 |     @DisplayName( "scrolling to the end without spending the time is not a finished read" )
+0142 |     void scrollingAloneIsNotEnough() {
+0143 | 
+0144 |         tracker.recordHeartbeat( session, 100, at( 15 ) );
+0145 | 
+0146 |         assertThat( session.getCompleted() ).isFalse();
+0147 |     }
+0148 | 
+0149 | 
+0150 |     @Test
+0151 |     @DisplayName( "time and scroll together finish the post, stamped with when it happened" )
+0152 |     void timeAndScrollFinishThePost() {
+0153 | 
+0154 |         readSteadily( 15, 45, 95 );
+0155 |         assertThat( session.getCompleted() ).isFalse();
+0156 | 
+0157 |         tracker.recordHeartbeat( session, 95, at( 60 ) );
+0158 | 
+0159 |         assertThat( session.getCompleted() ).isTrue();
+0160 |         assertThat( session.getCompletedAt() ).isEqualTo( at( 60 ) );
+0161 |     }
+0162 | 
+0163 | 
+0164 |     @Test
+0165 |     @DisplayName( "a finished post stays finished, with its original completion time" )
+0166 |     void finishedStaysFinished() {
+0167 | 
+0168 |         readSteadily( 15, 60, 100 );
+0169 |         Instant finishedAt = session.getCompletedAt();
+0170 | 
+0171 |         tracker.recordHeartbeat( session, 0, at( 75 ) );
+0172 | 
+0173 |         assertThat( session.getCompleted() ).isTrue();
+0174 |         assertThat( session.getCompletedAt() ).isEqualTo( finishedAt );
+0175 |     }
+0176 | 
+0177 | 
+0178 |     @Test
+0179 |     @DisplayName( "an engagement check is issued once 90 seconds of reading have been credited" )
+0180 |     void issuesAnEngagementCheck() {
+0181 | 
+0182 |         readSteadily( 15, 75, 0 );
+0183 |         assertThat( session.hasPendingEngagementCheck() ).isFalse();
+0184 | 
+0185 |         tracker.recordHeartbeat( session, 0, at( 90 ) );
+0186 | 
+0187 |         assertThat( session.hasPendingEngagementCheck() ).isTrue();
+0188 |         assertThat( session.getEngagementCheckIssuedAt() ).isEqualTo( at( 90 ) );
+0189 |         assertThat( tracker.engagementCheckSecondsRemaining( session, at( 90 ) ) ).isEqualTo( 30 );
+0190 |     }
+0191 | 
+0192 | 
+0193 |     @Test
+0194 |     @DisplayName( "answering in time counts as passed, keeps the clock running and resets the interval" )
+0195 |     void answeringInTime() {
+0196 | 
+0197 |         readSteadily( 15, 90, 0 );
+0198 |         String token = session.getEngagementCheckToken();
+0199 | 
+0200 |         boolean accepted = tracker.confirmEngagement( session, token, at( 100 ) );
+0201 | 
+0202 |         assertThat( accepted ).isTrue();
+0203 |         assertThat( session.getEngagementChecksPassed() ).isEqualTo( 1 );
+0204 |         assertThat( session.getEngagementChecksMissed() ).isZero();
+0205 |         assertThat( session.hasPendingEngagementCheck() ).isFalse();
+0206 |         assertThat( session.getMillisSinceEngagementCheck() ).isZero();
+0207 |         // The ten seconds spent reading the prompt are reading too.
+0208 |         assertThat( session.getActiveMillis() ).isEqualTo( 100_000L );
+0209 |     }
+0210 | 
+0211 | 
+0212 |     @Test
+0213 |     @DisplayName( "a wrong token changes nothing" )
+0214 |     void wrongTokenIsRefused() {
+0215 | 
+0216 |         readSteadily( 15, 90, 0 );
+0217 |         String token = session.getEngagementCheckToken();
+0218 | 
+0219 |         assertThat( tracker.confirmEngagement( session, "not-the-token", at( 95 ) ) ).isFalse();
+0220 | 
+0221 |         assertThat( session.getEngagementCheckToken() ).isEqualTo( token );
+0222 |         assertThat( session.getEngagementChecksPassed() ).isZero();
+0223 |         assertThat( session.getActiveMillis() ).isEqualTo( 90_000L );
+0224 |     }
+0225 | 
+0226 | 
+0227 |     @Test
+0228 |     @DisplayName( "confirming when no check is waiting is refused" )
+0229 |     void nothingToConfirm() {
+0230 | 
+0231 |         assertThat( tracker.confirmEngagement( session, "anything", at( 5 ) ) ).isFalse();
+0232 |     }
+0233 | 
+0234 | 
+0235 |     /**
+0236 |      * The point of the check. A tab left open keeps sending heartbeats, and without the check each
+0237 |      * of them would be credited.
+0238 |      */
+0239 |     @Test
+0240 |     @DisplayName( "an unanswered check stops the clock at its deadline and counts as missed, once" )
+0241 |     void missedCheckStopsTheClock() {
+0242 | 
+0243 |         readSteadily( 15, 90, 0 );
+0244 | 
+0245 |         // Heartbeats keep arriving - the page is open - but nobody presses the button.
+0246 |         readSteadily( 105, 300, 0 );
+0247 | 
+0248 |         // Credited up to the deadline at 120 seconds, and not a millisecond after.
+0249 |         assertThat( session.getActiveMillis() ).isEqualTo( 120_000L );
+0250 |         assertThat( session.getEngagementChecksMissed() ).isEqualTo( 1 );
+0251 |         assertThat( tracker.isPaused( session, at( 300 ) ) ).isTrue();
+0252 |         assertThat( tracker.engagementCheckSecondsRemaining( session, at( 300 ) ) ).isZero();
+0253 |     }
+0254 | 
+0255 | 
+0256 |     @Test
+0257 |     @DisplayName( "answering late starts the clock again without crediting the pause" )
+0258 |     void answeringLate() {
+0259 | 
+0260 |         // The check is issued at 90 seconds; one more heartbeat lands at 105, then the reader
+0261 |         // walks away and the deadline passes at 120.
+0262 |         readSteadily( 15, 105, 0 );
+0263 |         String token = session.getEngagementCheckToken();
+0264 | 
+0265 |         // Back at the desk five minutes later.
+0266 |         assertThat( tracker.confirmEngagement( session, token, at( 390 ) ) ).isTrue();
+0267 | 
+0268 |         assertThat( session.getActiveMillis() ).isEqualTo( 120_000L );
+0269 |         assertThat( session.getEngagementChecksPassed() ).isZero();
+0270 |         assertThat( session.getEngagementChecksMissed() ).isEqualTo( 1 );
+0271 |         assertThat( tracker.isPaused( session, at( 390 ) ) ).isFalse();
+0272 | 
+0273 |         tracker.recordHeartbeat( session, 0, at( 400 ) );
+0274 | 
+0275 |         assertThat( session.getActiveMillis() ).isEqualTo( 130_000L );
+0276 |     }
+0277 | 
+0278 | 
+0279 |     @Test
+0280 |     @DisplayName( "the countdown rounds up, so it never shows 0 while there is still time" )
+0281 |     void countdownRoundsUp() {
+0282 | 
+0283 |         readSteadily( 15, 90, 0 );
+0284 | 
+0285 |         Instant justBeforeTheDeadline = at( 119 ).plusMillis( 1 );
+0286 | 
+0287 |         assertThat( tracker.engagementCheckSecondsRemaining( session, justBeforeTheDeadline ) )
+0288 |                 .isEqualTo( 1 );
+0289 |     }
+0290 | 
+0291 | 
+0292 |     @Test
+0293 |     @DisplayName( "the reading estimates follow the configured speed" )
+0294 |     void estimates() {
+0295 | 
+0296 |         assertThat( RULES.estimatedReadingMinutes( 400 ) ).isEqualTo( 2 );
+0297 |         assertThat( RULES.estimatedReadingMinutes( 401 ) ).isEqualTo( 3 );
+0298 |         assertThat( RULES.estimatedReadingMinutes( 1 ) ).isEqualTo( 1 );
+0299 |         assertThat( RULES.secondsRequiredToComplete( 400 ) ).isEqualTo( 60 );
+0300 |         // A very short post still needs the configured minimum.
+0301 |         assertThat( RULES.secondsRequiredToComplete( 10 ) ).isEqualTo( 10 );
+0302 |         assertThat( RULES.maximumWordCountFor( 3 ) ).isEqualTo( 600 );
+0303 |     }
+0304 | }
+----- END TEST FILE 09 -----
+
+----- BEGIN TEST FILE 10 -----
+Test Class: SessionServiceTest
+Source Path: backend/src/test/java/ut/org/pomodoro/service/session/SessionServiceTest.java
+Java Source Code:
+0001 | package ut.org.pomodoro.service.session;
+0002 | 
+0003 | import static org.assertj.core.api.Assertions.assertThat;
+0004 | import static org.assertj.core.api.Assertions.assertThatThrownBy;
+0005 | import static org.mockito.ArgumentMatchers.any;
+0006 | import static org.mockito.Mockito.never;
+0007 | import static org.mockito.Mockito.verify;
+0008 | import static org.mockito.Mockito.when;
+0009 | 
+0010 | import java.time.Clock;
+0011 | import java.time.Duration;
+0012 | import java.time.Instant;
+0013 | import java.time.ZoneOffset;
+0014 | import java.util.Optional;
+0015 | 
+0016 | import org.junit.jupiter.api.BeforeEach;
+0017 | import org.junit.jupiter.api.DisplayName;
+0018 | import org.junit.jupiter.api.Test;
+0019 | import org.junit.jupiter.api.extension.ExtendWith;
+0020 | import org.mockito.ArgumentCaptor;
+0021 | import org.mockito.Mock;
+0022 | import org.mockito.junit.jupiter.MockitoExtension;
+0023 | import org.pomodoro.domain.session.PomodoroSession;
+0024 | import org.pomodoro.domain.session.SessionStatus;
+0025 | import org.pomodoro.domain.session.SessionType;
+0026 | import org.pomodoro.domain.user.User;
+0027 | import org.pomodoro.repository.session.SessionRepository;
+0028 | import org.pomodoro.service.session.SessionResponse;
+0029 | import org.pomodoro.service.session.SessionServiceImpl;
+0030 | import org.pomodoro.service.session.StartSessionRequest;
+0031 | import org.pomodoro.service.session.StartSessionRequestValidator;
+0032 | import org.pomodoro.service.shared.exception.ConflictException;
+0033 | import org.pomodoro.service.shared.exception.NotFoundException;
+0034 | 
+0035 | /**
+0036 |  * The service in isolation, with a frozen clock.
+0037 |  *
+0038 |  * A fixed Clock is the whole point of injecting one: it turns "the server sets the timestamps"
+0039 |  * from an intention into an assertion, because the expected startedAt is a value the test knows.
+0040 |  *
+0041 |  * @author EN - Sep 8, 2026
+0042 |  */
+0043 | @ExtendWith( MockitoExtension.class )
+0044 | class SessionServiceTest {
+0045 | 
+0046 |     private static final Instant NOW = Instant.parse( "2026-09-08T09:00:00Z" );
+0047 | 
+0048 |     @Mock
+0049 |     private SessionRepository sessionRepository;
+0050 | 
+0051 |     @Mock
+0052 |     private StartSessionRequestValidator startSessionRequestValidator;
+0053 | 
+0054 |     private SessionServiceImpl sessionService;
+0055 |     private User user;
+0056 |     private User otherUser;
+0057 | 
+0058 |     @BeforeEach
+0059 |     void setUp() {
+0060 | 
+0061 |         sessionService = new SessionServiceImpl(
+0062 |                 sessionRepository,
+0063 |                 startSessionRequestValidator,
+0064 |                 Clock.fixed( NOW, ZoneOffset.UTC ) );
+0065 | 
+0066 |         user = User.builder().id( 1L ).email( "a@b.com" ).displayName( "A" ).build();
+0067 |         otherUser = User.builder().id( 2L ).email( "c@d.com" ).displayName( "C" ).build();
+0068 |     }
+0069 | 
+0070 | 
+0071 |     private PomodoroSession runningSession( User owner, Long id ) {
+0072 | 
+0073 |         return PomodoroSession.builder()
+0074 |                 .id( id )
+0075 |                 .user( owner )
+0076 |                 .type( SessionType.WORK )
+0077 |                 .status( SessionStatus.ACTIVE )
+0078 |                 .plannedDurationSeconds( 1500 )
+0079 |                 .startedAt( NOW.minus( Duration.ofMinutes( 25 ) ) )
+0080 |                 .build();
+0081 |     }
+0082 | 
+0083 | 
+0084 |     @Test
+0085 |     @DisplayName( "start stamps startedAt from the server clock, not from the request" )
+0086 |     void startStampsTheServerTime() {
+0087 | 
+0088 |         when( sessionRepository.findByUserIdAndStatusIn( 1L, SessionStatus.UNFINISHED ) )
+0089 |                 .thenReturn( Optional.empty() );
+0090 |         when( sessionRepository.save( any( PomodoroSession.class ) ) )
+0091 |                 .thenAnswer( invocation -> invocation.getArgument( 0 ) );
+0092 | 
+0093 |         SessionResponse response = sessionService.start(
+0094 |                 user,
+0095 |                 StartSessionRequest.builder()
+0096 |                         .type( SessionType.WORK )
+0097 |                         .plannedDurationSeconds( 1500 )
+0098 |                         .build() );
+0099 | 
+0100 |         assertThat( response.getStartedAt() ).isEqualTo( NOW );
+0101 |         assertThat( response.getStatus() ).isEqualTo( SessionStatus.ACTIVE );
+0102 |         assertThat( response.getEndedAt() ).isNull();
+0103 |         assertThat( response.getElapsedSeconds() ).isNull();
+0104 |     }
+0105 | 
+0106 | 
+0107 |     @Test
+0108 |     @DisplayName( "start validates the duration before it touches the database" )
+0109 |     void startValidatesFirst() {
+0110 | 
+0111 |         when( sessionRepository.save( any( PomodoroSession.class ) ) )
+0112 |                 .thenAnswer( invocation -> invocation.getArgument( 0 ) );
+0113 | 
+0114 |         sessionService.start(
+0115 |                 user,
+0116 |                 StartSessionRequest.builder()
+0117 |                         .type( SessionType.WORK )
+0118 |                         .plannedDurationSeconds( 1500 )
+0119 |                         .build() );
+0120 | 
+0121 |         verify( startSessionRequestValidator ).validate( 1500 );
+0122 |     }
+0123 | 
+0124 | 
+0125 |     @Test
+0126 |     @DisplayName( "a second timer is a 409, and nothing is saved" )
+0127 |     void refusesASecondActiveSession() {
+0128 | 
+0129 |         when( sessionRepository.findByUserIdAndStatusIn( 1L, SessionStatus.UNFINISHED ) )
+0130 |                 .thenReturn( Optional.of( runningSession( user, 10L ) ) );
+0131 | 
+0132 |         assertThatThrownBy( () -> sessionService.start(
+0133 |                 user,
+0134 |                 StartSessionRequest.builder()
+0135 |                         .type( SessionType.WORK )
+0136 |                         .plannedDurationSeconds( 1500 )
+0137 |                         .build() ) )
+0138 |                 .isInstanceOf( ConflictException.class )
+0139 |                 .hasMessageContaining( "already running" );
+0140 | 
+0141 |         verify( sessionRepository, never() ).save( any() );
+0142 |     }
+0143 | 
+0144 | 
+0145 |     @Test
+0146 |     @DisplayName( "complete stamps endedAt and elapsed is the difference the server measured" )
+0147 |     void completeStampsTheEnd() {
+0148 | 
+0149 |         PomodoroSession session = runningSession( user, 10L );
+0150 | 
+0151 |         when( sessionRepository.findById( 10L ) ).thenReturn( Optional.of( session ) );
+0152 |         when( sessionRepository.save( any( PomodoroSession.class ) ) )
+0153 |                 .thenAnswer( invocation -> invocation.getArgument( 0 ) );
+0154 | 
+0155 |         SessionResponse response = sessionService.complete( user, 10L );
+0156 | 
+0157 |         assertThat( response.getStatus() ).isEqualTo( SessionStatus.COMPLETED );
+0158 |         assertThat( response.getEndedAt() ).isEqualTo( NOW );
+0159 |         assertThat( response.getElapsedSeconds() ).isEqualTo( 1500L );
+0160 |     }
+0161 | 
+0162 | 
+0163 |     @Test
+0164 |     @DisplayName( "abandon closes the session too, with the other status" )
+0165 |     void abandonStampsTheEnd() {
+0166 | 
+0167 |         PomodoroSession session = runningSession( user, 10L );
+0168 | 
+0169 |         when( sessionRepository.findById( 10L ) ).thenReturn( Optional.of( session ) );
+0170 |         when( sessionRepository.save( any( PomodoroSession.class ) ) )
+0171 |                 .thenAnswer( invocation -> invocation.getArgument( 0 ) );
+0172 | 
+0173 |         SessionResponse response = sessionService.abandon( user, 10L );
+0174 | 
+0175 |         assertThat( response.getStatus() ).isEqualTo( SessionStatus.ABANDONED );
+0176 |         assertThat( response.getEndedAt() ).isEqualTo( NOW );
+0177 |     }
+0178 | 
+0179 | 
+0180 |     @Test
+0181 |     @DisplayName( "finishing an already finished session is a 409, and does not move endedAt" )
+0182 |     void refusesToFinishTwice() {
+0183 | 
+0184 |         PomodoroSession session = runningSession( user, 10L );
+0185 |         Instant firstEnd = NOW.minus( Duration.ofMinutes( 1 ) );
+0186 |         session.finish( SessionStatus.COMPLETED, firstEnd );
+0187 | 
+0188 |         when( sessionRepository.findById( 10L ) ).thenReturn( Optional.of( session ) );
+0189 | 
+0190 |         assertThatThrownBy( () -> sessionService.complete( user, 10L ) )
+0191 |                 .isInstanceOf( ConflictException.class )
+0192 |                 .hasMessageContaining( "already been completed" );
+0193 | 
+0194 |         assertThat( session.getEndedAt() ).isEqualTo( firstEnd );
+0195 |         verify( sessionRepository, never() ).save( any() );
+0196 |     }
+0197 | 
+0198 | 
+0199 |     @Test
+0200 |     @DisplayName( "another user's session is reported missing, not forbidden" )
+0201 |     void doesNotLeakSomebodyElsesSession() {
+0202 | 
+0203 |         when( sessionRepository.findById( 10L ) )
+0204 |                 .thenReturn( Optional.of( runningSession( otherUser, 10L ) ) );
+0205 | 
+0206 |         assertThatThrownBy( () -> sessionService.complete( user, 10L ) )
+0207 |                 .isInstanceOf( NotFoundException.class );
+0208 | 
+0209 |         verify( sessionRepository, never() ).save( any() );
+0210 |     }
+0211 | 
+0212 | 
+0213 |     @Test
+0214 |     @DisplayName( "an id that does not exist is a 404" )
+0215 |     void unknownSessionIsNotFound() {
+0216 | 
+0217 |         when( sessionRepository.findById( 99L ) ).thenReturn( Optional.empty() );
+0218 | 
+0219 |         assertThatThrownBy( () -> sessionService.complete( user, 99L ) )
+0220 |                 .isInstanceOf( NotFoundException.class );
+0221 |     }
+0222 | 
+0223 | 
+0224 |     @Test
+0225 |     @DisplayName( "the saved row carries the requested type and planned duration" )
+0226 |     void persistsWhatWasAskedFor() {
+0227 | 
+0228 |         when( sessionRepository.findByUserIdAndStatusIn( 1L, SessionStatus.UNFINISHED ) )
+0229 |                 .thenReturn( Optional.empty() );
+0230 |         when( sessionRepository.save( any( PomodoroSession.class ) ) )
+0231 |                 .thenAnswer( invocation -> invocation.getArgument( 0 ) );
+0232 | 
+0233 |         sessionService.start(
+0234 |                 user,
+0235 |                 StartSessionRequest.builder()
+0236 |                         .type( SessionType.SHORT_BREAK )
+0237 |                         .plannedDurationSeconds( 300 )
+0238 |                         .build() );
+0239 | 
+0240 |         ArgumentCaptor<PomodoroSession> captor =
+0241 |                 ArgumentCaptor.forClass( PomodoroSession.class );
+0242 |         verify( sessionRepository ).save( captor.capture() );
+0243 | 
+0244 |         PomodoroSession saved = captor.getValue();
+0245 |         assertThat( saved.getType() ).isEqualTo( SessionType.SHORT_BREAK );
+0246 |         assertThat( saved.getPlannedDurationSeconds() ).isEqualTo( 300 );
+0247 |         assertThat( saved.getUser() ).isEqualTo( user );
+0248 |     }
+0249 | 
+0250 | 
+0251 |     @Test
+0252 |     @DisplayName( "pause stamps when the pause began and banks nothing yet" )
+0253 |     void pauseStampsTheServerTime() {
+0254 | 
+0255 |         PomodoroSession session = runningSession( user, 10L );
+0256 | 
+0257 |         when( sessionRepository.findById( 10L ) ).thenReturn( Optional.of( session ) );
+0258 |         when( sessionRepository.save( any( PomodoroSession.class ) ) )
+0259 |                 .thenAnswer( invocation -> invocation.getArgument( 0 ) );
+0260 | 
+0261 |         SessionResponse response = sessionService.pause( user, 10L );
+0262 | 
+0263 |         assertThat( response.getStatus() ).isEqualTo( SessionStatus.PAUSED );
+0264 |         assertThat( response.getPausedAt() ).isEqualTo( NOW );
+0265 |         assertThat( response.getAccumulatedPausedSeconds() ).isZero();
+0266 |         assertThat( response.getEndedAt() ).isNull();
+0267 |     }
+0268 | 
+0269 | 
+0270 |     /**
+0271 |      * The point of the whole feature: a pause has to come off the focus total, and it has to do so
+0272 |      * using two instants the server wrote.
+0273 |      */
+0274 |     @Test
+0275 |     @DisplayName( "resume banks the pause, and the paused time is not counted as focus" )
+0276 |     void resumeBanksThePause() {
+0277 | 
+0278 |         PomodoroSession session = runningSession( user, 10L );
+0279 |         session.pause( NOW.minus( Duration.ofMinutes( 5 ) ) );
+0280 | 
+0281 |         when( sessionRepository.findById( 10L ) ).thenReturn( Optional.of( session ) );
+0282 |         when( sessionRepository.save( any( PomodoroSession.class ) ) )
+0283 |                 .thenAnswer( invocation -> invocation.getArgument( 0 ) );
+0284 | 
+0285 |         SessionResponse resumed = sessionService.resume( user, 10L );
+0286 | 
+0287 |         assertThat( resumed.getStatus() ).isEqualTo( SessionStatus.ACTIVE );
+0288 |         assertThat( resumed.getPausedAt() ).isNull();
+0289 |         assertThat( resumed.getAccumulatedPausedSeconds() ).isEqualTo( 300 );
+0290 | 
+0291 |         SessionResponse completed = sessionService.complete( user, 10L );
+0292 | 
+0293 |         // Started 25 minutes ago, 5 of them paused.
+0294 |         assertThat( completed.getElapsedSeconds() ).isEqualTo( 1200L );
+0295 |     }
+0296 | 
+0297 | 
+0298 |     @Test
+0299 |     @DisplayName( "completing straight from a pause still banks that pause" )
+0300 |     void completingFromAPauseBanksIt() {
+0301 | 
+0302 |         PomodoroSession session = runningSession( user, 10L );
+0303 |         session.pause( NOW.minus( Duration.ofMinutes( 10 ) ) );
+0304 | 
+0305 |         when( sessionRepository.findById( 10L ) ).thenReturn( Optional.of( session ) );
+0306 |         when( sessionRepository.save( any( PomodoroSession.class ) ) )
+0307 |                 .thenAnswer( invocation -> invocation.getArgument( 0 ) );
+0308 | 
+0309 |         SessionResponse response = sessionService.complete( user, 10L );
+0310 | 
+0311 |         assertThat( response.getStatus() ).isEqualTo( SessionStatus.COMPLETED );
+0312 |         assertThat( response.getPausedAt() ).isNull();
+0313 |         assertThat( response.getAccumulatedPausedSeconds() ).isEqualTo( 600 );
+0314 |         assertThat( response.getElapsedSeconds() ).isEqualTo( 900L );
+0315 |     }
+0316 | 
+0317 | 
+0318 |     @Test
+0319 |     @DisplayName( "pauses accumulate across several stops" )
+0320 |     void pausesAccumulate() {
+0321 | 
+0322 |         PomodoroSession session = runningSession( user, 10L );
+0323 |         session.pause( NOW.minus( Duration.ofMinutes( 20 ) ) );
+0324 |         session.resume( NOW.minus( Duration.ofMinutes( 18 ) ) );
+0325 |         session.pause( NOW.minus( Duration.ofMinutes( 9 ) ) );
+0326 |         session.resume( NOW.minus( Duration.ofMinutes( 6 ) ) );
+0327 | 
+0328 |         when( sessionRepository.findById( 10L ) ).thenReturn( Optional.of( session ) );
+0329 |         when( sessionRepository.save( any( PomodoroSession.class ) ) )
+0330 |                 .thenAnswer( invocation -> invocation.getArgument( 0 ) );
+0331 | 
+0332 |         SessionResponse response = sessionService.complete( user, 10L );
+0333 | 
+0334 |         // Two pauses, of 2 and 3 minutes, inside a 25 minute session.
+0335 |         assertThat( response.getAccumulatedPausedSeconds() ).isEqualTo( 300 );
+0336 |         assertThat( response.getElapsedSeconds() ).isEqualTo( 1200L );
+0337 |     }
+0338 | 
+0339 | 
+0340 |     @Test
+0341 |     @DisplayName( "pausing twice is a 409, and does not move the pause start" )
+0342 |     void refusesToPauseTwice() {
+0343 | 
+0344 |         PomodoroSession session = runningSession( user, 10L );
+0345 |         Instant firstPause = NOW.minus( Duration.ofMinutes( 3 ) );
+0346 |         session.pause( firstPause );
+0347 | 
+0348 |         when( sessionRepository.findById( 10L ) ).thenReturn( Optional.of( session ) );
+0349 | 
+0350 |         assertThatThrownBy( () -> sessionService.pause( user, 10L ) )
+0351 |                 .isInstanceOf( ConflictException.class )
+0352 |                 .hasMessageContaining( "already paused" );
+0353 | 
+0354 |         assertThat( session.getPausedAt() ).isEqualTo( firstPause );
+0355 |         verify( sessionRepository, never() ).save( any() );
+0356 |     }
+0357 | 
+0358 | 
+0359 |     @Test
+0360 |     @DisplayName( "resuming a session that was never paused is a 409" )
+0361 |     void refusesToResumeARunningSession() {
+0362 | 
+0363 |         when( sessionRepository.findById( 10L ) )
+0364 |                 .thenReturn( Optional.of( runningSession( user, 10L ) ) );
+0365 | 
+0366 |         assertThatThrownBy( () -> sessionService.resume( user, 10L ) )
+0367 |                 .isInstanceOf( ConflictException.class )
+0368 |                 .hasMessageContaining( "already running" );
+0369 | 
+0370 |         verify( sessionRepository, never() ).save( any() );
+0371 |     }
+0372 | 
+0373 | 
+0374 |     @Test
+0375 |     @DisplayName( "a finished session can no longer be paused" )
+0376 |     void refusesToPauseAFinishedSession() {
+0377 | 
+0378 |         PomodoroSession session = runningSession( user, 10L );
+0379 |         session.finish( SessionStatus.COMPLETED, NOW );
+0380 | 
+0381 |         when( sessionRepository.findById( 10L ) ).thenReturn( Optional.of( session ) );
+0382 | 
+0383 |         assertThatThrownBy( () -> sessionService.pause( user, 10L ) )
+0384 |                 .isInstanceOf( ConflictException.class )
+0385 |                 .hasMessageContaining( "already been completed" );
+0386 | 
+0387 |         verify( sessionRepository, never() ).save( any() );
+0388 |     }
+0389 | 
+0390 | 
+0391 |     @Test
+0392 |     @DisplayName( "a paused session still holds the one active slot" )
+0393 |     void aPausedSessionBlocksASecondTimer() {
+0394 | 
+0395 |         PomodoroSession paused = runningSession( user, 10L );
+0396 |         paused.pause( NOW.minus( Duration.ofMinutes( 1 ) ) );
+0397 | 
+0398 |         when( sessionRepository.findByUserIdAndStatusIn( 1L, SessionStatus.UNFINISHED ) )
+0399 |                 .thenReturn( Optional.of( paused ) );
+0400 | 
+0401 |         assertThatThrownBy( () -> sessionService.start(
+0402 |                 user,
+0403 |                 StartSessionRequest.builder()
+0404 |                         .type( SessionType.WORK )
+0405 |                         .plannedDurationSeconds( 1500 )
+0406 |                         .build() ) )
+0407 |                 .isInstanceOf( ConflictException.class )
+0408 |                 .hasMessageContaining( "paused" );
+0409 | 
+0410 |         verify( sessionRepository, never() ).save( any() );
+0411 |     }
+0412 | 
+0413 | 
+0414 |     @Test
+0415 |     @DisplayName( "findActive returns a paused session too - it is still the one being held" )
+0416 |     void findActiveIncludesAPausedSession() {
+0417 | 
+0418 |         PomodoroSession paused = runningSession( user, 10L );
+0419 |         paused.pause( NOW.minus( Duration.ofMinutes( 1 ) ) );
+0420 | 
+0421 |         when( sessionRepository.findByUserIdAndStatusIn( 1L, SessionStatus.UNFINISHED ) )
+0422 |                 .thenReturn( Optional.of( paused ) );
+0423 | 
+0424 |         assertThat( sessionService.findActive( user ) )
+0425 |                 .get()
+0426 |                 .extracting( SessionResponse::getStatus )
+0427 |                 .isEqualTo( SessionStatus.PAUSED );
+0428 |     }
+0429 | }
+----- END TEST FILE 10 -----
+
+----- BEGIN TEST FILE 11 -----
+Test Class: StartSessionRequestValidatorTest
+Source Path: backend/src/test/java/ut/org/pomodoro/service/session/StartSessionRequestValidatorTest.java
+Java Source Code:
+0001 | package ut.org.pomodoro.service.session;
+0002 | 
+0003 | import static org.assertj.core.api.Assertions.assertThat;
+0004 | import static org.assertj.core.api.Assertions.assertThatCode;
+0005 | import static org.assertj.core.api.Assertions.assertThatThrownBy;
+0006 | 
+0007 | import org.junit.jupiter.api.BeforeEach;
+0008 | import org.junit.jupiter.api.DisplayName;
+0009 | import org.junit.jupiter.api.Test;
+0010 | import org.junit.jupiter.params.ParameterizedTest;
+0011 | import org.junit.jupiter.params.provider.ValueSource;
+0012 | import org.pomodoro.service.session.StartSessionRequestValidator;
+0013 | import org.pomodoro.service.session.StartSessionRequestValidatorImpl;
+0014 | import org.pomodoro.service.shared.exception.ValidationException;
+0015 | import org.springframework.test.util.ReflectionTestUtils;
+0016 | 
+0017 | /**
+0018 |  * The duration bounds come from application.yml via @Value, so the fields are set directly here
+0019 |  * rather than booting a context to inject them.
+0020 |  *
+0021 |  * @author EN - Sep 8, 2026
+0022 |  */
+0023 | class StartSessionRequestValidatorTest {
+0024 | 
+0025 |     private static final int MINIMUM = 60;
+0026 |     private static final int MAXIMUM = 14400;
+0027 | 
+0028 |     private StartSessionRequestValidator validator;
+0029 | 
+0030 |     @BeforeEach
+0031 |     void setUp() {
+0032 | 
+0033 |         validator = new StartSessionRequestValidatorImpl();
+0034 |         ReflectionTestUtils.setField( validator, "minimumDurationSeconds", MINIMUM );
+0035 |         ReflectionTestUtils.setField( validator, "maximumDurationSeconds", MAXIMUM );
+0036 |     }
+0037 | 
+0038 | 
+0039 |     @ParameterizedTest
+0040 |     @ValueSource( ints = { MINIMUM, 1500, MAXIMUM } )
+0041 |     @DisplayName( "accepts durations inside the bounds, boundaries included" )
+0042 |     void acceptsDurationsWithinBounds( int seconds ) {
+0043 | 
+0044 |         assertThatCode( () -> validator.validate( seconds ) ).doesNotThrowAnyException();
+0045 |     }
+0046 | 
+0047 | 
+0048 |     @ParameterizedTest
+0049 |     @ValueSource( ints = { MINIMUM - 1, 0, -1 } )
+0050 |     @DisplayName( "rejects anything under the minimum" )
+0051 |     void rejectsDurationsUnderTheMinimum( int seconds ) {
+0052 | 
+0053 |         assertThatThrownBy( () -> validator.validate( seconds ) )
+0054 |                 .isInstanceOf( ValidationException.class )
+0055 |                 .hasMessageContaining( "at least 60 seconds" );
+0056 |     }
+0057 | 
+0058 | 
+0059 |     @Test
+0060 |     @DisplayName( "rejects anything over the maximum" )
+0061 |     void rejectsDurationsOverTheMaximum() {
+0062 | 
+0063 |         assertThatThrownBy( () -> validator.validate( MAXIMUM + 1 ) )
+0064 |                 .isInstanceOf( ValidationException.class )
+0065 |                 .hasMessageContaining( "at most 14400 seconds" );
+0066 |     }
+0067 | 
+0068 | 
+0069 |     @Test
+0070 |     @DisplayName( "reports the rejected field so the form can highlight it" )
+0071 |     void namesTheField() {
+0072 | 
+0073 |         assertThatThrownBy( () -> validator.validate( 1 ) )
+0074 |                 .isInstanceOfSatisfying( ValidationException.class, exception ->
+0075 |                         assertThat( exception.getFieldErrors() )
+0076 |                                 .singleElement()
+0077 |                                 .satisfies( error -> assertThat( error.getField() )
+0078 |                                         .isEqualTo( "plannedDurationSeconds" ) ) );
+0079 |     }
+0080 | 
+0081 | 
+0082 |     @Test
+0083 |     @DisplayName( "a null duration is a validation failure, not a NullPointerException" )
+0084 |     void rejectsNull() {
+0085 | 
+0086 |         assertThatThrownBy( () -> validator.validate( null ) )
+0087 |                 .isInstanceOf( ValidationException.class );
+0088 |     }
+0089 | }
+----- END TEST FILE 11 -----
+
+==================================================
+FINAL INSTRUCTION
+==================================================
+
+Analyze all supplied classes. Return valid JSON only.
+

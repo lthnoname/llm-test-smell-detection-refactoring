@@ -1,0 +1,228 @@
+{
+  "results": [
+    {
+      "project_id": "S08",
+      "test_class": "AuthControllerIT",
+      "source_path": "src/test/java/com/victor/portfolio/restapi/auth/AuthControllerIT.java",
+      "predictions": {
+        "Assertion Roulette": {
+          "label": 1,
+          "evidence": [
+            {
+              "test_method": "login_withValidAdminCredentials_returnsJwtToken",
+              "line_start": 33,
+              "line_end": 36,
+              "code_excerpt": ".andExpect(status().isOk())\n                .andExpect(jsonPath(\"$.code\").value(0))\n                .andExpect(jsonPath(\"$.message\").value(\"OK\"))\n                .andExpect(jsonPath(\"$.data.tokenType\").value(\"Bearer\"))"
+            }
+          ],
+          "reason": "Multiple assertions lack individual diagnostic messages in this method."
+        },
+        "Conditional Test Logic": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No qualifying control-flow structure occurs in a declared test method."
+        },
+        "Duplicate Assert": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No repeated assertion checks the same condition on unchanged state."
+        },
+        "Magic Number Test": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No qualifying unnamed numeric literal occurs in a test method or its test parameters."
+        }
+      },
+      "limitations": "No additional limitations identified in the supplied source."
+    },
+    {
+      "project_id": "S08",
+      "test_class": "ProductPaginationIT",
+      "source_path": "src/test/java/com/victor/portfolio/restapi/product/ProductPaginationIT.java",
+      "predictions": {
+        "Assertion Roulette": {
+          "label": 1,
+          "evidence": [
+            {
+              "test_method": "listProducts_shouldReturnPagedResponse",
+              "line_start": 27,
+              "line_end": 31,
+              "code_excerpt": ".andExpect(status().isOk())\n                .andExpect(content().contentTypeCompatibleWith(MediaType.APPLICATION_JSON))\n                .andExpect(jsonPath(\"$.code\").value(0))\n                .andExpect(jsonPath(\"$.data.page\").value(0))\n                .andExpect(jsonPath(\"$.data.size\").value(2))"
+            }
+          ],
+          "reason": "Multiple assertions lack individual diagnostic messages in this method."
+        },
+        "Conditional Test Logic": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No qualifying control-flow structure occurs in a declared test method."
+        },
+        "Duplicate Assert": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No repeated assertion checks the same condition on unchanged state."
+        },
+        "Magic Number Test": {
+          "label": 1,
+          "evidence": [
+            {
+              "test_method": "listProducts_shouldReturnPagedResponse",
+              "line_start": 31,
+              "line_end": 31,
+              "code_excerpt": ".andExpect(jsonPath(\"$.data.size\").value(2))"
+            }
+          ],
+          "reason": "The expected product page size is 2."
+        }
+      },
+      "limitations": "No additional limitations identified in the supplied source."
+    },
+    {
+      "project_id": "S08",
+      "test_class": "ProductReadIT",
+      "source_path": "src/test/java/com/victor/portfolio/restapi/product/ProductReadIT.java",
+      "predictions": {
+        "Assertion Roulette": {
+          "label": 1,
+          "evidence": [
+            {
+              "test_method": "listCategories_withoutToken_isPublic_andReturnsSeededData",
+              "line_start": 25,
+              "line_end": 29,
+              "code_excerpt": ".andExpect(status().isOk())\n                .andExpect(jsonPath(\"$.code\").value(0))\n                .andExpect(jsonPath(\"$.message\").value(\"OK\"))\n                .andExpect(jsonPath(\"$.data\").isArray())\n                .andExpect(jsonPath(\"$.data.length()\", greaterThanOrEqualTo(3)))"
+            }
+          ],
+          "reason": "Multiple assertions lack individual diagnostic messages in this method."
+        },
+        "Conditional Test Logic": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No qualifying control-flow structure occurs in a declared test method."
+        },
+        "Duplicate Assert": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No repeated assertion checks the same condition on unchanged state."
+        },
+        "Magic Number Test": {
+          "label": 1,
+          "evidence": [
+            {
+              "test_method": "listCategories_withoutToken_isPublic_andReturnsSeededData",
+              "line_start": 29,
+              "line_end": 29,
+              "code_excerpt": ".andExpect(jsonPath(\"$.data.length()\", greaterThanOrEqualTo(3)))"
+            }
+          ],
+          "reason": "The category count is expected to be at least 3."
+        }
+      },
+      "limitations": "No additional limitations identified in the supplied source."
+    },
+    {
+      "project_id": "S08",
+      "test_class": "ProductSecurityIT",
+      "source_path": "src/test/java/com/victor/portfolio/restapi/product/ProductSecurityIT.java",
+      "predictions": {
+        "Assertion Roulette": {
+          "label": 1,
+          "evidence": [
+            {
+              "test_method": "createProduct_withAdminToken_reachesController_andReturnsValidationError",
+              "line_start": 45,
+              "line_end": 47,
+              "code_excerpt": ".andExpect(status().isBadRequest())\n                .andExpect(jsonPath(\"$.code\").value(1))\n                .andExpect(jsonPath(\"$.message\").value(\"Validation failed\"))"
+            }
+          ],
+          "reason": "Multiple assertions lack individual diagnostic messages in this method."
+        },
+        "Conditional Test Logic": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No qualifying control-flow structure occurs in a declared test method."
+        },
+        "Duplicate Assert": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No repeated assertion checks the same condition on unchanged state."
+        },
+        "Magic Number Test": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No qualifying unnamed numeric literal occurs in a test method or its test parameters."
+        }
+      },
+      "limitations": "No additional limitations identified in the supplied source."
+    },
+    {
+      "project_id": "S08",
+      "test_class": "ProductValidationIT",
+      "source_path": "src/test/java/com/victor/portfolio/restapi/product/ProductValidationIT.java",
+      "predictions": {
+        "Assertion Roulette": {
+          "label": 1,
+          "evidence": [
+            {
+              "test_method": "createProduct_shouldReturn400_whenPayloadIsInvalid",
+              "line_start": 41,
+              "line_end": 42,
+              "code_excerpt": ".andExpect(status().isBadRequest())\n                .andExpect(content().contentTypeCompatibleWith(MediaType.APPLICATION_JSON));"
+            }
+          ],
+          "reason": "Multiple assertions lack individual diagnostic messages in this method."
+        },
+        "Conditional Test Logic": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No qualifying control-flow structure occurs in a declared test method."
+        },
+        "Duplicate Assert": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No repeated assertion checks the same condition on unchanged state."
+        },
+        "Magic Number Test": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No qualifying unnamed numeric literal occurs in a test method or its test parameters."
+        }
+      },
+      "limitations": "No additional limitations identified in the supplied source."
+    },
+    {
+      "project_id": "S08",
+      "test_class": "ProductWriteIT",
+      "source_path": "src/test/java/com/victor/portfolio/restapi/product/ProductWriteIT.java",
+      "predictions": {
+        "Assertion Roulette": {
+          "label": 1,
+          "evidence": [
+            {
+              "test_method": "createProduct_withAdminToken_andNonExistingCategory_returns404",
+              "line_start": 62,
+              "line_end": 64,
+              "code_excerpt": ".andExpect(status().isNotFound())\n                .andExpect(jsonPath(\"$.code\").value(1))\n                .andExpect(jsonPath(\"$.message\").value(\"Category not found: 999\"));"
+            }
+          ],
+          "reason": "Multiple assertions lack individual diagnostic messages in this method."
+        },
+        "Conditional Test Logic": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No qualifying control-flow structure occurs in a declared test method."
+        },
+        "Duplicate Assert": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No repeated assertion checks the same condition on unchanged state."
+        },
+        "Magic Number Test": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No qualifying unnamed numeric literal occurs in a test method or its test parameters."
+        }
+      },
+      "limitations": "No additional limitations identified in the supplied source."
+    }
+  ]
+}

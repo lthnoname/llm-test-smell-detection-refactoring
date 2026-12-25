@@ -1,0 +1,16 @@
+{
+  "status": "prepared_not_run",
+  "project_id": "S08",
+  "strategy": "few-shot",
+  "task": "identification",
+  "batch_size": 6,
+  "expected_predictions": 24,
+  "source_commit": "6e1c9a70004cb3eb0f62cc677bacf7a5e93c7f0a",
+  "example_count": 8,
+  "examples_sha256": "9fde7501c2a0d14d2c1204d0ad3de0d9bdec46f662f11f8ea14ae5d929d7f159",
+  "zero_shot_prompt_sha256": "0e610f4cf180fac218337085ae7513aa4d7cd705a7242de51759a2bd8d9e1791",
+  "prompt_sha256": "b79adb6032d46515e0e6a6a89d3ec6826798a1df75328150e7998d989fd791ec",
+  "prepared_at_utc": "2026-12-25T07:14:31.181060+00:00",
+  "model": null,
+  "generation_settings": null
+}

@@ -1,0 +1,68 @@
+project_id,test_class,source_path,smell,label,test_method,line_start,line_end,code_excerpt,reason
+S03,AnalyticsIT,backend/src/test/java/org/pomodoro/analytics/AnalyticsIT.java,Assertion Roulette,1,emptyAnalytics,45,47,".statusCode( 200 )
+                .body( ""todayFocusSeconds"", equalTo( 0 ) )
+                .body( ""currentStreakDays"", equalTo( 0 ) )",Multiple assertions lack individual diagnostic messages in this method.
+S03,AnalyticsIT,backend/src/test/java/org/pomodoro/analytics/AnalyticsIT.java,Conditional Test Logic,0,,,,,No qualifying control-flow structure occurs in a declared test method.
+S03,AnalyticsIT,backend/src/test/java/org/pomodoro/analytics/AnalyticsIT.java,Duplicate Assert,0,,,,,No repeated assertion checks the same condition on unchanged state.
+S03,AnalyticsIT,backend/src/test/java/org/pomodoro/analytics/AnalyticsIT.java,Magic Number Test,1,aCompletedSessionIsCounted,61,61,"completeASession( user.getToken(), ""WORK"", 1500 );",A completed work session is requested with duration 1500.
+S03,AuthIT,backend/src/test/java/org/pomodoro/auth/AuthIT.java,Assertion Roulette,1,registerReturnsAToken,26,28,"assertThat( response.getToken() ).isNotBlank();
+        assertThat( response.getUserId() ).isNotNull();
+        assertThat( response.getExpiresInSeconds() ).isPositive();",Multiple assertions lack individual diagnostic messages in this method.
+S03,AuthIT,backend/src/test/java/org/pomodoro/auth/AuthIT.java,Conditional Test Logic,0,,,,,No qualifying control-flow structure occurs in a declared test method.
+S03,AuthIT,backend/src/test/java/org/pomodoro/auth/AuthIT.java,Duplicate Assert,0,,,,,No repeated assertion checks the same condition on unchanged state.
+S03,AuthIT,backend/src/test/java/org/pomodoro/auth/AuthIT.java,Magic Number Test,0,,,,,No qualifying unnamed numeric literal occurs in a test method or its test parameters.
+S03,BlogIT,backend/src/test/java/org/pomodoro/blog/BlogIT.java,Assertion Roulette,1,listsThePosts,96,98,".statusCode( 200 )
+                .body( ""totalElements"", equalTo( 4 ) )
+                .body( ""content[0].slug"", equalTo( NEWEST_POST ) )",Multiple assertions lack individual diagnostic messages in this method.
+S03,BlogIT,backend/src/test/java/org/pomodoro/blog/BlogIT.java,Conditional Test Logic,0,,,,,No qualifying control-flow structure occurs in a declared test method.
+S03,BlogIT,backend/src/test/java/org/pomodoro/blog/BlogIT.java,Duplicate Assert,0,,,,,No repeated assertion checks the same condition on unchanged state.
+S03,BlogIT,backend/src/test/java/org/pomodoro/blog/BlogIT.java,Magic Number Test,1,listsThePosts,97,97,".body( ""totalElements"", equalTo( 4 ) )",The expected total post count is 4.
+S03,SessionIT,backend/src/test/java/org/pomodoro/session/SessionIT.java,Assertion Roulette,1,startsASession,34,36,".statusCode( 201 )
+                .body( ""id"", notNullValue() )
+                .body( ""status"", equalTo( ""ACTIVE"" ) )",Multiple assertions lack individual diagnostic messages in this method.
+S03,SessionIT,backend/src/test/java/org/pomodoro/session/SessionIT.java,Conditional Test Logic,0,,,,,No qualifying control-flow structure occurs in a declared test method.
+S03,SessionIT,backend/src/test/java/org/pomodoro/session/SessionIT.java,Duplicate Assert,0,,,,,No repeated assertion checks the same condition on unchanged state.
+S03,SessionIT,backend/src/test/java/org/pomodoro/session/SessionIT.java,Magic Number Test,1,completesASession,78,78,"long sessionId = startSession( user.getToken(), ""WORK"", 1500 );",The work session is started with duration 1500.
+S03,StreakCalculatorTest,backend/src/test/java/ut/org/pomodoro/helper/streak/StreakCalculatorTest.java,Assertion Roulette,1,singleDayToday,42,43,"assertThat( streaks.currentDays() ).isEqualTo( 1 );
+        assertThat( streaks.longestDays() ).isEqualTo( 1 );",Multiple assertions lack individual diagnostic messages in this method.
+S03,StreakCalculatorTest,backend/src/test/java/ut/org/pomodoro/helper/streak/StreakCalculatorTest.java,Conditional Test Logic,0,,,,,No qualifying control-flow structure occurs in a declared test method.
+S03,StreakCalculatorTest,backend/src/test/java/ut/org/pomodoro/helper/streak/StreakCalculatorTest.java,Duplicate Assert,0,,,,,No repeated assertion checks the same condition on unchanged state.
+S03,StreakCalculatorTest,backend/src/test/java/ut/org/pomodoro/helper/streak/StreakCalculatorTest.java,Magic Number Test,1,consecutiveDaysEndingToday,52,52,"Set.of( TODAY.minusDays( 2 ), TODAY.minusDays( 1 ), TODAY ), TODAY );",The sample dates include TODAY minus 2 days.
+S03,AnalyticsServiceTest,backend/src/test/java/ut/org/pomodoro/service/analytics/AnalyticsServiceTest.java,Assertion Roulette,1,fillsInDaysWithNoSessions,127,128,"assertThat( response.getDaily().get( 0 ).getFocusSeconds() ).isZero();
+        assertThat( response.getDaily().get( 6 ).getFocusSeconds() ).isEqualTo( 3000L );",Multiple assertions lack individual diagnostic messages in this method.
+S03,AnalyticsServiceTest,backend/src/test/java/ut/org/pomodoro/service/analytics/AnalyticsServiceTest.java,Conditional Test Logic,0,,,,,No qualifying control-flow structure occurs in a declared test method.
+S03,AnalyticsServiceTest,backend/src/test/java/ut/org/pomodoro/service/analytics/AnalyticsServiceTest.java,Duplicate Assert,0,,,,,No repeated assertion checks the same condition on unchanged state.
+S03,AnalyticsServiceTest,backend/src/test/java/ut/org/pomodoro/service/analytics/AnalyticsServiceTest.java,Magic Number Test,1,fillsInDaysWithNoSessions,114,114,"givenDailyFocus( List.of( day( TODAY, 3000L, 2L ) ) );",The daily focus fixture supplies a numeric value of 3000 seconds.
+S03,RegisterRequestValidatorTest,backend/src/test/java/ut/org/pomodoro/service/auth/register/RegisterRequestValidatorTest.java,Assertion Roulette,1,rejectsPasswordBCryptWouldTruncate,66,67,"assertThat( error.getField() ).isEqualTo( ""password"" );
+                                    assertThat( error.getMessage() ).contains( ""at most 72"" );",Multiple assertions lack individual diagnostic messages in this method.
+S03,RegisterRequestValidatorTest,backend/src/test/java/ut/org/pomodoro/service/auth/register/RegisterRequestValidatorTest.java,Conditional Test Logic,0,,,,,No qualifying control-flow structure occurs in a declared test method.
+S03,RegisterRequestValidatorTest,backend/src/test/java/ut/org/pomodoro/service/auth/register/RegisterRequestValidatorTest.java,Duplicate Assert,0,,,,,No repeated assertion checks the same condition on unchanged state.
+S03,RegisterRequestValidatorTest,backend/src/test/java/ut/org/pomodoro/service/auth/register/RegisterRequestValidatorTest.java,Magic Number Test,1,rejectsPasswordBCryptWouldTruncate,60,60,"""a@b.com"", ""x"".repeat( 73 ), VALID_DISPLAY_NAME ) )",The password fixture repeats a character 73 times.
+S03,ReadingServiceTest,backend/src/test/java/ut/org/pomodoro/service/reading/ReadingServiceTest.java,Assertion Roulette,1,openingResumesFromNow,113,116,"assertThat( existing.getLastHeartbeatAt() ).isEqualTo( NOW );
+        assertThat( response.getActiveSeconds() ).isZero();
+        assertThat( response.getSecondsRequiredToComplete() ).isEqualTo( 60L );
+        assertThat( response.getHeartbeatIntervalSeconds() ).isEqualTo( 15 );",Multiple assertions lack individual diagnostic messages in this method.
+S03,ReadingServiceTest,backend/src/test/java/ut/org/pomodoro/service/reading/ReadingServiceTest.java,Conditional Test Logic,0,,,,,No qualifying control-flow structure occurs in a declared test method.
+S03,ReadingServiceTest,backend/src/test/java/ut/org/pomodoro/service/reading/ReadingServiceTest.java,Duplicate Assert,0,,,,,No repeated assertion checks the same condition on unchanged state.
+S03,ReadingServiceTest,backend/src/test/java/ut/org/pomodoro/service/reading/ReadingServiceTest.java,Magic Number Test,1,openingAnUnknownPost,91,91,"assertThatThrownBy( () -> readingService.open( reader, 99L ) )",The unknown post is identified by the sample ID 99.
+S03,ReadingTimeTrackerTest,backend/src/test/java/ut/org/pomodoro/service/reading/ReadingTimeTrackerTest.java,Assertion Roulette,1,creditsTheTimeBetweenHeartbeats,72,73,"assertThat( session.getActiveMillis() ).isEqualTo( 10_000L );
+        assertThat( session.getLastHeartbeatAt() ).isEqualTo( at( 10 ) );",Multiple assertions lack individual diagnostic messages in this method.
+S03,ReadingTimeTrackerTest,backend/src/test/java/ut/org/pomodoro/service/reading/ReadingTimeTrackerTest.java,Conditional Test Logic,0,,,,,No qualifying control-flow structure occurs in a declared test method.
+S03,ReadingTimeTrackerTest,backend/src/test/java/ut/org/pomodoro/service/reading/ReadingTimeTrackerTest.java,Duplicate Assert,0,,,,,No repeated assertion checks the same condition on unchanged state.
+S03,ReadingTimeTrackerTest,backend/src/test/java/ut/org/pomodoro/service/reading/ReadingTimeTrackerTest.java,Magic Number Test,1,creditsTheTimeBetweenHeartbeats,70,70,"tracker.recordHeartbeat( session, 0, at( 10 ) );",The heartbeat timestamp uses the literal offset 10.
+S03,SessionServiceTest,backend/src/test/java/ut/org/pomodoro/service/session/SessionServiceTest.java,Assertion Roulette,1,startStampsTheServerTime,100,103,"assertThat( response.getStartedAt() ).isEqualTo( NOW );
+        assertThat( response.getStatus() ).isEqualTo( SessionStatus.ACTIVE );
+        assertThat( response.getEndedAt() ).isNull();
+        assertThat( response.getElapsedSeconds() ).isNull();",Multiple assertions lack individual diagnostic messages in this method.
+S03,SessionServiceTest,backend/src/test/java/ut/org/pomodoro/service/session/SessionServiceTest.java,Conditional Test Logic,0,,,,,No qualifying control-flow structure occurs in a declared test method.
+S03,SessionServiceTest,backend/src/test/java/ut/org/pomodoro/service/session/SessionServiceTest.java,Duplicate Assert,0,,,,,No repeated assertion checks the same condition on unchanged state.
+S03,SessionServiceTest,backend/src/test/java/ut/org/pomodoro/service/session/SessionServiceTest.java,Magic Number Test,1,startStampsTheServerTime,97,97,.plannedDurationSeconds( 1500 ),The work request specifies a planned duration of 1500 seconds.
+S03,StartSessionRequestValidatorTest,backend/src/test/java/ut/org/pomodoro/service/session/StartSessionRequestValidatorTest.java,Assertion Roulette,1,namesTheField,73,78,"assertThatThrownBy( () -> validator.validate( 1 ) )
+                .isInstanceOfSatisfying( ValidationException.class, exception ->
+                        assertThat( exception.getFieldErrors() )
+                                .singleElement()
+                                .satisfies( error -> assertThat( error.getField() )
+                                        .isEqualTo( ""plannedDurationSeconds"" ) ) );",Multiple assertions lack individual diagnostic messages in this method.
+S03,StartSessionRequestValidatorTest,backend/src/test/java/ut/org/pomodoro/service/session/StartSessionRequestValidatorTest.java,Conditional Test Logic,0,,,,,No qualifying control-flow structure occurs in a declared test method.
+S03,StartSessionRequestValidatorTest,backend/src/test/java/ut/org/pomodoro/service/session/StartSessionRequestValidatorTest.java,Duplicate Assert,0,,,,,No repeated assertion checks the same condition on unchanged state.
+S03,StartSessionRequestValidatorTest,backend/src/test/java/ut/org/pomodoro/service/session/StartSessionRequestValidatorTest.java,Magic Number Test,1,acceptsDurationsWithinBounds,40,40,"@ValueSource( ints = { MINIMUM, 1500, MAXIMUM } )",The duration parameter cases include the literal 1500.

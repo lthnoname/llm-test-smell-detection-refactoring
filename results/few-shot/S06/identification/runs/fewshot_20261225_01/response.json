@@ -1,0 +1,676 @@
+{
+  "results": [
+    {
+      "project_id": "S06",
+      "test_class": "MySqlIntegrationTests",
+      "source_path": "src/test/java/org/springframework/samples/petclinic/MySqlIntegrationTests.java",
+      "predictions": {
+        "Assertion Roulette": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No test method contains two assertions without individual diagnostics."
+        },
+        "Conditional Test Logic": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No qualifying control-flow structure occurs in a declared test method."
+        },
+        "Duplicate Assert": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No repeated assertion checks the same condition on unchanged state."
+        },
+        "Magic Number Test": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No qualifying unnamed numeric literal occurs in a test method or its test parameters."
+        }
+      },
+      "limitations": "No additional limitations identified in the supplied source."
+    },
+    {
+      "project_id": "S06",
+      "test_class": "PetClinicConcurrencyTests",
+      "source_path": "src/test/java/org/springframework/samples/petclinic/PetClinicConcurrencyTests.java",
+      "predictions": {
+        "Assertion Roulette": {
+          "label": 1,
+          "evidence": [
+            {
+              "test_method": "testDuplicatePetNameRaceConditionIsBlocked",
+              "line_start": 39,
+              "line_end": 46,
+              "code_excerpt": "assertThat(initialOwnerOpt).isPresent();\n\t\tOwner owner = initialOwnerOpt.get();\n\n\t\tint initialPetCount = owner.getPets().size();\n\t\tString duplicatePetName = \"ConcurrencyTestPet\";\n\n\t\t// Ensure duplicate pet name does not exist yet\n\t\tassertThat(owner.getPet(duplicatePetName)).isNull();"
+            }
+          ],
+          "reason": "Multiple assertions lack individual diagnostic messages in this method."
+        },
+        "Conditional Test Logic": {
+          "label": 1,
+          "evidence": [
+            {
+              "test_method": "testDuplicatePetNameRaceConditionIsBlocked",
+              "line_start": 59,
+              "line_end": 59,
+              "code_excerpt": "for (int i = 0; i < threadCount; i++) {"
+            }
+          ],
+          "reason": "The test method contains a qualifying control-flow structure."
+        },
+        "Duplicate Assert": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No repeated assertion checks the same condition on unchanged state."
+        },
+        "Magic Number Test": {
+          "label": 1,
+          "evidence": [
+            {
+              "test_method": "testDuplicatePetNameRaceConditionIsBlocked",
+              "line_start": 50,
+              "line_end": 50,
+              "code_excerpt": "int threadCount = 2;"
+            }
+          ],
+          "reason": "The concurrency test sets the thread count to 2."
+        }
+      },
+      "limitations": "No additional limitations identified in the supplied source."
+    },
+    {
+      "project_id": "S06",
+      "test_class": "PetClinicIntegrationTests",
+      "source_path": "src/test/java/org/springframework/samples/petclinic/PetClinicIntegrationTests.java",
+      "predictions": {
+        "Assertion Roulette": {
+          "label": 1,
+          "evidence": [
+            {
+              "test_method": "petFormLocalization",
+              "line_start": 68,
+              "line_end": 69,
+              "code_excerpt": "assertThat(result.getStatusCode()).isEqualTo(HttpStatus.OK);\n\t\tassertThat(result.getBody()).contains(\"Nombre\", \"Fecha de nacimiento\", \"Tipo\", \"Agregar nueva mascota\");"
+            }
+          ],
+          "reason": "Multiple assertions lack individual diagnostic messages in this method."
+        },
+        "Conditional Test Logic": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No qualifying control-flow structure occurs in a declared test method."
+        },
+        "Duplicate Assert": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No repeated assertion checks the same condition on unchanged state."
+        },
+        "Magic Number Test": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No qualifying unnamed numeric literal occurs in a test method or its test parameters."
+        }
+      },
+      "limitations": "No additional limitations identified in the supplied source."
+    },
+    {
+      "project_id": "S06",
+      "test_class": "PostgresIntegrationTests",
+      "source_path": "src/test/java/org/springframework/samples/petclinic/PostgresIntegrationTests.java",
+      "predictions": {
+        "Assertion Roulette": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No test method contains two assertions without individual diagnostics."
+        },
+        "Conditional Test Logic": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No qualifying control-flow structure occurs in a declared test method."
+        },
+        "Duplicate Assert": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No repeated assertion checks the same condition on unchanged state."
+        },
+        "Magic Number Test": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No qualifying unnamed numeric literal occurs in a test method or its test parameters."
+        }
+      },
+      "limitations": "No additional limitations identified in the supplied source."
+    },
+    {
+      "project_id": "S06",
+      "test_class": "ValidatorTests",
+      "source_path": "src/test/java/org/springframework/samples/petclinic/model/ValidatorTests.java",
+      "predictions": {
+        "Assertion Roulette": {
+          "label": 1,
+          "evidence": [
+            {
+              "test_method": "shouldNotValidateWhenFirstNameEmpty",
+              "line_start": 60,
+              "line_end": 61,
+              "code_excerpt": "assertThat(violation.getPropertyPath()).hasToString(\"firstName\");\n\t\tassertThat(violation.getMessage()).isEqualTo(\"must not be blank\");"
+            }
+          ],
+          "reason": "Multiple assertions lack individual diagnostic messages in this method."
+        },
+        "Conditional Test Logic": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No qualifying control-flow structure occurs in a declared test method."
+        },
+        "Duplicate Assert": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No repeated assertion checks the same condition on unchanged state."
+        },
+        "Magic Number Test": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No qualifying unnamed numeric literal occurs in a test method or its test parameters."
+        }
+      },
+      "limitations": "No additional limitations identified in the supplied source."
+    },
+    {
+      "project_id": "S06",
+      "test_class": "OwnerControllerTests",
+      "source_path": "src/test/java/org/springframework/samples/petclinic/owner/OwnerControllerTests.java",
+      "predictions": {
+        "Assertion Roulette": {
+          "label": 1,
+          "evidence": [
+            {
+              "test_method": "initCreationForm",
+              "line_start": 113,
+              "line_end": 115,
+              "code_excerpt": ".andExpect(status().isOk())\n\t\t\t.andExpect(model().attributeExists(\"owner\"))\n\t\t\t.andExpect(view().name(\"owners/createOrUpdateOwnerForm\"));"
+            }
+          ],
+          "reason": "Multiple assertions lack individual diagnostic messages in this method."
+        },
+        "Conditional Test Logic": {
+          "label": 1,
+          "evidence": [
+            {
+              "test_method": "processFindFormRedirectsOutOfBoundsPageToFirstPage",
+              "line_start": 206,
+              "line_end": 206,
+              "code_excerpt": "for (int page : List.of(0, 2)) {"
+            }
+          ],
+          "reason": "The test method contains a qualifying control-flow structure."
+        },
+        "Duplicate Assert": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No repeated assertion checks the same condition on unchanged state."
+        },
+        "Magic Number Test": {
+          "label": 1,
+          "evidence": [
+            {
+              "test_method": "processCreationFormRejectsCityLongerThanColumn",
+              "line_start": 146,
+              "line_end": 146,
+              "code_excerpt": ".param(\"city\", \"C\".repeat(81))"
+            }
+          ],
+          "reason": "The city input is constructed with 81 characters."
+        }
+      },
+      "limitations": "No additional limitations identified in the supplied source."
+    },
+    {
+      "project_id": "S06",
+      "test_class": "OwnerTests",
+      "source_path": "src/test/java/org/springframework/samples/petclinic/owner/OwnerTests.java",
+      "predictions": {
+        "Assertion Roulette": {
+          "label": 1,
+          "evidence": [
+            {
+              "test_method": "addPetAddsPersistedPet",
+              "line_start": 34,
+              "line_end": 35,
+              "code_excerpt": "assertTrue(owner.getPets().contains(pet));\n\t\tassertEquals(1, owner.getPets().size());"
+            }
+          ],
+          "reason": "Multiple assertions lack individual diagnostic messages in this method."
+        },
+        "Conditional Test Logic": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No qualifying control-flow structure occurs in a declared test method."
+        },
+        "Duplicate Assert": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No repeated assertion checks the same condition on unchanged state."
+        },
+        "Magic Number Test": {
+          "label": 1,
+          "evidence": [
+            {
+              "test_method": "addPetAddsPersistedPet",
+              "line_start": 29,
+              "line_end": 29,
+              "code_excerpt": "pet.setId(5);"
+            }
+          ],
+          "reason": "The sample pet ID is set to 5."
+        }
+      },
+      "limitations": "No additional limitations identified in the supplied source."
+    },
+    {
+      "project_id": "S06",
+      "test_class": "PetControllerTests",
+      "source_path": "src/test/java/org/springframework/samples/petclinic/owner/PetControllerTests.java",
+      "predictions": {
+        "Assertion Roulette": {
+          "label": 1,
+          "evidence": [
+            {
+              "test_method": "processCreationFormWithBlankName",
+              "line_start": 115,
+              "line_end": 118,
+              "code_excerpt": ".andExpect(model().attributeHasNoErrors(\"owner\"))\n\t\t\t\t.andExpect(model().attributeHasErrors(\"pet\"))\n\t\t\t\t.andExpect(model().attributeHasFieldErrors(\"pet\", \"name\"))\n\t\t\t\t.andExpect(model().attributeHasFieldErrorCode(\"pet\", \"name\", \"required\"))"
+            }
+          ],
+          "reason": "Multiple assertions lack individual diagnostic messages in this method."
+        },
+        "Conditional Test Logic": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No qualifying control-flow structure occurs in a declared test method."
+        },
+        "Duplicate Assert": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No repeated assertion checks the same condition on unchanged state."
+        },
+        "Magic Number Test": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No qualifying unnamed numeric literal occurs in a test method or its test parameters."
+        }
+      },
+      "limitations": "No additional limitations identified in the supplied source."
+    },
+    {
+      "project_id": "S06",
+      "test_class": "PetTypeFormatterTests",
+      "source_path": "src/test/java/org/springframework/samples/petclinic/owner/PetTypeFormatterTests.java",
+      "predictions": {
+        "Assertion Roulette": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No test method contains two assertions without individual diagnostics."
+        },
+        "Conditional Test Logic": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No qualifying control-flow structure occurs in a declared test method."
+        },
+        "Duplicate Assert": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No repeated assertion checks the same condition on unchanged state."
+        },
+        "Magic Number Test": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No qualifying unnamed numeric literal occurs in a test method or its test parameters."
+        }
+      },
+      "limitations": "No additional limitations identified in the supplied source."
+    },
+    {
+      "project_id": "S06",
+      "test_class": "PetValidatorTests",
+      "source_path": "src/test/java/org/springframework/samples/petclinic/owner/PetValidatorTests.java",
+      "predictions": {
+        "Assertion Roulette": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No test method contains two assertions without individual diagnostics."
+        },
+        "Conditional Test Logic": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No qualifying control-flow structure occurs in a declared test method."
+        },
+        "Duplicate Assert": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No repeated assertion checks the same condition on unchanged state."
+        },
+        "Magic Number Test": {
+          "label": 1,
+          "evidence": [
+            {
+              "test_method": "validateWithLongPetName",
+              "line_start": 128,
+              "line_end": 128,
+              "code_excerpt": "pet.setName(\"A\".repeat(31));"
+            }
+          ],
+          "reason": "The overlong pet name contains 31 repeated characters."
+        }
+      },
+      "limitations": "No additional limitations identified in the supplied source."
+    },
+    {
+      "project_id": "S06",
+      "test_class": "VisitControllerTests",
+      "source_path": "src/test/java/org/springframework/samples/petclinic/owner/VisitControllerTests.java",
+      "predictions": {
+        "Assertion Roulette": {
+          "label": 1,
+          "evidence": [
+            {
+              "test_method": "processNewVisitFormHasErrors",
+              "line_start": 91,
+              "line_end": 93,
+              "code_excerpt": ".andExpect(model().attributeHasErrors(\"visit\"))\n\t\t\t.andExpect(status().isOk())\n\t\t\t.andExpect(view().name(\"pets/createOrUpdateVisitForm\"));"
+            }
+          ],
+          "reason": "Multiple assertions lack individual diagnostic messages in this method."
+        },
+        "Conditional Test Logic": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No qualifying control-flow structure occurs in a declared test method."
+        },
+        "Duplicate Assert": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No repeated assertion checks the same condition on unchanged state."
+        },
+        "Magic Number Test": {
+          "label": 1,
+          "evidence": [
+            {
+              "test_method": "processNewVisitFormHasErrorsWhenDescriptionIsTooLong",
+              "line_start": 115,
+              "line_end": 115,
+              "code_excerpt": ".param(\"description\", \"a\".repeat(256)))"
+            }
+          ],
+          "reason": "The overlong visit description contains 256 characters."
+        }
+      },
+      "limitations": "No additional limitations identified in the supplied source."
+    },
+    {
+      "project_id": "S06",
+      "test_class": "ClinicServiceTests",
+      "source_path": "src/test/java/org/springframework/samples/petclinic/service/ClinicServiceTests.java",
+      "predictions": {
+        "Assertion Roulette": {
+          "label": 1,
+          "evidence": [
+            {
+              "test_method": "shouldFindSingleOwnerWithPet",
+              "line_start": 103,
+              "line_end": 106,
+              "code_excerpt": "assertThat(owner.getLastName()).startsWith(\"Franklin\");\n\t\tassertThat(owner.getPets()).hasSize(1);\n\t\tassertThat(owner.getPets().get(0).getType()).isNotNull();\n\t\tassertThat(owner.getPets().get(0).getType().getName()).isEqualTo(\"cat\");"
+            }
+          ],
+          "reason": "Multiple assertions lack individual diagnostic messages in this method."
+        },
+        "Conditional Test Logic": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No qualifying control-flow structure occurs in a declared test method."
+        },
+        "Duplicate Assert": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No repeated assertion checks the same condition on unchanged state."
+        },
+        "Magic Number Test": {
+          "label": 1,
+          "evidence": [
+            {
+              "test_method": "shouldFindVets",
+              "line_start": 210,
+              "line_end": 210,
+              "code_excerpt": "Vet vet = EntityUtils.getById(vets, Vet.class, 3);"
+            }
+          ],
+          "reason": "The vet lookup uses the sample ID 3."
+        }
+      },
+      "limitations": "No additional limitations identified in the supplied source."
+    },
+    {
+      "project_id": "S06",
+      "test_class": "CrashControllerIntegrationTests",
+      "source_path": "src/test/java/org/springframework/samples/petclinic/system/CrashControllerIntegrationTests.java",
+      "predictions": {
+        "Assertion Roulette": {
+          "label": 1,
+          "evidence": [
+            {
+              "test_method": "triggerExceptionJson",
+              "line_start": 65,
+              "line_end": 66,
+              "code_excerpt": "assertThat(body).containsKey(\"timestamp\");\n\t\t\t\tassertThat(body).containsKey(\"status\");"
+            }
+          ],
+          "reason": "Multiple assertions lack individual diagnostic messages in this method."
+        },
+        "Conditional Test Logic": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No qualifying control-flow structure occurs in a declared test method."
+        },
+        "Duplicate Assert": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No repeated assertion checks the same condition on unchanged state."
+        },
+        "Magic Number Test": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No qualifying unnamed numeric literal occurs in a test method or its test parameters."
+        }
+      },
+      "limitations": "No additional limitations identified in the supplied source."
+    },
+    {
+      "project_id": "S06",
+      "test_class": "CrashControllerTests",
+      "source_path": "src/test/java/org/springframework/samples/petclinic/system/CrashControllerTests.java",
+      "predictions": {
+        "Assertion Roulette": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No test method contains two assertions without individual diagnostics."
+        },
+        "Conditional Test Logic": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No qualifying control-flow structure occurs in a declared test method."
+        },
+        "Duplicate Assert": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No repeated assertion checks the same condition on unchanged state."
+        },
+        "Magic Number Test": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No qualifying unnamed numeric literal occurs in a test method or its test parameters."
+        }
+      },
+      "limitations": "No additional limitations identified in the supplied source."
+    },
+    {
+      "project_id": "S06",
+      "test_class": "I18nPropertiesSyncTest",
+      "source_path": "src/test/java/org/springframework/samples/petclinic/system/I18nPropertiesSyncTest.java",
+      "predictions": {
+        "Assertion Roulette": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No test method contains two assertions without individual diagnostics."
+        },
+        "Conditional Test Logic": {
+          "label": 1,
+          "evidence": [
+            {
+              "test_method": "checkNonInternationalizedStrings",
+              "line_start": 53,
+              "line_end": 53,
+              "code_excerpt": "for (Path file : files) {"
+            }
+          ],
+          "reason": "The test method contains a qualifying control-flow structure."
+        },
+        "Duplicate Assert": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No repeated assertion checks the same condition on unchanged state."
+        },
+        "Magic Number Test": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No qualifying unnamed numeric literal occurs in a test method or its test parameters."
+        }
+      },
+      "limitations": "No additional limitations identified in the supplied source."
+    },
+    {
+      "project_id": "S06",
+      "test_class": "WelcomeControllerTests",
+      "source_path": "src/test/java/org/springframework/samples/petclinic/system/WelcomeControllerTests.java",
+      "predictions": {
+        "Assertion Roulette": {
+          "label": 1,
+          "evidence": [
+            {
+              "test_method": "welcome",
+              "line_start": 40,
+              "line_end": 40,
+              "code_excerpt": "mockMvc.perform(get(\"/\")).andExpect(status().isOk()).andExpect(view().name(\"welcome\"));"
+            }
+          ],
+          "reason": "Multiple assertions lack individual diagnostic messages in this method."
+        },
+        "Conditional Test Logic": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No qualifying control-flow structure occurs in a declared test method."
+        },
+        "Duplicate Assert": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No repeated assertion checks the same condition on unchanged state."
+        },
+        "Magic Number Test": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No qualifying unnamed numeric literal occurs in a test method or its test parameters."
+        }
+      },
+      "limitations": "No additional limitations identified in the supplied source."
+    },
+    {
+      "project_id": "S06",
+      "test_class": "VetControllerTests",
+      "source_path": "src/test/java/org/springframework/samples/petclinic/vet/VetControllerTests.java",
+      "predictions": {
+        "Assertion Roulette": {
+          "label": 1,
+          "evidence": [
+            {
+              "test_method": "showVetListHtml",
+              "line_start": 87,
+              "line_end": 90,
+              "code_excerpt": "mockMvc.perform(MockMvcRequestBuilders.get(\"/vets.html?page=1\"))\n\t\t\t.andExpect(status().isOk())\n\t\t\t.andExpect(model().attributeExists(\"listVets\"))\n\t\t\t.andExpect(view().name(\"vets/vetList\"));"
+            }
+          ],
+          "reason": "Multiple assertions lack individual diagnostic messages in this method."
+        },
+        "Conditional Test Logic": {
+          "label": 1,
+          "evidence": [
+            {
+              "test_method": "showVetListRedirectsOutOfBoundsPageToFirstPage",
+              "line_start": 96,
+              "line_end": 96,
+              "code_excerpt": "for (int page : List.of(0, 2)) {"
+            }
+          ],
+          "reason": "The test method contains a qualifying control-flow structure."
+        },
+        "Duplicate Assert": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No repeated assertion checks the same condition on unchanged state."
+        },
+        "Magic Number Test": {
+          "label": 1,
+          "evidence": [
+            {
+              "test_method": "showVetListRedirectsOutOfBoundsPageToFirstPage",
+              "line_start": 96,
+              "line_end": 96,
+              "code_excerpt": "for (int page : List.of(0, 2)) {"
+            }
+          ],
+          "reason": "The out-of-bounds page cases include page 2."
+        }
+      },
+      "limitations": "No additional limitations identified in the supplied source."
+    },
+    {
+      "project_id": "S06",
+      "test_class": "VetTests",
+      "source_path": "src/test/java/org/springframework/samples/petclinic/vet/VetTests.java",
+      "predictions": {
+        "Assertion Roulette": {
+          "label": 1,
+          "evidence": [
+            {
+              "test_method": "serialization",
+              "line_start": 36,
+              "line_end": 37,
+              "code_excerpt": "assertThat(other.getFirstName()).isEqualTo(vet.getFirstName());\n\t\tassertThat(other.getLastName()).isEqualTo(vet.getLastName());"
+            }
+          ],
+          "reason": "Multiple assertions lack individual diagnostic messages in this method."
+        },
+        "Conditional Test Logic": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No qualifying control-flow structure occurs in a declared test method."
+        },
+        "Duplicate Assert": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No repeated assertion checks the same condition on unchanged state."
+        },
+        "Magic Number Test": {
+          "label": 1,
+          "evidence": [
+            {
+              "test_method": "serialization",
+              "line_start": 33,
+              "line_end": 33,
+              "code_excerpt": "vet.setId(123);"
+            }
+          ],
+          "reason": "The serialized vet is assigned the sample ID 123."
+        }
+      },
+      "limitations": "No additional limitations identified in the supplied source."
+    }
+  ]
+}
