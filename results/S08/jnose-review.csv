@@ -1,0 +1,25 @@
+test_class,smell,ground_truth,reported_count,classification
+AuthControllerIT,Assertion Roulette,1,0,FN
+AuthControllerIT,Conditional Test Logic,0,0,TN
+AuthControllerIT,Duplicate Assert,0,0,TN
+AuthControllerIT,Magic Number Test,0,0,TN
+ProductPaginationIT,Assertion Roulette,1,0,FN
+ProductPaginationIT,Conditional Test Logic,0,0,TN
+ProductPaginationIT,Duplicate Assert,0,0,TN
+ProductPaginationIT,Magic Number Test,1,0,FN
+ProductReadIT,Assertion Roulette,1,0,FN
+ProductReadIT,Conditional Test Logic,0,0,TN
+ProductReadIT,Duplicate Assert,0,0,TN
+ProductReadIT,Magic Number Test,1,0,FN
+ProductSecurityIT,Assertion Roulette,1,0,FN
+ProductSecurityIT,Conditional Test Logic,0,0,TN
+ProductSecurityIT,Duplicate Assert,0,0,TN
+ProductSecurityIT,Magic Number Test,0,0,TN
+ProductValidationIT,Assertion Roulette,1,0,FN
+ProductValidationIT,Conditional Test Logic,0,0,TN
+ProductValidationIT,Duplicate Assert,0,0,TN
+ProductValidationIT,Magic Number Test,0,0,TN
+ProductWriteIT,Assertion Roulette,1,0,FN
+ProductWriteIT,Conditional Test Logic,0,0,TN
+ProductWriteIT,Duplicate Assert,0,0,TN
+ProductWriteIT,Magic Number Test,0,0,TN

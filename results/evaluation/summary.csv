@@ -1,0 +1,81 @@
+project,tool,smell,TP,FP,FN,TN,Precision,Recall,F1
+S01,tsdetect,Assertion Roulette,0,0,23,2,,0.0,0.0
+S01,tsdetect,Conditional Test Logic,0,0,7,18,,0.0,0.0
+S01,tsdetect,Duplicate Assert,0,0,0,25,,,
+S01,tsdetect,Magic Number Test,0,0,18,7,,0.0,0.0
+S01,jnose,Assertion Roulette,11,0,12,2,1.0,0.478261,0.647059
+S01,jnose,Conditional Test Logic,3,0,4,18,1.0,0.428571,0.6
+S01,jnose,Duplicate Assert,0,2,0,23,0.0,,0.0
+S01,jnose,Magic Number Test,8,2,10,5,0.8,0.444444,0.571429
+S02,tsdetect,Assertion Roulette,9,0,4,12,1.0,0.692308,0.818182
+S02,tsdetect,Conditional Test Logic,0,0,0,25,,,
+S02,tsdetect,Duplicate Assert,0,0,0,25,,,
+S02,tsdetect,Magic Number Test,7,18,0,0,0.28,1.0,0.4375
+S02,jnose,Assertion Roulette,9,0,4,12,1.0,0.692308,0.818182
+S02,jnose,Conditional Test Logic,0,0,0,25,,,
+S02,jnose,Duplicate Assert,0,0,0,25,,,
+S02,jnose,Magic Number Test,4,0,3,18,1.0,0.571429,0.727273
+S03,tsdetect,Assertion Roulette,0,0,11,0,,0.0,0.0
+S03,tsdetect,Conditional Test Logic,0,0,0,11,,,
+S03,tsdetect,Duplicate Assert,0,0,0,11,,,
+S03,tsdetect,Magic Number Test,0,0,10,1,,0.0,0.0
+S03,jnose,Assertion Roulette,9,0,2,0,1.0,0.818182,0.9
+S03,jnose,Conditional Test Logic,0,0,0,11,,,
+S03,jnose,Duplicate Assert,0,2,0,9,0.0,,0.0
+S03,jnose,Magic Number Test,1,0,9,1,1.0,0.1,0.181818
+S04,tsdetect,Assertion Roulette,6,0,7,7,1.0,0.461538,0.631579
+S04,tsdetect,Conditional Test Logic,0,0,0,20,,,
+S04,tsdetect,Duplicate Assert,0,1,0,19,0.0,,0.0
+S04,tsdetect,Magic Number Test,3,17,0,0,0.15,1.0,0.26087
+S04,jnose,Assertion Roulette,6,0,7,7,1.0,0.461538,0.631579
+S04,jnose,Conditional Test Logic,0,0,0,20,,,
+S04,jnose,Duplicate Assert,0,1,0,19,0.0,,0.0
+S04,jnose,Magic Number Test,2,0,1,17,1.0,0.666667,0.8
+S05,tsdetect,Assertion Roulette,0,0,1,1,,0.0,0.0
+S05,tsdetect,Conditional Test Logic,0,0,0,2,,,
+S05,tsdetect,Duplicate Assert,0,0,0,2,,,
+S05,tsdetect,Magic Number Test,0,0,0,2,,,
+S05,jnose,Assertion Roulette,0,0,1,1,,0.0,0.0
+S05,jnose,Conditional Test Logic,0,0,0,2,,,
+S05,jnose,Duplicate Assert,0,0,0,2,,,
+S05,jnose,Magic Number Test,0,0,0,2,,,
+S06,tsdetect,Assertion Roulette,1,0,11,6,1.0,0.083333,0.153846
+S06,tsdetect,Conditional Test Logic,1,0,3,14,1.0,0.25,0.4
+S06,tsdetect,Duplicate Assert,0,0,0,18,,,
+S06,tsdetect,Magic Number Test,1,0,6,11,1.0,0.142857,0.25
+S06,jnose,Assertion Roulette,8,0,4,6,1.0,0.666667,0.8
+S06,jnose,Conditional Test Logic,4,0,0,14,1.0,1.0,1.0
+S06,jnose,Duplicate Assert,0,2,0,16,0.0,,0.0
+S06,jnose,Magic Number Test,1,0,6,11,1.0,0.142857,0.25
+S07,tsdetect,Assertion Roulette,1,0,10,2,1.0,0.090909,0.166667
+S07,tsdetect,Conditional Test Logic,0,0,5,8,,0.0,0.0
+S07,tsdetect,Duplicate Assert,0,0,0,13,,,
+S07,tsdetect,Magic Number Test,0,1,9,3,0.0,0.0,0.0
+S07,jnose,Assertion Roulette,3,0,8,2,1.0,0.272727,0.428571
+S07,jnose,Conditional Test Logic,5,0,0,8,1.0,1.0,1.0
+S07,jnose,Duplicate Assert,0,1,0,12,0.0,,0.0
+S07,jnose,Magic Number Test,0,0,9,4,,0.0,0.0
+S08,tsdetect,Assertion Roulette,0,0,6,0,,0.0,0.0
+S08,tsdetect,Conditional Test Logic,0,0,0,6,,,
+S08,tsdetect,Duplicate Assert,0,0,0,6,,,
+S08,tsdetect,Magic Number Test,0,0,2,4,,0.0,0.0
+S08,jnose,Assertion Roulette,0,0,6,0,,0.0,0.0
+S08,jnose,Conditional Test Logic,0,0,0,6,,,
+S08,jnose,Duplicate Assert,0,0,0,6,,,
+S08,jnose,Magic Number Test,0,0,2,4,,0.0,0.0
+S09,tsdetect,Assertion Roulette,5,0,0,1,1.0,1.0,1.0
+S09,tsdetect,Conditional Test Logic,0,0,0,6,,,
+S09,tsdetect,Duplicate Assert,0,0,0,6,,,
+S09,tsdetect,Magic Number Test,5,0,0,1,1.0,1.0,1.0
+S09,jnose,Assertion Roulette,5,0,0,1,1.0,1.0,1.0
+S09,jnose,Conditional Test Logic,0,0,0,6,,,
+S09,jnose,Duplicate Assert,0,0,0,6,,,
+S09,jnose,Magic Number Test,5,0,0,1,1.0,1.0,1.0
+ALL,tsdetect,Assertion Roulette,22,0,73,31,1.0,0.231579,0.376068
+ALL,tsdetect,Conditional Test Logic,1,0,15,110,1.0,0.0625,0.117647
+ALL,tsdetect,Duplicate Assert,0,1,0,125,0.0,,0.0
+ALL,tsdetect,Magic Number Test,16,36,45,29,0.307692,0.262295,0.283186
+ALL,jnose,Assertion Roulette,51,0,44,31,1.0,0.536842,0.69863
+ALL,jnose,Conditional Test Logic,12,0,4,110,1.0,0.75,0.857143
+ALL,jnose,Duplicate Assert,0,8,0,118,0.0,,0.0
+ALL,jnose,Magic Number Test,21,2,40,63,0.913043,0.344262,0.5

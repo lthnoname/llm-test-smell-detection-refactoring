@@ -1,0 +1,101 @@
+﻿project_id,test_class,smell,ground_truth,reported_count,detected,classification
+S01,DatabasePoolConfigurationTests,Assertion Roulette,1,2,1,TP
+S01,DatabasePoolConfigurationTests,Conditional Test Logic,0,0,0,TN
+S01,DatabasePoolConfigurationTests,Duplicate Assert,0,0,0,TN
+S01,DatabasePoolConfigurationTests,Magic Number Test,1,3,1,TP
+S01,DemoApplicationTests,Assertion Roulette,0,0,0,TN
+S01,DemoApplicationTests,Conditional Test Logic,0,0,0,TN
+S01,DemoApplicationTests,Duplicate Assert,0,0,0,TN
+S01,DemoApplicationTests,Magic Number Test,0,0,0,TN
+S01,AdminBookingsTests,Assertion Roulette,1,5,1,TP
+S01,AdminBookingsTests,Conditional Test Logic,0,0,0,TN
+S01,AdminBookingsTests,Duplicate Assert,0,0,0,TN
+S01,AdminBookingsTests,Magic Number Test,1,1,1,TP
+S01,AdminDashboardSecurityTests,Assertion Roulette,0,0,0,TN
+S01,AdminDashboardSecurityTests,Conditional Test Logic,0,0,0,TN
+S01,AdminDashboardSecurityTests,Duplicate Assert,0,0,0,TN
+S01,AdminDashboardSecurityTests,Magic Number Test,0,0,0,TN
+S01,AdminDashboardTests,Assertion Roulette,1,10,1,TP
+S01,AdminDashboardTests,Conditional Test Logic,0,0,0,TN
+S01,AdminDashboardTests,Duplicate Assert,0,0,0,TN
+S01,AdminDashboardTests,Magic Number Test,1,4,1,TP
+S01,ReportWorkbookTests,Assertion Roulette,1,0,0,FN
+S01,ReportWorkbookTests,Conditional Test Logic,0,0,0,TN
+S01,ReportWorkbookTests,Duplicate Assert,0,0,0,TN
+S01,ReportWorkbookTests,Magic Number Test,1,0,0,FN
+S01,BookingSettingsTests,Assertion Roulette,1,0,0,FN
+S01,BookingSettingsTests,Conditional Test Logic,0,0,0,TN
+S01,BookingSettingsTests,Duplicate Assert,0,0,0,TN
+S01,BookingSettingsTests,Magic Number Test,1,0,0,FN
+S01,G11ArchiveLookupTests,Assertion Roulette,1,2,1,TP
+S01,G11ArchiveLookupTests,Conditional Test Logic,0,0,0,TN
+S01,G11ArchiveLookupTests,Duplicate Assert,0,0,0,TN
+S01,G11ArchiveLookupTests,Magic Number Test,1,2,1,TP
+S01,AdminMoviePostersSecurityTests,Assertion Roulette,0,0,0,TN
+S01,AdminMoviePostersSecurityTests,Conditional Test Logic,0,0,0,TN
+S01,AdminMoviePostersSecurityTests,Duplicate Assert,0,0,0,TN
+S01,AdminMoviePostersSecurityTests,Magic Number Test,0,0,0,TN
+S01,AdminMoviesTests,Assertion Roulette,1,0,0,FN
+S01,AdminMoviesTests,Conditional Test Logic,0,0,0,TN
+S01,AdminMoviesTests,Duplicate Assert,0,0,0,TN
+S01,AdminMoviesTests,Magic Number Test,1,1,1,TP
+S01,MoviePostersTests,Assertion Roulette,1,0,0,FN
+S01,MoviePostersTests,Conditional Test Logic,1,1,1,TP
+S01,MoviePostersTests,Duplicate Assert,0,0,0,TN
+S01,MoviePostersTests,Magic Number Test,1,0,0,FN
+S01,SupabasePosterStorageTests,Assertion Roulette,1,6,1,TP
+S01,SupabasePosterStorageTests,Conditional Test Logic,0,0,0,TN
+S01,SupabasePosterStorageTests,Duplicate Assert,0,0,0,TN
+S01,SupabasePosterStorageTests,Magic Number Test,0,1,1,FP
+S01,AdminAccountStatusTests,Assertion Roulette,1,2,1,TP
+S01,AdminAccountStatusTests,Conditional Test Logic,1,1,1,TP
+S01,AdminAccountStatusTests,Duplicate Assert,0,0,0,TN
+S01,AdminAccountStatusTests,Magic Number Test,1,3,1,TP
+S01,EmailChangesTests,Assertion Roulette,1,0,0,FN
+S01,EmailChangesTests,Conditional Test Logic,1,0,0,FN
+S01,EmailChangesTests,Duplicate Assert,0,0,0,TN
+S01,EmailChangesTests,Magic Number Test,1,0,0,FN
+S01,GoogleReturnNavigationTests,Assertion Roulette,1,1,1,TP
+S01,GoogleReturnNavigationTests,Conditional Test Logic,0,0,0,TN
+S01,GoogleReturnNavigationTests,Duplicate Assert,0,0,0,TN
+S01,GoogleReturnNavigationTests,Magic Number Test,0,0,0,TN
+S01,IdentityGoogleRoleTests,Assertion Roulette,0,0,0,TN
+S01,IdentityGoogleRoleTests,Conditional Test Logic,0,0,0,TN
+S01,IdentityGoogleRoleTests,Duplicate Assert,0,0,0,TN
+S01,IdentityGoogleRoleTests,Magic Number Test,0,0,0,TN
+S01,IdentityIntegrationTests,Assertion Roulette,1,0,0,FN
+S01,IdentityIntegrationTests,Conditional Test Logic,1,0,0,FN
+S01,IdentityIntegrationTests,Duplicate Assert,0,0,0,TN
+S01,IdentityIntegrationTests,Magic Number Test,1,0,0,FN
+S01,IdentityPasswordResetTests,Assertion Roulette,1,2,1,TP
+S01,IdentityPasswordResetTests,Conditional Test Logic,1,0,0,FN
+S01,IdentityPasswordResetTests,Duplicate Assert,0,1,1,FP
+S01,IdentityPasswordResetTests,Magic Number Test,1,1,1,TP
+S01,IdentityProfileTests,Assertion Roulette,1,0,0,FN
+S01,IdentityProfileTests,Conditional Test Logic,0,0,0,TN
+S01,IdentityProfileTests,Duplicate Assert,0,0,0,TN
+S01,IdentityProfileTests,Magic Number Test,1,0,0,FN
+S01,IdentityVerificationRoleTests,Assertion Roulette,1,0,0,FN
+S01,IdentityVerificationRoleTests,Conditional Test Logic,0,0,0,TN
+S01,IdentityVerificationRoleTests,Duplicate Assert,0,0,0,TN
+S01,IdentityVerificationRoleTests,Magic Number Test,1,0,0,FN
+S01,ResendIdentityMailTests,Assertion Roulette,1,21,1,TP
+S01,ResendIdentityMailTests,Conditional Test Logic,1,1,1,TP
+S01,ResendIdentityMailTests,Duplicate Assert,0,0,0,TN
+S01,ResendIdentityMailTests,Magic Number Test,0,4,1,FP
+S01,PaymentProvidersTests,Assertion Roulette,1,0,0,FN
+S01,PaymentProvidersTests,Conditional Test Logic,1,0,0,FN
+S01,PaymentProvidersTests,Duplicate Assert,0,0,0,TN
+S01,PaymentProvidersTests,Magic Number Test,1,0,0,FN
+S01,MyTicketsTests,Assertion Roulette,1,10,1,TP
+S01,MyTicketsTests,Conditional Test Logic,0,0,0,TN
+S01,MyTicketsTests,Duplicate Assert,0,1,1,FP
+S01,MyTicketsTests,Magic Number Test,1,7,1,TP
+S01,TicketQrTokensTests,Assertion Roulette,1,4,1,TP
+S01,TicketQrTokensTests,Conditional Test Logic,0,0,0,TN
+S01,TicketQrTokensTests,Duplicate Assert,0,0,0,TN
+S01,TicketQrTokensTests,Magic Number Test,1,0,0,FN
+S01,RecoveryReadOnlyTests,Assertion Roulette,1,0,0,FN
+S01,RecoveryReadOnlyTests,Conditional Test Logic,0,0,0,TN
+S01,RecoveryReadOnlyTests,Duplicate Assert,0,0,0,TN
+S01,RecoveryReadOnlyTests,Magic Number Test,0,0,0,TN

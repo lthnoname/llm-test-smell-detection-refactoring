@@ -1,0 +1,81 @@
+test_class,smell,ground_truth,reported_count,classification
+ArticleApiTest,Assertion Roulette,1,0,FN
+ArticleApiTest,Conditional Test Logic,0,0,TN
+ArticleApiTest,Duplicate Assert,0,0,TN
+ArticleApiTest,Magic Number Test,0,6,FP
+ArticleFavoriteApiTest,Assertion Roulette,1,0,FN
+ArticleFavoriteApiTest,Conditional Test Logic,0,0,TN
+ArticleFavoriteApiTest,Duplicate Assert,0,0,TN
+ArticleFavoriteApiTest,Magic Number Test,0,2,FP
+ArticlesApiTest,Assertion Roulette,1,0,FN
+ArticlesApiTest,Conditional Test Logic,0,0,TN
+ArticlesApiTest,Duplicate Assert,0,0,TN
+ArticlesApiTest,Magic Number Test,0,3,FP
+CommentsApiTest,Assertion Roulette,1,0,FN
+CommentsApiTest,Conditional Test Logic,0,0,TN
+CommentsApiTest,Duplicate Assert,0,0,TN
+CommentsApiTest,Magic Number Test,0,5,FP
+CurrentUserApiTest,Assertion Roulette,1,0,FN
+CurrentUserApiTest,Conditional Test Logic,0,0,TN
+CurrentUserApiTest,Duplicate Assert,0,0,TN
+CurrentUserApiTest,Magic Number Test,0,6,FP
+ListArticleApiTest,Assertion Roulette,0,0,TN
+ListArticleApiTest,Conditional Test Logic,0,0,TN
+ListArticleApiTest,Duplicate Assert,0,0,TN
+ListArticleApiTest,Magic Number Test,1,3,TP
+ProfileApiTest,Assertion Roulette,1,0,FN
+ProfileApiTest,Conditional Test Logic,0,0,TN
+ProfileApiTest,Duplicate Assert,0,0,TN
+ProfileApiTest,Magic Number Test,0,3,FP
+UsersApiTest,Assertion Roulette,1,0,FN
+UsersApiTest,Conditional Test Logic,0,0,TN
+UsersApiTest,Duplicate Assert,0,0,TN
+UsersApiTest,Magic Number Test,0,7,FP
+ArticleQueryServiceTest,Assertion Roulette,1,9,TP
+ArticleQueryServiceTest,Conditional Test Logic,0,0,TN
+ArticleQueryServiceTest,Duplicate Assert,0,0,TN
+ArticleQueryServiceTest,Magic Number Test,1,9,TP
+CommentQueryServiceTest,Assertion Roulette,1,1,TP
+CommentQueryServiceTest,Conditional Test Logic,0,0,TN
+CommentQueryServiceTest,Duplicate Assert,0,0,TN
+CommentQueryServiceTest,Magic Number Test,1,2,TP
+ProfileQueryServiceTest,Assertion Roulette,0,0,TN
+ProfileQueryServiceTest,Conditional Test Logic,0,0,TN
+ProfileQueryServiceTest,Duplicate Assert,0,0,TN
+ProfileQueryServiceTest,Magic Number Test,0,1,FP
+TagsQueryServiceTest,Assertion Roulette,0,0,TN
+TagsQueryServiceTest,Conditional Test Logic,0,0,TN
+TagsQueryServiceTest,Duplicate Assert,0,0,TN
+TagsQueryServiceTest,Magic Number Test,0,1,FP
+ArticleTest,Assertion Roulette,0,0,TN
+ArticleTest,Conditional Test Logic,0,0,TN
+ArticleTest,Duplicate Assert,0,0,TN
+ArticleTest,Magic Number Test,0,5,FP
+ArticleRepositoryTransactionTest,Assertion Roulette,0,0,TN
+ArticleRepositoryTransactionTest,Conditional Test Logic,0,0,TN
+ArticleRepositoryTransactionTest,Duplicate Assert,0,0,TN
+ArticleRepositoryTransactionTest,Magic Number Test,0,1,FP
+MyBatisArticleRepositoryTest,Assertion Roulette,1,2,TP
+MyBatisArticleRepositoryTest,Conditional Test Logic,0,0,TN
+MyBatisArticleRepositoryTest,Duplicate Assert,0,0,TN
+MyBatisArticleRepositoryTest,Magic Number Test,0,3,FP
+MyBatisCommentRepositoryTest,Assertion Roulette,1,1,TP
+MyBatisCommentRepositoryTest,Conditional Test Logic,0,0,TN
+MyBatisCommentRepositoryTest,Duplicate Assert,0,0,TN
+MyBatisCommentRepositoryTest,Magic Number Test,0,1,FP
+MyBatisArticleFavoriteRepositoryTest,Assertion Roulette,0,0,TN
+MyBatisArticleFavoriteRepositoryTest,Conditional Test Logic,0,0,TN
+MyBatisArticleFavoriteRepositoryTest,Duplicate Assert,0,0,TN
+MyBatisArticleFavoriteRepositoryTest,Magic Number Test,0,2,FP
+DefaultJwtServiceTest,Assertion Roulette,1,1,TP
+DefaultJwtServiceTest,Conditional Test Logic,0,0,TN
+DefaultJwtServiceTest,Duplicate Assert,0,0,TN
+DefaultJwtServiceTest,Magic Number Test,0,3,FP
+MyBatisUserRepositoryTest,Assertion Roulette,1,2,TP
+MyBatisUserRepositoryTest,Conditional Test Logic,0,0,TN
+MyBatisUserRepositoryTest,Duplicate Assert,0,1,FP
+MyBatisUserRepositoryTest,Magic Number Test,0,4,FP
+RealworldApplicationTests,Assertion Roulette,0,0,TN
+RealworldApplicationTests,Conditional Test Logic,0,0,TN
+RealworldApplicationTests,Duplicate Assert,0,0,TN
+RealworldApplicationTests,Magic Number Test,0,1,FP

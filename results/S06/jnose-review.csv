@@ -1,0 +1,73 @@
+test_class,smell,ground_truth,reported_count,classification
+ValidatorTests,Assertion Roulette,1,2,TP
+ValidatorTests,Conditional Test Logic,0,0,TN
+ValidatorTests,Duplicate Assert,0,0,TN
+ValidatorTests,Magic Number Test,0,0,TN
+MySqlIntegrationTests,Assertion Roulette,0,0,TN
+MySqlIntegrationTests,Conditional Test Logic,0,0,TN
+MySqlIntegrationTests,Duplicate Assert,0,0,TN
+MySqlIntegrationTests,Magic Number Test,0,0,TN
+OwnerControllerTests,Assertion Roulette,1,1,TP
+OwnerControllerTests,Conditional Test Logic,1,2,TP
+OwnerControllerTests,Duplicate Assert,0,0,TN
+OwnerControllerTests,Magic Number Test,1,0,FN
+OwnerTests,Assertion Roulette,1,1,TP
+OwnerTests,Conditional Test Logic,0,0,TN
+OwnerTests,Duplicate Assert,0,0,TN
+OwnerTests,Magic Number Test,1,2,TP
+PetControllerTests,Assertion Roulette,1,0,FN
+PetControllerTests,Conditional Test Logic,0,0,TN
+PetControllerTests,Duplicate Assert,0,0,TN
+PetControllerTests,Magic Number Test,0,0,TN
+PetTypeFormatterTests,Assertion Roulette,0,0,TN
+PetTypeFormatterTests,Conditional Test Logic,0,0,TN
+PetTypeFormatterTests,Duplicate Assert,0,0,TN
+PetTypeFormatterTests,Magic Number Test,0,0,TN
+PetValidatorTests,Assertion Roulette,0,0,TN
+PetValidatorTests,Conditional Test Logic,0,0,TN
+PetValidatorTests,Duplicate Assert,0,0,TN
+PetValidatorTests,Magic Number Test,1,0,FN
+VisitControllerTests,Assertion Roulette,1,0,FN
+VisitControllerTests,Conditional Test Logic,0,0,TN
+VisitControllerTests,Duplicate Assert,0,0,TN
+VisitControllerTests,Magic Number Test,1,0,FN
+PetClinicConcurrencyTests,Assertion Roulette,1,6,TP
+PetClinicConcurrencyTests,Conditional Test Logic,1,2,TP
+PetClinicConcurrencyTests,Duplicate Assert,0,0,TN
+PetClinicConcurrencyTests,Magic Number Test,1,0,FN
+PetClinicIntegrationTests,Assertion Roulette,1,2,TP
+PetClinicIntegrationTests,Conditional Test Logic,0,0,TN
+PetClinicIntegrationTests,Duplicate Assert,0,0,TN
+PetClinicIntegrationTests,Magic Number Test,0,0,TN
+PostgresIntegrationTests,Assertion Roulette,0,0,TN
+PostgresIntegrationTests,Conditional Test Logic,0,0,TN
+PostgresIntegrationTests,Duplicate Assert,0,0,TN
+PostgresIntegrationTests,Magic Number Test,0,0,TN
+ClinicServiceTests,Assertion Roulette,1,23,TP
+ClinicServiceTests,Conditional Test Logic,0,0,TN
+ClinicServiceTests,Duplicate Assert,0,5,FP
+ClinicServiceTests,Magic Number Test,1,0,FN
+CrashControllerIntegrationTests,Assertion Roulette,1,5,TP
+CrashControllerIntegrationTests,Conditional Test Logic,0,0,TN
+CrashControllerIntegrationTests,Duplicate Assert,0,2,FP
+CrashControllerIntegrationTests,Magic Number Test,0,0,TN
+CrashControllerTests,Assertion Roulette,0,0,TN
+CrashControllerTests,Conditional Test Logic,0,0,TN
+CrashControllerTests,Duplicate Assert,0,0,TN
+CrashControllerTests,Magic Number Test,0,0,TN
+I18nPropertiesSyncTest,Assertion Roulette,0,0,TN
+I18nPropertiesSyncTest,Conditional Test Logic,1,12,TP
+I18nPropertiesSyncTest,Duplicate Assert,0,0,TN
+I18nPropertiesSyncTest,Magic Number Test,0,0,TN
+WelcomeControllerTests,Assertion Roulette,1,0,FN
+WelcomeControllerTests,Conditional Test Logic,0,0,TN
+WelcomeControllerTests,Duplicate Assert,0,0,TN
+WelcomeControllerTests,Magic Number Test,0,0,TN
+VetControllerTests,Assertion Roulette,1,0,FN
+VetControllerTests,Conditional Test Logic,1,1,TP
+VetControllerTests,Duplicate Assert,0,0,TN
+VetControllerTests,Magic Number Test,0,0,TN
+VetTests,Assertion Roulette,1,2,TP
+VetTests,Conditional Test Logic,0,0,TN
+VetTests,Duplicate Assert,0,0,TN
+VetTests,Magic Number Test,1,0,FN

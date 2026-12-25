@@ -1,0 +1,5 @@
+﻿smell,TP,FP,FN,TN,Precision,Recall,F1
+Assertion Roulette,11,0,10,4,1.0,0.5238095238095238,0.6875
+Conditional Test Logic,3,0,4,18,1.0,0.42857142857142855,0.6
+Duplicate Assert,0,2,0,23,0.0,,0.0
+Magic Number Test,8,2,9,6,0.8,0.47058823529411764,0.5925925925925926

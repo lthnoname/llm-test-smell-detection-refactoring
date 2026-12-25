@@ -1,0 +1,4 @@
+project_id,test_class,smell,test_method,source_line,evidence,source_path
+S05,ApiControllerTests,Assertion Roulette,returnsApplicationInfo,28,"28:andExpect(jsonPath(""$.status"").value(""UP"")) | 27:andExpect(jsonPath(""$.version"").value(""0.1.0""))",src/test/java/com/allydevs/starter/web/ApiControllerTests.java
+S05,ApiControllerTests,Assertion Roulette,echoesValidRequest,44,"44:andExpect(jsonPath(""$.message"").value(""Hello AllyDevs"")) | 43:andExpect(status().isOk())",src/test/java/com/allydevs/starter/web/ApiControllerTests.java
+S05,ApiControllerTests,Assertion Roulette,rejectsInvalidRequest,62,"62:andExpect(jsonPath(""$.errors.message"").value(""message must not be blank"")) | 61:andExpect(jsonPath(""$.detail"").value(""Request validation failed""))",src/test/java/com/allydevs/starter/web/ApiControllerTests.java

@@ -1,0 +1,505 @@
+project,test_class,smell,original_label,reviewed_label,source_path,revision
+S01,DatabasePoolConfigurationTests,Assertion Roulette,1,1,backend/src/test/java/com/se113/movie_ticket_ms/DatabasePoolConfigurationTests.java,77f7d67a8197c443b91cdcc336b496e000115e93
+S01,DatabasePoolConfigurationTests,Conditional Test Logic,0,0,backend/src/test/java/com/se113/movie_ticket_ms/DatabasePoolConfigurationTests.java,77f7d67a8197c443b91cdcc336b496e000115e93
+S01,DatabasePoolConfigurationTests,Duplicate Assert,0,0,backend/src/test/java/com/se113/movie_ticket_ms/DatabasePoolConfigurationTests.java,77f7d67a8197c443b91cdcc336b496e000115e93
+S01,DatabasePoolConfigurationTests,Magic Number Test,1,1,backend/src/test/java/com/se113/movie_ticket_ms/DatabasePoolConfigurationTests.java,77f7d67a8197c443b91cdcc336b496e000115e93
+S01,DemoApplicationTests,Assertion Roulette,0,0,backend/src/test/java/com/se113/movie_ticket_ms/DemoApplicationTests.java,77f7d67a8197c443b91cdcc336b496e000115e93
+S01,DemoApplicationTests,Conditional Test Logic,0,0,backend/src/test/java/com/se113/movie_ticket_ms/DemoApplicationTests.java,77f7d67a8197c443b91cdcc336b496e000115e93
+S01,DemoApplicationTests,Duplicate Assert,0,0,backend/src/test/java/com/se113/movie_ticket_ms/DemoApplicationTests.java,77f7d67a8197c443b91cdcc336b496e000115e93
+S01,DemoApplicationTests,Magic Number Test,0,0,backend/src/test/java/com/se113/movie_ticket_ms/DemoApplicationTests.java,77f7d67a8197c443b91cdcc336b496e000115e93
+S01,AdminBookingsTests,Assertion Roulette,1,1,backend/src/test/java/com/se113/movie_ticket_ms/modules/booking/AdminBookingsTests.java,77f7d67a8197c443b91cdcc336b496e000115e93
+S01,AdminBookingsTests,Conditional Test Logic,0,0,backend/src/test/java/com/se113/movie_ticket_ms/modules/booking/AdminBookingsTests.java,77f7d67a8197c443b91cdcc336b496e000115e93
+S01,AdminBookingsTests,Duplicate Assert,0,0,backend/src/test/java/com/se113/movie_ticket_ms/modules/booking/AdminBookingsTests.java,77f7d67a8197c443b91cdcc336b496e000115e93
+S01,AdminBookingsTests,Magic Number Test,1,1,backend/src/test/java/com/se113/movie_ticket_ms/modules/booking/AdminBookingsTests.java,77f7d67a8197c443b91cdcc336b496e000115e93
+S01,AdminDashboardSecurityTests,Assertion Roulette,0,1,backend/src/test/java/com/se113/movie_ticket_ms/modules/booking/AdminDashboardSecurityTests.java,77f7d67a8197c443b91cdcc336b496e000115e93
+S01,AdminDashboardSecurityTests,Conditional Test Logic,0,0,backend/src/test/java/com/se113/movie_ticket_ms/modules/booking/AdminDashboardSecurityTests.java,77f7d67a8197c443b91cdcc336b496e000115e93
+S01,AdminDashboardSecurityTests,Duplicate Assert,0,0,backend/src/test/java/com/se113/movie_ticket_ms/modules/booking/AdminDashboardSecurityTests.java,77f7d67a8197c443b91cdcc336b496e000115e93
+S01,AdminDashboardSecurityTests,Magic Number Test,0,1,backend/src/test/java/com/se113/movie_ticket_ms/modules/booking/AdminDashboardSecurityTests.java,77f7d67a8197c443b91cdcc336b496e000115e93
+S01,AdminDashboardTests,Assertion Roulette,1,1,backend/src/test/java/com/se113/movie_ticket_ms/modules/booking/AdminDashboardTests.java,77f7d67a8197c443b91cdcc336b496e000115e93
+S01,AdminDashboardTests,Conditional Test Logic,0,0,backend/src/test/java/com/se113/movie_ticket_ms/modules/booking/AdminDashboardTests.java,77f7d67a8197c443b91cdcc336b496e000115e93
+S01,AdminDashboardTests,Duplicate Assert,0,0,backend/src/test/java/com/se113/movie_ticket_ms/modules/booking/AdminDashboardTests.java,77f7d67a8197c443b91cdcc336b496e000115e93
+S01,AdminDashboardTests,Magic Number Test,1,1,backend/src/test/java/com/se113/movie_ticket_ms/modules/booking/AdminDashboardTests.java,77f7d67a8197c443b91cdcc336b496e000115e93
+S01,ReportWorkbookTests,Assertion Roulette,1,1,backend/src/test/java/com/se113/movie_ticket_ms/modules/booking/application/ReportWorkbookTests.java,77f7d67a8197c443b91cdcc336b496e000115e93
+S01,ReportWorkbookTests,Conditional Test Logic,0,0,backend/src/test/java/com/se113/movie_ticket_ms/modules/booking/application/ReportWorkbookTests.java,77f7d67a8197c443b91cdcc336b496e000115e93
+S01,ReportWorkbookTests,Duplicate Assert,0,0,backend/src/test/java/com/se113/movie_ticket_ms/modules/booking/application/ReportWorkbookTests.java,77f7d67a8197c443b91cdcc336b496e000115e93
+S01,ReportWorkbookTests,Magic Number Test,1,1,backend/src/test/java/com/se113/movie_ticket_ms/modules/booking/application/ReportWorkbookTests.java,77f7d67a8197c443b91cdcc336b496e000115e93
+S01,BookingSettingsTests,Assertion Roulette,1,1,backend/src/test/java/com/se113/movie_ticket_ms/modules/booking/BookingSettingsTests.java,77f7d67a8197c443b91cdcc336b496e000115e93
+S01,BookingSettingsTests,Conditional Test Logic,0,0,backend/src/test/java/com/se113/movie_ticket_ms/modules/booking/BookingSettingsTests.java,77f7d67a8197c443b91cdcc336b496e000115e93
+S01,BookingSettingsTests,Duplicate Assert,0,0,backend/src/test/java/com/se113/movie_ticket_ms/modules/booking/BookingSettingsTests.java,77f7d67a8197c443b91cdcc336b496e000115e93
+S01,BookingSettingsTests,Magic Number Test,1,1,backend/src/test/java/com/se113/movie_ticket_ms/modules/booking/BookingSettingsTests.java,77f7d67a8197c443b91cdcc336b496e000115e93
+S01,G11ArchiveLookupTests,Assertion Roulette,1,1,backend/src/test/java/com/se113/movie_ticket_ms/modules/booking/G11ArchiveLookupTests.java,77f7d67a8197c443b91cdcc336b496e000115e93
+S01,G11ArchiveLookupTests,Conditional Test Logic,0,0,backend/src/test/java/com/se113/movie_ticket_ms/modules/booking/G11ArchiveLookupTests.java,77f7d67a8197c443b91cdcc336b496e000115e93
+S01,G11ArchiveLookupTests,Duplicate Assert,0,0,backend/src/test/java/com/se113/movie_ticket_ms/modules/booking/G11ArchiveLookupTests.java,77f7d67a8197c443b91cdcc336b496e000115e93
+S01,G11ArchiveLookupTests,Magic Number Test,1,1,backend/src/test/java/com/se113/movie_ticket_ms/modules/booking/G11ArchiveLookupTests.java,77f7d67a8197c443b91cdcc336b496e000115e93
+S01,AdminMoviePostersSecurityTests,Assertion Roulette,0,1,backend/src/test/java/com/se113/movie_ticket_ms/modules/catalog/AdminMoviePostersSecurityTests.java,77f7d67a8197c443b91cdcc336b496e000115e93
+S01,AdminMoviePostersSecurityTests,Conditional Test Logic,0,0,backend/src/test/java/com/se113/movie_ticket_ms/modules/catalog/AdminMoviePostersSecurityTests.java,77f7d67a8197c443b91cdcc336b496e000115e93
+S01,AdminMoviePostersSecurityTests,Duplicate Assert,0,0,backend/src/test/java/com/se113/movie_ticket_ms/modules/catalog/AdminMoviePostersSecurityTests.java,77f7d67a8197c443b91cdcc336b496e000115e93
+S01,AdminMoviePostersSecurityTests,Magic Number Test,0,0,backend/src/test/java/com/se113/movie_ticket_ms/modules/catalog/AdminMoviePostersSecurityTests.java,77f7d67a8197c443b91cdcc336b496e000115e93
+S01,AdminMoviesTests,Assertion Roulette,1,1,backend/src/test/java/com/se113/movie_ticket_ms/modules/catalog/AdminMoviesTests.java,77f7d67a8197c443b91cdcc336b496e000115e93
+S01,AdminMoviesTests,Conditional Test Logic,0,0,backend/src/test/java/com/se113/movie_ticket_ms/modules/catalog/AdminMoviesTests.java,77f7d67a8197c443b91cdcc336b496e000115e93
+S01,AdminMoviesTests,Duplicate Assert,0,0,backend/src/test/java/com/se113/movie_ticket_ms/modules/catalog/AdminMoviesTests.java,77f7d67a8197c443b91cdcc336b496e000115e93
+S01,AdminMoviesTests,Magic Number Test,1,1,backend/src/test/java/com/se113/movie_ticket_ms/modules/catalog/AdminMoviesTests.java,77f7d67a8197c443b91cdcc336b496e000115e93
+S01,MoviePostersTests,Assertion Roulette,1,1,backend/src/test/java/com/se113/movie_ticket_ms/modules/catalog/MoviePostersTests.java,77f7d67a8197c443b91cdcc336b496e000115e93
+S01,MoviePostersTests,Conditional Test Logic,1,1,backend/src/test/java/com/se113/movie_ticket_ms/modules/catalog/MoviePostersTests.java,77f7d67a8197c443b91cdcc336b496e000115e93
+S01,MoviePostersTests,Duplicate Assert,0,0,backend/src/test/java/com/se113/movie_ticket_ms/modules/catalog/MoviePostersTests.java,77f7d67a8197c443b91cdcc336b496e000115e93
+S01,MoviePostersTests,Magic Number Test,1,1,backend/src/test/java/com/se113/movie_ticket_ms/modules/catalog/MoviePostersTests.java,77f7d67a8197c443b91cdcc336b496e000115e93
+S01,SupabasePosterStorageTests,Assertion Roulette,1,1,backend/src/test/java/com/se113/movie_ticket_ms/modules/catalog/SupabasePosterStorageTests.java,77f7d67a8197c443b91cdcc336b496e000115e93
+S01,SupabasePosterStorageTests,Conditional Test Logic,0,0,backend/src/test/java/com/se113/movie_ticket_ms/modules/catalog/SupabasePosterStorageTests.java,77f7d67a8197c443b91cdcc336b496e000115e93
+S01,SupabasePosterStorageTests,Duplicate Assert,0,0,backend/src/test/java/com/se113/movie_ticket_ms/modules/catalog/SupabasePosterStorageTests.java,77f7d67a8197c443b91cdcc336b496e000115e93
+S01,SupabasePosterStorageTests,Magic Number Test,0,0,backend/src/test/java/com/se113/movie_ticket_ms/modules/catalog/SupabasePosterStorageTests.java,77f7d67a8197c443b91cdcc336b496e000115e93
+S01,AdminAccountStatusTests,Assertion Roulette,1,1,backend/src/test/java/com/se113/movie_ticket_ms/modules/identity/AdminAccountStatusTests.java,77f7d67a8197c443b91cdcc336b496e000115e93
+S01,AdminAccountStatusTests,Conditional Test Logic,1,1,backend/src/test/java/com/se113/movie_ticket_ms/modules/identity/AdminAccountStatusTests.java,77f7d67a8197c443b91cdcc336b496e000115e93
+S01,AdminAccountStatusTests,Duplicate Assert,0,0,backend/src/test/java/com/se113/movie_ticket_ms/modules/identity/AdminAccountStatusTests.java,77f7d67a8197c443b91cdcc336b496e000115e93
+S01,AdminAccountStatusTests,Magic Number Test,1,1,backend/src/test/java/com/se113/movie_ticket_ms/modules/identity/AdminAccountStatusTests.java,77f7d67a8197c443b91cdcc336b496e000115e93
+S01,EmailChangesTests,Assertion Roulette,1,1,backend/src/test/java/com/se113/movie_ticket_ms/modules/identity/EmailChangesTests.java,77f7d67a8197c443b91cdcc336b496e000115e93
+S01,EmailChangesTests,Conditional Test Logic,1,1,backend/src/test/java/com/se113/movie_ticket_ms/modules/identity/EmailChangesTests.java,77f7d67a8197c443b91cdcc336b496e000115e93
+S01,EmailChangesTests,Duplicate Assert,0,0,backend/src/test/java/com/se113/movie_ticket_ms/modules/identity/EmailChangesTests.java,77f7d67a8197c443b91cdcc336b496e000115e93
+S01,EmailChangesTests,Magic Number Test,1,1,backend/src/test/java/com/se113/movie_ticket_ms/modules/identity/EmailChangesTests.java,77f7d67a8197c443b91cdcc336b496e000115e93
+S01,GoogleReturnNavigationTests,Assertion Roulette,1,1,backend/src/test/java/com/se113/movie_ticket_ms/modules/identity/GoogleReturnNavigationTests.java,77f7d67a8197c443b91cdcc336b496e000115e93
+S01,GoogleReturnNavigationTests,Conditional Test Logic,0,0,backend/src/test/java/com/se113/movie_ticket_ms/modules/identity/GoogleReturnNavigationTests.java,77f7d67a8197c443b91cdcc336b496e000115e93
+S01,GoogleReturnNavigationTests,Duplicate Assert,0,0,backend/src/test/java/com/se113/movie_ticket_ms/modules/identity/GoogleReturnNavigationTests.java,77f7d67a8197c443b91cdcc336b496e000115e93
+S01,GoogleReturnNavigationTests,Magic Number Test,0,0,backend/src/test/java/com/se113/movie_ticket_ms/modules/identity/GoogleReturnNavigationTests.java,77f7d67a8197c443b91cdcc336b496e000115e93
+S01,IdentityGoogleRoleTests,Assertion Roulette,0,0,backend/src/test/java/com/se113/movie_ticket_ms/modules/identity/IdentityGoogleRoleTests.java,77f7d67a8197c443b91cdcc336b496e000115e93
+S01,IdentityGoogleRoleTests,Conditional Test Logic,0,0,backend/src/test/java/com/se113/movie_ticket_ms/modules/identity/IdentityGoogleRoleTests.java,77f7d67a8197c443b91cdcc336b496e000115e93
+S01,IdentityGoogleRoleTests,Duplicate Assert,0,0,backend/src/test/java/com/se113/movie_ticket_ms/modules/identity/IdentityGoogleRoleTests.java,77f7d67a8197c443b91cdcc336b496e000115e93
+S01,IdentityGoogleRoleTests,Magic Number Test,0,0,backend/src/test/java/com/se113/movie_ticket_ms/modules/identity/IdentityGoogleRoleTests.java,77f7d67a8197c443b91cdcc336b496e000115e93
+S01,IdentityIntegrationTests,Assertion Roulette,1,1,backend/src/test/java/com/se113/movie_ticket_ms/modules/identity/IdentityIntegrationTests.java,77f7d67a8197c443b91cdcc336b496e000115e93
+S01,IdentityIntegrationTests,Conditional Test Logic,1,1,backend/src/test/java/com/se113/movie_ticket_ms/modules/identity/IdentityIntegrationTests.java,77f7d67a8197c443b91cdcc336b496e000115e93
+S01,IdentityIntegrationTests,Duplicate Assert,0,0,backend/src/test/java/com/se113/movie_ticket_ms/modules/identity/IdentityIntegrationTests.java,77f7d67a8197c443b91cdcc336b496e000115e93
+S01,IdentityIntegrationTests,Magic Number Test,1,1,backend/src/test/java/com/se113/movie_ticket_ms/modules/identity/IdentityIntegrationTests.java,77f7d67a8197c443b91cdcc336b496e000115e93
+S01,IdentityPasswordResetTests,Assertion Roulette,1,1,backend/src/test/java/com/se113/movie_ticket_ms/modules/identity/IdentityPasswordResetTests.java,77f7d67a8197c443b91cdcc336b496e000115e93
+S01,IdentityPasswordResetTests,Conditional Test Logic,1,1,backend/src/test/java/com/se113/movie_ticket_ms/modules/identity/IdentityPasswordResetTests.java,77f7d67a8197c443b91cdcc336b496e000115e93
+S01,IdentityPasswordResetTests,Duplicate Assert,0,0,backend/src/test/java/com/se113/movie_ticket_ms/modules/identity/IdentityPasswordResetTests.java,77f7d67a8197c443b91cdcc336b496e000115e93
+S01,IdentityPasswordResetTests,Magic Number Test,1,1,backend/src/test/java/com/se113/movie_ticket_ms/modules/identity/IdentityPasswordResetTests.java,77f7d67a8197c443b91cdcc336b496e000115e93
+S01,IdentityProfileTests,Assertion Roulette,1,1,backend/src/test/java/com/se113/movie_ticket_ms/modules/identity/IdentityProfileTests.java,77f7d67a8197c443b91cdcc336b496e000115e93
+S01,IdentityProfileTests,Conditional Test Logic,0,0,backend/src/test/java/com/se113/movie_ticket_ms/modules/identity/IdentityProfileTests.java,77f7d67a8197c443b91cdcc336b496e000115e93
+S01,IdentityProfileTests,Duplicate Assert,0,0,backend/src/test/java/com/se113/movie_ticket_ms/modules/identity/IdentityProfileTests.java,77f7d67a8197c443b91cdcc336b496e000115e93
+S01,IdentityProfileTests,Magic Number Test,1,1,backend/src/test/java/com/se113/movie_ticket_ms/modules/identity/IdentityProfileTests.java,77f7d67a8197c443b91cdcc336b496e000115e93
+S01,IdentityVerificationRoleTests,Assertion Roulette,1,1,backend/src/test/java/com/se113/movie_ticket_ms/modules/identity/IdentityVerificationRoleTests.java,77f7d67a8197c443b91cdcc336b496e000115e93
+S01,IdentityVerificationRoleTests,Conditional Test Logic,0,0,backend/src/test/java/com/se113/movie_ticket_ms/modules/identity/IdentityVerificationRoleTests.java,77f7d67a8197c443b91cdcc336b496e000115e93
+S01,IdentityVerificationRoleTests,Duplicate Assert,0,0,backend/src/test/java/com/se113/movie_ticket_ms/modules/identity/IdentityVerificationRoleTests.java,77f7d67a8197c443b91cdcc336b496e000115e93
+S01,IdentityVerificationRoleTests,Magic Number Test,1,1,backend/src/test/java/com/se113/movie_ticket_ms/modules/identity/IdentityVerificationRoleTests.java,77f7d67a8197c443b91cdcc336b496e000115e93
+S01,ResendIdentityMailTests,Assertion Roulette,1,1,backend/src/test/java/com/se113/movie_ticket_ms/modules/identity/ResendIdentityMailTests.java,77f7d67a8197c443b91cdcc336b496e000115e93
+S01,ResendIdentityMailTests,Conditional Test Logic,1,1,backend/src/test/java/com/se113/movie_ticket_ms/modules/identity/ResendIdentityMailTests.java,77f7d67a8197c443b91cdcc336b496e000115e93
+S01,ResendIdentityMailTests,Duplicate Assert,0,0,backend/src/test/java/com/se113/movie_ticket_ms/modules/identity/ResendIdentityMailTests.java,77f7d67a8197c443b91cdcc336b496e000115e93
+S01,ResendIdentityMailTests,Magic Number Test,0,0,backend/src/test/java/com/se113/movie_ticket_ms/modules/identity/ResendIdentityMailTests.java,77f7d67a8197c443b91cdcc336b496e000115e93
+S01,PaymentProvidersTests,Assertion Roulette,1,1,backend/src/test/java/com/se113/movie_ticket_ms/modules/payment/PaymentProvidersTests.java,77f7d67a8197c443b91cdcc336b496e000115e93
+S01,PaymentProvidersTests,Conditional Test Logic,1,1,backend/src/test/java/com/se113/movie_ticket_ms/modules/payment/PaymentProvidersTests.java,77f7d67a8197c443b91cdcc336b496e000115e93
+S01,PaymentProvidersTests,Duplicate Assert,0,0,backend/src/test/java/com/se113/movie_ticket_ms/modules/payment/PaymentProvidersTests.java,77f7d67a8197c443b91cdcc336b496e000115e93
+S01,PaymentProvidersTests,Magic Number Test,1,1,backend/src/test/java/com/se113/movie_ticket_ms/modules/payment/PaymentProvidersTests.java,77f7d67a8197c443b91cdcc336b496e000115e93
+S01,MyTicketsTests,Assertion Roulette,1,1,backend/src/test/java/com/se113/movie_ticket_ms/modules/tickets/MyTicketsTests.java,77f7d67a8197c443b91cdcc336b496e000115e93
+S01,MyTicketsTests,Conditional Test Logic,0,0,backend/src/test/java/com/se113/movie_ticket_ms/modules/tickets/MyTicketsTests.java,77f7d67a8197c443b91cdcc336b496e000115e93
+S01,MyTicketsTests,Duplicate Assert,0,0,backend/src/test/java/com/se113/movie_ticket_ms/modules/tickets/MyTicketsTests.java,77f7d67a8197c443b91cdcc336b496e000115e93
+S01,MyTicketsTests,Magic Number Test,1,1,backend/src/test/java/com/se113/movie_ticket_ms/modules/tickets/MyTicketsTests.java,77f7d67a8197c443b91cdcc336b496e000115e93
+S01,TicketQrTokensTests,Assertion Roulette,1,1,backend/src/test/java/com/se113/movie_ticket_ms/modules/tickets/TicketQrTokensTests.java,77f7d67a8197c443b91cdcc336b496e000115e93
+S01,TicketQrTokensTests,Conditional Test Logic,0,0,backend/src/test/java/com/se113/movie_ticket_ms/modules/tickets/TicketQrTokensTests.java,77f7d67a8197c443b91cdcc336b496e000115e93
+S01,TicketQrTokensTests,Duplicate Assert,0,0,backend/src/test/java/com/se113/movie_ticket_ms/modules/tickets/TicketQrTokensTests.java,77f7d67a8197c443b91cdcc336b496e000115e93
+S01,TicketQrTokensTests,Magic Number Test,1,1,backend/src/test/java/com/se113/movie_ticket_ms/modules/tickets/TicketQrTokensTests.java,77f7d67a8197c443b91cdcc336b496e000115e93
+S01,RecoveryReadOnlyTests,Assertion Roulette,1,1,backend/src/test/java/com/se113/movie_ticket_ms/shared/api/RecoveryReadOnlyTests.java,77f7d67a8197c443b91cdcc336b496e000115e93
+S01,RecoveryReadOnlyTests,Conditional Test Logic,0,0,backend/src/test/java/com/se113/movie_ticket_ms/shared/api/RecoveryReadOnlyTests.java,77f7d67a8197c443b91cdcc336b496e000115e93
+S01,RecoveryReadOnlyTests,Duplicate Assert,0,0,backend/src/test/java/com/se113/movie_ticket_ms/shared/api/RecoveryReadOnlyTests.java,77f7d67a8197c443b91cdcc336b496e000115e93
+S01,RecoveryReadOnlyTests,Magic Number Test,0,0,backend/src/test/java/com/se113/movie_ticket_ms/shared/api/RecoveryReadOnlyTests.java,77f7d67a8197c443b91cdcc336b496e000115e93
+S02,AccountServiceApplicationTests,Assertion Roulette,0,0,account-service/src/test/java/com/piggymetrics/account/AccountServiceApplicationTests.java,6bb2cf9ddbca980b664d3edbb6ff775d75369278
+S02,AccountServiceApplicationTests,Conditional Test Logic,0,0,account-service/src/test/java/com/piggymetrics/account/AccountServiceApplicationTests.java,6bb2cf9ddbca980b664d3edbb6ff775d75369278
+S02,AccountServiceApplicationTests,Duplicate Assert,0,0,account-service/src/test/java/com/piggymetrics/account/AccountServiceApplicationTests.java,6bb2cf9ddbca980b664d3edbb6ff775d75369278
+S02,AccountServiceApplicationTests,Magic Number Test,0,0,account-service/src/test/java/com/piggymetrics/account/AccountServiceApplicationTests.java,6bb2cf9ddbca980b664d3edbb6ff775d75369278
+S02,StatisticsServiceClientFallbackTest,Assertion Roulette,0,0,account-service/src/test/java/com/piggymetrics/account/client/StatisticsServiceClientFallbackTest.java,6bb2cf9ddbca980b664d3edbb6ff775d75369278
+S02,StatisticsServiceClientFallbackTest,Conditional Test Logic,0,0,account-service/src/test/java/com/piggymetrics/account/client/StatisticsServiceClientFallbackTest.java,6bb2cf9ddbca980b664d3edbb6ff775d75369278
+S02,StatisticsServiceClientFallbackTest,Duplicate Assert,0,0,account-service/src/test/java/com/piggymetrics/account/client/StatisticsServiceClientFallbackTest.java,6bb2cf9ddbca980b664d3edbb6ff775d75369278
+S02,StatisticsServiceClientFallbackTest,Magic Number Test,0,0,account-service/src/test/java/com/piggymetrics/account/client/StatisticsServiceClientFallbackTest.java,6bb2cf9ddbca980b664d3edbb6ff775d75369278
+S02,AccountControllerTest,Assertion Roulette,1,1,account-service/src/test/java/com/piggymetrics/account/controller/AccountControllerTest.java,6bb2cf9ddbca980b664d3edbb6ff775d75369278
+S02,AccountControllerTest,Conditional Test Logic,0,0,account-service/src/test/java/com/piggymetrics/account/controller/AccountControllerTest.java,6bb2cf9ddbca980b664d3edbb6ff775d75369278
+S02,AccountControllerTest,Duplicate Assert,0,0,account-service/src/test/java/com/piggymetrics/account/controller/AccountControllerTest.java,6bb2cf9ddbca980b664d3edbb6ff775d75369278
+S02,AccountControllerTest,Magic Number Test,1,1,account-service/src/test/java/com/piggymetrics/account/controller/AccountControllerTest.java,6bb2cf9ddbca980b664d3edbb6ff775d75369278
+S02,AccountRepositoryTest,Assertion Roulette,1,1,account-service/src/test/java/com/piggymetrics/account/repository/AccountRepositoryTest.java,6bb2cf9ddbca980b664d3edbb6ff775d75369278
+S02,AccountRepositoryTest,Conditional Test Logic,0,0,account-service/src/test/java/com/piggymetrics/account/repository/AccountRepositoryTest.java,6bb2cf9ddbca980b664d3edbb6ff775d75369278
+S02,AccountRepositoryTest,Duplicate Assert,0,0,account-service/src/test/java/com/piggymetrics/account/repository/AccountRepositoryTest.java,6bb2cf9ddbca980b664d3edbb6ff775d75369278
+S02,AccountRepositoryTest,Magic Number Test,0,0,account-service/src/test/java/com/piggymetrics/account/repository/AccountRepositoryTest.java,6bb2cf9ddbca980b664d3edbb6ff775d75369278
+S02,AccountServiceTest,Assertion Roulette,1,1,account-service/src/test/java/com/piggymetrics/account/service/AccountServiceTest.java,6bb2cf9ddbca980b664d3edbb6ff775d75369278
+S02,AccountServiceTest,Conditional Test Logic,0,0,account-service/src/test/java/com/piggymetrics/account/service/AccountServiceTest.java,6bb2cf9ddbca980b664d3edbb6ff775d75369278
+S02,AccountServiceTest,Duplicate Assert,0,0,account-service/src/test/java/com/piggymetrics/account/service/AccountServiceTest.java,6bb2cf9ddbca980b664d3edbb6ff775d75369278
+S02,AccountServiceTest,Magic Number Test,1,1,account-service/src/test/java/com/piggymetrics/account/service/AccountServiceTest.java,6bb2cf9ddbca980b664d3edbb6ff775d75369278
+S02,AuthServiceApplicationTests,Assertion Roulette,0,0,auth-service/src/test/java/com/piggymetrics/auth/AuthServiceApplicationTests.java,6bb2cf9ddbca980b664d3edbb6ff775d75369278
+S02,AuthServiceApplicationTests,Conditional Test Logic,0,0,auth-service/src/test/java/com/piggymetrics/auth/AuthServiceApplicationTests.java,6bb2cf9ddbca980b664d3edbb6ff775d75369278
+S02,AuthServiceApplicationTests,Duplicate Assert,0,0,auth-service/src/test/java/com/piggymetrics/auth/AuthServiceApplicationTests.java,6bb2cf9ddbca980b664d3edbb6ff775d75369278
+S02,AuthServiceApplicationTests,Magic Number Test,0,0,auth-service/src/test/java/com/piggymetrics/auth/AuthServiceApplicationTests.java,6bb2cf9ddbca980b664d3edbb6ff775d75369278
+S02,UserControllerTest,Assertion Roulette,1,1,auth-service/src/test/java/com/piggymetrics/auth/controller/UserControllerTest.java,6bb2cf9ddbca980b664d3edbb6ff775d75369278
+S02,UserControllerTest,Conditional Test Logic,0,0,auth-service/src/test/java/com/piggymetrics/auth/controller/UserControllerTest.java,6bb2cf9ddbca980b664d3edbb6ff775d75369278
+S02,UserControllerTest,Duplicate Assert,0,0,auth-service/src/test/java/com/piggymetrics/auth/controller/UserControllerTest.java,6bb2cf9ddbca980b664d3edbb6ff775d75369278
+S02,UserControllerTest,Magic Number Test,0,0,auth-service/src/test/java/com/piggymetrics/auth/controller/UserControllerTest.java,6bb2cf9ddbca980b664d3edbb6ff775d75369278
+S02,UserRepositoryTest,Assertion Roulette,1,1,auth-service/src/test/java/com/piggymetrics/auth/repository/UserRepositoryTest.java,6bb2cf9ddbca980b664d3edbb6ff775d75369278
+S02,UserRepositoryTest,Conditional Test Logic,0,0,auth-service/src/test/java/com/piggymetrics/auth/repository/UserRepositoryTest.java,6bb2cf9ddbca980b664d3edbb6ff775d75369278
+S02,UserRepositoryTest,Duplicate Assert,0,0,auth-service/src/test/java/com/piggymetrics/auth/repository/UserRepositoryTest.java,6bb2cf9ddbca980b664d3edbb6ff775d75369278
+S02,UserRepositoryTest,Magic Number Test,0,0,auth-service/src/test/java/com/piggymetrics/auth/repository/UserRepositoryTest.java,6bb2cf9ddbca980b664d3edbb6ff775d75369278
+S02,MongoUserDetailsServiceTest,Assertion Roulette,0,0,auth-service/src/test/java/com/piggymetrics/auth/service/security/MongoUserDetailsServiceTest.java,6bb2cf9ddbca980b664d3edbb6ff775d75369278
+S02,MongoUserDetailsServiceTest,Conditional Test Logic,0,0,auth-service/src/test/java/com/piggymetrics/auth/service/security/MongoUserDetailsServiceTest.java,6bb2cf9ddbca980b664d3edbb6ff775d75369278
+S02,MongoUserDetailsServiceTest,Duplicate Assert,0,0,auth-service/src/test/java/com/piggymetrics/auth/service/security/MongoUserDetailsServiceTest.java,6bb2cf9ddbca980b664d3edbb6ff775d75369278
+S02,MongoUserDetailsServiceTest,Magic Number Test,0,0,auth-service/src/test/java/com/piggymetrics/auth/service/security/MongoUserDetailsServiceTest.java,6bb2cf9ddbca980b664d3edbb6ff775d75369278
+S02,UserServiceTest,Assertion Roulette,0,0,auth-service/src/test/java/com/piggymetrics/auth/service/UserServiceTest.java,6bb2cf9ddbca980b664d3edbb6ff775d75369278
+S02,UserServiceTest,Conditional Test Logic,0,0,auth-service/src/test/java/com/piggymetrics/auth/service/UserServiceTest.java,6bb2cf9ddbca980b664d3edbb6ff775d75369278
+S02,UserServiceTest,Duplicate Assert,0,0,auth-service/src/test/java/com/piggymetrics/auth/service/UserServiceTest.java,6bb2cf9ddbca980b664d3edbb6ff775d75369278
+S02,UserServiceTest,Magic Number Test,0,0,auth-service/src/test/java/com/piggymetrics/auth/service/UserServiceTest.java,6bb2cf9ddbca980b664d3edbb6ff775d75369278
+S02,GatewayApplicationTests,Assertion Roulette,0,0,gateway/src/test/java/com/piggymetrics/gateway/GatewayApplicationTests.java,6bb2cf9ddbca980b664d3edbb6ff775d75369278
+S02,GatewayApplicationTests,Conditional Test Logic,0,0,gateway/src/test/java/com/piggymetrics/gateway/GatewayApplicationTests.java,6bb2cf9ddbca980b664d3edbb6ff775d75369278
+S02,GatewayApplicationTests,Duplicate Assert,0,0,gateway/src/test/java/com/piggymetrics/gateway/GatewayApplicationTests.java,6bb2cf9ddbca980b664d3edbb6ff775d75369278
+S02,GatewayApplicationTests,Magic Number Test,0,0,gateway/src/test/java/com/piggymetrics/gateway/GatewayApplicationTests.java,6bb2cf9ddbca980b664d3edbb6ff775d75369278
+S02,MonitoringApplicationTests,Assertion Roulette,0,0,monitoring/src/test/java/com/piggymetrics/monitoring/MonitoringApplicationTests.java,6bb2cf9ddbca980b664d3edbb6ff775d75369278
+S02,MonitoringApplicationTests,Conditional Test Logic,0,0,monitoring/src/test/java/com/piggymetrics/monitoring/MonitoringApplicationTests.java,6bb2cf9ddbca980b664d3edbb6ff775d75369278
+S02,MonitoringApplicationTests,Duplicate Assert,0,0,monitoring/src/test/java/com/piggymetrics/monitoring/MonitoringApplicationTests.java,6bb2cf9ddbca980b664d3edbb6ff775d75369278
+S02,MonitoringApplicationTests,Magic Number Test,0,0,monitoring/src/test/java/com/piggymetrics/monitoring/MonitoringApplicationTests.java,6bb2cf9ddbca980b664d3edbb6ff775d75369278
+S02,RecipientControllerTest,Assertion Roulette,1,1,notification-service/src/test/java/com/piggymetrics/notification/controller/RecipientControllerTest.java,6bb2cf9ddbca980b664d3edbb6ff775d75369278
+S02,RecipientControllerTest,Conditional Test Logic,0,0,notification-service/src/test/java/com/piggymetrics/notification/controller/RecipientControllerTest.java,6bb2cf9ddbca980b664d3edbb6ff775d75369278
+S02,RecipientControllerTest,Duplicate Assert,0,0,notification-service/src/test/java/com/piggymetrics/notification/controller/RecipientControllerTest.java,6bb2cf9ddbca980b664d3edbb6ff775d75369278
+S02,RecipientControllerTest,Magic Number Test,0,0,notification-service/src/test/java/com/piggymetrics/notification/controller/RecipientControllerTest.java,6bb2cf9ddbca980b664d3edbb6ff775d75369278
+S02,NotificationServiceApplicationTests,Assertion Roulette,0,0,notification-service/src/test/java/com/piggymetrics/notification/NotificationServiceApplicationTests.java,6bb2cf9ddbca980b664d3edbb6ff775d75369278
+S02,NotificationServiceApplicationTests,Conditional Test Logic,0,0,notification-service/src/test/java/com/piggymetrics/notification/NotificationServiceApplicationTests.java,6bb2cf9ddbca980b664d3edbb6ff775d75369278
+S02,NotificationServiceApplicationTests,Duplicate Assert,0,0,notification-service/src/test/java/com/piggymetrics/notification/NotificationServiceApplicationTests.java,6bb2cf9ddbca980b664d3edbb6ff775d75369278
+S02,NotificationServiceApplicationTests,Magic Number Test,0,0,notification-service/src/test/java/com/piggymetrics/notification/NotificationServiceApplicationTests.java,6bb2cf9ddbca980b664d3edbb6ff775d75369278
+S02,RecipientRepositoryTest,Assertion Roulette,1,1,notification-service/src/test/java/com/piggymetrics/notification/repository/RecipientRepositoryTest.java,6bb2cf9ddbca980b664d3edbb6ff775d75369278
+S02,RecipientRepositoryTest,Conditional Test Logic,0,0,notification-service/src/test/java/com/piggymetrics/notification/repository/RecipientRepositoryTest.java,6bb2cf9ddbca980b664d3edbb6ff775d75369278
+S02,RecipientRepositoryTest,Duplicate Assert,0,0,notification-service/src/test/java/com/piggymetrics/notification/repository/RecipientRepositoryTest.java,6bb2cf9ddbca980b664d3edbb6ff775d75369278
+S02,RecipientRepositoryTest,Magic Number Test,1,1,notification-service/src/test/java/com/piggymetrics/notification/repository/RecipientRepositoryTest.java,6bb2cf9ddbca980b664d3edbb6ff775d75369278
+S02,EmailServiceImplTest,Assertion Roulette,0,0,notification-service/src/test/java/com/piggymetrics/notification/service/EmailServiceImplTest.java,6bb2cf9ddbca980b664d3edbb6ff775d75369278
+S02,EmailServiceImplTest,Conditional Test Logic,0,0,notification-service/src/test/java/com/piggymetrics/notification/service/EmailServiceImplTest.java,6bb2cf9ddbca980b664d3edbb6ff775d75369278
+S02,EmailServiceImplTest,Duplicate Assert,0,0,notification-service/src/test/java/com/piggymetrics/notification/service/EmailServiceImplTest.java,6bb2cf9ddbca980b664d3edbb6ff775d75369278
+S02,EmailServiceImplTest,Magic Number Test,0,0,notification-service/src/test/java/com/piggymetrics/notification/service/EmailServiceImplTest.java,6bb2cf9ddbca980b664d3edbb6ff775d75369278
+S02,NotificationServiceImplTest,Assertion Roulette,0,0,notification-service/src/test/java/com/piggymetrics/notification/service/NotificationServiceImplTest.java,6bb2cf9ddbca980b664d3edbb6ff775d75369278
+S02,NotificationServiceImplTest,Conditional Test Logic,0,0,notification-service/src/test/java/com/piggymetrics/notification/service/NotificationServiceImplTest.java,6bb2cf9ddbca980b664d3edbb6ff775d75369278
+S02,NotificationServiceImplTest,Duplicate Assert,0,0,notification-service/src/test/java/com/piggymetrics/notification/service/NotificationServiceImplTest.java,6bb2cf9ddbca980b664d3edbb6ff775d75369278
+S02,NotificationServiceImplTest,Magic Number Test,1,0,notification-service/src/test/java/com/piggymetrics/notification/service/NotificationServiceImplTest.java,6bb2cf9ddbca980b664d3edbb6ff775d75369278
+S02,RecipientServiceImplTest,Assertion Roulette,1,1,notification-service/src/test/java/com/piggymetrics/notification/service/RecipientServiceImplTest.java,6bb2cf9ddbca980b664d3edbb6ff775d75369278
+S02,RecipientServiceImplTest,Conditional Test Logic,0,0,notification-service/src/test/java/com/piggymetrics/notification/service/RecipientServiceImplTest.java,6bb2cf9ddbca980b664d3edbb6ff775d75369278
+S02,RecipientServiceImplTest,Duplicate Assert,0,0,notification-service/src/test/java/com/piggymetrics/notification/service/RecipientServiceImplTest.java,6bb2cf9ddbca980b664d3edbb6ff775d75369278
+S02,RecipientServiceImplTest,Magic Number Test,0,0,notification-service/src/test/java/com/piggymetrics/notification/service/RecipientServiceImplTest.java,6bb2cf9ddbca980b664d3edbb6ff775d75369278
+S02,ExchangeRatesClientTest,Assertion Roulette,1,1,statistics-service/src/test/java/com/piggymetrics/statistics/client/ExchangeRatesClientTest.java,6bb2cf9ddbca980b664d3edbb6ff775d75369278
+S02,ExchangeRatesClientTest,Conditional Test Logic,0,0,statistics-service/src/test/java/com/piggymetrics/statistics/client/ExchangeRatesClientTest.java,6bb2cf9ddbca980b664d3edbb6ff775d75369278
+S02,ExchangeRatesClientTest,Duplicate Assert,0,0,statistics-service/src/test/java/com/piggymetrics/statistics/client/ExchangeRatesClientTest.java,6bb2cf9ddbca980b664d3edbb6ff775d75369278
+S02,ExchangeRatesClientTest,Magic Number Test,0,0,statistics-service/src/test/java/com/piggymetrics/statistics/client/ExchangeRatesClientTest.java,6bb2cf9ddbca980b664d3edbb6ff775d75369278
+S02,StatisticsControllerTest,Assertion Roulette,1,1,statistics-service/src/test/java/com/piggymetrics/statistics/controller/StatisticsControllerTest.java,6bb2cf9ddbca980b664d3edbb6ff775d75369278
+S02,StatisticsControllerTest,Conditional Test Logic,0,0,statistics-service/src/test/java/com/piggymetrics/statistics/controller/StatisticsControllerTest.java,6bb2cf9ddbca980b664d3edbb6ff775d75369278
+S02,StatisticsControllerTest,Duplicate Assert,0,0,statistics-service/src/test/java/com/piggymetrics/statistics/controller/StatisticsControllerTest.java,6bb2cf9ddbca980b664d3edbb6ff775d75369278
+S02,StatisticsControllerTest,Magic Number Test,1,1,statistics-service/src/test/java/com/piggymetrics/statistics/controller/StatisticsControllerTest.java,6bb2cf9ddbca980b664d3edbb6ff775d75369278
+S02,DataPointRepositoryTest,Assertion Roulette,1,1,statistics-service/src/test/java/com/piggymetrics/statistics/repository/DataPointRepositoryTest.java,6bb2cf9ddbca980b664d3edbb6ff775d75369278
+S02,DataPointRepositoryTest,Conditional Test Logic,0,0,statistics-service/src/test/java/com/piggymetrics/statistics/repository/DataPointRepositoryTest.java,6bb2cf9ddbca980b664d3edbb6ff775d75369278
+S02,DataPointRepositoryTest,Duplicate Assert,0,0,statistics-service/src/test/java/com/piggymetrics/statistics/repository/DataPointRepositoryTest.java,6bb2cf9ddbca980b664d3edbb6ff775d75369278
+S02,DataPointRepositoryTest,Magic Number Test,1,1,statistics-service/src/test/java/com/piggymetrics/statistics/repository/DataPointRepositoryTest.java,6bb2cf9ddbca980b664d3edbb6ff775d75369278
+S02,ExchangeRatesServiceImplTest,Assertion Roulette,1,1,statistics-service/src/test/java/com/piggymetrics/statistics/service/ExchangeRatesServiceImplTest.java,6bb2cf9ddbca980b664d3edbb6ff775d75369278
+S02,ExchangeRatesServiceImplTest,Conditional Test Logic,0,0,statistics-service/src/test/java/com/piggymetrics/statistics/service/ExchangeRatesServiceImplTest.java,6bb2cf9ddbca980b664d3edbb6ff775d75369278
+S02,ExchangeRatesServiceImplTest,Duplicate Assert,0,0,statistics-service/src/test/java/com/piggymetrics/statistics/service/ExchangeRatesServiceImplTest.java,6bb2cf9ddbca980b664d3edbb6ff775d75369278
+S02,ExchangeRatesServiceImplTest,Magic Number Test,1,1,statistics-service/src/test/java/com/piggymetrics/statistics/service/ExchangeRatesServiceImplTest.java,6bb2cf9ddbca980b664d3edbb6ff775d75369278
+S02,StatisticsServiceImplTest,Assertion Roulette,1,1,statistics-service/src/test/java/com/piggymetrics/statistics/service/StatisticsServiceImplTest.java,6bb2cf9ddbca980b664d3edbb6ff775d75369278
+S02,StatisticsServiceImplTest,Conditional Test Logic,0,0,statistics-service/src/test/java/com/piggymetrics/statistics/service/StatisticsServiceImplTest.java,6bb2cf9ddbca980b664d3edbb6ff775d75369278
+S02,StatisticsServiceImplTest,Duplicate Assert,0,0,statistics-service/src/test/java/com/piggymetrics/statistics/service/StatisticsServiceImplTest.java,6bb2cf9ddbca980b664d3edbb6ff775d75369278
+S02,StatisticsServiceImplTest,Magic Number Test,1,1,statistics-service/src/test/java/com/piggymetrics/statistics/service/StatisticsServiceImplTest.java,6bb2cf9ddbca980b664d3edbb6ff775d75369278
+S02,StatisticsServiceApplicationTests,Assertion Roulette,0,0,statistics-service/src/test/java/com/piggymetrics/statistics/StatisticsServiceApplicationTests.java,6bb2cf9ddbca980b664d3edbb6ff775d75369278
+S02,StatisticsServiceApplicationTests,Conditional Test Logic,0,0,statistics-service/src/test/java/com/piggymetrics/statistics/StatisticsServiceApplicationTests.java,6bb2cf9ddbca980b664d3edbb6ff775d75369278
+S02,StatisticsServiceApplicationTests,Duplicate Assert,0,0,statistics-service/src/test/java/com/piggymetrics/statistics/StatisticsServiceApplicationTests.java,6bb2cf9ddbca980b664d3edbb6ff775d75369278
+S02,StatisticsServiceApplicationTests,Magic Number Test,0,0,statistics-service/src/test/java/com/piggymetrics/statistics/StatisticsServiceApplicationTests.java,6bb2cf9ddbca980b664d3edbb6ff775d75369278
+S02,TurbineStreamServiceApplicationTests,Assertion Roulette,0,0,turbine-stream-service/src/test/java/com/piggymetrics/turbine/TurbineStreamServiceApplicationTests.java,6bb2cf9ddbca980b664d3edbb6ff775d75369278
+S02,TurbineStreamServiceApplicationTests,Conditional Test Logic,0,0,turbine-stream-service/src/test/java/com/piggymetrics/turbine/TurbineStreamServiceApplicationTests.java,6bb2cf9ddbca980b664d3edbb6ff775d75369278
+S02,TurbineStreamServiceApplicationTests,Duplicate Assert,0,0,turbine-stream-service/src/test/java/com/piggymetrics/turbine/TurbineStreamServiceApplicationTests.java,6bb2cf9ddbca980b664d3edbb6ff775d75369278
+S02,TurbineStreamServiceApplicationTests,Magic Number Test,0,0,turbine-stream-service/src/test/java/com/piggymetrics/turbine/TurbineStreamServiceApplicationTests.java,6bb2cf9ddbca980b664d3edbb6ff775d75369278
+S03,AnalyticsIT,Assertion Roulette,1,1,backend/src/test/java/org/pomodoro/analytics/AnalyticsIT.java,9437cd251a80701952e3e460d5528c2d0573e16b
+S03,AnalyticsIT,Conditional Test Logic,0,0,backend/src/test/java/org/pomodoro/analytics/AnalyticsIT.java,9437cd251a80701952e3e460d5528c2d0573e16b
+S03,AnalyticsIT,Duplicate Assert,0,0,backend/src/test/java/org/pomodoro/analytics/AnalyticsIT.java,9437cd251a80701952e3e460d5528c2d0573e16b
+S03,AnalyticsIT,Magic Number Test,1,1,backend/src/test/java/org/pomodoro/analytics/AnalyticsIT.java,9437cd251a80701952e3e460d5528c2d0573e16b
+S03,AuthIT,Assertion Roulette,1,1,backend/src/test/java/org/pomodoro/auth/AuthIT.java,9437cd251a80701952e3e460d5528c2d0573e16b
+S03,AuthIT,Conditional Test Logic,0,0,backend/src/test/java/org/pomodoro/auth/AuthIT.java,9437cd251a80701952e3e460d5528c2d0573e16b
+S03,AuthIT,Duplicate Assert,0,0,backend/src/test/java/org/pomodoro/auth/AuthIT.java,9437cd251a80701952e3e460d5528c2d0573e16b
+S03,AuthIT,Magic Number Test,0,0,backend/src/test/java/org/pomodoro/auth/AuthIT.java,9437cd251a80701952e3e460d5528c2d0573e16b
+S03,BlogIT,Assertion Roulette,1,1,backend/src/test/java/org/pomodoro/blog/BlogIT.java,9437cd251a80701952e3e460d5528c2d0573e16b
+S03,BlogIT,Conditional Test Logic,0,0,backend/src/test/java/org/pomodoro/blog/BlogIT.java,9437cd251a80701952e3e460d5528c2d0573e16b
+S03,BlogIT,Duplicate Assert,0,0,backend/src/test/java/org/pomodoro/blog/BlogIT.java,9437cd251a80701952e3e460d5528c2d0573e16b
+S03,BlogIT,Magic Number Test,1,1,backend/src/test/java/org/pomodoro/blog/BlogIT.java,9437cd251a80701952e3e460d5528c2d0573e16b
+S03,SessionIT,Assertion Roulette,1,1,backend/src/test/java/org/pomodoro/session/SessionIT.java,9437cd251a80701952e3e460d5528c2d0573e16b
+S03,SessionIT,Conditional Test Logic,0,0,backend/src/test/java/org/pomodoro/session/SessionIT.java,9437cd251a80701952e3e460d5528c2d0573e16b
+S03,SessionIT,Duplicate Assert,0,0,backend/src/test/java/org/pomodoro/session/SessionIT.java,9437cd251a80701952e3e460d5528c2d0573e16b
+S03,SessionIT,Magic Number Test,1,1,backend/src/test/java/org/pomodoro/session/SessionIT.java,9437cd251a80701952e3e460d5528c2d0573e16b
+S03,StreakCalculatorTest,Assertion Roulette,1,1,backend/src/test/java/ut/org/pomodoro/helper/streak/StreakCalculatorTest.java,9437cd251a80701952e3e460d5528c2d0573e16b
+S03,StreakCalculatorTest,Conditional Test Logic,0,0,backend/src/test/java/ut/org/pomodoro/helper/streak/StreakCalculatorTest.java,9437cd251a80701952e3e460d5528c2d0573e16b
+S03,StreakCalculatorTest,Duplicate Assert,0,0,backend/src/test/java/ut/org/pomodoro/helper/streak/StreakCalculatorTest.java,9437cd251a80701952e3e460d5528c2d0573e16b
+S03,StreakCalculatorTest,Magic Number Test,1,1,backend/src/test/java/ut/org/pomodoro/helper/streak/StreakCalculatorTest.java,9437cd251a80701952e3e460d5528c2d0573e16b
+S03,AnalyticsServiceTest,Assertion Roulette,1,1,backend/src/test/java/ut/org/pomodoro/service/analytics/AnalyticsServiceTest.java,9437cd251a80701952e3e460d5528c2d0573e16b
+S03,AnalyticsServiceTest,Conditional Test Logic,0,0,backend/src/test/java/ut/org/pomodoro/service/analytics/AnalyticsServiceTest.java,9437cd251a80701952e3e460d5528c2d0573e16b
+S03,AnalyticsServiceTest,Duplicate Assert,0,0,backend/src/test/java/ut/org/pomodoro/service/analytics/AnalyticsServiceTest.java,9437cd251a80701952e3e460d5528c2d0573e16b
+S03,AnalyticsServiceTest,Magic Number Test,1,1,backend/src/test/java/ut/org/pomodoro/service/analytics/AnalyticsServiceTest.java,9437cd251a80701952e3e460d5528c2d0573e16b
+S03,RegisterRequestValidatorTest,Assertion Roulette,1,1,backend/src/test/java/ut/org/pomodoro/service/auth/register/RegisterRequestValidatorTest.java,9437cd251a80701952e3e460d5528c2d0573e16b
+S03,RegisterRequestValidatorTest,Conditional Test Logic,0,0,backend/src/test/java/ut/org/pomodoro/service/auth/register/RegisterRequestValidatorTest.java,9437cd251a80701952e3e460d5528c2d0573e16b
+S03,RegisterRequestValidatorTest,Duplicate Assert,0,0,backend/src/test/java/ut/org/pomodoro/service/auth/register/RegisterRequestValidatorTest.java,9437cd251a80701952e3e460d5528c2d0573e16b
+S03,RegisterRequestValidatorTest,Magic Number Test,1,1,backend/src/test/java/ut/org/pomodoro/service/auth/register/RegisterRequestValidatorTest.java,9437cd251a80701952e3e460d5528c2d0573e16b
+S03,ReadingServiceTest,Assertion Roulette,1,1,backend/src/test/java/ut/org/pomodoro/service/reading/ReadingServiceTest.java,9437cd251a80701952e3e460d5528c2d0573e16b
+S03,ReadingServiceTest,Conditional Test Logic,0,0,backend/src/test/java/ut/org/pomodoro/service/reading/ReadingServiceTest.java,9437cd251a80701952e3e460d5528c2d0573e16b
+S03,ReadingServiceTest,Duplicate Assert,0,0,backend/src/test/java/ut/org/pomodoro/service/reading/ReadingServiceTest.java,9437cd251a80701952e3e460d5528c2d0573e16b
+S03,ReadingServiceTest,Magic Number Test,1,1,backend/src/test/java/ut/org/pomodoro/service/reading/ReadingServiceTest.java,9437cd251a80701952e3e460d5528c2d0573e16b
+S03,ReadingTimeTrackerTest,Assertion Roulette,1,1,backend/src/test/java/ut/org/pomodoro/service/reading/ReadingTimeTrackerTest.java,9437cd251a80701952e3e460d5528c2d0573e16b
+S03,ReadingTimeTrackerTest,Conditional Test Logic,0,0,backend/src/test/java/ut/org/pomodoro/service/reading/ReadingTimeTrackerTest.java,9437cd251a80701952e3e460d5528c2d0573e16b
+S03,ReadingTimeTrackerTest,Duplicate Assert,0,0,backend/src/test/java/ut/org/pomodoro/service/reading/ReadingTimeTrackerTest.java,9437cd251a80701952e3e460d5528c2d0573e16b
+S03,ReadingTimeTrackerTest,Magic Number Test,1,1,backend/src/test/java/ut/org/pomodoro/service/reading/ReadingTimeTrackerTest.java,9437cd251a80701952e3e460d5528c2d0573e16b
+S03,SessionServiceTest,Assertion Roulette,1,1,backend/src/test/java/ut/org/pomodoro/service/session/SessionServiceTest.java,9437cd251a80701952e3e460d5528c2d0573e16b
+S03,SessionServiceTest,Conditional Test Logic,0,0,backend/src/test/java/ut/org/pomodoro/service/session/SessionServiceTest.java,9437cd251a80701952e3e460d5528c2d0573e16b
+S03,SessionServiceTest,Duplicate Assert,0,0,backend/src/test/java/ut/org/pomodoro/service/session/SessionServiceTest.java,9437cd251a80701952e3e460d5528c2d0573e16b
+S03,SessionServiceTest,Magic Number Test,1,1,backend/src/test/java/ut/org/pomodoro/service/session/SessionServiceTest.java,9437cd251a80701952e3e460d5528c2d0573e16b
+S03,StartSessionRequestValidatorTest,Assertion Roulette,1,1,backend/src/test/java/ut/org/pomodoro/service/session/StartSessionRequestValidatorTest.java,9437cd251a80701952e3e460d5528c2d0573e16b
+S03,StartSessionRequestValidatorTest,Conditional Test Logic,0,0,backend/src/test/java/ut/org/pomodoro/service/session/StartSessionRequestValidatorTest.java,9437cd251a80701952e3e460d5528c2d0573e16b
+S03,StartSessionRequestValidatorTest,Duplicate Assert,0,0,backend/src/test/java/ut/org/pomodoro/service/session/StartSessionRequestValidatorTest.java,9437cd251a80701952e3e460d5528c2d0573e16b
+S03,StartSessionRequestValidatorTest,Magic Number Test,1,1,backend/src/test/java/ut/org/pomodoro/service/session/StartSessionRequestValidatorTest.java,9437cd251a80701952e3e460d5528c2d0573e16b
+S04,ArticleApiTest,Assertion Roulette,1,1,src/test/java/io/spring/api/ArticleApiTest.java,ee17e31aafe733d98c4853c8b9a74d7f2f6c924a
+S04,ArticleApiTest,Conditional Test Logic,0,0,src/test/java/io/spring/api/ArticleApiTest.java,ee17e31aafe733d98c4853c8b9a74d7f2f6c924a
+S04,ArticleApiTest,Duplicate Assert,0,0,src/test/java/io/spring/api/ArticleApiTest.java,ee17e31aafe733d98c4853c8b9a74d7f2f6c924a
+S04,ArticleApiTest,Magic Number Test,0,0,src/test/java/io/spring/api/ArticleApiTest.java,ee17e31aafe733d98c4853c8b9a74d7f2f6c924a
+S04,ArticleFavoriteApiTest,Assertion Roulette,1,1,src/test/java/io/spring/api/ArticleFavoriteApiTest.java,ee17e31aafe733d98c4853c8b9a74d7f2f6c924a
+S04,ArticleFavoriteApiTest,Conditional Test Logic,0,0,src/test/java/io/spring/api/ArticleFavoriteApiTest.java,ee17e31aafe733d98c4853c8b9a74d7f2f6c924a
+S04,ArticleFavoriteApiTest,Duplicate Assert,0,0,src/test/java/io/spring/api/ArticleFavoriteApiTest.java,ee17e31aafe733d98c4853c8b9a74d7f2f6c924a
+S04,ArticleFavoriteApiTest,Magic Number Test,0,0,src/test/java/io/spring/api/ArticleFavoriteApiTest.java,ee17e31aafe733d98c4853c8b9a74d7f2f6c924a
+S04,ArticlesApiTest,Assertion Roulette,1,1,src/test/java/io/spring/api/ArticlesApiTest.java,ee17e31aafe733d98c4853c8b9a74d7f2f6c924a
+S04,ArticlesApiTest,Conditional Test Logic,0,0,src/test/java/io/spring/api/ArticlesApiTest.java,ee17e31aafe733d98c4853c8b9a74d7f2f6c924a
+S04,ArticlesApiTest,Duplicate Assert,0,0,src/test/java/io/spring/api/ArticlesApiTest.java,ee17e31aafe733d98c4853c8b9a74d7f2f6c924a
+S04,ArticlesApiTest,Magic Number Test,0,0,src/test/java/io/spring/api/ArticlesApiTest.java,ee17e31aafe733d98c4853c8b9a74d7f2f6c924a
+S04,CommentsApiTest,Assertion Roulette,1,1,src/test/java/io/spring/api/CommentsApiTest.java,ee17e31aafe733d98c4853c8b9a74d7f2f6c924a
+S04,CommentsApiTest,Conditional Test Logic,0,0,src/test/java/io/spring/api/CommentsApiTest.java,ee17e31aafe733d98c4853c8b9a74d7f2f6c924a
+S04,CommentsApiTest,Duplicate Assert,0,0,src/test/java/io/spring/api/CommentsApiTest.java,ee17e31aafe733d98c4853c8b9a74d7f2f6c924a
+S04,CommentsApiTest,Magic Number Test,0,0,src/test/java/io/spring/api/CommentsApiTest.java,ee17e31aafe733d98c4853c8b9a74d7f2f6c924a
+S04,CurrentUserApiTest,Assertion Roulette,1,1,src/test/java/io/spring/api/CurrentUserApiTest.java,ee17e31aafe733d98c4853c8b9a74d7f2f6c924a
+S04,CurrentUserApiTest,Conditional Test Logic,0,0,src/test/java/io/spring/api/CurrentUserApiTest.java,ee17e31aafe733d98c4853c8b9a74d7f2f6c924a
+S04,CurrentUserApiTest,Duplicate Assert,0,0,src/test/java/io/spring/api/CurrentUserApiTest.java,ee17e31aafe733d98c4853c8b9a74d7f2f6c924a
+S04,CurrentUserApiTest,Magic Number Test,0,0,src/test/java/io/spring/api/CurrentUserApiTest.java,ee17e31aafe733d98c4853c8b9a74d7f2f6c924a
+S04,ListArticleApiTest,Assertion Roulette,0,0,src/test/java/io/spring/api/ListArticleApiTest.java,ee17e31aafe733d98c4853c8b9a74d7f2f6c924a
+S04,ListArticleApiTest,Conditional Test Logic,0,0,src/test/java/io/spring/api/ListArticleApiTest.java,ee17e31aafe733d98c4853c8b9a74d7f2f6c924a
+S04,ListArticleApiTest,Duplicate Assert,0,0,src/test/java/io/spring/api/ListArticleApiTest.java,ee17e31aafe733d98c4853c8b9a74d7f2f6c924a
+S04,ListArticleApiTest,Magic Number Test,1,1,src/test/java/io/spring/api/ListArticleApiTest.java,ee17e31aafe733d98c4853c8b9a74d7f2f6c924a
+S04,ProfileApiTest,Assertion Roulette,1,1,src/test/java/io/spring/api/ProfileApiTest.java,ee17e31aafe733d98c4853c8b9a74d7f2f6c924a
+S04,ProfileApiTest,Conditional Test Logic,0,0,src/test/java/io/spring/api/ProfileApiTest.java,ee17e31aafe733d98c4853c8b9a74d7f2f6c924a
+S04,ProfileApiTest,Duplicate Assert,0,0,src/test/java/io/spring/api/ProfileApiTest.java,ee17e31aafe733d98c4853c8b9a74d7f2f6c924a
+S04,ProfileApiTest,Magic Number Test,0,0,src/test/java/io/spring/api/ProfileApiTest.java,ee17e31aafe733d98c4853c8b9a74d7f2f6c924a
+S04,UsersApiTest,Assertion Roulette,1,1,src/test/java/io/spring/api/UsersApiTest.java,ee17e31aafe733d98c4853c8b9a74d7f2f6c924a
+S04,UsersApiTest,Conditional Test Logic,0,0,src/test/java/io/spring/api/UsersApiTest.java,ee17e31aafe733d98c4853c8b9a74d7f2f6c924a
+S04,UsersApiTest,Duplicate Assert,0,0,src/test/java/io/spring/api/UsersApiTest.java,ee17e31aafe733d98c4853c8b9a74d7f2f6c924a
+S04,UsersApiTest,Magic Number Test,0,0,src/test/java/io/spring/api/UsersApiTest.java,ee17e31aafe733d98c4853c8b9a74d7f2f6c924a
+S04,ArticleQueryServiceTest,Assertion Roulette,1,1,src/test/java/io/spring/application/article/ArticleQueryServiceTest.java,ee17e31aafe733d98c4853c8b9a74d7f2f6c924a
+S04,ArticleQueryServiceTest,Conditional Test Logic,0,0,src/test/java/io/spring/application/article/ArticleQueryServiceTest.java,ee17e31aafe733d98c4853c8b9a74d7f2f6c924a
+S04,ArticleQueryServiceTest,Duplicate Assert,0,0,src/test/java/io/spring/application/article/ArticleQueryServiceTest.java,ee17e31aafe733d98c4853c8b9a74d7f2f6c924a
+S04,ArticleQueryServiceTest,Magic Number Test,1,1,src/test/java/io/spring/application/article/ArticleQueryServiceTest.java,ee17e31aafe733d98c4853c8b9a74d7f2f6c924a
+S04,CommentQueryServiceTest,Assertion Roulette,1,1,src/test/java/io/spring/application/comment/CommentQueryServiceTest.java,ee17e31aafe733d98c4853c8b9a74d7f2f6c924a
+S04,CommentQueryServiceTest,Conditional Test Logic,0,0,src/test/java/io/spring/application/comment/CommentQueryServiceTest.java,ee17e31aafe733d98c4853c8b9a74d7f2f6c924a
+S04,CommentQueryServiceTest,Duplicate Assert,0,0,src/test/java/io/spring/application/comment/CommentQueryServiceTest.java,ee17e31aafe733d98c4853c8b9a74d7f2f6c924a
+S04,CommentQueryServiceTest,Magic Number Test,1,1,src/test/java/io/spring/application/comment/CommentQueryServiceTest.java,ee17e31aafe733d98c4853c8b9a74d7f2f6c924a
+S04,ProfileQueryServiceTest,Assertion Roulette,0,0,src/test/java/io/spring/application/profile/ProfileQueryServiceTest.java,ee17e31aafe733d98c4853c8b9a74d7f2f6c924a
+S04,ProfileQueryServiceTest,Conditional Test Logic,0,0,src/test/java/io/spring/application/profile/ProfileQueryServiceTest.java,ee17e31aafe733d98c4853c8b9a74d7f2f6c924a
+S04,ProfileQueryServiceTest,Duplicate Assert,0,0,src/test/java/io/spring/application/profile/ProfileQueryServiceTest.java,ee17e31aafe733d98c4853c8b9a74d7f2f6c924a
+S04,ProfileQueryServiceTest,Magic Number Test,0,0,src/test/java/io/spring/application/profile/ProfileQueryServiceTest.java,ee17e31aafe733d98c4853c8b9a74d7f2f6c924a
+S04,TagsQueryServiceTest,Assertion Roulette,0,0,src/test/java/io/spring/application/tag/TagsQueryServiceTest.java,ee17e31aafe733d98c4853c8b9a74d7f2f6c924a
+S04,TagsQueryServiceTest,Conditional Test Logic,0,0,src/test/java/io/spring/application/tag/TagsQueryServiceTest.java,ee17e31aafe733d98c4853c8b9a74d7f2f6c924a
+S04,TagsQueryServiceTest,Duplicate Assert,0,0,src/test/java/io/spring/application/tag/TagsQueryServiceTest.java,ee17e31aafe733d98c4853c8b9a74d7f2f6c924a
+S04,TagsQueryServiceTest,Magic Number Test,0,0,src/test/java/io/spring/application/tag/TagsQueryServiceTest.java,ee17e31aafe733d98c4853c8b9a74d7f2f6c924a
+S04,ArticleTest,Assertion Roulette,0,0,src/test/java/io/spring/core/article/ArticleTest.java,ee17e31aafe733d98c4853c8b9a74d7f2f6c924a
+S04,ArticleTest,Conditional Test Logic,0,0,src/test/java/io/spring/core/article/ArticleTest.java,ee17e31aafe733d98c4853c8b9a74d7f2f6c924a
+S04,ArticleTest,Duplicate Assert,0,0,src/test/java/io/spring/core/article/ArticleTest.java,ee17e31aafe733d98c4853c8b9a74d7f2f6c924a
+S04,ArticleTest,Magic Number Test,0,0,src/test/java/io/spring/core/article/ArticleTest.java,ee17e31aafe733d98c4853c8b9a74d7f2f6c924a
+S04,ArticleRepositoryTransactionTest,Assertion Roulette,0,0,src/test/java/io/spring/infrastructure/article/ArticleRepositoryTransactionTest.java,ee17e31aafe733d98c4853c8b9a74d7f2f6c924a
+S04,ArticleRepositoryTransactionTest,Conditional Test Logic,0,0,src/test/java/io/spring/infrastructure/article/ArticleRepositoryTransactionTest.java,ee17e31aafe733d98c4853c8b9a74d7f2f6c924a
+S04,ArticleRepositoryTransactionTest,Duplicate Assert,0,0,src/test/java/io/spring/infrastructure/article/ArticleRepositoryTransactionTest.java,ee17e31aafe733d98c4853c8b9a74d7f2f6c924a
+S04,ArticleRepositoryTransactionTest,Magic Number Test,0,0,src/test/java/io/spring/infrastructure/article/ArticleRepositoryTransactionTest.java,ee17e31aafe733d98c4853c8b9a74d7f2f6c924a
+S04,MyBatisArticleRepositoryTest,Assertion Roulette,1,1,src/test/java/io/spring/infrastructure/article/MyBatisArticleRepositoryTest.java,ee17e31aafe733d98c4853c8b9a74d7f2f6c924a
+S04,MyBatisArticleRepositoryTest,Conditional Test Logic,0,0,src/test/java/io/spring/infrastructure/article/MyBatisArticleRepositoryTest.java,ee17e31aafe733d98c4853c8b9a74d7f2f6c924a
+S04,MyBatisArticleRepositoryTest,Duplicate Assert,0,0,src/test/java/io/spring/infrastructure/article/MyBatisArticleRepositoryTest.java,ee17e31aafe733d98c4853c8b9a74d7f2f6c924a
+S04,MyBatisArticleRepositoryTest,Magic Number Test,0,0,src/test/java/io/spring/infrastructure/article/MyBatisArticleRepositoryTest.java,ee17e31aafe733d98c4853c8b9a74d7f2f6c924a
+S04,MyBatisCommentRepositoryTest,Assertion Roulette,1,1,src/test/java/io/spring/infrastructure/comment/MyBatisCommentRepositoryTest.java,ee17e31aafe733d98c4853c8b9a74d7f2f6c924a
+S04,MyBatisCommentRepositoryTest,Conditional Test Logic,0,0,src/test/java/io/spring/infrastructure/comment/MyBatisCommentRepositoryTest.java,ee17e31aafe733d98c4853c8b9a74d7f2f6c924a
+S04,MyBatisCommentRepositoryTest,Duplicate Assert,0,0,src/test/java/io/spring/infrastructure/comment/MyBatisCommentRepositoryTest.java,ee17e31aafe733d98c4853c8b9a74d7f2f6c924a
+S04,MyBatisCommentRepositoryTest,Magic Number Test,0,0,src/test/java/io/spring/infrastructure/comment/MyBatisCommentRepositoryTest.java,ee17e31aafe733d98c4853c8b9a74d7f2f6c924a
+S04,MyBatisArticleFavoriteRepositoryTest,Assertion Roulette,0,0,src/test/java/io/spring/infrastructure/favorite/MyBatisArticleFavoriteRepositoryTest.java,ee17e31aafe733d98c4853c8b9a74d7f2f6c924a
+S04,MyBatisArticleFavoriteRepositoryTest,Conditional Test Logic,0,0,src/test/java/io/spring/infrastructure/favorite/MyBatisArticleFavoriteRepositoryTest.java,ee17e31aafe733d98c4853c8b9a74d7f2f6c924a
+S04,MyBatisArticleFavoriteRepositoryTest,Duplicate Assert,0,0,src/test/java/io/spring/infrastructure/favorite/MyBatisArticleFavoriteRepositoryTest.java,ee17e31aafe733d98c4853c8b9a74d7f2f6c924a
+S04,MyBatisArticleFavoriteRepositoryTest,Magic Number Test,0,0,src/test/java/io/spring/infrastructure/favorite/MyBatisArticleFavoriteRepositoryTest.java,ee17e31aafe733d98c4853c8b9a74d7f2f6c924a
+S04,DefaultJwtServiceTest,Assertion Roulette,1,1,src/test/java/io/spring/infrastructure/service/DefaultJwtServiceTest.java,ee17e31aafe733d98c4853c8b9a74d7f2f6c924a
+S04,DefaultJwtServiceTest,Conditional Test Logic,0,0,src/test/java/io/spring/infrastructure/service/DefaultJwtServiceTest.java,ee17e31aafe733d98c4853c8b9a74d7f2f6c924a
+S04,DefaultJwtServiceTest,Duplicate Assert,0,0,src/test/java/io/spring/infrastructure/service/DefaultJwtServiceTest.java,ee17e31aafe733d98c4853c8b9a74d7f2f6c924a
+S04,DefaultJwtServiceTest,Magic Number Test,0,0,src/test/java/io/spring/infrastructure/service/DefaultJwtServiceTest.java,ee17e31aafe733d98c4853c8b9a74d7f2f6c924a
+S04,MyBatisUserRepositoryTest,Assertion Roulette,1,1,src/test/java/io/spring/infrastructure/user/MyBatisUserRepositoryTest.java,ee17e31aafe733d98c4853c8b9a74d7f2f6c924a
+S04,MyBatisUserRepositoryTest,Conditional Test Logic,0,0,src/test/java/io/spring/infrastructure/user/MyBatisUserRepositoryTest.java,ee17e31aafe733d98c4853c8b9a74d7f2f6c924a
+S04,MyBatisUserRepositoryTest,Duplicate Assert,0,0,src/test/java/io/spring/infrastructure/user/MyBatisUserRepositoryTest.java,ee17e31aafe733d98c4853c8b9a74d7f2f6c924a
+S04,MyBatisUserRepositoryTest,Magic Number Test,0,0,src/test/java/io/spring/infrastructure/user/MyBatisUserRepositoryTest.java,ee17e31aafe733d98c4853c8b9a74d7f2f6c924a
+S04,RealworldApplicationTests,Assertion Roulette,0,0,src/test/java/io/spring/RealworldApplicationTests.java,ee17e31aafe733d98c4853c8b9a74d7f2f6c924a
+S04,RealworldApplicationTests,Conditional Test Logic,0,0,src/test/java/io/spring/RealworldApplicationTests.java,ee17e31aafe733d98c4853c8b9a74d7f2f6c924a
+S04,RealworldApplicationTests,Duplicate Assert,0,0,src/test/java/io/spring/RealworldApplicationTests.java,ee17e31aafe733d98c4853c8b9a74d7f2f6c924a
+S04,RealworldApplicationTests,Magic Number Test,0,0,src/test/java/io/spring/RealworldApplicationTests.java,ee17e31aafe733d98c4853c8b9a74d7f2f6c924a
+S05,SpringBootStarterKitApplicationTests,Assertion Roulette,0,0,src/test/java/com/allydevs/starter/SpringBootStarterKitApplicationTests.java,45891c8f24c79fff062e09941a0b96b1848ee632
+S05,SpringBootStarterKitApplicationTests,Conditional Test Logic,0,0,src/test/java/com/allydevs/starter/SpringBootStarterKitApplicationTests.java,45891c8f24c79fff062e09941a0b96b1848ee632
+S05,SpringBootStarterKitApplicationTests,Duplicate Assert,0,0,src/test/java/com/allydevs/starter/SpringBootStarterKitApplicationTests.java,45891c8f24c79fff062e09941a0b96b1848ee632
+S05,SpringBootStarterKitApplicationTests,Magic Number Test,0,0,src/test/java/com/allydevs/starter/SpringBootStarterKitApplicationTests.java,45891c8f24c79fff062e09941a0b96b1848ee632
+S05,ApiControllerTests,Assertion Roulette,1,1,src/test/java/com/allydevs/starter/web/ApiControllerTests.java,45891c8f24c79fff062e09941a0b96b1848ee632
+S05,ApiControllerTests,Conditional Test Logic,0,0,src/test/java/com/allydevs/starter/web/ApiControllerTests.java,45891c8f24c79fff062e09941a0b96b1848ee632
+S05,ApiControllerTests,Duplicate Assert,0,0,src/test/java/com/allydevs/starter/web/ApiControllerTests.java,45891c8f24c79fff062e09941a0b96b1848ee632
+S05,ApiControllerTests,Magic Number Test,0,0,src/test/java/com/allydevs/starter/web/ApiControllerTests.java,45891c8f24c79fff062e09941a0b96b1848ee632
+S06,ValidatorTests,Assertion Roulette,1,1,src/test/java/org/springframework/samples/petclinic/model/ValidatorTests.java,3be767b4d6ebde5e331302c546d31a3e6884737c
+S06,ValidatorTests,Conditional Test Logic,0,0,src/test/java/org/springframework/samples/petclinic/model/ValidatorTests.java,3be767b4d6ebde5e331302c546d31a3e6884737c
+S06,ValidatorTests,Duplicate Assert,0,0,src/test/java/org/springframework/samples/petclinic/model/ValidatorTests.java,3be767b4d6ebde5e331302c546d31a3e6884737c
+S06,ValidatorTests,Magic Number Test,0,0,src/test/java/org/springframework/samples/petclinic/model/ValidatorTests.java,3be767b4d6ebde5e331302c546d31a3e6884737c
+S06,MySqlIntegrationTests,Assertion Roulette,0,0,src/test/java/org/springframework/samples/petclinic/MySqlIntegrationTests.java,3be767b4d6ebde5e331302c546d31a3e6884737c
+S06,MySqlIntegrationTests,Conditional Test Logic,0,0,src/test/java/org/springframework/samples/petclinic/MySqlIntegrationTests.java,3be767b4d6ebde5e331302c546d31a3e6884737c
+S06,MySqlIntegrationTests,Duplicate Assert,0,0,src/test/java/org/springframework/samples/petclinic/MySqlIntegrationTests.java,3be767b4d6ebde5e331302c546d31a3e6884737c
+S06,MySqlIntegrationTests,Magic Number Test,0,0,src/test/java/org/springframework/samples/petclinic/MySqlIntegrationTests.java,3be767b4d6ebde5e331302c546d31a3e6884737c
+S06,OwnerControllerTests,Assertion Roulette,1,1,src/test/java/org/springframework/samples/petclinic/owner/OwnerControllerTests.java,3be767b4d6ebde5e331302c546d31a3e6884737c
+S06,OwnerControllerTests,Conditional Test Logic,1,1,src/test/java/org/springframework/samples/petclinic/owner/OwnerControllerTests.java,3be767b4d6ebde5e331302c546d31a3e6884737c
+S06,OwnerControllerTests,Duplicate Assert,0,0,src/test/java/org/springframework/samples/petclinic/owner/OwnerControllerTests.java,3be767b4d6ebde5e331302c546d31a3e6884737c
+S06,OwnerControllerTests,Magic Number Test,1,1,src/test/java/org/springframework/samples/petclinic/owner/OwnerControllerTests.java,3be767b4d6ebde5e331302c546d31a3e6884737c
+S06,OwnerTests,Assertion Roulette,1,1,src/test/java/org/springframework/samples/petclinic/owner/OwnerTests.java,3be767b4d6ebde5e331302c546d31a3e6884737c
+S06,OwnerTests,Conditional Test Logic,0,0,src/test/java/org/springframework/samples/petclinic/owner/OwnerTests.java,3be767b4d6ebde5e331302c546d31a3e6884737c
+S06,OwnerTests,Duplicate Assert,0,0,src/test/java/org/springframework/samples/petclinic/owner/OwnerTests.java,3be767b4d6ebde5e331302c546d31a3e6884737c
+S06,OwnerTests,Magic Number Test,1,1,src/test/java/org/springframework/samples/petclinic/owner/OwnerTests.java,3be767b4d6ebde5e331302c546d31a3e6884737c
+S06,PetControllerTests,Assertion Roulette,1,1,src/test/java/org/springframework/samples/petclinic/owner/PetControllerTests.java,3be767b4d6ebde5e331302c546d31a3e6884737c
+S06,PetControllerTests,Conditional Test Logic,0,0,src/test/java/org/springframework/samples/petclinic/owner/PetControllerTests.java,3be767b4d6ebde5e331302c546d31a3e6884737c
+S06,PetControllerTests,Duplicate Assert,0,0,src/test/java/org/springframework/samples/petclinic/owner/PetControllerTests.java,3be767b4d6ebde5e331302c546d31a3e6884737c
+S06,PetControllerTests,Magic Number Test,0,0,src/test/java/org/springframework/samples/petclinic/owner/PetControllerTests.java,3be767b4d6ebde5e331302c546d31a3e6884737c
+S06,PetTypeFormatterTests,Assertion Roulette,0,0,src/test/java/org/springframework/samples/petclinic/owner/PetTypeFormatterTests.java,3be767b4d6ebde5e331302c546d31a3e6884737c
+S06,PetTypeFormatterTests,Conditional Test Logic,0,0,src/test/java/org/springframework/samples/petclinic/owner/PetTypeFormatterTests.java,3be767b4d6ebde5e331302c546d31a3e6884737c
+S06,PetTypeFormatterTests,Duplicate Assert,0,0,src/test/java/org/springframework/samples/petclinic/owner/PetTypeFormatterTests.java,3be767b4d6ebde5e331302c546d31a3e6884737c
+S06,PetTypeFormatterTests,Magic Number Test,0,0,src/test/java/org/springframework/samples/petclinic/owner/PetTypeFormatterTests.java,3be767b4d6ebde5e331302c546d31a3e6884737c
+S06,PetValidatorTests,Assertion Roulette,0,0,src/test/java/org/springframework/samples/petclinic/owner/PetValidatorTests.java,3be767b4d6ebde5e331302c546d31a3e6884737c
+S06,PetValidatorTests,Conditional Test Logic,0,0,src/test/java/org/springframework/samples/petclinic/owner/PetValidatorTests.java,3be767b4d6ebde5e331302c546d31a3e6884737c
+S06,PetValidatorTests,Duplicate Assert,0,0,src/test/java/org/springframework/samples/petclinic/owner/PetValidatorTests.java,3be767b4d6ebde5e331302c546d31a3e6884737c
+S06,PetValidatorTests,Magic Number Test,1,1,src/test/java/org/springframework/samples/petclinic/owner/PetValidatorTests.java,3be767b4d6ebde5e331302c546d31a3e6884737c
+S06,VisitControllerTests,Assertion Roulette,1,1,src/test/java/org/springframework/samples/petclinic/owner/VisitControllerTests.java,3be767b4d6ebde5e331302c546d31a3e6884737c
+S06,VisitControllerTests,Conditional Test Logic,0,0,src/test/java/org/springframework/samples/petclinic/owner/VisitControllerTests.java,3be767b4d6ebde5e331302c546d31a3e6884737c
+S06,VisitControllerTests,Duplicate Assert,0,0,src/test/java/org/springframework/samples/petclinic/owner/VisitControllerTests.java,3be767b4d6ebde5e331302c546d31a3e6884737c
+S06,VisitControllerTests,Magic Number Test,1,1,src/test/java/org/springframework/samples/petclinic/owner/VisitControllerTests.java,3be767b4d6ebde5e331302c546d31a3e6884737c
+S06,PetClinicConcurrencyTests,Assertion Roulette,1,1,src/test/java/org/springframework/samples/petclinic/PetClinicConcurrencyTests.java,3be767b4d6ebde5e331302c546d31a3e6884737c
+S06,PetClinicConcurrencyTests,Conditional Test Logic,1,1,src/test/java/org/springframework/samples/petclinic/PetClinicConcurrencyTests.java,3be767b4d6ebde5e331302c546d31a3e6884737c
+S06,PetClinicConcurrencyTests,Duplicate Assert,0,0,src/test/java/org/springframework/samples/petclinic/PetClinicConcurrencyTests.java,3be767b4d6ebde5e331302c546d31a3e6884737c
+S06,PetClinicConcurrencyTests,Magic Number Test,1,1,src/test/java/org/springframework/samples/petclinic/PetClinicConcurrencyTests.java,3be767b4d6ebde5e331302c546d31a3e6884737c
+S06,PetClinicIntegrationTests,Assertion Roulette,1,1,src/test/java/org/springframework/samples/petclinic/PetClinicIntegrationTests.java,3be767b4d6ebde5e331302c546d31a3e6884737c
+S06,PetClinicIntegrationTests,Conditional Test Logic,0,0,src/test/java/org/springframework/samples/petclinic/PetClinicIntegrationTests.java,3be767b4d6ebde5e331302c546d31a3e6884737c
+S06,PetClinicIntegrationTests,Duplicate Assert,0,0,src/test/java/org/springframework/samples/petclinic/PetClinicIntegrationTests.java,3be767b4d6ebde5e331302c546d31a3e6884737c
+S06,PetClinicIntegrationTests,Magic Number Test,0,0,src/test/java/org/springframework/samples/petclinic/PetClinicIntegrationTests.java,3be767b4d6ebde5e331302c546d31a3e6884737c
+S06,PostgresIntegrationTests,Assertion Roulette,0,0,src/test/java/org/springframework/samples/petclinic/PostgresIntegrationTests.java,3be767b4d6ebde5e331302c546d31a3e6884737c
+S06,PostgresIntegrationTests,Conditional Test Logic,0,0,src/test/java/org/springframework/samples/petclinic/PostgresIntegrationTests.java,3be767b4d6ebde5e331302c546d31a3e6884737c
+S06,PostgresIntegrationTests,Duplicate Assert,0,0,src/test/java/org/springframework/samples/petclinic/PostgresIntegrationTests.java,3be767b4d6ebde5e331302c546d31a3e6884737c
+S06,PostgresIntegrationTests,Magic Number Test,0,0,src/test/java/org/springframework/samples/petclinic/PostgresIntegrationTests.java,3be767b4d6ebde5e331302c546d31a3e6884737c
+S06,ClinicServiceTests,Assertion Roulette,1,1,src/test/java/org/springframework/samples/petclinic/service/ClinicServiceTests.java,3be767b4d6ebde5e331302c546d31a3e6884737c
+S06,ClinicServiceTests,Conditional Test Logic,0,0,src/test/java/org/springframework/samples/petclinic/service/ClinicServiceTests.java,3be767b4d6ebde5e331302c546d31a3e6884737c
+S06,ClinicServiceTests,Duplicate Assert,0,0,src/test/java/org/springframework/samples/petclinic/service/ClinicServiceTests.java,3be767b4d6ebde5e331302c546d31a3e6884737c
+S06,ClinicServiceTests,Magic Number Test,1,1,src/test/java/org/springframework/samples/petclinic/service/ClinicServiceTests.java,3be767b4d6ebde5e331302c546d31a3e6884737c
+S06,CrashControllerIntegrationTests,Assertion Roulette,1,1,src/test/java/org/springframework/samples/petclinic/system/CrashControllerIntegrationTests.java,3be767b4d6ebde5e331302c546d31a3e6884737c
+S06,CrashControllerIntegrationTests,Conditional Test Logic,0,0,src/test/java/org/springframework/samples/petclinic/system/CrashControllerIntegrationTests.java,3be767b4d6ebde5e331302c546d31a3e6884737c
+S06,CrashControllerIntegrationTests,Duplicate Assert,0,0,src/test/java/org/springframework/samples/petclinic/system/CrashControllerIntegrationTests.java,3be767b4d6ebde5e331302c546d31a3e6884737c
+S06,CrashControllerIntegrationTests,Magic Number Test,0,0,src/test/java/org/springframework/samples/petclinic/system/CrashControllerIntegrationTests.java,3be767b4d6ebde5e331302c546d31a3e6884737c
+S06,CrashControllerTests,Assertion Roulette,0,0,src/test/java/org/springframework/samples/petclinic/system/CrashControllerTests.java,3be767b4d6ebde5e331302c546d31a3e6884737c
+S06,CrashControllerTests,Conditional Test Logic,0,0,src/test/java/org/springframework/samples/petclinic/system/CrashControllerTests.java,3be767b4d6ebde5e331302c546d31a3e6884737c
+S06,CrashControllerTests,Duplicate Assert,0,0,src/test/java/org/springframework/samples/petclinic/system/CrashControllerTests.java,3be767b4d6ebde5e331302c546d31a3e6884737c
+S06,CrashControllerTests,Magic Number Test,0,0,src/test/java/org/springframework/samples/petclinic/system/CrashControllerTests.java,3be767b4d6ebde5e331302c546d31a3e6884737c
+S06,I18nPropertiesSyncTest,Assertion Roulette,0,0,src/test/java/org/springframework/samples/petclinic/system/I18nPropertiesSyncTest.java,3be767b4d6ebde5e331302c546d31a3e6884737c
+S06,I18nPropertiesSyncTest,Conditional Test Logic,1,1,src/test/java/org/springframework/samples/petclinic/system/I18nPropertiesSyncTest.java,3be767b4d6ebde5e331302c546d31a3e6884737c
+S06,I18nPropertiesSyncTest,Duplicate Assert,0,0,src/test/java/org/springframework/samples/petclinic/system/I18nPropertiesSyncTest.java,3be767b4d6ebde5e331302c546d31a3e6884737c
+S06,I18nPropertiesSyncTest,Magic Number Test,0,0,src/test/java/org/springframework/samples/petclinic/system/I18nPropertiesSyncTest.java,3be767b4d6ebde5e331302c546d31a3e6884737c
+S06,WelcomeControllerTests,Assertion Roulette,1,1,src/test/java/org/springframework/samples/petclinic/system/WelcomeControllerTests.java,3be767b4d6ebde5e331302c546d31a3e6884737c
+S06,WelcomeControllerTests,Conditional Test Logic,0,0,src/test/java/org/springframework/samples/petclinic/system/WelcomeControllerTests.java,3be767b4d6ebde5e331302c546d31a3e6884737c
+S06,WelcomeControllerTests,Duplicate Assert,0,0,src/test/java/org/springframework/samples/petclinic/system/WelcomeControllerTests.java,3be767b4d6ebde5e331302c546d31a3e6884737c
+S06,WelcomeControllerTests,Magic Number Test,0,0,src/test/java/org/springframework/samples/petclinic/system/WelcomeControllerTests.java,3be767b4d6ebde5e331302c546d31a3e6884737c
+S06,VetControllerTests,Assertion Roulette,1,1,src/test/java/org/springframework/samples/petclinic/vet/VetControllerTests.java,3be767b4d6ebde5e331302c546d31a3e6884737c
+S06,VetControllerTests,Conditional Test Logic,1,1,src/test/java/org/springframework/samples/petclinic/vet/VetControllerTests.java,3be767b4d6ebde5e331302c546d31a3e6884737c
+S06,VetControllerTests,Duplicate Assert,0,0,src/test/java/org/springframework/samples/petclinic/vet/VetControllerTests.java,3be767b4d6ebde5e331302c546d31a3e6884737c
+S06,VetControllerTests,Magic Number Test,0,0,src/test/java/org/springframework/samples/petclinic/vet/VetControllerTests.java,3be767b4d6ebde5e331302c546d31a3e6884737c
+S06,VetTests,Assertion Roulette,1,1,src/test/java/org/springframework/samples/petclinic/vet/VetTests.java,3be767b4d6ebde5e331302c546d31a3e6884737c
+S06,VetTests,Conditional Test Logic,0,0,src/test/java/org/springframework/samples/petclinic/vet/VetTests.java,3be767b4d6ebde5e331302c546d31a3e6884737c
+S06,VetTests,Duplicate Assert,0,0,src/test/java/org/springframework/samples/petclinic/vet/VetTests.java,3be767b4d6ebde5e331302c546d31a3e6884737c
+S06,VetTests,Magic Number Test,1,1,src/test/java/org/springframework/samples/petclinic/vet/VetTests.java,3be767b4d6ebde5e331302c546d31a3e6884737c
+S07,ValidatorTests,Assertion Roulette,1,1,src/test/java/org/springframework/samples/petclinic/model/ValidatorTests.java,476026ae8bc519b197bc70d55f936b3c6449972d
+S07,ValidatorTests,Conditional Test Logic,0,0,src/test/java/org/springframework/samples/petclinic/model/ValidatorTests.java,476026ae8bc519b197bc70d55f936b3c6449972d
+S07,ValidatorTests,Duplicate Assert,0,0,src/test/java/org/springframework/samples/petclinic/model/ValidatorTests.java,476026ae8bc519b197bc70d55f936b3c6449972d
+S07,ValidatorTests,Magic Number Test,0,0,src/test/java/org/springframework/samples/petclinic/model/ValidatorTests.java,476026ae8bc519b197bc70d55f936b3c6449972d
+S07,OwnerRestControllerV1Tests,Assertion Roulette,1,1,src/test/java/org/springframework/samples/petclinic/rest/controller/OwnerRestControllerV1Tests.java,476026ae8bc519b197bc70d55f936b3c6449972d
+S07,OwnerRestControllerV1Tests,Conditional Test Logic,1,1,src/test/java/org/springframework/samples/petclinic/rest/controller/OwnerRestControllerV1Tests.java,476026ae8bc519b197bc70d55f936b3c6449972d
+S07,OwnerRestControllerV1Tests,Duplicate Assert,0,0,src/test/java/org/springframework/samples/petclinic/rest/controller/OwnerRestControllerV1Tests.java,476026ae8bc519b197bc70d55f936b3c6449972d
+S07,OwnerRestControllerV1Tests,Magic Number Test,1,1,src/test/java/org/springframework/samples/petclinic/rest/controller/OwnerRestControllerV1Tests.java,476026ae8bc519b197bc70d55f936b3c6449972d
+S07,PetRestControllerV1Tests,Assertion Roulette,1,1,src/test/java/org/springframework/samples/petclinic/rest/controller/PetRestControllerV1Tests.java,476026ae8bc519b197bc70d55f936b3c6449972d
+S07,PetRestControllerV1Tests,Conditional Test Logic,0,0,src/test/java/org/springframework/samples/petclinic/rest/controller/PetRestControllerV1Tests.java,476026ae8bc519b197bc70d55f936b3c6449972d
+S07,PetRestControllerV1Tests,Duplicate Assert,0,0,src/test/java/org/springframework/samples/petclinic/rest/controller/PetRestControllerV1Tests.java,476026ae8bc519b197bc70d55f936b3c6449972d
+S07,PetRestControllerV1Tests,Magic Number Test,1,1,src/test/java/org/springframework/samples/petclinic/rest/controller/PetRestControllerV1Tests.java,476026ae8bc519b197bc70d55f936b3c6449972d
+S07,PetTypeRestControllerV1Tests,Assertion Roulette,1,1,src/test/java/org/springframework/samples/petclinic/rest/controller/PetTypeRestControllerV1Tests.java,476026ae8bc519b197bc70d55f936b3c6449972d
+S07,PetTypeRestControllerV1Tests,Conditional Test Logic,1,1,src/test/java/org/springframework/samples/petclinic/rest/controller/PetTypeRestControllerV1Tests.java,476026ae8bc519b197bc70d55f936b3c6449972d
+S07,PetTypeRestControllerV1Tests,Duplicate Assert,0,0,src/test/java/org/springframework/samples/petclinic/rest/controller/PetTypeRestControllerV1Tests.java,476026ae8bc519b197bc70d55f936b3c6449972d
+S07,PetTypeRestControllerV1Tests,Magic Number Test,1,1,src/test/java/org/springframework/samples/petclinic/rest/controller/PetTypeRestControllerV1Tests.java,476026ae8bc519b197bc70d55f936b3c6449972d
+S07,SpecialtyRestControllerV1Tests,Assertion Roulette,1,1,src/test/java/org/springframework/samples/petclinic/rest/controller/SpecialtyRestControllerV1Tests.java,476026ae8bc519b197bc70d55f936b3c6449972d
+S07,SpecialtyRestControllerV1Tests,Conditional Test Logic,1,1,src/test/java/org/springframework/samples/petclinic/rest/controller/SpecialtyRestControllerV1Tests.java,476026ae8bc519b197bc70d55f936b3c6449972d
+S07,SpecialtyRestControllerV1Tests,Duplicate Assert,0,0,src/test/java/org/springframework/samples/petclinic/rest/controller/SpecialtyRestControllerV1Tests.java,476026ae8bc519b197bc70d55f936b3c6449972d
+S07,SpecialtyRestControllerV1Tests,Magic Number Test,1,1,src/test/java/org/springframework/samples/petclinic/rest/controller/SpecialtyRestControllerV1Tests.java,476026ae8bc519b197bc70d55f936b3c6449972d
+S07,UserRestControllerV1Tests,Assertion Roulette,1,1,src/test/java/org/springframework/samples/petclinic/rest/controller/UserRestControllerV1Tests.java,476026ae8bc519b197bc70d55f936b3c6449972d
+S07,UserRestControllerV1Tests,Conditional Test Logic,0,0,src/test/java/org/springframework/samples/petclinic/rest/controller/UserRestControllerV1Tests.java,476026ae8bc519b197bc70d55f936b3c6449972d
+S07,UserRestControllerV1Tests,Duplicate Assert,0,0,src/test/java/org/springframework/samples/petclinic/rest/controller/UserRestControllerV1Tests.java,476026ae8bc519b197bc70d55f936b3c6449972d
+S07,UserRestControllerV1Tests,Magic Number Test,0,0,src/test/java/org/springframework/samples/petclinic/rest/controller/UserRestControllerV1Tests.java,476026ae8bc519b197bc70d55f936b3c6449972d
+S07,V2RestControllersTests,Assertion Roulette,1,1,src/test/java/org/springframework/samples/petclinic/rest/controller/V2RestControllersTests.java,476026ae8bc519b197bc70d55f936b3c6449972d
+S07,V2RestControllersTests,Conditional Test Logic,0,0,src/test/java/org/springframework/samples/petclinic/rest/controller/V2RestControllersTests.java,476026ae8bc519b197bc70d55f936b3c6449972d
+S07,V2RestControllersTests,Duplicate Assert,0,0,src/test/java/org/springframework/samples/petclinic/rest/controller/V2RestControllersTests.java,476026ae8bc519b197bc70d55f936b3c6449972d
+S07,V2RestControllersTests,Magic Number Test,1,1,src/test/java/org/springframework/samples/petclinic/rest/controller/V2RestControllersTests.java,476026ae8bc519b197bc70d55f936b3c6449972d
+S07,VetRestControllerV1Tests,Assertion Roulette,1,1,src/test/java/org/springframework/samples/petclinic/rest/controller/VetRestControllerV1Tests.java,476026ae8bc519b197bc70d55f936b3c6449972d
+S07,VetRestControllerV1Tests,Conditional Test Logic,0,0,src/test/java/org/springframework/samples/petclinic/rest/controller/VetRestControllerV1Tests.java,476026ae8bc519b197bc70d55f936b3c6449972d
+S07,VetRestControllerV1Tests,Duplicate Assert,0,0,src/test/java/org/springframework/samples/petclinic/rest/controller/VetRestControllerV1Tests.java,476026ae8bc519b197bc70d55f936b3c6449972d
+S07,VetRestControllerV1Tests,Magic Number Test,1,1,src/test/java/org/springframework/samples/petclinic/rest/controller/VetRestControllerV1Tests.java,476026ae8bc519b197bc70d55f936b3c6449972d
+S07,VisitRestControllerV1Tests,Assertion Roulette,1,1,src/test/java/org/springframework/samples/petclinic/rest/controller/VisitRestControllerV1Tests.java,476026ae8bc519b197bc70d55f936b3c6449972d
+S07,VisitRestControllerV1Tests,Conditional Test Logic,1,1,src/test/java/org/springframework/samples/petclinic/rest/controller/VisitRestControllerV1Tests.java,476026ae8bc519b197bc70d55f936b3c6449972d
+S07,VisitRestControllerV1Tests,Duplicate Assert,0,0,src/test/java/org/springframework/samples/petclinic/rest/controller/VisitRestControllerV1Tests.java,476026ae8bc519b197bc70d55f936b3c6449972d
+S07,VisitRestControllerV1Tests,Magic Number Test,1,1,src/test/java/org/springframework/samples/petclinic/rest/controller/VisitRestControllerV1Tests.java,476026ae8bc519b197bc70d55f936b3c6449972d
+S07,AbstractClinicServiceTests,Assertion Roulette,1,1,src/test/java/org/springframework/samples/petclinic/service/clinicService/AbstractClinicServiceTests.java,476026ae8bc519b197bc70d55f936b3c6449972d
+S07,AbstractClinicServiceTests,Conditional Test Logic,1,1,src/test/java/org/springframework/samples/petclinic/service/clinicService/AbstractClinicServiceTests.java,476026ae8bc519b197bc70d55f936b3c6449972d
+S07,AbstractClinicServiceTests,Duplicate Assert,0,0,src/test/java/org/springframework/samples/petclinic/service/clinicService/AbstractClinicServiceTests.java,476026ae8bc519b197bc70d55f936b3c6449972d
+S07,AbstractClinicServiceTests,Magic Number Test,1,1,src/test/java/org/springframework/samples/petclinic/service/clinicService/AbstractClinicServiceTests.java,476026ae8bc519b197bc70d55f936b3c6449972d
+S07,AbstractUserServiceTests,Assertion Roulette,1,1,src/test/java/org/springframework/samples/petclinic/service/userService/AbstractUserServiceTests.java,476026ae8bc519b197bc70d55f936b3c6449972d
+S07,AbstractUserServiceTests,Conditional Test Logic,0,0,src/test/java/org/springframework/samples/petclinic/service/userService/AbstractUserServiceTests.java,476026ae8bc519b197bc70d55f936b3c6449972d
+S07,AbstractUserServiceTests,Duplicate Assert,0,0,src/test/java/org/springframework/samples/petclinic/service/userService/AbstractUserServiceTests.java,476026ae8bc519b197bc70d55f936b3c6449972d
+S07,AbstractUserServiceTests,Magic Number Test,0,0,src/test/java/org/springframework/samples/petclinic/service/userService/AbstractUserServiceTests.java,476026ae8bc519b197bc70d55f936b3c6449972d
+S07,SpringConfigTests,Assertion Roulette,0,0,src/test/java/org/springframework/samples/petclinic/SpringConfigTests.java,476026ae8bc519b197bc70d55f936b3c6449972d
+S07,SpringConfigTests,Conditional Test Logic,0,0,src/test/java/org/springframework/samples/petclinic/SpringConfigTests.java,476026ae8bc519b197bc70d55f936b3c6449972d
+S07,SpringConfigTests,Duplicate Assert,0,0,src/test/java/org/springframework/samples/petclinic/SpringConfigTests.java,476026ae8bc519b197bc70d55f936b3c6449972d
+S07,SpringConfigTests,Magic Number Test,0,0,src/test/java/org/springframework/samples/petclinic/SpringConfigTests.java,476026ae8bc519b197bc70d55f936b3c6449972d
+S07,PetAgeValidatorTest,Assertion Roulette,0,0,src/test/java/org/springframework/validation/PetAgeValidatorTest.java,476026ae8bc519b197bc70d55f936b3c6449972d
+S07,PetAgeValidatorTest,Conditional Test Logic,0,0,src/test/java/org/springframework/validation/PetAgeValidatorTest.java,476026ae8bc519b197bc70d55f936b3c6449972d
+S07,PetAgeValidatorTest,Duplicate Assert,0,0,src/test/java/org/springframework/validation/PetAgeValidatorTest.java,476026ae8bc519b197bc70d55f936b3c6449972d
+S07,PetAgeValidatorTest,Magic Number Test,1,1,src/test/java/org/springframework/validation/PetAgeValidatorTest.java,476026ae8bc519b197bc70d55f936b3c6449972d
+S08,AuthControllerIT,Assertion Roulette,1,1,src/test/java/com/victor/portfolio/restapi/auth/AuthControllerIT.java,6e1c9a70004cb3eb0f62cc677bacf7a5e93c7f0a
+S08,AuthControllerIT,Conditional Test Logic,0,0,src/test/java/com/victor/portfolio/restapi/auth/AuthControllerIT.java,6e1c9a70004cb3eb0f62cc677bacf7a5e93c7f0a
+S08,AuthControllerIT,Duplicate Assert,0,0,src/test/java/com/victor/portfolio/restapi/auth/AuthControllerIT.java,6e1c9a70004cb3eb0f62cc677bacf7a5e93c7f0a
+S08,AuthControllerIT,Magic Number Test,0,0,src/test/java/com/victor/portfolio/restapi/auth/AuthControllerIT.java,6e1c9a70004cb3eb0f62cc677bacf7a5e93c7f0a
+S08,ProductPaginationIT,Assertion Roulette,1,1,src/test/java/com/victor/portfolio/restapi/product/ProductPaginationIT.java,6e1c9a70004cb3eb0f62cc677bacf7a5e93c7f0a
+S08,ProductPaginationIT,Conditional Test Logic,0,0,src/test/java/com/victor/portfolio/restapi/product/ProductPaginationIT.java,6e1c9a70004cb3eb0f62cc677bacf7a5e93c7f0a
+S08,ProductPaginationIT,Duplicate Assert,0,0,src/test/java/com/victor/portfolio/restapi/product/ProductPaginationIT.java,6e1c9a70004cb3eb0f62cc677bacf7a5e93c7f0a
+S08,ProductPaginationIT,Magic Number Test,1,1,src/test/java/com/victor/portfolio/restapi/product/ProductPaginationIT.java,6e1c9a70004cb3eb0f62cc677bacf7a5e93c7f0a
+S08,ProductReadIT,Assertion Roulette,1,1,src/test/java/com/victor/portfolio/restapi/product/ProductReadIT.java,6e1c9a70004cb3eb0f62cc677bacf7a5e93c7f0a
+S08,ProductReadIT,Conditional Test Logic,0,0,src/test/java/com/victor/portfolio/restapi/product/ProductReadIT.java,6e1c9a70004cb3eb0f62cc677bacf7a5e93c7f0a
+S08,ProductReadIT,Duplicate Assert,0,0,src/test/java/com/victor/portfolio/restapi/product/ProductReadIT.java,6e1c9a70004cb3eb0f62cc677bacf7a5e93c7f0a
+S08,ProductReadIT,Magic Number Test,1,1,src/test/java/com/victor/portfolio/restapi/product/ProductReadIT.java,6e1c9a70004cb3eb0f62cc677bacf7a5e93c7f0a
+S08,ProductSecurityIT,Assertion Roulette,1,1,src/test/java/com/victor/portfolio/restapi/product/ProductSecurityIT.java,6e1c9a70004cb3eb0f62cc677bacf7a5e93c7f0a
+S08,ProductSecurityIT,Conditional Test Logic,0,0,src/test/java/com/victor/portfolio/restapi/product/ProductSecurityIT.java,6e1c9a70004cb3eb0f62cc677bacf7a5e93c7f0a
+S08,ProductSecurityIT,Duplicate Assert,0,0,src/test/java/com/victor/portfolio/restapi/product/ProductSecurityIT.java,6e1c9a70004cb3eb0f62cc677bacf7a5e93c7f0a
+S08,ProductSecurityIT,Magic Number Test,0,0,src/test/java/com/victor/portfolio/restapi/product/ProductSecurityIT.java,6e1c9a70004cb3eb0f62cc677bacf7a5e93c7f0a
+S08,ProductValidationIT,Assertion Roulette,1,1,src/test/java/com/victor/portfolio/restapi/product/ProductValidationIT.java,6e1c9a70004cb3eb0f62cc677bacf7a5e93c7f0a
+S08,ProductValidationIT,Conditional Test Logic,0,0,src/test/java/com/victor/portfolio/restapi/product/ProductValidationIT.java,6e1c9a70004cb3eb0f62cc677bacf7a5e93c7f0a
+S08,ProductValidationIT,Duplicate Assert,0,0,src/test/java/com/victor/portfolio/restapi/product/ProductValidationIT.java,6e1c9a70004cb3eb0f62cc677bacf7a5e93c7f0a
+S08,ProductValidationIT,Magic Number Test,0,0,src/test/java/com/victor/portfolio/restapi/product/ProductValidationIT.java,6e1c9a70004cb3eb0f62cc677bacf7a5e93c7f0a
+S08,ProductWriteIT,Assertion Roulette,1,1,src/test/java/com/victor/portfolio/restapi/product/ProductWriteIT.java,6e1c9a70004cb3eb0f62cc677bacf7a5e93c7f0a
+S08,ProductWriteIT,Conditional Test Logic,0,0,src/test/java/com/victor/portfolio/restapi/product/ProductWriteIT.java,6e1c9a70004cb3eb0f62cc677bacf7a5e93c7f0a
+S08,ProductWriteIT,Duplicate Assert,0,0,src/test/java/com/victor/portfolio/restapi/product/ProductWriteIT.java,6e1c9a70004cb3eb0f62cc677bacf7a5e93c7f0a
+S08,ProductWriteIT,Magic Number Test,0,0,src/test/java/com/victor/portfolio/restapi/product/ProductWriteIT.java,6e1c9a70004cb3eb0f62cc677bacf7a5e93c7f0a
+S09,SbEcomApplicationTests,Assertion Roulette,0,0,sb-ecom/src/test/java/com/ecommerce/project/SbEcomApplicationTests.java,37f209c9ad76fdb56161002b15621e7f117a5b69
+S09,SbEcomApplicationTests,Conditional Test Logic,0,0,sb-ecom/src/test/java/com/ecommerce/project/SbEcomApplicationTests.java,37f209c9ad76fdb56161002b15621e7f117a5b69
+S09,SbEcomApplicationTests,Duplicate Assert,0,0,sb-ecom/src/test/java/com/ecommerce/project/SbEcomApplicationTests.java,37f209c9ad76fdb56161002b15621e7f117a5b69
+S09,SbEcomApplicationTests,Magic Number Test,0,0,sb-ecom/src/test/java/com/ecommerce/project/SbEcomApplicationTests.java,37f209c9ad76fdb56161002b15621e7f117a5b69
+S09,CartServiceImplTest,Assertion Roulette,1,1,sb-ecom/src/test/java/com/ecommerce/project/service/CartServiceImplTest.java,37f209c9ad76fdb56161002b15621e7f117a5b69
+S09,CartServiceImplTest,Conditional Test Logic,0,0,sb-ecom/src/test/java/com/ecommerce/project/service/CartServiceImplTest.java,37f209c9ad76fdb56161002b15621e7f117a5b69
+S09,CartServiceImplTest,Duplicate Assert,0,0,sb-ecom/src/test/java/com/ecommerce/project/service/CartServiceImplTest.java,37f209c9ad76fdb56161002b15621e7f117a5b69
+S09,CartServiceImplTest,Magic Number Test,1,1,sb-ecom/src/test/java/com/ecommerce/project/service/CartServiceImplTest.java,37f209c9ad76fdb56161002b15621e7f117a5b69
+S09,CategoryServiceImplTest,Assertion Roulette,1,1,sb-ecom/src/test/java/com/ecommerce/project/service/CategoryServiceImplTest.java,37f209c9ad76fdb56161002b15621e7f117a5b69
+S09,CategoryServiceImplTest,Conditional Test Logic,0,0,sb-ecom/src/test/java/com/ecommerce/project/service/CategoryServiceImplTest.java,37f209c9ad76fdb56161002b15621e7f117a5b69
+S09,CategoryServiceImplTest,Duplicate Assert,0,0,sb-ecom/src/test/java/com/ecommerce/project/service/CategoryServiceImplTest.java,37f209c9ad76fdb56161002b15621e7f117a5b69
+S09,CategoryServiceImplTest,Magic Number Test,1,1,sb-ecom/src/test/java/com/ecommerce/project/service/CategoryServiceImplTest.java,37f209c9ad76fdb56161002b15621e7f117a5b69
+S09,OrderServiceImplTest,Assertion Roulette,1,1,sb-ecom/src/test/java/com/ecommerce/project/service/OrderServiceImplTest.java,37f209c9ad76fdb56161002b15621e7f117a5b69
+S09,OrderServiceImplTest,Conditional Test Logic,0,0,sb-ecom/src/test/java/com/ecommerce/project/service/OrderServiceImplTest.java,37f209c9ad76fdb56161002b15621e7f117a5b69
+S09,OrderServiceImplTest,Duplicate Assert,0,0,sb-ecom/src/test/java/com/ecommerce/project/service/OrderServiceImplTest.java,37f209c9ad76fdb56161002b15621e7f117a5b69
+S09,OrderServiceImplTest,Magic Number Test,1,1,sb-ecom/src/test/java/com/ecommerce/project/service/OrderServiceImplTest.java,37f209c9ad76fdb56161002b15621e7f117a5b69
+S09,ProductServiceImplTest,Assertion Roulette,1,1,sb-ecom/src/test/java/com/ecommerce/project/service/ProductServiceImplTest.java,37f209c9ad76fdb56161002b15621e7f117a5b69
+S09,ProductServiceImplTest,Conditional Test Logic,0,0,sb-ecom/src/test/java/com/ecommerce/project/service/ProductServiceImplTest.java,37f209c9ad76fdb56161002b15621e7f117a5b69
+S09,ProductServiceImplTest,Duplicate Assert,0,0,sb-ecom/src/test/java/com/ecommerce/project/service/ProductServiceImplTest.java,37f209c9ad76fdb56161002b15621e7f117a5b69
+S09,ProductServiceImplTest,Magic Number Test,1,1,sb-ecom/src/test/java/com/ecommerce/project/service/ProductServiceImplTest.java,37f209c9ad76fdb56161002b15621e7f117a5b69
+S09,UserServiceImplTest,Assertion Roulette,1,1,sb-ecom/src/test/java/com/ecommerce/project/service/UserServiceImplTest.java,37f209c9ad76fdb56161002b15621e7f117a5b69
+S09,UserServiceImplTest,Conditional Test Logic,0,0,sb-ecom/src/test/java/com/ecommerce/project/service/UserServiceImplTest.java,37f209c9ad76fdb56161002b15621e7f117a5b69
+S09,UserServiceImplTest,Duplicate Assert,0,0,sb-ecom/src/test/java/com/ecommerce/project/service/UserServiceImplTest.java,37f209c9ad76fdb56161002b15621e7f117a5b69
+S09,UserServiceImplTest,Magic Number Test,1,1,sb-ecom/src/test/java/com/ecommerce/project/service/UserServiceImplTest.java,37f209c9ad76fdb56161002b15621e7f117a5b69

@@ -1,0 +1,53 @@
+test_class,smell,ground_truth,reported_count,classification
+ValidatorTests,Assertion Roulette,1,0,FN
+ValidatorTests,Conditional Test Logic,0,0,TN
+ValidatorTests,Duplicate Assert,0,0,TN
+ValidatorTests,Magic Number Test,0,0,TN
+OwnerRestControllerV1Tests,Assertion Roulette,1,0,FN
+OwnerRestControllerV1Tests,Conditional Test Logic,1,0,FN
+OwnerRestControllerV1Tests,Duplicate Assert,0,0,TN
+OwnerRestControllerV1Tests,Magic Number Test,1,0,FN
+PetRestControllerV1Tests,Assertion Roulette,1,0,FN
+PetRestControllerV1Tests,Conditional Test Logic,0,0,TN
+PetRestControllerV1Tests,Duplicate Assert,0,0,TN
+PetRestControllerV1Tests,Magic Number Test,1,0,FN
+PetTypeRestControllerV1Tests,Assertion Roulette,1,0,FN
+PetTypeRestControllerV1Tests,Conditional Test Logic,1,0,FN
+PetTypeRestControllerV1Tests,Duplicate Assert,0,0,TN
+PetTypeRestControllerV1Tests,Magic Number Test,1,0,FN
+SpecialtyRestControllerV1Tests,Assertion Roulette,1,0,FN
+SpecialtyRestControllerV1Tests,Conditional Test Logic,1,0,FN
+SpecialtyRestControllerV1Tests,Duplicate Assert,0,0,TN
+SpecialtyRestControllerV1Tests,Magic Number Test,1,0,FN
+UserRestControllerV1Tests,Assertion Roulette,1,0,FN
+UserRestControllerV1Tests,Conditional Test Logic,0,0,TN
+UserRestControllerV1Tests,Duplicate Assert,0,0,TN
+UserRestControllerV1Tests,Magic Number Test,0,0,TN
+V2RestControllersTests,Assertion Roulette,1,0,FN
+V2RestControllersTests,Conditional Test Logic,0,0,TN
+V2RestControllersTests,Duplicate Assert,0,0,TN
+V2RestControllersTests,Magic Number Test,1,0,FN
+VetRestControllerV1Tests,Assertion Roulette,1,0,FN
+VetRestControllerV1Tests,Conditional Test Logic,0,0,TN
+VetRestControllerV1Tests,Duplicate Assert,0,0,TN
+VetRestControllerV1Tests,Magic Number Test,1,0,FN
+VisitRestControllerV1Tests,Assertion Roulette,1,0,FN
+VisitRestControllerV1Tests,Conditional Test Logic,1,0,FN
+VisitRestControllerV1Tests,Duplicate Assert,0,0,TN
+VisitRestControllerV1Tests,Magic Number Test,1,0,FN
+AbstractClinicServiceTests,Assertion Roulette,1,0,FN
+AbstractClinicServiceTests,Conditional Test Logic,1,0,FN
+AbstractClinicServiceTests,Duplicate Assert,0,0,TN
+AbstractClinicServiceTests,Magic Number Test,1,0,FN
+AbstractUserServiceTests,Assertion Roulette,1,1,TP
+AbstractUserServiceTests,Conditional Test Logic,0,0,TN
+AbstractUserServiceTests,Duplicate Assert,0,0,TN
+AbstractUserServiceTests,Magic Number Test,0,1,FP
+SpringConfigTests,Assertion Roulette,0,0,TN
+SpringConfigTests,Conditional Test Logic,0,0,TN
+SpringConfigTests,Duplicate Assert,0,0,TN
+SpringConfigTests,Magic Number Test,0,0,TN
+PetAgeValidatorTest,Assertion Roulette,0,0,TN
+PetAgeValidatorTest,Conditional Test Logic,0,0,TN
+PetAgeValidatorTest,Duplicate Assert,0,0,TN
+PetAgeValidatorTest,Magic Number Test,1,0,FN

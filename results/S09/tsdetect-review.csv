@@ -1,0 +1,25 @@
+test_class,smell,ground_truth,reported_count,classification
+SbEcomApplicationTests,Assertion Roulette,0,0,TN
+SbEcomApplicationTests,Conditional Test Logic,0,0,TN
+SbEcomApplicationTests,Duplicate Assert,0,0,TN
+SbEcomApplicationTests,Magic Number Test,0,0,TN
+CartServiceImplTest,Assertion Roulette,1,7,TP
+CartServiceImplTest,Conditional Test Logic,0,0,TN
+CartServiceImplTest,Duplicate Assert,0,0,TN
+CartServiceImplTest,Magic Number Test,1,12,TP
+CategoryServiceImplTest,Assertion Roulette,1,5,TP
+CategoryServiceImplTest,Conditional Test Logic,0,0,TN
+CategoryServiceImplTest,Duplicate Assert,0,0,TN
+CategoryServiceImplTest,Magic Number Test,1,6,TP
+OrderServiceImplTest,Assertion Roulette,1,15,TP
+OrderServiceImplTest,Conditional Test Logic,0,0,TN
+OrderServiceImplTest,Duplicate Assert,0,0,TN
+OrderServiceImplTest,Magic Number Test,1,16,TP
+ProductServiceImplTest,Assertion Roulette,1,8,TP
+ProductServiceImplTest,Conditional Test Logic,0,0,TN
+ProductServiceImplTest,Duplicate Assert,0,0,TN
+ProductServiceImplTest,Magic Number Test,1,13,TP
+UserServiceImplTest,Assertion Roulette,1,6,TP
+UserServiceImplTest,Conditional Test Logic,0,0,TN
+UserServiceImplTest,Duplicate Assert,0,0,TN
+UserServiceImplTest,Magic Number Test,1,9,TP

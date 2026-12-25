@@ -1,0 +1,9 @@
+test_class,smell,ground_truth,reported_count,classification
+SpringBootStarterKitApplicationTests,Assertion Roulette,0,0,TN
+SpringBootStarterKitApplicationTests,Conditional Test Logic,0,0,TN
+SpringBootStarterKitApplicationTests,Duplicate Assert,0,0,TN
+SpringBootStarterKitApplicationTests,Magic Number Test,0,0,TN
+ApiControllerTests,Assertion Roulette,1,0,FN
+ApiControllerTests,Conditional Test Logic,0,0,TN
+ApiControllerTests,Duplicate Assert,0,0,TN
+ApiControllerTests,Magic Number Test,0,0,TN
