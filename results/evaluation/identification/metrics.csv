@@ -1,0 +1,251 @@
+project,method,smell,TP,FP,FN,TN,Precision,Recall,F1
+S01,TestSmellDetector,Assertion Roulette,0,0,23,2,,0.0,0.0
+S01,TestSmellDetector,Conditional Test Logic,0,0,7,18,,0.0,0.0
+S01,TestSmellDetector,Duplicate Assert,0,0,0,25,,,
+S01,TestSmellDetector,Magic Number Test,0,0,18,7,,0.0,0.0
+S01,TestSmellDetector,ALL,0,0,48,52,,0.0,0.0
+S01,JNose,Assertion Roulette,11,0,12,2,1.0,0.478261,0.647059
+S01,JNose,Conditional Test Logic,3,0,4,18,1.0,0.428571,0.6
+S01,JNose,Duplicate Assert,0,2,0,23,0.0,,0.0
+S01,JNose,Magic Number Test,8,2,10,5,0.8,0.444444,0.571429
+S01,JNose,ALL,22,4,26,48,0.846154,0.458333,0.594595
+S01,zero-shot,Assertion Roulette,23,0,0,2,1.0,1.0,1.0
+S01,zero-shot,Conditional Test Logic,6,0,1,18,1.0,0.857143,0.923077
+S01,zero-shot,Duplicate Assert,0,0,0,25,,,
+S01,zero-shot,Magic Number Test,18,1,0,6,0.947368,1.0,0.972973
+S01,zero-shot,ALL,47,1,1,51,0.979167,0.979167,0.979167
+S01,few-shot,Assertion Roulette,23,0,0,2,1.0,1.0,1.0
+S01,few-shot,Conditional Test Logic,7,0,0,18,1.0,1.0,1.0
+S01,few-shot,Duplicate Assert,0,0,0,25,,,
+S01,few-shot,Magic Number Test,17,1,1,6,0.944444,0.944444,0.944444
+S01,few-shot,ALL,47,1,1,51,0.979167,0.979167,0.979167
+S01,structured,Assertion Roulette,23,0,0,2,1.0,1.0,1.0
+S01,structured,Conditional Test Logic,7,0,0,18,1.0,1.0,1.0
+S01,structured,Duplicate Assert,0,0,0,25,,,
+S01,structured,Magic Number Test,18,1,0,6,0.947368,1.0,0.972973
+S01,structured,ALL,48,1,0,51,0.979592,1.0,0.989691
+S02,TestSmellDetector,Assertion Roulette,9,0,4,12,1.0,0.692308,0.818182
+S02,TestSmellDetector,Conditional Test Logic,0,0,0,25,,,
+S02,TestSmellDetector,Duplicate Assert,0,0,0,25,,,
+S02,TestSmellDetector,Magic Number Test,7,18,0,0,0.28,1.0,0.4375
+S02,TestSmellDetector,ALL,16,18,4,62,0.470588,0.8,0.592593
+S02,JNose,Assertion Roulette,9,0,4,12,1.0,0.692308,0.818182
+S02,JNose,Conditional Test Logic,0,0,0,25,,,
+S02,JNose,Duplicate Assert,0,0,0,25,,,
+S02,JNose,Magic Number Test,4,0,3,18,1.0,0.571429,0.727273
+S02,JNose,ALL,13,0,7,80,1.0,0.65,0.787879
+S02,zero-shot,Assertion Roulette,13,0,0,12,1.0,1.0,1.0
+S02,zero-shot,Conditional Test Logic,0,0,0,25,,,
+S02,zero-shot,Duplicate Assert,0,0,0,25,,,
+S02,zero-shot,Magic Number Test,7,0,0,18,1.0,1.0,1.0
+S02,zero-shot,ALL,20,0,0,80,1.0,1.0,1.0
+S02,few-shot,Assertion Roulette,13,0,0,12,1.0,1.0,1.0
+S02,few-shot,Conditional Test Logic,0,0,0,25,,,
+S02,few-shot,Duplicate Assert,0,0,0,25,,,
+S02,few-shot,Magic Number Test,6,0,1,18,1.0,0.857143,0.923077
+S02,few-shot,ALL,19,0,1,80,1.0,0.95,0.974359
+S02,structured,Assertion Roulette,13,0,0,12,1.0,1.0,1.0
+S02,structured,Conditional Test Logic,0,0,0,25,,,
+S02,structured,Duplicate Assert,0,0,0,25,,,
+S02,structured,Magic Number Test,7,0,0,18,1.0,1.0,1.0
+S02,structured,ALL,20,0,0,80,1.0,1.0,1.0
+S03,TestSmellDetector,Assertion Roulette,0,0,11,0,,0.0,0.0
+S03,TestSmellDetector,Conditional Test Logic,0,0,0,11,,,
+S03,TestSmellDetector,Duplicate Assert,0,0,0,11,,,
+S03,TestSmellDetector,Magic Number Test,0,0,10,1,,0.0,0.0
+S03,TestSmellDetector,ALL,0,0,21,23,,0.0,0.0
+S03,JNose,Assertion Roulette,9,0,2,0,1.0,0.818182,0.9
+S03,JNose,Conditional Test Logic,0,0,0,11,,,
+S03,JNose,Duplicate Assert,0,2,0,9,0.0,,0.0
+S03,JNose,Magic Number Test,1,0,9,1,1.0,0.1,0.181818
+S03,JNose,ALL,10,2,11,21,0.833333,0.47619,0.606061
+S03,zero-shot,Assertion Roulette,10,0,1,0,1.0,0.909091,0.952381
+S03,zero-shot,Conditional Test Logic,0,0,0,11,,,
+S03,zero-shot,Duplicate Assert,0,0,0,11,,,
+S03,zero-shot,Magic Number Test,10,0,0,1,1.0,1.0,1.0
+S03,zero-shot,ALL,20,0,1,23,1.0,0.952381,0.97561
+S03,few-shot,Assertion Roulette,11,0,0,0,1.0,1.0,1.0
+S03,few-shot,Conditional Test Logic,0,0,0,11,,,
+S03,few-shot,Duplicate Assert,0,0,0,11,,,
+S03,few-shot,Magic Number Test,10,0,0,1,1.0,1.0,1.0
+S03,few-shot,ALL,21,0,0,23,1.0,1.0,1.0
+S03,structured,Assertion Roulette,11,0,0,0,1.0,1.0,1.0
+S03,structured,Conditional Test Logic,0,0,0,11,,,
+S03,structured,Duplicate Assert,0,0,0,11,,,
+S03,structured,Magic Number Test,10,0,0,1,1.0,1.0,1.0
+S03,structured,ALL,21,0,0,23,1.0,1.0,1.0
+S04,TestSmellDetector,Assertion Roulette,6,0,7,7,1.0,0.461538,0.631579
+S04,TestSmellDetector,Conditional Test Logic,0,0,0,20,,,
+S04,TestSmellDetector,Duplicate Assert,0,1,0,19,0.0,,0.0
+S04,TestSmellDetector,Magic Number Test,3,17,0,0,0.15,1.0,0.26087
+S04,TestSmellDetector,ALL,9,18,7,46,0.333333,0.5625,0.418605
+S04,JNose,Assertion Roulette,6,0,7,7,1.0,0.461538,0.631579
+S04,JNose,Conditional Test Logic,0,0,0,20,,,
+S04,JNose,Duplicate Assert,0,1,0,19,0.0,,0.0
+S04,JNose,Magic Number Test,2,0,1,17,1.0,0.666667,0.8
+S04,JNose,ALL,8,1,8,63,0.888889,0.5,0.64
+S04,zero-shot,Assertion Roulette,13,0,0,7,1.0,1.0,1.0
+S04,zero-shot,Conditional Test Logic,0,0,0,20,,,
+S04,zero-shot,Duplicate Assert,0,0,0,20,,,
+S04,zero-shot,Magic Number Test,3,0,0,17,1.0,1.0,1.0
+S04,zero-shot,ALL,16,0,0,64,1.0,1.0,1.0
+S04,few-shot,Assertion Roulette,13,0,0,7,1.0,1.0,1.0
+S04,few-shot,Conditional Test Logic,0,0,0,20,,,
+S04,few-shot,Duplicate Assert,0,0,0,20,,,
+S04,few-shot,Magic Number Test,2,0,1,17,1.0,0.666667,0.8
+S04,few-shot,ALL,15,0,1,64,1.0,0.9375,0.967742
+S04,structured,Assertion Roulette,13,0,0,7,1.0,1.0,1.0
+S04,structured,Conditional Test Logic,0,0,0,20,,,
+S04,structured,Duplicate Assert,0,0,0,20,,,
+S04,structured,Magic Number Test,3,0,0,17,1.0,1.0,1.0
+S04,structured,ALL,16,0,0,64,1.0,1.0,1.0
+S05,TestSmellDetector,Assertion Roulette,0,0,1,1,,0.0,0.0
+S05,TestSmellDetector,Conditional Test Logic,0,0,0,2,,,
+S05,TestSmellDetector,Duplicate Assert,0,0,0,2,,,
+S05,TestSmellDetector,Magic Number Test,0,0,0,2,,,
+S05,TestSmellDetector,ALL,0,0,1,7,,0.0,0.0
+S05,JNose,Assertion Roulette,0,0,1,1,,0.0,0.0
+S05,JNose,Conditional Test Logic,0,0,0,2,,,
+S05,JNose,Duplicate Assert,0,0,0,2,,,
+S05,JNose,Magic Number Test,0,0,0,2,,,
+S05,JNose,ALL,0,0,1,7,,0.0,0.0
+S05,zero-shot,Assertion Roulette,1,0,0,1,1.0,1.0,1.0
+S05,zero-shot,Conditional Test Logic,0,0,0,2,,,
+S05,zero-shot,Duplicate Assert,0,0,0,2,,,
+S05,zero-shot,Magic Number Test,0,0,0,2,,,
+S05,zero-shot,ALL,1,0,0,7,1.0,1.0,1.0
+S05,few-shot,Assertion Roulette,1,0,0,1,1.0,1.0,1.0
+S05,few-shot,Conditional Test Logic,0,0,0,2,,,
+S05,few-shot,Duplicate Assert,0,0,0,2,,,
+S05,few-shot,Magic Number Test,0,0,0,2,,,
+S05,few-shot,ALL,1,0,0,7,1.0,1.0,1.0
+S05,structured,Assertion Roulette,1,0,0,1,1.0,1.0,1.0
+S05,structured,Conditional Test Logic,0,0,0,2,,,
+S05,structured,Duplicate Assert,0,0,0,2,,,
+S05,structured,Magic Number Test,0,0,0,2,,,
+S05,structured,ALL,1,0,0,7,1.0,1.0,1.0
+S06,TestSmellDetector,Assertion Roulette,1,0,11,6,1.0,0.083333,0.153846
+S06,TestSmellDetector,Conditional Test Logic,1,0,3,14,1.0,0.25,0.4
+S06,TestSmellDetector,Duplicate Assert,0,0,0,18,,,
+S06,TestSmellDetector,Magic Number Test,1,0,6,11,1.0,0.142857,0.25
+S06,TestSmellDetector,ALL,3,0,20,49,1.0,0.130435,0.230769
+S06,JNose,Assertion Roulette,8,0,4,6,1.0,0.666667,0.8
+S06,JNose,Conditional Test Logic,4,0,0,14,1.0,1.0,1.0
+S06,JNose,Duplicate Assert,0,2,0,16,0.0,,0.0
+S06,JNose,Magic Number Test,1,0,6,11,1.0,0.142857,0.25
+S06,JNose,ALL,13,2,10,47,0.866667,0.565217,0.684211
+S06,zero-shot,Assertion Roulette,12,0,0,6,1.0,1.0,1.0
+S06,zero-shot,Conditional Test Logic,4,0,0,14,1.0,1.0,1.0
+S06,zero-shot,Duplicate Assert,0,0,0,18,,,
+S06,zero-shot,Magic Number Test,7,0,0,11,1.0,1.0,1.0
+S06,zero-shot,ALL,23,0,0,49,1.0,1.0,1.0
+S06,few-shot,Assertion Roulette,12,0,0,6,1.0,1.0,1.0
+S06,few-shot,Conditional Test Logic,4,0,0,14,1.0,1.0,1.0
+S06,few-shot,Duplicate Assert,0,0,0,18,,,
+S06,few-shot,Magic Number Test,7,1,0,10,0.875,1.0,0.933333
+S06,few-shot,ALL,23,1,0,48,0.958333,1.0,0.978723
+S06,structured,Assertion Roulette,12,1,0,5,0.923077,1.0,0.96
+S06,structured,Conditional Test Logic,4,0,0,14,1.0,1.0,1.0
+S06,structured,Duplicate Assert,0,0,0,18,,,
+S06,structured,Magic Number Test,7,1,0,10,0.875,1.0,0.933333
+S06,structured,ALL,23,2,0,47,0.92,1.0,0.958333
+S07,TestSmellDetector,Assertion Roulette,1,0,10,2,1.0,0.090909,0.166667
+S07,TestSmellDetector,Conditional Test Logic,0,0,5,8,,0.0,0.0
+S07,TestSmellDetector,Duplicate Assert,0,0,0,13,,,
+S07,TestSmellDetector,Magic Number Test,0,1,9,3,0.0,0.0,0.0
+S07,TestSmellDetector,ALL,1,1,24,26,0.5,0.04,0.074074
+S07,JNose,Assertion Roulette,3,0,8,2,1.0,0.272727,0.428571
+S07,JNose,Conditional Test Logic,5,0,0,8,1.0,1.0,1.0
+S07,JNose,Duplicate Assert,0,1,0,12,0.0,,0.0
+S07,JNose,Magic Number Test,0,0,9,4,,0.0,0.0
+S07,JNose,ALL,8,1,17,26,0.888889,0.32,0.470588
+S07,zero-shot,Assertion Roulette,11,0,0,2,1.0,1.0,1.0
+S07,zero-shot,Conditional Test Logic,5,0,0,8,1.0,1.0,1.0
+S07,zero-shot,Duplicate Assert,0,0,0,13,,,
+S07,zero-shot,Magic Number Test,9,0,0,4,1.0,1.0,1.0
+S07,zero-shot,ALL,25,0,0,27,1.0,1.0,1.0
+S07,few-shot,Assertion Roulette,11,0,0,2,1.0,1.0,1.0
+S07,few-shot,Conditional Test Logic,4,0,1,8,1.0,0.8,0.888889
+S07,few-shot,Duplicate Assert,0,0,0,13,,,
+S07,few-shot,Magic Number Test,9,0,0,4,1.0,1.0,1.0
+S07,few-shot,ALL,24,0,1,27,1.0,0.96,0.979592
+S07,structured,Assertion Roulette,11,0,0,2,1.0,1.0,1.0
+S07,structured,Conditional Test Logic,5,0,0,8,1.0,1.0,1.0
+S07,structured,Duplicate Assert,0,0,0,13,,,
+S07,structured,Magic Number Test,9,0,0,4,1.0,1.0,1.0
+S07,structured,ALL,25,0,0,27,1.0,1.0,1.0
+S08,TestSmellDetector,Assertion Roulette,0,0,6,0,,0.0,0.0
+S08,TestSmellDetector,Conditional Test Logic,0,0,0,6,,,
+S08,TestSmellDetector,Duplicate Assert,0,0,0,6,,,
+S08,TestSmellDetector,Magic Number Test,0,0,2,4,,0.0,0.0
+S08,TestSmellDetector,ALL,0,0,8,16,,0.0,0.0
+S08,JNose,Assertion Roulette,0,0,6,0,,0.0,0.0
+S08,JNose,Conditional Test Logic,0,0,0,6,,,
+S08,JNose,Duplicate Assert,0,0,0,6,,,
+S08,JNose,Magic Number Test,0,0,2,4,,0.0,0.0
+S08,JNose,ALL,0,0,8,16,,0.0,0.0
+S08,zero-shot,Assertion Roulette,6,0,0,0,1.0,1.0,1.0
+S08,zero-shot,Conditional Test Logic,0,0,0,6,,,
+S08,zero-shot,Duplicate Assert,0,0,0,6,,,
+S08,zero-shot,Magic Number Test,2,0,0,4,1.0,1.0,1.0
+S08,zero-shot,ALL,8,0,0,16,1.0,1.0,1.0
+S08,few-shot,Assertion Roulette,6,0,0,0,1.0,1.0,1.0
+S08,few-shot,Conditional Test Logic,0,0,0,6,,,
+S08,few-shot,Duplicate Assert,0,0,0,6,,,
+S08,few-shot,Magic Number Test,2,0,0,4,1.0,1.0,1.0
+S08,few-shot,ALL,8,0,0,16,1.0,1.0,1.0
+S08,structured,Assertion Roulette,6,0,0,0,1.0,1.0,1.0
+S08,structured,Conditional Test Logic,0,0,0,6,,,
+S08,structured,Duplicate Assert,0,0,0,6,,,
+S08,structured,Magic Number Test,2,0,0,4,1.0,1.0,1.0
+S08,structured,ALL,8,0,0,16,1.0,1.0,1.0
+S09,TestSmellDetector,Assertion Roulette,5,0,0,1,1.0,1.0,1.0
+S09,TestSmellDetector,Conditional Test Logic,0,0,0,6,,,
+S09,TestSmellDetector,Duplicate Assert,0,0,0,6,,,
+S09,TestSmellDetector,Magic Number Test,5,0,0,1,1.0,1.0,1.0
+S09,TestSmellDetector,ALL,10,0,0,14,1.0,1.0,1.0
+S09,JNose,Assertion Roulette,5,0,0,1,1.0,1.0,1.0
+S09,JNose,Conditional Test Logic,0,0,0,6,,,
+S09,JNose,Duplicate Assert,0,0,0,6,,,
+S09,JNose,Magic Number Test,5,0,0,1,1.0,1.0,1.0
+S09,JNose,ALL,10,0,0,14,1.0,1.0,1.0
+S09,zero-shot,Assertion Roulette,5,0,0,1,1.0,1.0,1.0
+S09,zero-shot,Conditional Test Logic,0,0,0,6,,,
+S09,zero-shot,Duplicate Assert,0,0,0,6,,,
+S09,zero-shot,Magic Number Test,5,0,0,1,1.0,1.0,1.0
+S09,zero-shot,ALL,10,0,0,14,1.0,1.0,1.0
+S09,few-shot,Assertion Roulette,5,0,0,1,1.0,1.0,1.0
+S09,few-shot,Conditional Test Logic,0,0,0,6,,,
+S09,few-shot,Duplicate Assert,0,0,0,6,,,
+S09,few-shot,Magic Number Test,5,0,0,1,1.0,1.0,1.0
+S09,few-shot,ALL,10,0,0,14,1.0,1.0,1.0
+S09,structured,Assertion Roulette,5,0,0,1,1.0,1.0,1.0
+S09,structured,Conditional Test Logic,0,0,0,6,,,
+S09,structured,Duplicate Assert,0,0,0,6,,,
+S09,structured,Magic Number Test,5,0,0,1,1.0,1.0,1.0
+S09,structured,ALL,10,0,0,14,1.0,1.0,1.0
+ALL,TestSmellDetector,Assertion Roulette,22,0,73,31,1.0,0.231579,0.376068
+ALL,TestSmellDetector,Conditional Test Logic,1,0,15,110,1.0,0.0625,0.117647
+ALL,TestSmellDetector,Duplicate Assert,0,1,0,125,0.0,,0.0
+ALL,TestSmellDetector,Magic Number Test,16,36,45,29,0.307692,0.262295,0.283186
+ALL,TestSmellDetector,ALL,39,37,133,295,0.513158,0.226744,0.314516
+ALL,JNose,Assertion Roulette,51,0,44,31,1.0,0.536842,0.69863
+ALL,JNose,Conditional Test Logic,12,0,4,110,1.0,0.75,0.857143
+ALL,JNose,Duplicate Assert,0,8,0,118,0.0,,0.0
+ALL,JNose,Magic Number Test,21,2,40,63,0.913043,0.344262,0.5
+ALL,JNose,ALL,84,10,88,322,0.893617,0.488372,0.631579
+ALL,zero-shot,Assertion Roulette,94,0,1,31,1.0,0.989474,0.994709
+ALL,zero-shot,Conditional Test Logic,15,0,1,110,1.0,0.9375,0.967742
+ALL,zero-shot,Duplicate Assert,0,0,0,126,,,
+ALL,zero-shot,Magic Number Test,61,1,0,64,0.983871,1.0,0.99187
+ALL,zero-shot,ALL,170,1,2,331,0.994152,0.988372,0.991254
+ALL,few-shot,Assertion Roulette,95,0,0,31,1.0,1.0,1.0
+ALL,few-shot,Conditional Test Logic,15,0,1,110,1.0,0.9375,0.967742
+ALL,few-shot,Duplicate Assert,0,0,0,126,,,
+ALL,few-shot,Magic Number Test,58,2,3,63,0.966667,0.95082,0.958678
+ALL,few-shot,ALL,168,2,4,330,0.988235,0.976744,0.982456
+ALL,structured,Assertion Roulette,95,1,0,30,0.989583,1.0,0.994764
+ALL,structured,Conditional Test Logic,16,0,0,110,1.0,1.0,1.0
+ALL,structured,Duplicate Assert,0,0,0,126,,,
+ALL,structured,Magic Number Test,61,2,0,63,0.968254,1.0,0.983871
+ALL,structured,ALL,172,3,0,329,0.982857,1.0,0.991354
