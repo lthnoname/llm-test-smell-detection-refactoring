@@ -1,0 +1,43 @@
+Dec 25, 2026 12:59:57 PM io.github.arieslab.core.JNoseCallable call
+INFO: getFilesTest: C:\Users\Flowerf\.jnose_projects\spring-boot-realworld-example-app\src\test\java\io\spring\api\CurrentUserApiTest.java
+Dec 25, 2026 12:59:57 PM io.github.arieslab.core.JNoseCallable call
+INFO: getFilesTest: C:\Users\Flowerf\.jnose_projects\spring-boot-realworld-example-app\src\test\java\io\spring\api\TestWithCurrentUser.java
+Dec 25, 2026 12:59:57 PM io.github.arieslab.core.JNoseCallable call
+INFO: getFilesTest: C:\Users\Flowerf\.jnose_projects\spring-boot-realworld-example-app\src\test\java\io\spring\api\UsersApiTest.java
+Dec 25, 2026 12:59:57 PM io.github.arieslab.core.JNoseCallable call
+INFO: getFilesTest: C:\Users\Flowerf\.jnose_projects\spring-boot-realworld-example-app\src\test\java\io\spring\application\article\ArticleQueryServiceTest.java
+Dec 25, 2026 12:59:57 PM io.github.arieslab.core.JNoseCallable call
+INFO: getFilesTest: C:\Users\Flowerf\.jnose_projects\spring-boot-realworld-example-app\src\test\java\io\spring\application\comment\CommentQueryServiceTest.java
+Dec 25, 2026 12:59:57 PM io.github.arieslab.core.JNoseCallable call
+INFO: getFilesTest: C:\Users\Flowerf\.jnose_projects\spring-boot-realworld-example-app\src\test\java\io\spring\application\profile\ProfileQueryServiceTest.java
+Dec 25, 2026 12:59:57 PM io.github.arieslab.core.JNoseCallable call
+INFO: getFilesTest: C:\Users\Flowerf\.jnose_projects\spring-boot-realworld-example-app\src\test\java\io\spring\application\tag\TagsQueryServiceTest.java
+Dec 25, 2026 12:59:57 PM io.github.arieslab.core.JNoseCallable call
+INFO: getFilesTest: C:\Users\Flowerf\.jnose_projects\spring-boot-realworld-example-app\src\test\java\io\spring\core\article\ArticleTest.java
+Dec 25, 2026 12:59:58 PM io.github.arieslab.core.JNoseCallable call
+INFO: getFilesTest: C:\Users\Flowerf\.jnose_projects\spring-boot-realworld-example-app\src\test\java\io\spring\infrastructure\article\ArticleRepositoryTransactionTest.java
+Dec 25, 2026 12:59:58 PM io.github.arieslab.core.JNoseCallable call
+INFO: getFilesTest: C:\Users\Flowerf\.jnose_projects\spring-boot-realworld-example-app\src\test\java\io\spring\infrastructure\comment\MyBatisCommentRepositoryTest.java
+Dec 25, 2026 12:59:58 PM io.github.arieslab.core.JNoseCallable call
+INFO: getFilesTest: C:\Users\Flowerf\.jnose_projects\spring-boot-realworld-example-app\src\test\java\io\spring\infrastructure\article\MyBatisArticleRepositoryTest.java
+Dec 25, 2026 12:59:58 PM io.github.arieslab.core.JNoseCallable call
+INFO: getFilesTest: C:\Users\Flowerf\.jnose_projects\spring-boot-realworld-example-app\src\test\java\io\spring\infrastructure\favorite\MyBatisArticleFavoriteRepositoryTest.java
+Dec 25, 2026 12:59:58 PM io.github.arieslab.core.JNoseCallable call
+INFO: getFilesTest: C:\Users\Flowerf\.jnose_projects\spring-boot-realworld-example-app\src\test\java\io\spring\infrastructure\user\MyBatisUserRepositoryTest.java
+Dec 25, 2026 12:59:58 PM io.github.arieslab.core.JNoseCallable call
+INFO: getFilesTest: C:\Users\Flowerf\.jnose_projects\spring-boot-realworld-example-app\src\test\java\io\spring\RealworldApplicationTests.java
+Dec 25, 2026 12:59:58 PM io.github.arieslab.core.JNoseCallable call
+INFO: getFilesTest: C:\Users\Flowerf\.jnose_projects\spring-boot-realworld-example-app\src\test\java\io\spring\infrastructure\service\DefaultJwtServiceTest.java
+Dec 25, 2026 12:59:57 PM io.github.arieslab.core.JNoseCallable call
+INFO: getFilesTest: C:\Users\Flowerf\.jnose_projects\spring-boot-realworld-example-app\src\test\java\io\spring\api\ListArticleApiTest.java
+Dec 25, 2026 12:59:57 PM io.github.arieslab.core.JNoseCallable call
+INFO: getFilesTest: C:\Users\Flowerf\.jnose_projects\spring-boot-realworld-example-app\src\test\java\io\spring\api\ProfileApiTest.java
+Dec 25, 2026 12:59:57 PM io.github.arieslab.core.JNoseCallable call
+INFO: getFilesTest: C:\Users\Flowerf\.jnose_projects\spring-boot-realworld-example-app\src\test\java\io\spring\api\ArticlesApiTest.java
+Dec 25, 2026 12:59:57 PM io.github.arieslab.core.JNoseCallable call
+INFO: getFilesTest: C:\Users\Flowerf\.jnose_projects\spring-boot-realworld-example-app\src\test\java\io\spring\api\CommentsApiTest.java
+Dec 25, 2026 12:59:57 PM io.github.arieslab.core.JNoseCallable call
+INFO: getFilesTest: C:\Users\Flowerf\.jnose_projects\spring-boot-realworld-example-app\src\test\java\io\spring\api\ArticleFavoriteApiTest.java
+Dec 25, 2026 12:59:57 PM io.github.arieslab.core.JNoseCallable call
+INFO: getFilesTest: C:\Users\Flowerf\.jnose_projects\spring-boot-realworld-example-app\src\test\java\io\spring\api\ArticleApiTest.java
+Exported 21 test classes to D:\DoAn\Kiem_Chung_Phan_Mem\LLM-Based_Test_Smell_Detection_and_Refactoring\results\jnose\S04\S04-JNose-result-by-class-verified.csv

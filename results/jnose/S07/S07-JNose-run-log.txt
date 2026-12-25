@@ -1,0 +1,27 @@
+Dec 25, 2026 1:04:27 PM io.github.arieslab.core.JNoseCallable call
+INFO: getFilesTest: C:\Users\Flowerf\.jnose_projects\spring-petclinic-rest\src\test\java\org\springframework\samples\petclinic\rest\controller\VisitRestControllerV1Tests.java
+Dec 25, 2026 1:04:27 PM io.github.arieslab.core.JNoseCallable call
+INFO: getFilesTest: C:\Users\Flowerf\.jnose_projects\spring-petclinic-rest\src\test\java\org\springframework\samples\petclinic\service\userService\AbstractUserServiceTests.java
+Dec 25, 2026 1:04:27 PM io.github.arieslab.core.JNoseCallable call
+INFO: getFilesTest: C:\Users\Flowerf\.jnose_projects\spring-petclinic-rest\src\test\java\org\springframework\samples\petclinic\service\clinicService\AbstractClinicServiceTests.java
+Dec 25, 2026 1:04:27 PM io.github.arieslab.core.JNoseCallable call
+INFO: getFilesTest: C:\Users\Flowerf\.jnose_projects\spring-petclinic-rest\src\test\java\org\springframework\samples\petclinic\SpringConfigTests.java
+Dec 25, 2026 1:04:27 PM io.github.arieslab.core.JNoseCallable call
+INFO: getFilesTest: C:\Users\Flowerf\.jnose_projects\spring-petclinic-rest\src\test\java\org\springframework\validation\PetAgeValidatorTest.java
+Dec 25, 2026 1:04:27 PM io.github.arieslab.core.JNoseCallable call
+INFO: getFilesTest: C:\Users\Flowerf\.jnose_projects\spring-petclinic-rest\src\test\java\org\springframework\samples\petclinic\rest\controller\PetTypeRestControllerV1Tests.java
+Dec 25, 2026 1:04:27 PM io.github.arieslab.core.JNoseCallable call
+INFO: getFilesTest: C:\Users\Flowerf\.jnose_projects\spring-petclinic-rest\src\test\java\org\springframework\samples\petclinic\rest\controller\SpecialtyRestControllerV1Tests.java
+Dec 25, 2026 1:04:27 PM io.github.arieslab.core.JNoseCallable call
+INFO: getFilesTest: C:\Users\Flowerf\.jnose_projects\spring-petclinic-rest\src\test\java\org\springframework\samples\petclinic\rest\controller\PetRestControllerV1Tests.java
+Dec 25, 2026 1:04:27 PM io.github.arieslab.core.JNoseCallable call
+INFO: getFilesTest: C:\Users\Flowerf\.jnose_projects\spring-petclinic-rest\src\test\java\org\springframework\samples\petclinic\rest\controller\VetRestControllerV1Tests.java
+Dec 25, 2026 1:04:27 PM io.github.arieslab.core.JNoseCallable call
+INFO: getFilesTest: C:\Users\Flowerf\.jnose_projects\spring-petclinic-rest\src\test\java\org\springframework\samples\petclinic\model\ValidatorTests.java
+Dec 25, 2026 1:04:27 PM io.github.arieslab.core.JNoseCallable call
+INFO: getFilesTest: C:\Users\Flowerf\.jnose_projects\spring-petclinic-rest\src\test\java\org\springframework\samples\petclinic\rest\controller\OwnerRestControllerV1Tests.java
+Dec 25, 2026 1:04:27 PM io.github.arieslab.core.JNoseCallable call
+INFO: getFilesTest: C:\Users\Flowerf\.jnose_projects\spring-petclinic-rest\src\test\java\org\springframework\samples\petclinic\rest\controller\UserRestControllerV1Tests.java
+Dec 25, 2026 1:04:27 PM io.github.arieslab.core.JNoseCallable call
+INFO: getFilesTest: C:\Users\Flowerf\.jnose_projects\spring-petclinic-rest\src\test\java\org\springframework\samples\petclinic\rest\controller\V2RestControllersTests.java
+Exported 13 test classes to D:\DoAn\Kiem_Chung_Phan_Mem\LLM-Based_Test_Smell_Detection_and_Refactoring\results\jnose\S07\S07-JNose-result-by-class-raw.csv

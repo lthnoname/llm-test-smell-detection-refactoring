@@ -1,0 +1,13 @@
+Dec 25, 2026 1:04:45 PM io.github.arieslab.core.JNoseCallable call
+INFO: getFilesTest: C:\Users\Flowerf\.jnose_projects\SpringCart\sb-ecom\src\test\java\com\ecommerce\project\SbEcomApplicationTests.java
+Dec 25, 2026 1:04:45 PM io.github.arieslab.core.JNoseCallable call
+INFO: getFilesTest: C:\Users\Flowerf\.jnose_projects\SpringCart\sb-ecom\src\test\java\com\ecommerce\project\service\CartServiceImplTest.java
+Dec 25, 2026 1:04:45 PM io.github.arieslab.core.JNoseCallable call
+INFO: getFilesTest: C:\Users\Flowerf\.jnose_projects\SpringCart\sb-ecom\src\test\java\com\ecommerce\project\service\OrderServiceImplTest.java
+Dec 25, 2026 1:04:45 PM io.github.arieslab.core.JNoseCallable call
+INFO: getFilesTest: C:\Users\Flowerf\.jnose_projects\SpringCart\sb-ecom\src\test\java\com\ecommerce\project\service\UserServiceImplTest.java
+Dec 25, 2026 1:04:45 PM io.github.arieslab.core.JNoseCallable call
+INFO: getFilesTest: C:\Users\Flowerf\.jnose_projects\SpringCart\sb-ecom\src\test\java\com\ecommerce\project\service\ProductServiceImplTest.java
+Dec 25, 2026 1:04:45 PM io.github.arieslab.core.JNoseCallable call
+INFO: getFilesTest: C:\Users\Flowerf\.jnose_projects\SpringCart\sb-ecom\src\test\java\com\ecommerce\project\service\CategoryServiceImplTest.java
+Exported 6 test classes to D:\DoAn\Kiem_Chung_Phan_Mem\LLM-Based_Test_Smell_Detection_and_Refactoring\results\jnose\S09\S09-JNose-result-by-class-raw.csv

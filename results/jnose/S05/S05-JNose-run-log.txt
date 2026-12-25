@@ -1,0 +1,5 @@
+Dec 25, 2026 1:03:54 PM io.github.arieslab.core.JNoseCallable call
+INFO: getFilesTest: C:\Users\Flowerf\.jnose_projects\spring-boot-starter-kit\src\test\java\com\allydevs\starter\SpringBootStarterKitApplicationTests.java
+Dec 25, 2026 1:03:54 PM io.github.arieslab.core.JNoseCallable call
+INFO: getFilesTest: C:\Users\Flowerf\.jnose_projects\spring-boot-starter-kit\src\test\java\com\allydevs\starter\web\ApiControllerTests.java
+Exported 2 test classes to D:\DoAn\Kiem_Chung_Phan_Mem\LLM-Based_Test_Smell_Detection_and_Refactoring\results\jnose\S05\S05-JNose-result-by-class-raw.csv

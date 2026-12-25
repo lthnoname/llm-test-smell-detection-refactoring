@@ -1,0 +1,37 @@
+Dec 25, 2026 1:04:10 PM io.github.arieslab.core.JNoseCallable call
+INFO: getFilesTest: C:\Users\Flowerf\.jnose_projects\spring-petclinic\src\test\java\org\springframework\samples\petclinic\owner\PetValidatorTests.java
+Dec 25, 2026 1:04:11 PM io.github.arieslab.core.JNoseCallable call
+INFO: getFilesTest: C:\Users\Flowerf\.jnose_projects\spring-petclinic\src\test\java\org\springframework\samples\petclinic\PetClinicConcurrencyTests.java
+Dec 25, 2026 1:04:11 PM io.github.arieslab.core.JNoseCallable call
+INFO: getFilesTest: C:\Users\Flowerf\.jnose_projects\spring-petclinic\src\test\java\org\springframework\samples\petclinic\owner\VisitControllerTests.java
+Dec 25, 2026 1:04:11 PM io.github.arieslab.core.JNoseCallable call
+INFO: getFilesTest: C:\Users\Flowerf\.jnose_projects\spring-petclinic\src\test\java\org\springframework\samples\petclinic\PostgresIntegrationTests.java
+Dec 25, 2026 1:04:11 PM io.github.arieslab.core.JNoseCallable call
+INFO: getFilesTest: C:\Users\Flowerf\.jnose_projects\spring-petclinic\src\test\java\org\springframework\samples\petclinic\system\CrashControllerIntegrationTests.java
+Dec 25, 2026 1:04:11 PM io.github.arieslab.core.JNoseCallable call
+INFO: getFilesTest: C:\Users\Flowerf\.jnose_projects\spring-petclinic\src\test\java\org\springframework\samples\petclinic\system\CrashControllerTests.java
+Dec 25, 2026 1:04:11 PM io.github.arieslab.core.JNoseCallable call
+INFO: getFilesTest: C:\Users\Flowerf\.jnose_projects\spring-petclinic\src\test\java\org\springframework\samples\petclinic\service\ClinicServiceTests.java
+Dec 25, 2026 1:04:11 PM io.github.arieslab.core.JNoseCallable call
+INFO: getFilesTest: C:\Users\Flowerf\.jnose_projects\spring-petclinic\src\test\java\org\springframework\samples\petclinic\system\WelcomeControllerTests.java
+Dec 25, 2026 1:04:11 PM io.github.arieslab.core.JNoseCallable call
+INFO: getFilesTest: C:\Users\Flowerf\.jnose_projects\spring-petclinic\src\test\java\org\springframework\samples\petclinic\system\I18nPropertiesSyncTest.java
+Dec 25, 2026 1:04:11 PM io.github.arieslab.core.JNoseCallable call
+INFO: getFilesTest: C:\Users\Flowerf\.jnose_projects\spring-petclinic\src\test\java\org\springframework\samples\petclinic\vet\VetTests.java
+Dec 25, 2026 1:04:11 PM io.github.arieslab.core.JNoseCallable call
+INFO: getFilesTest: C:\Users\Flowerf\.jnose_projects\spring-petclinic\src\test\java\org\springframework\samples\petclinic\vet\VetControllerTests.java
+Dec 25, 2026 1:04:10 PM io.github.arieslab.core.JNoseCallable call
+INFO: getFilesTest: C:\Users\Flowerf\.jnose_projects\spring-petclinic\src\test\java\org\springframework\samples\petclinic\owner\OwnerTests.java
+Dec 25, 2026 1:04:11 PM io.github.arieslab.core.JNoseCallable call
+INFO: getFilesTest: C:\Users\Flowerf\.jnose_projects\spring-petclinic\src\test\java\org\springframework\samples\petclinic\PetClinicIntegrationTests.java
+Dec 25, 2026 1:04:10 PM io.github.arieslab.core.JNoseCallable call
+INFO: getFilesTest: C:\Users\Flowerf\.jnose_projects\spring-petclinic\src\test\java\org\springframework\samples\petclinic\owner\PetControllerTests.java
+Dec 25, 2026 1:04:10 PM io.github.arieslab.core.JNoseCallable call
+INFO: getFilesTest: C:\Users\Flowerf\.jnose_projects\spring-petclinic\src\test\java\org\springframework\samples\petclinic\owner\PetTypeFormatterTests.java
+Dec 25, 2026 1:04:10 PM io.github.arieslab.core.JNoseCallable call
+INFO: getFilesTest: C:\Users\Flowerf\.jnose_projects\spring-petclinic\src\test\java\org\springframework\samples\petclinic\owner\OwnerControllerTests.java
+Dec 25, 2026 1:04:10 PM io.github.arieslab.core.JNoseCallable call
+INFO: getFilesTest: C:\Users\Flowerf\.jnose_projects\spring-petclinic\src\test\java\org\springframework\samples\petclinic\model\ValidatorTests.java
+Dec 25, 2026 1:04:10 PM io.github.arieslab.core.JNoseCallable call
+INFO: getFilesTest: C:\Users\Flowerf\.jnose_projects\spring-petclinic\src\test\java\org\springframework\samples\petclinic\MySqlIntegrationTests.java
+Exported 18 test classes to D:\DoAn\Kiem_Chung_Phan_Mem\LLM-Based_Test_Smell_Detection_and_Refactoring\results\jnose\S06\S06-JNose-result-by-class-raw.csv
