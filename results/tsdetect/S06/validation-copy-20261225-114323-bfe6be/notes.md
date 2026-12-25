@@ -1,0 +1,1 @@
+Original run failed on Java pattern matching for instanceof. In copied PostgresIntegrationTests.java, replaced the binding pattern with an instanceof check and explicit cast. Original sources unchanged. Full JUnit behavior verification not run. Detector exit code: 0

@@ -1,0 +1,18 @@
+2026/12/25 11:27:25 Processing: D:\DoAn\Kiem_Chung_Phan_Mem\springboot-corpus\Movie-Ticket-Management-System-\test-smells\ar-fixture\src\test\java\fixture\ARPositive03Test.java
+Processing: D:\DoAn\Kiem_Chung_Phan_Mem\springboot-corpus\Movie-Ticket-Management-System-\test-smells\ar-fixture\src\test\java\fixture\ARPositive03Test.java
+2026/12/25 11:27:25 Processing: D:\DoAn\Kiem_Chung_Phan_Mem\springboot-corpus\Movie-Ticket-Management-System-\test-smells\ar-fixture\src\test\java\fixture\ARNegativeControlTest.java
+Processing: D:\DoAn\Kiem_Chung_Phan_Mem\springboot-corpus\Movie-Ticket-Management-System-\test-smells\ar-fixture\src\test\java\fixture\ARNegativeControlTest.java
+2026/12/25 11:27:25 Processing: D:\DoAn\Kiem_Chung_Phan_Mem\springboot-corpus\Movie-Ticket-Management-System-\test-smells\ar-fixture\src\test\java\fixture\CTLPositive03Test.java
+Processing: D:\DoAn\Kiem_Chung_Phan_Mem\springboot-corpus\Movie-Ticket-Management-System-\test-smells\ar-fixture\src\test\java\fixture\CTLPositive03Test.java
+2026/12/25 11:27:25 Processing: D:\DoAn\Kiem_Chung_Phan_Mem\springboot-corpus\Movie-Ticket-Management-System-\test-smells\ar-fixture\src\test\java\fixture\CTLNegativeControlTest.java
+Processing: D:\DoAn\Kiem_Chung_Phan_Mem\springboot-corpus\Movie-Ticket-Management-System-\test-smells\ar-fixture\src\test\java\fixture\CTLNegativeControlTest.java
+2026/12/25 11:27:25 Processing: D:\DoAn\Kiem_Chung_Phan_Mem\springboot-corpus\Movie-Ticket-Management-System-\test-smells\ar-fixture\src\test\java\fixture\DAPositive03Test.java
+Processing: D:\DoAn\Kiem_Chung_Phan_Mem\springboot-corpus\Movie-Ticket-Management-System-\test-smells\ar-fixture\src\test\java\fixture\DAPositive03Test.java
+Calculator
+2026/12/25 11:27:25 Processing: D:\DoAn\Kiem_Chung_Phan_Mem\springboot-corpus\Movie-Ticket-Management-System-\test-smells\ar-fixture\src\test\java\fixture\DANegativeControlTest.java
+Processing: D:\DoAn\Kiem_Chung_Phan_Mem\springboot-corpus\Movie-Ticket-Management-System-\test-smells\ar-fixture\src\test\java\fixture\DANegativeControlTest.java
+2026/12/25 11:27:25 Processing: D:\DoAn\Kiem_Chung_Phan_Mem\springboot-corpus\Movie-Ticket-Management-System-\test-smells\ar-fixture\src\test\java\fixture\MNPositive03Test.java
+Processing: D:\DoAn\Kiem_Chung_Phan_Mem\springboot-corpus\Movie-Ticket-Management-System-\test-smells\ar-fixture\src\test\java\fixture\MNPositive03Test.java
+2026/12/25 11:27:25 Processing: D:\DoAn\Kiem_Chung_Phan_Mem\springboot-corpus\Movie-Ticket-Management-System-\test-smells\ar-fixture\src\test\java\fixture\MNNegativeControlTest.java
+Processing: D:\DoAn\Kiem_Chung_Phan_Mem\springboot-corpus\Movie-Ticket-Management-System-\test-smells\ar-fixture\src\test\java\fixture\MNNegativeControlTest.java
+end

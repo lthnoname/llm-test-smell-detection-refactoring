@@ -1,0 +1,1 @@
+Compatibility run on copies only. Original Java text block values were evaluated by javac/java and replaced with equivalent string literals. Original source remains unchanged. Review source-manifest.csv and run-log.txt. Exit code: 0
