@@ -1,0 +1,13 @@
+--- llm
++++ supplemental
+@@ -44,8 +44,8 @@
+ class SessionServiceTest {
+ 
+     private static final Instant NOW = Instant.parse( "2026-09-08T09:00:00Z" );
+-    private static final long SESSION_ID = SESSION_ID;
+-    private static final long MISSING_SESSION_ID = MISSING_SESSION_ID;
++    private static final long SESSION_ID = 10L;
++    private static final long MISSING_SESSION_ID = 99L;
+     private static final int WORK_SECONDS = 1500;
+     private static final int WORK_MINUTES = 25;
+     private static final int FIRST_PAUSE_START_MINUTES_AGO = 20;

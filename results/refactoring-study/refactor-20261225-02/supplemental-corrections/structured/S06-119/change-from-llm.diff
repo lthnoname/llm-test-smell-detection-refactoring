@@ -1,0 +1,22 @@
+--- llm
++++ formatted
+@@ -113,7 +113,8 @@
+ 				.param("date", LocalDate.now().toString())
+ 				.param("description", "Visit Description"))
+ 			.andExpect(described("Expected a visit date error", model().attributeHasFieldErrors("visit", "date")))
+-			.andExpect(described("Expected a visit date type mismatch", model().attributeHasFieldErrorCode("visit", "date", "typeMismatch.visitDate")))
++			.andExpect(described("Expected a visit date type mismatch",
++					model().attributeHasFieldErrorCode("visit", "date", "typeMismatch.visitDate")))
+ 			.andExpect(described("Expected a successful response", status().isOk()))
+ 			.andExpect(described("Expected the visit form view", view().name("pets/createOrUpdateVisitForm")));
+ 	}
+@@ -125,7 +126,8 @@
+ 				.param("name", "George")
+ 				.param("date", LocalDate.now().plusDays(1).toString())
+ 				.param("description", "a".repeat(256)))
+-			.andExpect(described("Expected a visit description error", model().attributeHasFieldErrors("visit", "description")))
++			.andExpect(described("Expected a visit description error",
++					model().attributeHasFieldErrors("visit", "description")))
+ 			.andExpect(described("Expected a successful response", status().isOk()))
+ 			.andExpect(described("Expected the visit form view", view().name("pets/createOrUpdateVisitForm")));
+ 	}

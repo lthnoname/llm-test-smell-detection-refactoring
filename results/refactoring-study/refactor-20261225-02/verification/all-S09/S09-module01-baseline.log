@@ -1,0 +1,41 @@
+Mockito is currently self-attaching to enable the inline-mock-maker. This will no longer work in future releases of the JDK. Please add Mockito as an agent to your build as described in Mockito's documentation: https://javadoc.io/doc/org.mockito/mockito-core/latest/org.mockito/org/mockito/Mockito.html#0.3
+WARNING: A Java agent has been loaded dynamically (<USER_HOME>\.m2\repository\net\bytebuddy\byte-buddy-agent\1.17.8\byte-buddy-agent-1.17.8.jar)
+WARNING: If a serviceability tool is in use, please run with -XX:+EnableDynamicAgentLoading to hide this warning
+WARNING: If a serviceability tool is not in use, please run with -Djdk.instrument.traceUsage for more information
+WARNING: Dynamic loading of agents will be disallowed by default in a future release
+Java HotSpot(TM) 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+[ERROR] Tests run: 13, Failures: 0, Errors: 3, Skipped: 0, Time elapsed: 0.802 s <<< FAILURE! -- in com.ecommerce.project.service.ProductServiceImplTest
+[ERROR] com.ecommerce.project.service.ProductServiceImplTest.createProduct_ShouldSucess -- Time elapsed: 0.093 s <<< ERROR!
+java.lang.NullPointerException: Cannot invoke "org.springframework.cache.CacheManager.getCache(String)" because "this.cacheManager" is null
+	at com.ecommerce.project.service.ProductServiceImpl.evictProductsByCategory(ProductServiceImpl.java:223)
+	at com.ecommerce.project.service.ProductServiceImpl.createProduct(ProductServiceImpl.java:51)
+	at com.ecommerce.project.service.ProductServiceImplTest.createProduct_ShouldSucess(ProductServiceImplTest.java:143)
+
+[ERROR] com.ecommerce.project.service.ProductServiceImplTest.updateProduct_ShouldSuccess -- Time elapsed: 0.082 s <<< ERROR!
+java.lang.NullPointerException: Cannot invoke "org.springframework.cache.CacheManager.getCache(String)" because "this.cacheManager" is null
+	at com.ecommerce.project.service.ProductServiceImpl.evictProduct(ProductServiceImpl.java:215)
+	at com.ecommerce.project.service.ProductServiceImpl.updateProduct(ProductServiceImpl.java:109)
+	at com.ecommerce.project.service.ProductServiceImplTest.updateProduct_ShouldSuccess(ProductServiceImplTest.java:211)
+
+[ERROR] com.ecommerce.project.service.ProductServiceImplTest.deleteProduct_ShouldSuccess -- Time elapsed: 0.013 s <<< ERROR!
+java.lang.NullPointerException: Cannot invoke "org.springframework.cache.CacheManager.getCache(String)" because "this.cacheManager" is null
+	at com.ecommerce.project.service.ProductServiceImpl.evictProduct(ProductServiceImpl.java:215)
+	at com.ecommerce.project.service.ProductServiceImpl.deleteProduct(ProductServiceImpl.java:131)
+	at com.ecommerce.project.service.ProductServiceImplTest.deleteProduct_ShouldSuccess(ProductServiceImplTest.java:172)
+
+[ERROR] Errors: 
+[ERROR]   ProductServiceImplTest.createProduct_ShouldSucess:143 � NullPointer Cannot invoke "org.springframework.cache.CacheManager.getCache(String)" because "this.cacheManager" is null
+[ERROR]   ProductServiceImplTest.deleteProduct_ShouldSuccess:172 � NullPointer Cannot invoke "org.springframework.cache.CacheManager.getCache(String)" because "this.cacheManager" is null
+[ERROR]   ProductServiceImplTest.updateProduct_ShouldSuccess:211 � NullPointer Cannot invoke "org.springframework.cache.CacheManager.getCache(String)" because "this.cacheManager" is null
+[ERROR] Tests run: 56, Failures: 0, Errors: 3, Skipped: 0
+[ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:3.5.4:test (default-test) on project sb-ecom: 
+[ERROR] 
+[ERROR] See <USER_HOME>\AppData\Local\Temp\verify-refactoring-db2zb83s\checkout\sb-ecom\target\surefire-reports for the individual test results.
+[ERROR] See dump files (if any exist) [date].dump, [date]-jvmRun[N].dump and [date].dumpstream.
+[ERROR] -> [Help 1]
+[ERROR] 
+[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+[ERROR] Re-run Maven using the -X switch to enable full debug logging.
+[ERROR] 
+[ERROR] For more information about the errors and possible solutions, please read the following articles:
+[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException

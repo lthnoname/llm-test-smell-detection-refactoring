@@ -1,0 +1,7 @@
+project,strategy,case_id,target_smell,baseline,baseline_exit,generated,refactored,test_exit,baseline_tests,refactored_tests,smell_removed,baseline_log,test_log
+S09,zero-shot,S09-169,Assertion Roulette,PASS,0,True,PASS,0,13,13,PENDING_REVIEW,S09-module01-baseline.log,S09-module01-zero-shot-round01.log
+S09,zero-shot,S09-170,Magic Number Test,PASS,0,True,PASS,0,13,13,PENDING_REVIEW,S09-module01-baseline.log,S09-module01-zero-shot-round02.log
+S09,few-shot,S09-169,Assertion Roulette,PASS,0,True,PASS,0,13,13,PENDING_REVIEW,S09-module01-baseline.log,S09-module01-few-shot-round01.log
+S09,few-shot,S09-170,Magic Number Test,PASS,0,True,COMPILE_FAIL,1,13,,PENDING_REVIEW,S09-module01-baseline.log,S09-module01-few-shot-round02.log
+S09,structured,S09-169,Assertion Roulette,PASS,0,True,PASS,0,13,13,PENDING_REVIEW,S09-module01-baseline.log,S09-module01-structured-round01.log
+S09,structured,S09-170,Magic Number Test,PASS,0,True,PASS,0,13,13,PENDING_REVIEW,S09-module01-baseline.log,S09-module01-structured-round02.log

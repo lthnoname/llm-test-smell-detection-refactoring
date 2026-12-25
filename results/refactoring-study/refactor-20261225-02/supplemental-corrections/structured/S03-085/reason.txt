@@ -1,0 +1,1 @@
+The LLM used 95 for engagementCheckIntervalSeconds, which was 90 in the original. Separate the scroll threshold and check interval constants. The original LLM output remains unchanged.

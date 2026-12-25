@@ -1,0 +1,40 @@
+blind_id,smell,label,reason
+a82e3c5c39d73ee7,Magic Number Test,1,Overview period values 30 and 7 define the tested business windows.
+df4887e2eddd240a,Magic Number Test,1,The literal seconds value defines the overflow boundary expectation.
+00312af0c0d68196,Magic Number Test,1,The 24-hour expiry is a business duration used in the assertion.
+3eb4d686865af288,Duplicate Assert,0,Repeated verification calls change attempt or account state between checks.
+fadfedd91cc06c68,Duplicate Assert,0,Reset preparation changes consumed status or email before each check.
+d3d2e7ac0ac72f53,Magic Number Test,1,The challenge expiry and creation offsets are test scenario durations.
+bf21a6b9b0df86eb,Magic Number Test,1,Image signature bytes are explicit test input for supported formats.
+0cbdc0f87b067067,Duplicate Assert,0,The mocked clock returns successive times so identical queries test different boundaries.
+a144be01d125ff94,Magic Number Test,0,422 is an HTTP response status used by the stub.
+bca0c4dc4a0f5101,Magic Number Test,0,The byte array is an opaque upload payload without a numeric business expectation.
+0457259ca88b295e,Magic Number Test,1,Notification date offsets define the tested schedule scenarios.
+4cd744ff169e7ad4,Magic Number Test,1,Session durations and analytics ranges are explicit scenario values.
+8be8e81e74d52778,Magic Number Test,1,Reading durations and word-count expectations define engagement scenarios.
+bc65b687d3085385,Magic Number Test,1,The session duration 1500 is a scenario input.
+6d5386e744af39af,Magic Number Test,1,The expected comment count 2 is an explicit test data value.
+82ed98053a5451ed,Duplicate Assert,0,Owner checks follow different queries or persisted changes.
+82ed98053a5451ed,Magic Number Test,1,Owner and pet type IDs are literal fixture values.
+4e38123ffcbd9c43,Magic Number Test,1,The pet ID 5 identifies the fixture under test.
+91cea5af3cfeaaf0,Magic Number Test,1,Two threads are essential to the tested concurrent scenario.
+74e358cbcdf5851b,Magic Number Test,1,The length 31 sets the name validation boundary.
+54f5a4b4a43350e1,Magic Number Test,1,Page 2 is an explicit pagination scenario value.
+194942557dc90edf,Magic Number Test,1,The vet ID 123 is a literal fixture value.
+2df67b39bb4145c6,Magic Number Test,1,The length 256 sets the description validation boundary.
+87738fa38439d8bf,Duplicate Assert,0,The second assertion follows persistence and a fresh query.
+f0a3ba1c4348b97c,Magic Number Test,1,Fixture IDs and expected response values are literal scenario data.
+67d9180476411ac2,Magic Number Test,1,The 51-year and 10-year offsets define age validation scenarios.
+a9534a6537d746ec,Magic Number Test,1,Pet IDs are literal fixture and response values.
+91821a3d8a775108,Magic Number Test,1,Pet type IDs are literal fixture and response values.
+06a2d6f2a306fee1,Magic Number Test,1,Specialty IDs are literal fixture and response values.
+7aa8a064d903d340,Magic Number Test,1,Page size 2 and expected totals define pagination data.
+e4fffb68b28fbedd,Magic Number Test,1,Vet IDs are literal fixture and response values.
+697c96ef27424e61,Magic Number Test,1,Visit IDs are literal fixture and response values.
+0391a93ae3768c92,Magic Number Test,1,The expected size 2 is a response data value.
+27a2876b80e03c3d,Magic Number Test,1,Expected category counts and page sizes are response data values.
+44a309e225946204,Magic Number Test,1,User IDs and expected list size are literal fixture values.
+18488680ec3833eb,Magic Number Test,0,503 is an HTTP status and the only numeric literal reported in test bodies.
+0baa2d100f37fb39,Magic Number Test,1,HTTP statuses are excluded but the invalid display name uses the literal length 151.
+c45b51906b9b63a2,Magic Number Test,1,The setup assigns explicit password and display-name length limits of 8 72 2 and 64.
+7bd68f286a44d8a4,Magic Number Test,1,The parameterized test includes the literal duration 1500 in ValueSource.

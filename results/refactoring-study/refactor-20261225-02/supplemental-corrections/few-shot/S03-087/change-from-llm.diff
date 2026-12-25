@@ -1,0 +1,11 @@
+--- llm
++++ supplemental
+@@ -173,7 +173,7 @@
+ 
+         assertThat( response.getStatus() ).isEqualTo( SessionStatus.COMPLETED );
+         assertThat( response.getEndedAt() ).isEqualTo( NOW );
+-        assertThat( response.getElapsedSeconds() ).isEqualTo( WORK_DURATION_SECONDSL );
++        assertThat( response.getElapsedSeconds() ).isEqualTo( ((long) WORK_DURATION_SECONDS) );
+     }
+ 
+ 

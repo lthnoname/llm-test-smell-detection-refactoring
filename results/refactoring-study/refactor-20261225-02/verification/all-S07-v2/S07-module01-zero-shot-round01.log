@@ -1,0 +1,1248 @@
+############################################################################################
+# Thanks for using OpenAPI Generator.                                                      #
+# We appreciate your support! Please consider donating to help us maintain this project.   #
+# https://opencollective.com/openapi_generator/donate                                      #
+############################################################################################
+INFO  Version - HV000001: Hibernate Validator 9.1.6.Final
+INFO  SpringBootTestContextBootstrapper - Found @SpringBootConfiguration org.springframework.samples.petclinic.PetClinicApplication for test class org.springframework.samples.petclinic.rest.controller.OwnerRestControllerV1Tests
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v4.2.0)
+
+INFO  OwnerRestControllerV1Tests - Starting OwnerRestControllerV1Tests using Java 22.0.2 with PID 3420 (started by Flowerf in <USER_HOME>\AppData\Local\Temp\verify-refactoring-l966mg26\checkout)
+DEBUG OwnerRestControllerV1Tests - Running with Spring Boot v4.2.0, Spring v7.1.0
+INFO  OwnerRestControllerV1Tests - The following 2 profiles are active: "hsqldb", "spring-data-jpa"
+INFO  RepositoryConfigurationDelegate - Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+INFO  RepositoryConfigurationDelegate - Finished Spring Data repository scanning in 652 ms. Found 7 JPA repository interfaces.
+Mockito is currently self-attaching to enable the inline-mock-maker. This will no longer work in future releases of the JDK. Please add Mockito as an agent to your build as described in Mockito's documentation: https://javadoc.io/doc/org.mockito/mockito-core/latest/org.mockito/org/mockito/Mockito.html#0.3
+WARNING: A Java agent has been loaded dynamically (<USER_HOME>\.m2\repository\net\bytebuddy\byte-buddy-agent\1.18.17\byte-buddy-agent-1.18.17.jar)
+WARNING: If a serviceability tool is in use, please run with -XX:+EnableDynamicAgentLoading to hide this warning
+WARNING: If a serviceability tool is not in use, please run with -Djdk.instrument.traceUsage for more information
+WARNING: Dynamic loading of agents will be disallowed by default in a future release
+Java HotSpot(TM) 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+INFO  HikariDataSource - HikariPool-1 - Starting...
+INFO  PoolBase - HikariPool-1 - Driver does not support get/set network timeout for connections. (feature not supported)
+INFO  HikariPool - HikariPool-1 - Added connection org.hsqldb.jdbc.JDBCConnection@47209d16
+INFO  HikariDataSource - HikariPool-1 - Start completed.
+INFO  jpa - HHH008540: Processing PersistenceUnitInfo [name: default]
+INFO  core - HHH000001: Hibernate ORM core version 7.4.15.Final
+INFO  SpringPersistenceUnitInfo - No LoadTimeWeaver setup: ignoring JPA class transformer
+INFO  pooling - HHH10001005: Database info:
+	Database JDBC URL [jdbc:hsqldb:mem:petclinic]
+	Database driver: HSQL Database Engine Driver
+	Database dialect: HSQLDialect
+	Database version: 2.7.3
+	Default catalog/schema: PUBLIC/PUBLIC
+	Autocommit mode: undefined/unknown
+	Isolation level: READ_COMMITTED [default READ_COMMITTED]
+	JDBC fetch size: none
+	Pool: DataSourceConnectionProvider
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+INFO  core - HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+INFO  LocalContainerEntityManagerFactoryBean - Initialized JPA EntityManagerFactory for persistence unit 'default'
+INFO  QueryEnhancerFactories - Hibernate is in classpath; If applicable, HQL parser will be used.
+WARN  InitializeUserDetailsBeanManagerConfigurer$InitializeUserDetailsManagerConfigurer - Global AuthenticationManager configured with an AuthenticationProvider bean. UserDetailsService beans will not be used by Spring Security for automatically configuring username/password login. Consider removing the AuthenticationProvider bean. Alternatively, consider using the UserDetailsService in a manually instantiated DaoAuthenticationProvider. If the current configuration is intentional, to turn off this warning, increase the logging level of 'org.springframework.security.config.annotation.authentication.configuration.InitializeUserDetailsBeanManagerConfigurer' to ERROR
+WARN  UserDetailsServiceAutoConfiguration - 
+
+Using generated security password: 40c884f5-433f-4565-80d0-c7fd555c9035
+
+This generated password is for development use only. Your security configuration must be updated before running your application in production.
+
+INFO  EndpointLinksResolver - Exposing 1 endpoint beneath base path '/actuator'
+INFO  OwnerRestControllerV1Tests - Started OwnerRestControllerV1Tests in 36.001 seconds (process running for 57.989)
+WARN  SpringDocAppInitializer - SpringDoc /v3/api-docs endpoint is enabled by default. To disable it in production, set the property 'springdoc.api-docs.enabled=false'
+WARN  SpringDocAppInitializer - SpringDoc /swagger-ui.html endpoint is enabled by default. To disable it in production, set the property 'springdoc.swagger-ui.enabled=false'
+INFO  MockServletContext - Initializing Spring TestDispatcherServlet ''
+INFO  TestDispatcherServlet - Initializing Servlet ''
+INFO  TestDispatcherServlet - Completed initialization in 1 ms
+INFO  MockServletContext - Initializing Spring TestDispatcherServlet ''
+INFO  TestDispatcherServlet - Initializing Servlet ''
+INFO  TestDispatcherServlet - Completed initialization in 1 ms
+INFO  MockServletContext - Initializing Spring TestDispatcherServlet ''
+INFO  TestDispatcherServlet - Initializing Servlet ''
+INFO  TestDispatcherServlet - Completed initialization in 0 ms
+INFO  MockServletContext - Initializing Spring TestDispatcherServlet ''
+INFO  TestDispatcherServlet - Initializing Servlet ''
+INFO  TestDispatcherServlet - Completed initialization in 0 ms
+ERROR ExceptionControllerAdvice - Unexpected error at POST /api/owners/1/pets
+java.lang.IllegalStateException: JDBC timeout while executing insert into pets
+	at org.springframework.samples.petclinic.rest.controller.v1.OwnerRestControllerV1.addPetToOwner(OwnerRestControllerV1.java:149)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at org.springframework.aop.support.AopUtils.invokeJoinpointUsingReflection(AopUtils.java:359)
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.invokeJoinpoint(ReflectiveMethodInvocation.java:190)
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:158)
+	at org.springframework.validation.beanvalidation.MethodValidationInterceptor.invoke(MethodValidationInterceptor.java:172)
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:179)
+	at org.springframework.security.authorization.method.AuthorizationManagerBeforeMethodInterceptor.proceed(AuthorizationManagerBeforeMethodInterceptor.java:271)
+	at org.springframework.security.authorization.method.AuthorizationManagerBeforeMethodInterceptor.attemptAuthorization(AuthorizationManagerBeforeMethodInterceptor.java:266)
+	at org.springframework.security.authorization.method.AuthorizationManagerBeforeMethodInterceptor.invoke(AuthorizationManagerBeforeMethodInterceptor.java:197)
+	at org.springframework.security.config.annotation.method.configuration.DeferringMethodInterceptor.invoke(DeferringMethodInterceptor.java:44)
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:179)
+	at org.springframework.aop.framework.CglibAopProxy$DynamicAdvisedInterceptor.intercept(CglibAopProxy.java:738)
+	at org.springframework.samples.petclinic.rest.controller.v1.OwnerRestControllerV1$$SpringCGLIB$$0.addPetToOwner(<generated>)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at org.springframework.web.method.support.InvocableHandlerMethod.doInvoke(InvocableHandlerMethod.java:252)
+	at org.springframework.web.method.support.InvocableHandlerMethod.invokeForRequest(InvocableHandlerMethod.java:184)
+	at org.springframework.web.servlet.mvc.method.annotation.ServletInvocableHandlerMethod.invokeAndHandle(ServletInvocableHandlerMethod.java:117)
+	at org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerAdapter.invokeHandlerMethod(RequestMappingHandlerAdapter.java:938)
+	at org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerAdapter.handleInternal(RequestMappingHandlerAdapter.java:857)
+	at org.springframework.web.servlet.mvc.method.AbstractHandlerMethodAdapter.handle(AbstractHandlerMethodAdapter.java:86)
+	at org.springframework.web.servlet.DispatcherServlet.doDispatch(DispatcherServlet.java:963)
+	at org.springframework.web.servlet.DispatcherServlet.doService(DispatcherServlet.java:866)
+	at org.springframework.web.servlet.FrameworkServlet.processRequest(FrameworkServlet.java:1001)
+	at org.springframework.web.servlet.FrameworkServlet.doPost(FrameworkServlet.java:913)
+	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:649)
+	at org.springframework.web.servlet.FrameworkServlet.service(FrameworkServlet.java:872)
+	at org.springframework.test.web.servlet.TestDispatcherServlet.service(TestDispatcherServlet.java:72)
+	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:710)
+	at org.springframework.mock.web.MockFilterChain$ServletFilterProxy.doFilter(MockFilterChain.java:160)
+	at org.springframework.mock.web.MockFilterChain.doFilter(MockFilterChain.java:127)
+	at org.springframework.test.web.servlet.MockMvc.perform(MockMvc.java:199)
+	at org.springframework.samples.petclinic.rest.controller.OwnerRestControllerV1Tests.testCreatePetWithUnexpectedErrorShouldReturnInternalServerErrorWithGenericDetail(OwnerRestControllerV1Tests.java:583)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at org.junit.platform.commons.util.ReflectionUtils.invokeMethod(ReflectionUtils.java:700)
+	at org.junit.platform.commons.support.ReflectionSupport.invokeMethod(ReflectionSupport.java:528)
+	at org.junit.jupiter.engine.support.MethodReflectionUtils.invoke(MethodReflectionUtils.java:53)
+	at org.junit.jupiter.engine.execution.MethodInvocation.proceed(MethodInvocation.java:61)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain$ValidatingInvocation.proceed(InvocationInterceptorChain.java:124)
+	at org.junit.jupiter.engine.extension.TimeoutExtension.intercept(TimeoutExtension.java:163)
+	at org.junit.jupiter.engine.extension.TimeoutExtension.interceptTestableMethod(TimeoutExtension.java:148)
+	at org.junit.jupiter.engine.extension.TimeoutExtension.interceptTestMethod(TimeoutExtension.java:86)
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker$ReflectiveInterceptorCall.lambda$ofVoidMethod$0(InterceptingExecutableInvoker.java:124)
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.lambda$invoke$0(InterceptingExecutableInvoker.java:105)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain$InterceptedInvocation.proceed(InvocationInterceptorChain.java:99)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain.proceed(InvocationInterceptorChain.java:66)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain.chainAndInvoke(InvocationInterceptorChain.java:47)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain.invoke(InvocationInterceptorChain.java:39)
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.invoke(InterceptingExecutableInvoker.java:104)
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.invoke(InterceptingExecutableInvoker.java:98)
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.invokeVoid(InterceptingExecutableInvoker.java:71)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.lambda$invokeTestMethod$0(TestMethodTestDescriptor.java:219)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:74)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.invokeTestMethod(TestMethodTestDescriptor.java:215)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.execute(TestMethodTestDescriptor.java:157)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.execute(TestMethodTestDescriptor.java:70)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$2(NodeTestTask.java:176)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:74)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$1(NodeTestTask.java:166)
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:139)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$0(NodeTestTask.java:164)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:74)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:163)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:116)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1597)
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.invokeAll(SameThreadHierarchicalTestExecutorService.java:42)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$2(NodeTestTask.java:180)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:74)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$1(NodeTestTask.java:166)
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:139)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$0(NodeTestTask.java:164)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:74)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:163)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:116)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1597)
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.invokeAll(SameThreadHierarchicalTestExecutorService.java:42)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$2(NodeTestTask.java:180)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:74)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$1(NodeTestTask.java:166)
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:139)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$0(NodeTestTask.java:164)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:74)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:163)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:116)
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.submit(SameThreadHierarchicalTestExecutorService.java:36)
+	at org.junit.platform.engine.support.hierarchical.HierarchicalTestExecutor.execute(HierarchicalTestExecutor.java:52)
+	at org.junit.platform.engine.support.hierarchical.HierarchicalTestEngine.execute(HierarchicalTestEngine.java:58)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.executeEngine(EngineExecutionOrchestrator.java:256)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.failOrExecuteEngine(EngineExecutionOrchestrator.java:228)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:189)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:109)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.lambda$execute$0(EngineExecutionOrchestrator.java:66)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.withInterceptedStreams(EngineExecutionOrchestrator.java:168)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:65)
+	at org.junit.platform.launcher.core.DefaultLauncher.execute(DefaultLauncher.java:137)
+	at org.junit.platform.launcher.core.DefaultLauncher.execute(DefaultLauncher.java:126)
+	at org.junit.platform.launcher.core.DelegatingLauncher.execute(DelegatingLauncher.java:71)
+	at org.junit.platform.launcher.core.InterceptingLauncher.lambda$execute$2(InterceptingLauncher.java:66)
+	at org.junit.platform.launcher.core.ClasspathAlignmentCheckingLauncherInterceptor.intercept(ClasspathAlignmentCheckingLauncherInterceptor.java:25)
+	at org.junit.platform.launcher.core.InterceptingLauncher.execute(InterceptingLauncher.java:65)
+	at org.junit.platform.launcher.core.DelegatingLauncher.execute(DelegatingLauncher.java:71)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at org.apache.maven.surefire.api.util.ReflectionUtils.invokeMethodWithArray(ReflectionUtils.java:125)
+	at org.apache.maven.surefire.junitplatform.LauncherAdapter.executeWithCancellationToken(LauncherAdapter.java:68)
+	at org.apache.maven.surefire.junitplatform.LauncherAdapter.execute(LauncherAdapter.java:54)
+	at org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.execute(JUnitPlatformProvider.java:334)
+	at org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.invokeAllTests(JUnitPlatformProvider.java:304)
+	at org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.invoke(JUnitPlatformProvider.java:251)
+	at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:409)
+	at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:190)
+	at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:547)
+	at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:535)
+
+MockHttpServletRequest:
+      HTTP Method = POST
+      Request URI = /api/owners/1/pets
+       Parameters = {}
+          Headers = [Content-Type:"application/json", Accept:"application/json", Content-Length:"106"]
+             Body = <no character encoding set>
+    Session Attrs = {}
+
+Handler:
+             Type = org.springframework.samples.petclinic.rest.controller.v1.OwnerRestControllerV1
+           Method = org.springframework.samples.petclinic.rest.controller.v1.OwnerRestControllerV1#addPetToOwner(Integer, PetFieldsDto)
+
+Async:
+    Async started = false
+     Async result = null
+
+Resolved Exception:
+             Type = java.lang.IllegalStateException
+
+ModelAndView:
+        View name = null
+             View = null
+            Model = null
+
+FlashMap:
+       Attributes = null
+
+MockHttpServletResponse:
+           Status = 500
+    Error message = null
+          Headers = [Vary:"Origin", "Access-Control-Request-Method", "Access-Control-Request-Headers", Content-Type:"application/problem+json"]
+     Content type = application/problem+json
+             Body = {"detail":"An unexpected error occurred while processing your request","status":500,"title":"IllegalStateException","type":"http://localhost/api/owners/1/pets","timestamp":"2026-12-25T15:15:14.390247100Z","schemaValidationErrors":[]}
+    Forwarded URL = null
+   Redirected URL = null
+          Cookies = []
+INFO  MockServletContext - Initializing Spring TestDispatcherServlet ''
+INFO  TestDispatcherServlet - Initializing Servlet ''
+INFO  TestDispatcherServlet - Completed initialization in 2 ms
+INFO  MockServletContext - Initializing Spring TestDispatcherServlet ''
+INFO  TestDispatcherServlet - Initializing Servlet ''
+INFO  TestDispatcherServlet - Completed initialization in 0 ms
+--> newPetAsJSON={"name":"Rosy","birthDate":"2026-12-25","type":{"name":"dog","id":2},"id":999,"visits":[],"ownerId":null}
+INFO  MockServletContext - Initializing Spring TestDispatcherServlet ''
+INFO  TestDispatcherServlet - Initializing Servlet ''
+INFO  TestDispatcherServlet - Completed initialization in 0 ms
+DEBUG ExceptionControllerAdvice - Validation error at PUT /api/owners/1: [Field error in object 'ownerFieldsDto' on field 'firstName': rejected value []; codes [Size.ownerFieldsDto.firstName,Size.firstName,Size.java.lang.String,Size]; arguments [org.springframework.context.support.DefaultMessageSourceResolvable: codes [ownerFieldsDto.firstName,firstName]; arguments []; default message [firstName],30,1]; default message [size must be between 1 and 30], Field error in object 'ownerFieldsDto' on field 'firstName': rejected value []; codes [Pattern.ownerFieldsDto.firstName,Pattern.firstName,Pattern.java.lang.String,Pattern]; arguments [org.springframework.context.support.DefaultMessageSourceResolvable: codes [ownerFieldsDto.firstName,firstName]; arguments []; default message [firstName],[Ljakarta.validation.constraints.Pattern$Flag;@27b2e627,^[\p{L}]+([ '-][\p{L}]+){0,2}$]; default message [must match "^[\p{L}]+([ '-][\p{L}]+){0,2}$"]]
+INFO  MockServletContext - Initializing Spring TestDispatcherServlet ''
+INFO  TestDispatcherServlet - Initializing Servlet ''
+INFO  TestDispatcherServlet - Completed initialization in 0 ms
+INFO  MockServletContext - Initializing Spring TestDispatcherServlet ''
+INFO  TestDispatcherServlet - Initializing Servlet ''
+INFO  TestDispatcherServlet - Completed initialization in 2 ms
+DEBUG ExceptionControllerAdvice - Validation error at POST /api/owners/1/pets: [Field error in object 'petFieldsDto' on field 'birthDate': rejected value [null]; codes [NotNull.petFieldsDto.birthDate,NotNull.birthDate,NotNull.java.time.LocalDate,NotNull]; arguments [org.springframework.context.support.DefaultMessageSourceResolvable: codes [petFieldsDto.birthDate,birthDate]; arguments []; default message [birthDate]]; default message [must not be null]]
+INFO  MockServletContext - Initializing Spring TestDispatcherServlet ''
+INFO  TestDispatcherServlet - Initializing Servlet ''
+INFO  TestDispatcherServlet - Completed initialization in 0 ms
+DEBUG ExceptionControllerAdvice - Validation error at POST /api/owners/1/pets: [Field error in object 'petFieldsDto' on field 'type.name': rejected value []; codes [Pattern.petFieldsDto.type.name,Pattern.type.name,Pattern.name,Pattern.java.lang.String,Pattern]; arguments [org.springframework.context.support.DefaultMessageSourceResolvable: codes [petFieldsDto.type.name,type.name]; arguments []; default message [type.name],[Ljakarta.validation.constraints.Pattern$Flag;@27b2e627,^[\p{L}][\p{L}\s\-']{0,79}$]; default message [must match "^[\p{L}][\p{L}\s\-']{0,79}$"], Field error in object 'petFieldsDto' on field 'type.name': rejected value []; codes [Size.petFieldsDto.type.name,Size.type.name,Size.name,Size.java.lang.String,Size]; arguments [org.springframework.context.support.DefaultMessageSourceResolvable: codes [petFieldsDto.type.name,type.name]; arguments []; default message [type.name],80,1]; default message [size must be between 1 and 80]]
+
+MockHttpServletRequest:
+      HTTP Method = POST
+      Request URI = /api/owners/1/pets
+       Parameters = {}
+          Headers = [Content-Type:"application/json", Accept:"application/json", Content-Length:"103"]
+             Body = <no character encoding set>
+    Session Attrs = {}
+
+Handler:
+             Type = org.springframework.samples.petclinic.rest.controller.v1.OwnerRestControllerV1
+           Method = org.springframework.samples.petclinic.rest.controller.v1.OwnerRestControllerV1#addPetToOwner(Integer, PetFieldsDto)
+
+Async:
+    Async started = false
+     Async result = null
+
+Resolved Exception:
+             Type = org.springframework.web.bind.MethodArgumentNotValidException
+
+ModelAndView:
+        View name = null
+             View = null
+            Model = null
+
+FlashMap:
+       Attributes = null
+
+MockHttpServletResponse:
+           Status = 400
+    Error message = null
+          Headers = [Vary:"Origin", "Access-Control-Request-Method", "Access-Control-Request-Headers", Content-Type:"application/problem+json"]
+     Content type = application/problem+json
+             Body = {"detail":"The request contains invalid or missing parameters","status":400,"title":"MethodArgumentNotValidException","type":"http://localhost/api/owners/1/pets","timestamp":"2026-12-25T15:15:15.668256700Z","schemaValidationErrors":[{"message":"Field 'type.name' must match \"^[\\p{L}][\\p{L}\\s\\-']{0,79}$\" (rejected value: )","field":"type.name","defaultMessage":"must match \"^[\\p{L}][\\p{L}\\s\\-']{0,79}$\"","rejectedValue":""},{"message":"Field 'type.name' size must be between 1 and 80 (rejected value: )","field":"type.name","defaultMessage":"size must be between 1 and 80","rejectedValue":""}]}
+    Forwarded URL = null
+   Redirected URL = null
+          Cookies = []
+INFO  MockServletContext - Initializing Spring TestDispatcherServlet ''
+INFO  TestDispatcherServlet - Initializing Servlet ''
+INFO  TestDispatcherServlet - Completed initialization in 0 ms
+INFO  MockServletContext - Initializing Spring TestDispatcherServlet ''
+INFO  TestDispatcherServlet - Initializing Servlet ''
+INFO  TestDispatcherServlet - Completed initialization in 0 ms
+DEBUG ExceptionControllerAdvice - Validation error at POST /api/owners/1/pets/1/visits: [Field error in object 'visitFieldsDto' on field 'date': rejected value [null]; codes [NotNull.visitFieldsDto.date,NotNull.date,NotNull.java.time.LocalDate,NotNull]; arguments [org.springframework.context.support.DefaultMessageSourceResolvable: codes [visitFieldsDto.date,date]; arguments []; default message [date]]; default message [must not be null]]
+INFO  MockServletContext - Initializing Spring TestDispatcherServlet ''
+INFO  TestDispatcherServlet - Initializing Servlet ''
+INFO  TestDispatcherServlet - Completed initialization in 2 ms
+DEBUG ExceptionControllerAdvice - Validation error at POST /api/owners/1/pets: [Field error in object 'petFieldsDto' on field 'type': rejected value [null]; codes [NotNull.petFieldsDto.type,NotNull.type,NotNull.org.springframework.samples.petclinic.rest.dto.PetTypeDto,NotNull]; arguments [org.springframework.context.support.DefaultMessageSourceResolvable: codes [petFieldsDto.type,type]; arguments []; default message [type]]; default message [must not be null]]
+
+MockHttpServletRequest:
+      HTTP Method = POST
+      Request URI = /api/owners/1/pets
+       Parameters = {}
+          Headers = [Content-Type:"application/json", Accept:"application/json", Content-Length:"89"]
+             Body = <no character encoding set>
+    Session Attrs = {}
+
+Handler:
+             Type = org.springframework.samples.petclinic.rest.controller.v1.OwnerRestControllerV1
+           Method = org.springframework.samples.petclinic.rest.controller.v1.OwnerRestControllerV1#addPetToOwner(Integer, PetFieldsDto)
+
+Async:
+    Async started = false
+     Async result = null
+
+Resolved Exception:
+             Type = org.springframework.web.bind.MethodArgumentNotValidException
+
+ModelAndView:
+        View name = null
+             View = null
+            Model = null
+
+FlashMap:
+       Attributes = null
+
+MockHttpServletResponse:
+           Status = 400
+    Error message = null
+          Headers = [Vary:"Origin", "Access-Control-Request-Method", "Access-Control-Request-Headers", Content-Type:"application/problem+json"]
+     Content type = application/problem+json
+             Body = {"detail":"The request contains invalid or missing parameters","status":400,"title":"MethodArgumentNotValidException","type":"http://localhost/api/owners/1/pets","timestamp":"2026-12-25T15:15:16.241413500Z","schemaValidationErrors":[{"message":"Field 'type' must not be null (rejected value: null)","field":"type","defaultMessage":"must not be null","rejectedValue":"null"}]}
+    Forwarded URL = null
+   Redirected URL = null
+          Cookies = []
+INFO  MockServletContext - Initializing Spring TestDispatcherServlet ''
+INFO  TestDispatcherServlet - Initializing Servlet ''
+INFO  TestDispatcherServlet - Completed initialization in 0 ms
+ERROR ExceptionControllerAdvice - Unexpected error at POST /api/owners
+java.lang.RuntimeException: Low-level persistence exception details
+	at org.springframework.samples.petclinic.rest.controller.v1.OwnerRestControllerV1.addOwner(OwnerRestControllerV1.java:103)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at org.springframework.aop.support.AopUtils.invokeJoinpointUsingReflection(AopUtils.java:359)
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.invokeJoinpoint(ReflectiveMethodInvocation.java:190)
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:158)
+	at org.springframework.validation.beanvalidation.MethodValidationInterceptor.invoke(MethodValidationInterceptor.java:172)
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:179)
+	at org.springframework.security.authorization.method.AuthorizationManagerBeforeMethodInterceptor.proceed(AuthorizationManagerBeforeMethodInterceptor.java:271)
+	at org.springframework.security.authorization.method.AuthorizationManagerBeforeMethodInterceptor.attemptAuthorization(AuthorizationManagerBeforeMethodInterceptor.java:266)
+	at org.springframework.security.authorization.method.AuthorizationManagerBeforeMethodInterceptor.invoke(AuthorizationManagerBeforeMethodInterceptor.java:197)
+	at org.springframework.security.config.annotation.method.configuration.DeferringMethodInterceptor.invoke(DeferringMethodInterceptor.java:44)
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:179)
+	at org.springframework.aop.framework.CglibAopProxy$DynamicAdvisedInterceptor.intercept(CglibAopProxy.java:738)
+	at org.springframework.samples.petclinic.rest.controller.v1.OwnerRestControllerV1$$SpringCGLIB$$0.addOwner(<generated>)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at org.springframework.web.method.support.InvocableHandlerMethod.doInvoke(InvocableHandlerMethod.java:252)
+	at org.springframework.web.method.support.InvocableHandlerMethod.invokeForRequest(InvocableHandlerMethod.java:184)
+	at org.springframework.web.servlet.mvc.method.annotation.ServletInvocableHandlerMethod.invokeAndHandle(ServletInvocableHandlerMethod.java:117)
+	at org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerAdapter.invokeHandlerMethod(RequestMappingHandlerAdapter.java:938)
+	at org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerAdapter.handleInternal(RequestMappingHandlerAdapter.java:857)
+	at org.springframework.web.servlet.mvc.method.AbstractHandlerMethodAdapter.handle(AbstractHandlerMethodAdapter.java:86)
+	at org.springframework.web.servlet.DispatcherServlet.doDispatch(DispatcherServlet.java:963)
+	at org.springframework.web.servlet.DispatcherServlet.doService(DispatcherServlet.java:866)
+	at org.springframework.web.servlet.FrameworkServlet.processRequest(FrameworkServlet.java:1001)
+	at org.springframework.web.servlet.FrameworkServlet.doPost(FrameworkServlet.java:913)
+	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:649)
+	at org.springframework.web.servlet.FrameworkServlet.service(FrameworkServlet.java:872)
+	at org.springframework.test.web.servlet.TestDispatcherServlet.service(TestDispatcherServlet.java:72)
+	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:710)
+	at org.springframework.mock.web.MockFilterChain$ServletFilterProxy.doFilter(MockFilterChain.java:160)
+	at org.springframework.mock.web.MockFilterChain.doFilter(MockFilterChain.java:127)
+	at org.springframework.test.web.servlet.MockMvc.perform(MockMvc.java:199)
+	at org.springframework.samples.petclinic.rest.controller.OwnerRestControllerV1Tests.testCreateOwnerWithUnexpectedErrorShouldReturnInternalServerErrorWithGenericDetail(OwnerRestControllerV1Tests.java:601)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at org.junit.platform.commons.util.ReflectionUtils.invokeMethod(ReflectionUtils.java:700)
+	at org.junit.platform.commons.support.ReflectionSupport.invokeMethod(ReflectionSupport.java:528)
+	at org.junit.jupiter.engine.support.MethodReflectionUtils.invoke(MethodReflectionUtils.java:53)
+	at org.junit.jupiter.engine.execution.MethodInvocation.proceed(MethodInvocation.java:61)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain$ValidatingInvocation.proceed(InvocationInterceptorChain.java:124)
+	at org.junit.jupiter.engine.extension.TimeoutExtension.intercept(TimeoutExtension.java:163)
+	at org.junit.jupiter.engine.extension.TimeoutExtension.interceptTestableMethod(TimeoutExtension.java:148)
+	at org.junit.jupiter.engine.extension.TimeoutExtension.interceptTestMethod(TimeoutExtension.java:86)
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker$ReflectiveInterceptorCall.lambda$ofVoidMethod$0(InterceptingExecutableInvoker.java:124)
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.lambda$invoke$0(InterceptingExecutableInvoker.java:105)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain$InterceptedInvocation.proceed(InvocationInterceptorChain.java:99)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain.proceed(InvocationInterceptorChain.java:66)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain.chainAndInvoke(InvocationInterceptorChain.java:47)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain.invoke(InvocationInterceptorChain.java:39)
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.invoke(InterceptingExecutableInvoker.java:104)
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.invoke(InterceptingExecutableInvoker.java:98)
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.invokeVoid(InterceptingExecutableInvoker.java:71)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.lambda$invokeTestMethod$0(TestMethodTestDescriptor.java:219)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:74)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.invokeTestMethod(TestMethodTestDescriptor.java:215)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.execute(TestMethodTestDescriptor.java:157)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.execute(TestMethodTestDescriptor.java:70)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$2(NodeTestTask.java:176)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:74)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$1(NodeTestTask.java:166)
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:139)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$0(NodeTestTask.java:164)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:74)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:163)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:116)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1597)
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.invokeAll(SameThreadHierarchicalTestExecutorService.java:42)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$2(NodeTestTask.java:180)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:74)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$1(NodeTestTask.java:166)
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:139)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$0(NodeTestTask.java:164)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:74)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:163)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:116)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1597)
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.invokeAll(SameThreadHierarchicalTestExecutorService.java:42)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$2(NodeTestTask.java:180)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:74)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$1(NodeTestTask.java:166)
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:139)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$0(NodeTestTask.java:164)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:74)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:163)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:116)
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.submit(SameThreadHierarchicalTestExecutorService.java:36)
+	at org.junit.platform.engine.support.hierarchical.HierarchicalTestExecutor.execute(HierarchicalTestExecutor.java:52)
+	at org.junit.platform.engine.support.hierarchical.HierarchicalTestEngine.execute(HierarchicalTestEngine.java:58)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.executeEngine(EngineExecutionOrchestrator.java:256)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.failOrExecuteEngine(EngineExecutionOrchestrator.java:228)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:189)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:109)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.lambda$execute$0(EngineExecutionOrchestrator.java:66)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.withInterceptedStreams(EngineExecutionOrchestrator.java:168)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:65)
+	at org.junit.platform.launcher.core.DefaultLauncher.execute(DefaultLauncher.java:137)
+	at org.junit.platform.launcher.core.DefaultLauncher.execute(DefaultLauncher.java:126)
+	at org.junit.platform.launcher.core.DelegatingLauncher.execute(DelegatingLauncher.java:71)
+	at org.junit.platform.launcher.core.InterceptingLauncher.lambda$execute$2(InterceptingLauncher.java:66)
+	at org.junit.platform.launcher.core.ClasspathAlignmentCheckingLauncherInterceptor.intercept(ClasspathAlignmentCheckingLauncherInterceptor.java:25)
+	at org.junit.platform.launcher.core.InterceptingLauncher.execute(InterceptingLauncher.java:65)
+	at org.junit.platform.launcher.core.DelegatingLauncher.execute(DelegatingLauncher.java:71)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at org.apache.maven.surefire.api.util.ReflectionUtils.invokeMethodWithArray(ReflectionUtils.java:125)
+	at org.apache.maven.surefire.junitplatform.LauncherAdapter.executeWithCancellationToken(LauncherAdapter.java:68)
+	at org.apache.maven.surefire.junitplatform.LauncherAdapter.execute(LauncherAdapter.java:54)
+	at org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.execute(JUnitPlatformProvider.java:334)
+	at org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.invokeAllTests(JUnitPlatformProvider.java:304)
+	at org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.invoke(JUnitPlatformProvider.java:251)
+	at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:409)
+	at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:190)
+	at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:547)
+	at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:535)
+
+MockHttpServletRequest:
+      HTTP Method = POST
+      Request URI = /api/owners
+       Parameters = {}
+          Headers = [Content-Type:"application/json", Accept:"application/json", Content-Length:"303"]
+             Body = <no character encoding set>
+    Session Attrs = {}
+
+Handler:
+             Type = org.springframework.samples.petclinic.rest.controller.v1.OwnerRestControllerV1
+           Method = org.springframework.samples.petclinic.rest.controller.v1.OwnerRestControllerV1#addOwner(OwnerFieldsDto)
+
+Async:
+    Async started = false
+     Async result = null
+
+Resolved Exception:
+             Type = java.lang.RuntimeException
+
+ModelAndView:
+        View name = null
+             View = null
+            Model = null
+
+FlashMap:
+       Attributes = null
+
+MockHttpServletResponse:
+           Status = 500
+    Error message = null
+          Headers = [Vary:"Origin", "Access-Control-Request-Method", "Access-Control-Request-Headers", Content-Type:"application/problem+json"]
+     Content type = application/problem+json
+             Body = {"detail":"An unexpected error occurred while processing your request","status":500,"title":"RuntimeException","type":"http://localhost/api/owners","timestamp":"2026-12-25T15:15:16.610479400Z","schemaValidationErrors":[]}
+    Forwarded URL = null
+   Redirected URL = null
+          Cookies = []
+INFO  MockServletContext - Initializing Spring TestDispatcherServlet ''
+INFO  TestDispatcherServlet - Initializing Servlet ''
+INFO  TestDispatcherServlet - Completed initialization in 1 ms
+DEBUG ExceptionControllerAdvice - Validation error at POST /api/owners: [Field error in object 'ownerFieldsDto' on field 'telephone': rejected value [123456789]; codes [Pattern.ownerFieldsDto.telephone,Pattern.telephone,Pattern.java.lang.String,Pattern]; arguments [org.springframework.context.support.DefaultMessageSourceResolvable: codes [ownerFieldsDto.telephone,telephone]; arguments []; default message [telephone],[Ljakarta.validation.constraints.Pattern$Flag;@27b2e627,^[0-9]{10}$]; default message [must match "^[0-9]{10}$"], Field error in object 'ownerFieldsDto' on field 'telephone': rejected value [123456789]; codes [Size.ownerFieldsDto.telephone,Size.telephone,Size.java.lang.String,Size]; arguments [org.springframework.context.support.DefaultMessageSourceResolvable: codes [ownerFieldsDto.telephone,telephone]; arguments []; default message [telephone],10,10]; default message [size must be between 10 and 10]]
+INFO  MockServletContext - Initializing Spring TestDispatcherServlet ''
+INFO  TestDispatcherServlet - Initializing Servlet ''
+INFO  TestDispatcherServlet - Completed initialization in 0 ms
+DEBUG ExceptionControllerAdvice - Validation error at POST /api/owners: [Field error in object 'ownerFieldsDto' on field 'telephone': rejected value [12345678901]; codes [Size.ownerFieldsDto.telephone,Size.telephone,Size.java.lang.String,Size]; arguments [org.springframework.context.support.DefaultMessageSourceResolvable: codes [ownerFieldsDto.telephone,telephone]; arguments []; default message [telephone],10,10]; default message [size must be between 10 and 10], Field error in object 'ownerFieldsDto' on field 'telephone': rejected value [12345678901]; codes [Pattern.ownerFieldsDto.telephone,Pattern.telephone,Pattern.java.lang.String,Pattern]; arguments [org.springframework.context.support.DefaultMessageSourceResolvable: codes [ownerFieldsDto.telephone,telephone]; arguments []; default message [telephone],[Ljakarta.validation.constraints.Pattern$Flag;@27b2e627,^[0-9]{10}$]; default message [must match "^[0-9]{10}$"]]
+INFO  MockServletContext - Initializing Spring TestDispatcherServlet ''
+INFO  TestDispatcherServlet - Initializing Servlet ''
+INFO  TestDispatcherServlet - Completed initialization in 0 ms
+DEBUG ExceptionControllerAdvice - Validation error at POST /api/owners: [Field error in object 'ownerFieldsDto' on field 'telephone': rejected value [abcdefghij]; codes [Pattern.ownerFieldsDto.telephone,Pattern.telephone,Pattern.java.lang.String,Pattern]; arguments [org.springframework.context.support.DefaultMessageSourceResolvable: codes [ownerFieldsDto.telephone,telephone]; arguments []; default message [telephone],[Ljakarta.validation.constraints.Pattern$Flag;@27b2e627,^[0-9]{10}$]; default message [must match "^[0-9]{10}$"]]
+INFO  MockServletContext - Initializing Spring TestDispatcherServlet ''
+INFO  TestDispatcherServlet - Initializing Servlet ''
+INFO  TestDispatcherServlet - Completed initialization in 0 ms
+DEBUG ExceptionControllerAdvice - Validation error at POST /api/owners: [Field error in object 'ownerFieldsDto' on field 'telephone': rejected value [+123456789]; codes [Pattern.ownerFieldsDto.telephone,Pattern.telephone,Pattern.java.lang.String,Pattern]; arguments [org.springframework.context.support.DefaultMessageSourceResolvable: codes [ownerFieldsDto.telephone,telephone]; arguments []; default message [telephone],[Ljakarta.validation.constraints.Pattern$Flag;@27b2e627,^[0-9]{10}$]; default message [must match "^[0-9]{10}$"]]
+INFO  MockServletContext - Initializing Spring TestDispatcherServlet ''
+INFO  TestDispatcherServlet - Initializing Servlet ''
+INFO  TestDispatcherServlet - Completed initialization in 0 ms
+DEBUG ExceptionControllerAdvice - Validation error at PUT /api/owners/1: [Field error in object 'ownerFieldsDto' on field 'telephone': rejected value [123456789]; codes [Size.ownerFieldsDto.telephone,Size.telephone,Size.java.lang.String,Size]; arguments [org.springframework.context.support.DefaultMessageSourceResolvable: codes [ownerFieldsDto.telephone,telephone]; arguments []; default message [telephone],10,10]; default message [size must be between 10 and 10], Field error in object 'ownerFieldsDto' on field 'telephone': rejected value [123456789]; codes [Pattern.ownerFieldsDto.telephone,Pattern.telephone,Pattern.java.lang.String,Pattern]; arguments [org.springframework.context.support.DefaultMessageSourceResolvable: codes [ownerFieldsDto.telephone,telephone]; arguments []; default message [telephone],[Ljakarta.validation.constraints.Pattern$Flag;@27b2e627,^[0-9]{10}$]; default message [must match "^[0-9]{10}$"]]
+INFO  MockServletContext - Initializing Spring TestDispatcherServlet ''
+INFO  TestDispatcherServlet - Initializing Servlet ''
+INFO  TestDispatcherServlet - Completed initialization in 0 ms
+DEBUG ExceptionControllerAdvice - Validation error at PUT /api/owners/1: [Field error in object 'ownerFieldsDto' on field 'telephone': rejected value [12345678901]; codes [Pattern.ownerFieldsDto.telephone,Pattern.telephone,Pattern.java.lang.String,Pattern]; arguments [org.springframework.context.support.DefaultMessageSourceResolvable: codes [ownerFieldsDto.telephone,telephone]; arguments []; default message [telephone],[Ljakarta.validation.constraints.Pattern$Flag;@27b2e627,^[0-9]{10}$]; default message [must match "^[0-9]{10}$"], Field error in object 'ownerFieldsDto' on field 'telephone': rejected value [12345678901]; codes [Size.ownerFieldsDto.telephone,Size.telephone,Size.java.lang.String,Size]; arguments [org.springframework.context.support.DefaultMessageSourceResolvable: codes [ownerFieldsDto.telephone,telephone]; arguments []; default message [telephone],10,10]; default message [size must be between 10 and 10]]
+INFO  MockServletContext - Initializing Spring TestDispatcherServlet ''
+INFO  TestDispatcherServlet - Initializing Servlet ''
+INFO  TestDispatcherServlet - Completed initialization in 1 ms
+DEBUG ExceptionControllerAdvice - Validation error at PUT /api/owners/1: [Field error in object 'ownerFieldsDto' on field 'telephone': rejected value [abcdefghij]; codes [Pattern.ownerFieldsDto.telephone,Pattern.telephone,Pattern.java.lang.String,Pattern]; arguments [org.springframework.context.support.DefaultMessageSourceResolvable: codes [ownerFieldsDto.telephone,telephone]; arguments []; default message [telephone],[Ljakarta.validation.constraints.Pattern$Flag;@27b2e627,^[0-9]{10}$]; default message [must match "^[0-9]{10}$"]]
+INFO  MockServletContext - Initializing Spring TestDispatcherServlet ''
+INFO  TestDispatcherServlet - Initializing Servlet ''
+INFO  TestDispatcherServlet - Completed initialization in 1 ms
+DEBUG ExceptionControllerAdvice - Validation error at PUT /api/owners/1: [Field error in object 'ownerFieldsDto' on field 'telephone': rejected value [+123456789]; codes [Pattern.ownerFieldsDto.telephone,Pattern.telephone,Pattern.java.lang.String,Pattern]; arguments [org.springframework.context.support.DefaultMessageSourceResolvable: codes [ownerFieldsDto.telephone,telephone]; arguments []; default message [telephone],[Ljakarta.validation.constraints.Pattern$Flag;@27b2e627,^[0-9]{10}$]; default message [must match "^[0-9]{10}$"]]
+INFO  MockServletContext - Initializing Spring TestDispatcherServlet ''
+INFO  TestDispatcherServlet - Initializing Servlet ''
+INFO  TestDispatcherServlet - Completed initialization in 0 ms
+DEBUG ExceptionControllerAdvice - Validation error at PUT /api/owners/1/pets/3: [Field error in object 'petFieldsDto' on field 'name': rejected value []; codes [Size.petFieldsDto.name,Size.name,Size.java.lang.String,Size]; arguments [org.springframework.context.support.DefaultMessageSourceResolvable: codes [petFieldsDto.name,name]; arguments []; default message [name],30,1]; default message [size must be between 1 and 30], Field error in object 'petFieldsDto' on field 'name': rejected value []; codes [Pattern.petFieldsDto.name,Pattern.name,Pattern.java.lang.String,Pattern]; arguments [org.springframework.context.support.DefaultMessageSourceResolvable: codes [petFieldsDto.name,name]; arguments []; default message [name],[Ljakarta.validation.constraints.Pattern$Flag;@27b2e627,^[\p{L}]+([ '-][\p{L}]+){0,2}$]; default message [must match "^[\p{L}]+([ '-][\p{L}]+){0,2}$"]]
+INFO  MockServletContext - Initializing Spring TestDispatcherServlet ''
+INFO  TestDispatcherServlet - Initializing Servlet ''
+INFO  TestDispatcherServlet - Completed initialization in 0 ms
+DEBUG ExceptionControllerAdvice - Validation error at PUT /api/owners/1/pets/3: [Field error in object 'petFieldsDto' on field 'name': rejected value [ ]; codes [Pattern.petFieldsDto.name,Pattern.name,Pattern.java.lang.String,Pattern]; arguments [org.springframework.context.support.DefaultMessageSourceResolvable: codes [petFieldsDto.name,name]; arguments []; default message [name],[Ljakarta.validation.constraints.Pattern$Flag;@27b2e627,^[\p{L}]+([ '-][\p{L}]+){0,2}$]; default message [must match "^[\p{L}]+([ '-][\p{L}]+){0,2}$"]]
+INFO  MockServletContext - Initializing Spring TestDispatcherServlet ''
+INFO  TestDispatcherServlet - Initializing Servlet ''
+INFO  TestDispatcherServlet - Completed initialization in 2 ms
+DEBUG ExceptionControllerAdvice - Validation error at PUT /api/owners/1/pets/3: [Field error in object 'petFieldsDto' on field 'name': rejected value [Leo123]; codes [Pattern.petFieldsDto.name,Pattern.name,Pattern.java.lang.String,Pattern]; arguments [org.springframework.context.support.DefaultMessageSourceResolvable: codes [petFieldsDto.name,name]; arguments []; default message [name],[Ljakarta.validation.constraints.Pattern$Flag;@27b2e627,^[\p{L}]+([ '-][\p{L}]+){0,2}$]; default message [must match "^[\p{L}]+([ '-][\p{L}]+){0,2}$"]]
+INFO  MockServletContext - Initializing Spring TestDispatcherServlet ''
+INFO  TestDispatcherServlet - Initializing Servlet ''
+INFO  TestDispatcherServlet - Completed initialization in 3 ms
+DEBUG ExceptionControllerAdvice - Validation error at PUT /api/owners/1/pets/3: [Field error in object 'petFieldsDto' on field 'name': rejected value [Leo@]; codes [Pattern.petFieldsDto.name,Pattern.name,Pattern.java.lang.String,Pattern]; arguments [org.springframework.context.support.DefaultMessageSourceResolvable: codes [petFieldsDto.name,name]; arguments []; default message [name],[Ljakarta.validation.constraints.Pattern$Flag;@27b2e627,^[\p{L}]+([ '-][\p{L}]+){0,2}$]; default message [must match "^[\p{L}]+([ '-][\p{L}]+){0,2}$"]]
+INFO  MockServletContext - Initializing Spring TestDispatcherServlet ''
+INFO  TestDispatcherServlet - Initializing Servlet ''
+INFO  TestDispatcherServlet - Completed initialization in 1 ms
+WARN  ExceptionControllerAdvice - Data integrity violation at POST /api/owners/1/pets: could not execute statement; SQL [insert into pets ...]; constraint [fk_pet_owner]
+DEBUG ExceptionControllerAdvice - Data integrity violation stacktrace
+org.springframework.dao.DataIntegrityViolationException: could not execute statement; SQL [insert into pets ...]; constraint [fk_pet_owner]
+	at org.springframework.samples.petclinic.rest.controller.v1.OwnerRestControllerV1.addPetToOwner(OwnerRestControllerV1.java:149)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at org.springframework.aop.support.AopUtils.invokeJoinpointUsingReflection(AopUtils.java:359)
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.invokeJoinpoint(ReflectiveMethodInvocation.java:190)
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:158)
+	at org.springframework.validation.beanvalidation.MethodValidationInterceptor.invoke(MethodValidationInterceptor.java:172)
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:179)
+	at org.springframework.security.authorization.method.AuthorizationManagerBeforeMethodInterceptor.proceed(AuthorizationManagerBeforeMethodInterceptor.java:271)
+	at org.springframework.security.authorization.method.AuthorizationManagerBeforeMethodInterceptor.attemptAuthorization(AuthorizationManagerBeforeMethodInterceptor.java:266)
+	at org.springframework.security.authorization.method.AuthorizationManagerBeforeMethodInterceptor.invoke(AuthorizationManagerBeforeMethodInterceptor.java:197)
+	at org.springframework.security.config.annotation.method.configuration.DeferringMethodInterceptor.invoke(DeferringMethodInterceptor.java:44)
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:179)
+	at org.springframework.aop.framework.CglibAopProxy$DynamicAdvisedInterceptor.intercept(CglibAopProxy.java:738)
+	at org.springframework.samples.petclinic.rest.controller.v1.OwnerRestControllerV1$$SpringCGLIB$$0.addPetToOwner(<generated>)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at org.springframework.web.method.support.InvocableHandlerMethod.doInvoke(InvocableHandlerMethod.java:252)
+	at org.springframework.web.method.support.InvocableHandlerMethod.invokeForRequest(InvocableHandlerMethod.java:184)
+	at org.springframework.web.servlet.mvc.method.annotation.ServletInvocableHandlerMethod.invokeAndHandle(ServletInvocableHandlerMethod.java:117)
+	at org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerAdapter.invokeHandlerMethod(RequestMappingHandlerAdapter.java:938)
+	at org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerAdapter.handleInternal(RequestMappingHandlerAdapter.java:857)
+	at org.springframework.web.servlet.mvc.method.AbstractHandlerMethodAdapter.handle(AbstractHandlerMethodAdapter.java:86)
+	at org.springframework.web.servlet.DispatcherServlet.doDispatch(DispatcherServlet.java:963)
+	at org.springframework.web.servlet.DispatcherServlet.doService(DispatcherServlet.java:866)
+	at org.springframework.web.servlet.FrameworkServlet.processRequest(FrameworkServlet.java:1001)
+	at org.springframework.web.servlet.FrameworkServlet.doPost(FrameworkServlet.java:913)
+	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:649)
+	at org.springframework.web.servlet.FrameworkServlet.service(FrameworkServlet.java:872)
+	at org.springframework.test.web.servlet.TestDispatcherServlet.service(TestDispatcherServlet.java:72)
+	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:710)
+	at org.springframework.mock.web.MockFilterChain$ServletFilterProxy.doFilter(MockFilterChain.java:160)
+	at org.springframework.mock.web.MockFilterChain.doFilter(MockFilterChain.java:127)
+	at org.springframework.test.web.servlet.MockMvc.perform(MockMvc.java:199)
+	at org.springframework.samples.petclinic.rest.controller.OwnerRestControllerV1Tests.testCreatePetShouldNotExposeTechnicalDetails(OwnerRestControllerV1Tests.java:490)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at org.junit.platform.commons.util.ReflectionUtils.invokeMethod(ReflectionUtils.java:700)
+	at org.junit.platform.commons.support.ReflectionSupport.invokeMethod(ReflectionSupport.java:528)
+	at org.junit.jupiter.engine.support.MethodReflectionUtils.invoke(MethodReflectionUtils.java:53)
+	at org.junit.jupiter.engine.execution.MethodInvocation.proceed(MethodInvocation.java:61)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain$ValidatingInvocation.proceed(InvocationInterceptorChain.java:124)
+	at org.junit.jupiter.engine.extension.TimeoutExtension.intercept(TimeoutExtension.java:163)
+	at org.junit.jupiter.engine.extension.TimeoutExtension.interceptTestableMethod(TimeoutExtension.java:148)
+	at org.junit.jupiter.engine.extension.TimeoutExtension.interceptTestMethod(TimeoutExtension.java:86)
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker$ReflectiveInterceptorCall.lambda$ofVoidMethod$0(InterceptingExecutableInvoker.java:124)
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.lambda$invoke$0(InterceptingExecutableInvoker.java:105)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain$InterceptedInvocation.proceed(InvocationInterceptorChain.java:99)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain.proceed(InvocationInterceptorChain.java:66)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain.chainAndInvoke(InvocationInterceptorChain.java:47)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain.invoke(InvocationInterceptorChain.java:39)
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.invoke(InterceptingExecutableInvoker.java:104)
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.invoke(InterceptingExecutableInvoker.java:98)
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.invokeVoid(InterceptingExecutableInvoker.java:71)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.lambda$invokeTestMethod$0(TestMethodTestDescriptor.java:219)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:74)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.invokeTestMethod(TestMethodTestDescriptor.java:215)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.execute(TestMethodTestDescriptor.java:157)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.execute(TestMethodTestDescriptor.java:70)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$2(NodeTestTask.java:176)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:74)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$1(NodeTestTask.java:166)
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:139)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$0(NodeTestTask.java:164)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:74)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:163)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:116)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1597)
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.invokeAll(SameThreadHierarchicalTestExecutorService.java:42)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$2(NodeTestTask.java:180)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:74)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$1(NodeTestTask.java:166)
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:139)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$0(NodeTestTask.java:164)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:74)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:163)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:116)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1597)
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.invokeAll(SameThreadHierarchicalTestExecutorService.java:42)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$2(NodeTestTask.java:180)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:74)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$1(NodeTestTask.java:166)
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:139)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$0(NodeTestTask.java:164)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:74)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:163)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:116)
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.submit(SameThreadHierarchicalTestExecutorService.java:36)
+	at org.junit.platform.engine.support.hierarchical.HierarchicalTestExecutor.execute(HierarchicalTestExecutor.java:52)
+	at org.junit.platform.engine.support.hierarchical.HierarchicalTestEngine.execute(HierarchicalTestEngine.java:58)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.executeEngine(EngineExecutionOrchestrator.java:256)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.failOrExecuteEngine(EngineExecutionOrchestrator.java:228)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:189)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:109)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.lambda$execute$0(EngineExecutionOrchestrator.java:66)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.withInterceptedStreams(EngineExecutionOrchestrator.java:168)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:65)
+	at org.junit.platform.launcher.core.DefaultLauncher.execute(DefaultLauncher.java:137)
+	at org.junit.platform.launcher.core.DefaultLauncher.execute(DefaultLauncher.java:126)
+	at org.junit.platform.launcher.core.DelegatingLauncher.execute(DelegatingLauncher.java:71)
+	at org.junit.platform.launcher.core.InterceptingLauncher.lambda$execute$2(InterceptingLauncher.java:66)
+	at org.junit.platform.launcher.core.ClasspathAlignmentCheckingLauncherInterceptor.intercept(ClasspathAlignmentCheckingLauncherInterceptor.java:25)
+	at org.junit.platform.launcher.core.InterceptingLauncher.execute(InterceptingLauncher.java:65)
+	at org.junit.platform.launcher.core.DelegatingLauncher.execute(DelegatingLauncher.java:71)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at org.apache.maven.surefire.api.util.ReflectionUtils.invokeMethodWithArray(ReflectionUtils.java:125)
+	at org.apache.maven.surefire.junitplatform.LauncherAdapter.executeWithCancellationToken(LauncherAdapter.java:68)
+	at org.apache.maven.surefire.junitplatform.LauncherAdapter.execute(LauncherAdapter.java:54)
+	at org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.execute(JUnitPlatformProvider.java:334)
+	at org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.invokeAllTests(JUnitPlatformProvider.java:304)
+	at org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.invoke(JUnitPlatformProvider.java:251)
+	at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:409)
+	at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:190)
+	at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:547)
+	at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:535)
+
+MockHttpServletRequest:
+      HTTP Method = POST
+      Request URI = /api/owners/1/pets
+       Parameters = {}
+          Headers = [Content-Type:"application/json", Accept:"application/json", Content-Length:"106"]
+             Body = <no character encoding set>
+    Session Attrs = {}
+
+Handler:
+             Type = org.springframework.samples.petclinic.rest.controller.v1.OwnerRestControllerV1
+           Method = org.springframework.samples.petclinic.rest.controller.v1.OwnerRestControllerV1#addPetToOwner(Integer, PetFieldsDto)
+
+Async:
+    Async started = false
+     Async result = null
+
+Resolved Exception:
+             Type = org.springframework.dao.DataIntegrityViolationException
+
+ModelAndView:
+        View name = null
+             View = null
+            Model = null
+
+FlashMap:
+       Attributes = null
+
+MockHttpServletResponse:
+           Status = 404
+    Error message = null
+          Headers = [Vary:"Origin", "Access-Control-Request-Method", "Access-Control-Request-Headers", Content-Type:"application/problem+json"]
+     Content type = application/problem+json
+             Body = {"detail":"The requested resource could not be processed due to a data constraint violation","status":404,"title":"DataIntegrityViolationException","type":"http://localhost/api/owners/1/pets","timestamp":"2026-12-25T15:15:19.911021Z","schemaValidationErrors":[]}
+    Forwarded URL = null
+   Redirected URL = null
+          Cookies = []
+INFO  MockServletContext - Initializing Spring TestDispatcherServlet ''
+INFO  TestDispatcherServlet - Initializing Servlet ''
+INFO  TestDispatcherServlet - Completed initialization in 0 ms
+DEBUG ExceptionControllerAdvice - Validation error at POST /api/owners/1/pets: [Field error in object 'petFieldsDto' on field 'name': rejected value [   ]; codes [Pattern.petFieldsDto.name,Pattern.name,Pattern.java.lang.String,Pattern]; arguments [org.springframework.context.support.DefaultMessageSourceResolvable: codes [petFieldsDto.name,name]; arguments []; default message [name],[Ljakarta.validation.constraints.Pattern$Flag;@27b2e627,^[\p{L}]+([ '-][\p{L}]+){0,2}$]; default message [must match "^[\p{L}]+([ '-][\p{L}]+){0,2}$"]]
+INFO  MockServletContext - Initializing Spring TestDispatcherServlet ''
+INFO  TestDispatcherServlet - Initializing Servlet ''
+INFO  TestDispatcherServlet - Completed initialization in 0 ms
+DEBUG ExceptionControllerAdvice - Validation error at PUT /api/owners/1/pets/3: [Field error in object 'petFieldsDto' on field 'name': rejected value [   ]; codes [Pattern.petFieldsDto.name,Pattern.name,Pattern.java.lang.String,Pattern]; arguments [org.springframework.context.support.DefaultMessageSourceResolvable: codes [petFieldsDto.name,name]; arguments []; default message [name],[Ljakarta.validation.constraints.Pattern$Flag;@27b2e627,^[\p{L}]+([ '-][\p{L}]+){0,2}$]; default message [must match "^[\p{L}]+([ '-][\p{L}]+){0,2}$"]]
+INFO  MockServletContext - Initializing Spring TestDispatcherServlet ''
+INFO  TestDispatcherServlet - Initializing Servlet ''
+INFO  TestDispatcherServlet - Completed initialization in 0 ms
+INFO  MockServletContext - Initializing Spring TestDispatcherServlet ''
+INFO  TestDispatcherServlet - Initializing Servlet ''
+INFO  TestDispatcherServlet - Completed initialization in 0 ms
+INFO  MockServletContext - Initializing Spring TestDispatcherServlet ''
+INFO  TestDispatcherServlet - Initializing Servlet ''
+INFO  TestDispatcherServlet - Completed initialization in 2 ms
+INFO  MockServletContext - Initializing Spring TestDispatcherServlet ''
+INFO  TestDispatcherServlet - Initializing Servlet ''
+INFO  TestDispatcherServlet - Completed initialization in 0 ms
+DEBUG ExceptionControllerAdvice - Validation error at POST /api/owners/1/pets: [Field error in object 'petFieldsDto' on field 'name': rejected value [null]; codes [NotNull.petFieldsDto.name,NotNull.name,NotNull.java.lang.String,NotNull]; arguments [org.springframework.context.support.DefaultMessageSourceResolvable: codes [petFieldsDto.name,name]; arguments []; default message [name]]; default message [must not be null]]
+
+MockHttpServletRequest:
+      HTTP Method = POST
+      Request URI = /api/owners/1/pets
+       Parameters = {}
+          Headers = [Content-Type:"application/json", Accept:"application/json", Content-Length:"104"]
+             Body = <no character encoding set>
+    Session Attrs = {}
+
+Handler:
+             Type = org.springframework.samples.petclinic.rest.controller.v1.OwnerRestControllerV1
+           Method = org.springframework.samples.petclinic.rest.controller.v1.OwnerRestControllerV1#addPetToOwner(Integer, PetFieldsDto)
+
+Async:
+    Async started = false
+     Async result = null
+
+Resolved Exception:
+             Type = org.springframework.web.bind.MethodArgumentNotValidException
+
+ModelAndView:
+        View name = null
+             View = null
+            Model = null
+
+FlashMap:
+       Attributes = null
+
+MockHttpServletResponse:
+           Status = 400
+    Error message = null
+          Headers = [Vary:"Origin", "Access-Control-Request-Method", "Access-Control-Request-Headers", Content-Type:"application/problem+json"]
+     Content type = application/problem+json
+             Body = {"detail":"The request contains invalid or missing parameters","status":400,"title":"MethodArgumentNotValidException","type":"http://localhost/api/owners/1/pets","timestamp":"2026-12-25T15:15:20.895743200Z","schemaValidationErrors":[{"message":"Field 'name' must not be null (rejected value: null)","field":"name","defaultMessage":"must not be null","rejectedValue":"null"}]}
+    Forwarded URL = null
+   Redirected URL = null
+          Cookies = []
+INFO  MockServletContext - Initializing Spring TestDispatcherServlet ''
+INFO  TestDispatcherServlet - Initializing Servlet ''
+INFO  TestDispatcherServlet - Completed initialization in 0 ms
+INFO  MockServletContext - Initializing Spring TestDispatcherServlet ''
+INFO  TestDispatcherServlet - Initializing Servlet ''
+INFO  TestDispatcherServlet - Completed initialization in 0 ms
+INFO  MockServletContext - Initializing Spring TestDispatcherServlet ''
+INFO  TestDispatcherServlet - Initializing Servlet ''
+INFO  TestDispatcherServlet - Completed initialization in 2 ms
+DEBUG ExceptionControllerAdvice - Validation error at POST /api/owners/1/pets/3/visits: [Field error in object 'visitFieldsDto' on field 'description': rejected value [   ]; codes [Pattern.visitFieldsDto.description,Pattern.description,Pattern.java.lang.String,Pattern]; arguments [org.springframework.context.support.DefaultMessageSourceResolvable: codes [visitFieldsDto.description,description]; arguments []; default message [description],[Ljakarta.validation.constraints.Pattern$Flag;@27b2e627,[\s\S]*\S[\s\S]*]; default message [must match "[\s\S]*\S[\s\S]*"]]
+INFO  MockServletContext - Initializing Spring TestDispatcherServlet ''
+INFO  TestDispatcherServlet - Initializing Servlet ''
+INFO  TestDispatcherServlet - Completed initialization in 0 ms
+INFO  MockServletContext - Initializing Spring TestDispatcherServlet ''
+INFO  TestDispatcherServlet - Initializing Servlet ''
+INFO  TestDispatcherServlet - Completed initialization in 0 ms
+INFO  MockServletContext - Initializing Spring TestDispatcherServlet ''
+INFO  TestDispatcherServlet - Initializing Servlet ''
+INFO  TestDispatcherServlet - Completed initialization in 0 ms
+INFO  MockServletContext - Initializing Spring TestDispatcherServlet ''
+INFO  TestDispatcherServlet - Initializing Servlet ''
+INFO  TestDispatcherServlet - Completed initialization in 0 ms
+INFO  MockServletContext - Initializing Spring TestDispatcherServlet ''
+INFO  TestDispatcherServlet - Initializing Servlet ''
+INFO  TestDispatcherServlet - Completed initialization in 0 ms
+newVisitAsJSON {"date":"2026-12-25","description":"rabies shot","id":999,"pet":{"birthDate":null,"id":4,"name":null,"owner":null,"type":null,"visits":[]}}
+INFO  MockServletContext - Initializing Spring TestDispatcherServlet ''
+INFO  TestDispatcherServlet - Initializing Servlet ''
+INFO  TestDispatcherServlet - Completed initialization in 0 ms
+DEBUG ExceptionControllerAdvice - Validation error at PUT /api/owners/1/pets/3: [Field error in object 'petFieldsDto' on field 'birthDate': rejected value [null]; codes [NotNull.petFieldsDto.birthDate,NotNull.birthDate,NotNull.java.time.LocalDate,NotNull]; arguments [org.springframework.context.support.DefaultMessageSourceResolvable: codes [petFieldsDto.birthDate,birthDate]; arguments []; default message [birthDate]]; default message [must not be null]]
+INFO  MockServletContext - Initializing Spring TestDispatcherServlet ''
+INFO  TestDispatcherServlet - Initializing Servlet ''
+INFO  TestDispatcherServlet - Completed initialization in 0 ms
+INFO  MockServletContext - Initializing Spring TestDispatcherServlet ''
+INFO  TestDispatcherServlet - Initializing Servlet ''
+INFO  TestDispatcherServlet - Completed initialization in 0 ms
+DEBUG ExceptionControllerAdvice - Validation error at POST /api/owners: [Field error in object 'ownerFieldsDto' on field 'firstName': rejected value [null]; codes [NotNull.ownerFieldsDto.firstName,NotNull.firstName,NotNull.java.lang.String,NotNull]; arguments [org.springframework.context.support.DefaultMessageSourceResolvable: codes [ownerFieldsDto.firstName,firstName]; arguments []; default message [firstName]]; default message [must not be null]]
+INFO  MockServletContext - Initializing Spring TestDispatcherServlet ''
+INFO  TestDispatcherServlet - Initializing Servlet ''
+INFO  TestDispatcherServlet - Completed initialization in 0 ms
+DEBUG ExceptionControllerAdvice - Validation error at POST /api/owners: [Field error in object 'ownerFieldsDto' on field 'firstName': rejected value [   ]; codes [Pattern.ownerFieldsDto.firstName,Pattern.firstName,Pattern.java.lang.String,Pattern]; arguments [org.springframework.context.support.DefaultMessageSourceResolvable: codes [ownerFieldsDto.firstName,firstName]; arguments []; default message [firstName],[Ljakarta.validation.constraints.Pattern$Flag;@27b2e627,^[\p{L}]+([ '-][\p{L}]+){0,2}$]; default message [must match "^[\p{L}]+([ '-][\p{L}]+){0,2}$"]]
+INFO  MockServletContext - Initializing Spring TestDispatcherServlet ''
+INFO  TestDispatcherServlet - Initializing Servlet ''
+INFO  TestDispatcherServlet - Completed initialization in 0 ms
+DEBUG ExceptionControllerAdvice - Validation error at POST /api/owners: [Field error in object 'ownerFieldsDto' on field 'lastName': rejected value [   ]; codes [Pattern.ownerFieldsDto.lastName,Pattern.lastName,Pattern.java.lang.String,Pattern]; arguments [org.springframework.context.support.DefaultMessageSourceResolvable: codes [ownerFieldsDto.lastName,lastName]; arguments []; default message [lastName],[Ljakarta.validation.constraints.Pattern$Flag;@27b2e627,^[\p{L}]+([ '-][\p{L}]+){0,2}\.?$]; default message [must match "^[\p{L}]+([ '-][\p{L}]+){0,2}\.?$"]]
+INFO  MockServletContext - Initializing Spring TestDispatcherServlet ''
+INFO  TestDispatcherServlet - Initializing Servlet ''
+INFO  TestDispatcherServlet - Completed initialization in 1 ms
+DEBUG ExceptionControllerAdvice - Validation error at POST /api/owners: [Field error in object 'ownerFieldsDto' on field 'address': rejected value [   ]; codes [Pattern.ownerFieldsDto.address,Pattern.address,Pattern.java.lang.String,Pattern]; arguments [org.springframework.context.support.DefaultMessageSourceResolvable: codes [ownerFieldsDto.address,address]; arguments []; default message [address],[Ljakarta.validation.constraints.Pattern$Flag;@27b2e627,[\s\S]*\S[\s\S]*]; default message [must match "[\s\S]*\S[\s\S]*"]]
+INFO  MockServletContext - Initializing Spring TestDispatcherServlet ''
+INFO  TestDispatcherServlet - Initializing Servlet ''
+INFO  TestDispatcherServlet - Completed initialization in 0 ms
+DEBUG ExceptionControllerAdvice - Validation error at POST /api/owners: [Field error in object 'ownerFieldsDto' on field 'city': rejected value [   ]; codes [Pattern.ownerFieldsDto.city,Pattern.city,Pattern.java.lang.String,Pattern]; arguments [org.springframework.context.support.DefaultMessageSourceResolvable: codes [ownerFieldsDto.city,city]; arguments []; default message [city],[Ljakarta.validation.constraints.Pattern$Flag;@27b2e627,[\s\S]*\S[\s\S]*]; default message [must match "[\s\S]*\S[\s\S]*"]]
+INFO  MockServletContext - Initializing Spring TestDispatcherServlet ''
+INFO  TestDispatcherServlet - Initializing Servlet ''
+INFO  TestDispatcherServlet - Completed initialization in 0 ms
+DEBUG ExceptionControllerAdvice - Validation error at POST /api/owners: [Field error in object 'ownerFieldsDto' on field 'telephone': rejected value [   ]; codes [Pattern.ownerFieldsDto.telephone,Pattern.telephone,Pattern.java.lang.String,Pattern]; arguments [org.springframework.context.support.DefaultMessageSourceResolvable: codes [ownerFieldsDto.telephone,telephone]; arguments []; default message [telephone],[Ljakarta.validation.constraints.Pattern$Flag;@27b2e627,^[0-9]{10}$]; default message [must match "^[0-9]{10}$"], Field error in object 'ownerFieldsDto' on field 'telephone': rejected value [   ]; codes [Size.ownerFieldsDto.telephone,Size.telephone,Size.java.lang.String,Size]; arguments [org.springframework.context.support.DefaultMessageSourceResolvable: codes [ownerFieldsDto.telephone,telephone]; arguments []; default message [telephone],10,10]; default message [size must be between 10 and 10]]
+INFO  MockServletContext - Initializing Spring TestDispatcherServlet ''
+INFO  TestDispatcherServlet - Initializing Servlet ''
+INFO  TestDispatcherServlet - Completed initialization in 0 ms
+DEBUG ExceptionControllerAdvice - Validation error at PUT /api/owners/1: [Field error in object 'ownerFieldsDto' on field 'firstName': rejected value [   ]; codes [Pattern.ownerFieldsDto.firstName,Pattern.firstName,Pattern.java.lang.String,Pattern]; arguments [org.springframework.context.support.DefaultMessageSourceResolvable: codes [ownerFieldsDto.firstName,firstName]; arguments []; default message [firstName],[Ljakarta.validation.constraints.Pattern$Flag;@27b2e627,^[\p{L}]+([ '-][\p{L}]+){0,2}$]; default message [must match "^[\p{L}]+([ '-][\p{L}]+){0,2}$"]]
+INFO  MockServletContext - Initializing Spring TestDispatcherServlet ''
+INFO  TestDispatcherServlet - Initializing Servlet ''
+INFO  TestDispatcherServlet - Completed initialization in 2 ms
+DEBUG ExceptionControllerAdvice - Validation error at PUT /api/owners/1: [Field error in object 'ownerFieldsDto' on field 'lastName': rejected value [   ]; codes [Pattern.ownerFieldsDto.lastName,Pattern.lastName,Pattern.java.lang.String,Pattern]; arguments [org.springframework.context.support.DefaultMessageSourceResolvable: codes [ownerFieldsDto.lastName,lastName]; arguments []; default message [lastName],[Ljakarta.validation.constraints.Pattern$Flag;@27b2e627,^[\p{L}]+([ '-][\p{L}]+){0,2}\.?$]; default message [must match "^[\p{L}]+([ '-][\p{L}]+){0,2}\.?$"]]
+INFO  MockServletContext - Initializing Spring TestDispatcherServlet ''
+INFO  TestDispatcherServlet - Initializing Servlet ''
+INFO  TestDispatcherServlet - Completed initialization in 2 ms
+DEBUG ExceptionControllerAdvice - Validation error at PUT /api/owners/1: [Field error in object 'ownerFieldsDto' on field 'address': rejected value [   ]; codes [Pattern.ownerFieldsDto.address,Pattern.address,Pattern.java.lang.String,Pattern]; arguments [org.springframework.context.support.DefaultMessageSourceResolvable: codes [ownerFieldsDto.address,address]; arguments []; default message [address],[Ljakarta.validation.constraints.Pattern$Flag;@27b2e627,[\s\S]*\S[\s\S]*]; default message [must match "[\s\S]*\S[\s\S]*"]]
+INFO  MockServletContext - Initializing Spring TestDispatcherServlet ''
+INFO  TestDispatcherServlet - Initializing Servlet ''
+INFO  TestDispatcherServlet - Completed initialization in 0 ms
+DEBUG ExceptionControllerAdvice - Validation error at PUT /api/owners/1: [Field error in object 'ownerFieldsDto' on field 'city': rejected value [   ]; codes [Pattern.ownerFieldsDto.city,Pattern.city,Pattern.java.lang.String,Pattern]; arguments [org.springframework.context.support.DefaultMessageSourceResolvable: codes [ownerFieldsDto.city,city]; arguments []; default message [city],[Ljakarta.validation.constraints.Pattern$Flag;@27b2e627,[\s\S]*\S[\s\S]*]; default message [must match "[\s\S]*\S[\s\S]*"]]
+INFO  MockServletContext - Initializing Spring TestDispatcherServlet ''
+INFO  TestDispatcherServlet - Initializing Servlet ''
+INFO  TestDispatcherServlet - Completed initialization in 0 ms
+DEBUG ExceptionControllerAdvice - Validation error at PUT /api/owners/1: [Field error in object 'ownerFieldsDto' on field 'telephone': rejected value [   ]; codes [Size.ownerFieldsDto.telephone,Size.telephone,Size.java.lang.String,Size]; arguments [org.springframework.context.support.DefaultMessageSourceResolvable: codes [ownerFieldsDto.telephone,telephone]; arguments []; default message [telephone],10,10]; default message [size must be between 10 and 10], Field error in object 'ownerFieldsDto' on field 'telephone': rejected value [   ]; codes [Pattern.ownerFieldsDto.telephone,Pattern.telephone,Pattern.java.lang.String,Pattern]; arguments [org.springframework.context.support.DefaultMessageSourceResolvable: codes [ownerFieldsDto.telephone,telephone]; arguments []; default message [telephone],[Ljakarta.validation.constraints.Pattern$Flag;@27b2e627,^[0-9]{10}$]; default message [must match "^[0-9]{10}$"]]
+INFO  MockServletContext - Initializing Spring TestDispatcherServlet ''
+INFO  TestDispatcherServlet - Initializing Servlet ''
+INFO  TestDispatcherServlet - Completed initialization in 0 ms
+INFO  MockServletContext - Initializing Spring TestDispatcherServlet ''
+INFO  TestDispatcherServlet - Initializing Servlet ''
+INFO  TestDispatcherServlet - Completed initialization in 0 ms
+INFO  MockServletContext - Initializing Spring TestDispatcherServlet ''
+INFO  TestDispatcherServlet - Initializing Servlet ''
+INFO  TestDispatcherServlet - Completed initialization in 0 ms
+DEBUG ExceptionControllerAdvice - Validation error at POST /api/owners/1/pets: [Field error in object 'petFieldsDto' on field 'type.id': rejected value [null]; codes [NotNull.petFieldsDto.type.id,NotNull.type.id,NotNull.id,NotNull.java.lang.Integer,NotNull]; arguments [org.springframework.context.support.DefaultMessageSourceResolvable: codes [petFieldsDto.type.id,type.id]; arguments []; default message [type.id]]; default message [must not be null]]
+
+MockHttpServletRequest:
+      HTTP Method = POST
+      Request URI = /api/owners/1/pets
+       Parameters = {}
+          Headers = [Content-Type:"application/json", Accept:"application/json", Content-Length:"109"]
+             Body = <no character encoding set>
+    Session Attrs = {}
+
+Handler:
+             Type = org.springframework.samples.petclinic.rest.controller.v1.OwnerRestControllerV1
+           Method = org.springframework.samples.petclinic.rest.controller.v1.OwnerRestControllerV1#addPetToOwner(Integer, PetFieldsDto)
+
+Async:
+    Async started = false
+     Async result = null
+
+Resolved Exception:
+             Type = org.springframework.web.bind.MethodArgumentNotValidException
+
+ModelAndView:
+        View name = null
+             View = null
+            Model = null
+
+FlashMap:
+       Attributes = null
+
+MockHttpServletResponse:
+           Status = 400
+    Error message = null
+          Headers = [Vary:"Origin", "Access-Control-Request-Method", "Access-Control-Request-Headers", Content-Type:"application/problem+json"]
+     Content type = application/problem+json
+             Body = {"detail":"The request contains invalid or missing parameters","status":400,"title":"MethodArgumentNotValidException","type":"http://localhost/api/owners/1/pets","timestamp":"2026-12-25T15:15:23.289320200Z","schemaValidationErrors":[{"message":"Field 'type.id' must not be null (rejected value: null)","field":"type.id","defaultMessage":"must not be null","rejectedValue":"null"}]}
+    Forwarded URL = null
+   Redirected URL = null
+          Cookies = []
+INFO  MockServletContext - Initializing Spring TestDispatcherServlet ''
+INFO  TestDispatcherServlet - Initializing Servlet ''
+INFO  TestDispatcherServlet - Completed initialization in 0 ms
+DEBUG ExceptionControllerAdvice - Validation error at POST /api/owners/1/pets: [Field error in object 'petFieldsDto' on field 'name': rejected value []; codes [Pattern.petFieldsDto.name,Pattern.name,Pattern.java.lang.String,Pattern]; arguments [org.springframework.context.support.DefaultMessageSourceResolvable: codes [petFieldsDto.name,name]; arguments []; default message [name],[Ljakarta.validation.constraints.Pattern$Flag;@27b2e627,^[\p{L}]+([ '-][\p{L}]+){0,2}$]; default message [must match "^[\p{L}]+([ '-][\p{L}]+){0,2}$"], Field error in object 'petFieldsDto' on field 'name': rejected value []; codes [Size.petFieldsDto.name,Size.name,Size.java.lang.String,Size]; arguments [org.springframework.context.support.DefaultMessageSourceResolvable: codes [petFieldsDto.name,name]; arguments []; default message [name],30,1]; default message [size must be between 1 and 30]]
+INFO  MockServletContext - Initializing Spring TestDispatcherServlet ''
+INFO  TestDispatcherServlet - Initializing Servlet ''
+INFO  TestDispatcherServlet - Completed initialization in 1 ms
+DEBUG ExceptionControllerAdvice - Validation error at POST /api/owners/1/pets: [Field error in object 'petFieldsDto' on field 'name': rejected value [ ]; codes [Pattern.petFieldsDto.name,Pattern.name,Pattern.java.lang.String,Pattern]; arguments [org.springframework.context.support.DefaultMessageSourceResolvable: codes [petFieldsDto.name,name]; arguments []; default message [name],[Ljakarta.validation.constraints.Pattern$Flag;@27b2e627,^[\p{L}]+([ '-][\p{L}]+){0,2}$]; default message [must match "^[\p{L}]+([ '-][\p{L}]+){0,2}$"]]
+INFO  MockServletContext - Initializing Spring TestDispatcherServlet ''
+INFO  TestDispatcherServlet - Initializing Servlet ''
+INFO  TestDispatcherServlet - Completed initialization in 0 ms
+DEBUG ExceptionControllerAdvice - Validation error at POST /api/owners/1/pets: [Field error in object 'petFieldsDto' on field 'name': rejected value [Leo123]; codes [Pattern.petFieldsDto.name,Pattern.name,Pattern.java.lang.String,Pattern]; arguments [org.springframework.context.support.DefaultMessageSourceResolvable: codes [petFieldsDto.name,name]; arguments []; default message [name],[Ljakarta.validation.constraints.Pattern$Flag;@27b2e627,^[\p{L}]+([ '-][\p{L}]+){0,2}$]; default message [must match "^[\p{L}]+([ '-][\p{L}]+){0,2}$"]]
+INFO  MockServletContext - Initializing Spring TestDispatcherServlet ''
+INFO  TestDispatcherServlet - Initializing Servlet ''
+INFO  TestDispatcherServlet - Completed initialization in 0 ms
+DEBUG ExceptionControllerAdvice - Validation error at POST /api/owners/1/pets: [Field error in object 'petFieldsDto' on field 'name': rejected value [Leo@]; codes [Pattern.petFieldsDto.name,Pattern.name,Pattern.java.lang.String,Pattern]; arguments [org.springframework.context.support.DefaultMessageSourceResolvable: codes [petFieldsDto.name,name]; arguments []; default message [name],[Ljakarta.validation.constraints.Pattern$Flag;@27b2e627,^[\p{L}]+([ '-][\p{L}]+){0,2}$]; default message [must match "^[\p{L}]+([ '-][\p{L}]+){0,2}$"]]
+INFO  SpringBootTestContextBootstrapper - Found @SpringBootConfiguration org.springframework.samples.petclinic.PetClinicApplication for test class org.springframework.samples.petclinic.rest.controller.PetRestControllerV1Tests
+INFO  MockServletContext - Initializing Spring TestDispatcherServlet ''
+INFO  TestDispatcherServlet - Initializing Servlet ''
+INFO  TestDispatcherServlet - Completed initialization in 0 ms
+DEBUG ExceptionControllerAdvice - Validation error at PUT /api/pets/3: [Field error in object 'petDto' on field 'name': rejected value [   ]; codes [Pattern.petDto.name,Pattern.name,Pattern.java.lang.String,Pattern]; arguments [org.springframework.context.support.DefaultMessageSourceResolvable: codes [petDto.name,name]; arguments []; default message [name],[Ljakarta.validation.constraints.Pattern$Flag;@27b2e627,^[\p{L}]+([ '-][\p{L}]+){0,2}$]; default message [must match "^[\p{L}]+([ '-][\p{L}]+){0,2}$"]]
+INFO  MockServletContext - Initializing Spring TestDispatcherServlet ''
+INFO  TestDispatcherServlet - Initializing Servlet ''
+INFO  TestDispatcherServlet - Completed initialization in 0 ms
+DEBUG ExceptionControllerAdvice - Validation error at PUT /api/pets/3: [Field error in object 'petDto' on field 'name': rejected value []; codes [Pattern.petDto.name,Pattern.name,Pattern.java.lang.String,Pattern]; arguments [org.springframework.context.support.DefaultMessageSourceResolvable: codes [petDto.name,name]; arguments []; default message [name],[Ljakarta.validation.constraints.Pattern$Flag;@27b2e627,^[\p{L}]+([ '-][\p{L}]+){0,2}$]; default message [must match "^[\p{L}]+([ '-][\p{L}]+){0,2}$"], Field error in object 'petDto' on field 'name': rejected value []; codes [Size.petDto.name,Size.name,Size.java.lang.String,Size]; arguments [org.springframework.context.support.DefaultMessageSourceResolvable: codes [petDto.name,name]; arguments []; default message [name],30,1]; default message [size must be between 1 and 30]]
+INFO  MockServletContext - Initializing Spring TestDispatcherServlet ''
+INFO  TestDispatcherServlet - Initializing Servlet ''
+INFO  TestDispatcherServlet - Completed initialization in 0 ms
+DEBUG ExceptionControllerAdvice - Validation error at PUT /api/pets/3: [Field error in object 'petDto' on field 'name': rejected value [ ]; codes [Pattern.petDto.name,Pattern.name,Pattern.java.lang.String,Pattern]; arguments [org.springframework.context.support.DefaultMessageSourceResolvable: codes [petDto.name,name]; arguments []; default message [name],[Ljakarta.validation.constraints.Pattern$Flag;@27b2e627,^[\p{L}]+([ '-][\p{L}]+){0,2}$]; default message [must match "^[\p{L}]+([ '-][\p{L}]+){0,2}$"]]
+INFO  MockServletContext - Initializing Spring TestDispatcherServlet ''
+INFO  TestDispatcherServlet - Initializing Servlet ''
+INFO  TestDispatcherServlet - Completed initialization in 2 ms
+DEBUG ExceptionControllerAdvice - Validation error at PUT /api/pets/3: [Field error in object 'petDto' on field 'name': rejected value [Leo123]; codes [Pattern.petDto.name,Pattern.name,Pattern.java.lang.String,Pattern]; arguments [org.springframework.context.support.DefaultMessageSourceResolvable: codes [petDto.name,name]; arguments []; default message [name],[Ljakarta.validation.constraints.Pattern$Flag;@27b2e627,^[\p{L}]+([ '-][\p{L}]+){0,2}$]; default message [must match "^[\p{L}]+([ '-][\p{L}]+){0,2}$"]]
+INFO  MockServletContext - Initializing Spring TestDispatcherServlet ''
+INFO  TestDispatcherServlet - Initializing Servlet ''
+INFO  TestDispatcherServlet - Completed initialization in 0 ms
+DEBUG ExceptionControllerAdvice - Validation error at PUT /api/pets/3: [Field error in object 'petDto' on field 'name': rejected value [Leo@]; codes [Pattern.petDto.name,Pattern.name,Pattern.java.lang.String,Pattern]; arguments [org.springframework.context.support.DefaultMessageSourceResolvable: codes [petDto.name,name]; arguments []; default message [name],[Ljakarta.validation.constraints.Pattern$Flag;@27b2e627,^[\p{L}]+([ '-][\p{L}]+){0,2}$]; default message [must match "^[\p{L}]+([ '-][\p{L}]+){0,2}$"]]
+INFO  MockServletContext - Initializing Spring TestDispatcherServlet ''
+INFO  TestDispatcherServlet - Initializing Servlet ''
+INFO  TestDispatcherServlet - Completed initialization in 0 ms
+INFO  MockServletContext - Initializing Spring TestDispatcherServlet ''
+INFO  TestDispatcherServlet - Initializing Servlet ''
+INFO  TestDispatcherServlet - Completed initialization in 1 ms
+INFO  MockServletContext - Initializing Spring TestDispatcherServlet ''
+INFO  TestDispatcherServlet - Initializing Servlet ''
+INFO  TestDispatcherServlet - Completed initialization in 0 ms
+INFO  MockServletContext - Initializing Spring TestDispatcherServlet ''
+INFO  TestDispatcherServlet - Initializing Servlet ''
+INFO  TestDispatcherServlet - Completed initialization in 0 ms
+INFO  MockServletContext - Initializing Spring TestDispatcherServlet ''
+INFO  TestDispatcherServlet - Initializing Servlet ''
+INFO  TestDispatcherServlet - Completed initialization in 0 ms
+DEBUG ExceptionControllerAdvice - Validation error at PUT /api/pets/3: [Field error in object 'petDto' on field 'birthDate': rejected value [null]; codes [NotNull.petDto.birthDate,NotNull.birthDate,NotNull.java.time.LocalDate,NotNull]; arguments [org.springframework.context.support.DefaultMessageSourceResolvable: codes [petDto.birthDate,birthDate]; arguments []; default message [birthDate]]; default message [must not be null]]
+INFO  MockServletContext - Initializing Spring TestDispatcherServlet ''
+INFO  TestDispatcherServlet - Initializing Servlet ''
+INFO  TestDispatcherServlet - Completed initialization in 0 ms
+INFO  MockServletContext - Initializing Spring TestDispatcherServlet ''
+INFO  TestDispatcherServlet - Initializing Servlet ''
+INFO  TestDispatcherServlet - Completed initialization in 0 ms
+DEBUG ExceptionControllerAdvice - Validation error at PUT /api/pets/3: [Field error in object 'petDto' on field 'name': rejected value [null]; codes [NotNull.petDto.name,NotNull.name,NotNull.java.lang.String,NotNull]; arguments [org.springframework.context.support.DefaultMessageSourceResolvable: codes [petDto.name,name]; arguments []; default message [name]]; default message [must not be null]]
+INFO  MockServletContext - Initializing Spring TestDispatcherServlet ''
+INFO  TestDispatcherServlet - Initializing Servlet ''
+INFO  TestDispatcherServlet - Completed initialization in 0 ms
+INFO  MockServletContext - Initializing Spring TestDispatcherServlet ''
+INFO  TestDispatcherServlet - Initializing Servlet ''
+INFO  TestDispatcherServlet - Completed initialization in 0 ms
+INFO  SpringBootTestContextBootstrapper - Found @SpringBootConfiguration org.springframework.samples.petclinic.PetClinicApplication for test class org.springframework.samples.petclinic.rest.controller.PetTypeRestControllerV1Tests
+INFO  MockServletContext - Initializing Spring TestDispatcherServlet ''
+INFO  TestDispatcherServlet - Initializing Servlet ''
+INFO  TestDispatcherServlet - Completed initialization in 1 ms
+INFO  MockServletContext - Initializing Spring TestDispatcherServlet ''
+INFO  TestDispatcherServlet - Initializing Servlet ''
+INFO  TestDispatcherServlet - Completed initialization in 0 ms
+INFO  MockServletContext - Initializing Spring TestDispatcherServlet ''
+INFO  TestDispatcherServlet - Initializing Servlet ''
+INFO  TestDispatcherServlet - Completed initialization in 0 ms
+INFO  MockServletContext - Initializing Spring TestDispatcherServlet ''
+INFO  TestDispatcherServlet - Initializing Servlet ''
+INFO  TestDispatcherServlet - Completed initialization in 0 ms
+DEBUG ExceptionControllerAdvice - Validation error at PUT /api/pettypes/1: [Field error in object 'petTypeDto' on field 'name': rejected value []; codes [Size.petTypeDto.name,Size.name,Size.java.lang.String,Size]; arguments [org.springframework.context.support.DefaultMessageSourceResolvable: codes [petTypeDto.name,name]; arguments []; default message [name],80,1]; default message [size must be between 1 and 80], Field error in object 'petTypeDto' on field 'name': rejected value []; codes [Pattern.petTypeDto.name,Pattern.name,Pattern.java.lang.String,Pattern]; arguments [org.springframework.context.support.DefaultMessageSourceResolvable: codes [petTypeDto.name,name]; arguments []; default message [name],[Ljakarta.validation.constraints.Pattern$Flag;@27b2e627,^[\p{L}][\p{L}\s\-']{0,79}$]; default message [must match "^[\p{L}][\p{L}\s\-']{0,79}$"]]
+INFO  MockServletContext - Initializing Spring TestDispatcherServlet ''
+INFO  TestDispatcherServlet - Initializing Servlet ''
+INFO  TestDispatcherServlet - Completed initialization in 0 ms
+INFO  MockServletContext - Initializing Spring TestDispatcherServlet ''
+INFO  TestDispatcherServlet - Initializing Servlet ''
+INFO  TestDispatcherServlet - Completed initialization in 0 ms
+INFO  MockServletContext - Initializing Spring TestDispatcherServlet ''
+INFO  TestDispatcherServlet - Initializing Servlet ''
+INFO  TestDispatcherServlet - Completed initialization in 0 ms
+INFO  MockServletContext - Initializing Spring TestDispatcherServlet ''
+INFO  TestDispatcherServlet - Initializing Servlet ''
+INFO  TestDispatcherServlet - Completed initialization in 0 ms
+INFO  MockServletContext - Initializing Spring TestDispatcherServlet ''
+INFO  TestDispatcherServlet - Initializing Servlet ''
+INFO  TestDispatcherServlet - Completed initialization in 0 ms
+INFO  MockServletContext - Initializing Spring TestDispatcherServlet ''
+INFO  TestDispatcherServlet - Initializing Servlet ''
+INFO  TestDispatcherServlet - Completed initialization in 1 ms
+DEBUG ExceptionControllerAdvice - Validation error at POST /api/pettypes: [Field error in object 'petTypeFieldsDto' on field 'name': rejected value [cat3]; codes [Pattern.petTypeFieldsDto.name,Pattern.name,Pattern.java.lang.String,Pattern]; arguments [org.springframework.context.support.DefaultMessageSourceResolvable: codes [petTypeFieldsDto.name,name]; arguments []; default message [name],[Ljakarta.validation.constraints.Pattern$Flag;@27b2e627,^[\p{L}][\p{L}\s\-']{0,79}$]; default message [must match "^[\p{L}][\p{L}\s\-']{0,79}$"]]
+INFO  MockServletContext - Initializing Spring TestDispatcherServlet ''
+INFO  TestDispatcherServlet - Initializing Servlet ''
+INFO  TestDispatcherServlet - Completed initialization in 0 ms
+DEBUG ExceptionControllerAdvice - Validation error at POST /api/pettypes: [Field error in object 'petTypeFieldsDto' on field 'name': rejected value [dog; DROP TABLE]; codes [Pattern.petTypeFieldsDto.name,Pattern.name,Pattern.java.lang.String,Pattern]; arguments [org.springframework.context.support.DefaultMessageSourceResolvable: codes [petTypeFieldsDto.name,name]; arguments []; default message [name],[Ljakarta.validation.constraints.Pattern$Flag;@27b2e627,^[\p{L}][\p{L}\s\-']{0,79}$]; default message [must match "^[\p{L}][\p{L}\s\-']{0,79}$"]]
+INFO  MockServletContext - Initializing Spring TestDispatcherServlet ''
+INFO  TestDispatcherServlet - Initializing Servlet ''
+INFO  TestDispatcherServlet - Completed initialization in 1 ms
+DEBUG ExceptionControllerAdvice - Validation error at POST /api/pettypes: [Field error in object 'petTypeFieldsDto' on field 'name': rejected value [123-donkey]; codes [Pattern.petTypeFieldsDto.name,Pattern.name,Pattern.java.lang.String,Pattern]; arguments [org.springframework.context.support.DefaultMessageSourceResolvable: codes [petTypeFieldsDto.name,name]; arguments []; default message [name],[Ljakarta.validation.constraints.Pattern$Flag;@27b2e627,^[\p{L}][\p{L}\s\-']{0,79}$]; default message [must match "^[\p{L}][\p{L}\s\-']{0,79}$"]]
+INFO  MockServletContext - Initializing Spring TestDispatcherServlet ''
+INFO  TestDispatcherServlet - Initializing Servlet ''
+INFO  TestDispatcherServlet - Completed initialization in 0 ms
+INFO  MockServletContext - Initializing Spring TestDispatcherServlet ''
+INFO  TestDispatcherServlet - Initializing Servlet ''
+INFO  TestDispatcherServlet - Completed initialization in 0 ms
+INFO  MockServletContext - Initializing Spring TestDispatcherServlet ''
+INFO  TestDispatcherServlet - Initializing Servlet ''
+INFO  TestDispatcherServlet - Completed initialization in 0 ms
+INFO  MockServletContext - Initializing Spring TestDispatcherServlet ''
+INFO  TestDispatcherServlet - Initializing Servlet ''
+INFO  TestDispatcherServlet - Completed initialization in 2 ms
+INFO  MockServletContext - Initializing Spring TestDispatcherServlet ''
+INFO  TestDispatcherServlet - Initializing Servlet ''
+INFO  TestDispatcherServlet - Completed initialization in 0 ms
+INFO  MockServletContext - Initializing Spring TestDispatcherServlet ''
+INFO  TestDispatcherServlet - Initializing Servlet ''
+INFO  TestDispatcherServlet - Completed initialization in 0 ms
+DEBUG ExceptionControllerAdvice - Validation error at POST /api/pettypes: [Field error in object 'petTypeFieldsDto' on field 'name': rejected value [   ]; codes [Pattern.petTypeFieldsDto.name,Pattern.name,Pattern.java.lang.String,Pattern]; arguments [org.springframework.context.support.DefaultMessageSourceResolvable: codes [petTypeFieldsDto.name,name]; arguments []; default message [name],[Ljakarta.validation.constraints.Pattern$Flag;@27b2e627,^[\p{L}][\p{L}\s\-']{0,79}$]; default message [must match "^[\p{L}][\p{L}\s\-']{0,79}$"]]
+INFO  MockServletContext - Initializing Spring TestDispatcherServlet ''
+INFO  TestDispatcherServlet - Initializing Servlet ''
+INFO  TestDispatcherServlet - Completed initialization in 0 ms
+DEBUG ExceptionControllerAdvice - Validation error at PUT /api/pettypes/1: [Field error in object 'petTypeDto' on field 'name': rejected value [   ]; codes [Pattern.petTypeDto.name,Pattern.name,Pattern.java.lang.String,Pattern]; arguments [org.springframework.context.support.DefaultMessageSourceResolvable: codes [petTypeDto.name,name]; arguments []; default message [name],[Ljakarta.validation.constraints.Pattern$Flag;@27b2e627,^[\p{L}][\p{L}\s\-']{0,79}$]; default message [must match "^[\p{L}][\p{L}\s\-']{0,79}$"]]
+INFO  MockServletContext - Initializing Spring TestDispatcherServlet ''
+INFO  TestDispatcherServlet - Initializing Servlet ''
+INFO  TestDispatcherServlet - Completed initialization in 0 ms
+DEBUG ExceptionControllerAdvice - Validation error at POST /api/pettypes: [Field error in object 'petTypeFieldsDto' on field 'name': rejected value [null]; codes [NotNull.petTypeFieldsDto.name,NotNull.name,NotNull.java.lang.String,NotNull]; arguments [org.springframework.context.support.DefaultMessageSourceResolvable: codes [petTypeFieldsDto.name,name]; arguments []; default message [name]]; default message [must not be null]]
+INFO  SpringBootTestContextBootstrapper - Found @SpringBootConfiguration org.springframework.samples.petclinic.PetClinicApplication for test class org.springframework.samples.petclinic.rest.controller.SpecialtyRestControllerV1Tests
+INFO  MockServletContext - Initializing Spring TestDispatcherServlet ''
+INFO  TestDispatcherServlet - Initializing Servlet ''
+INFO  TestDispatcherServlet - Completed initialization in 0 ms
+INFO  MockServletContext - Initializing Spring TestDispatcherServlet ''
+INFO  TestDispatcherServlet - Initializing Servlet ''
+INFO  TestDispatcherServlet - Completed initialization in 0 ms
+DEBUG ExceptionControllerAdvice - Validation error at POST /api/specialties: [Field error in object 'specialtyDto' on field 'name': rejected value [   ]; codes [Pattern.specialtyDto.name,Pattern.name,Pattern.java.lang.String,Pattern]; arguments [org.springframework.context.support.DefaultMessageSourceResolvable: codes [specialtyDto.name,name]; arguments []; default message [name],[Ljakarta.validation.constraints.Pattern$Flag;@27b2e627,^[\p{L}][\p{L}\s\-&/]{0,79}$]; default message [must match "^[\p{L}][\p{L}\s\-&/]{0,79}$"]]
+INFO  MockServletContext - Initializing Spring TestDispatcherServlet ''
+INFO  TestDispatcherServlet - Initializing Servlet ''
+INFO  TestDispatcherServlet - Completed initialization in 0 ms
+DEBUG ExceptionControllerAdvice - Validation error at PUT /api/specialties/1: [Field error in object 'specialtyDto' on field 'name': rejected value [   ]; codes [Pattern.specialtyDto.name,Pattern.name,Pattern.java.lang.String,Pattern]; arguments [org.springframework.context.support.DefaultMessageSourceResolvable: codes [specialtyDto.name,name]; arguments []; default message [name],[Ljakarta.validation.constraints.Pattern$Flag;@27b2e627,^[\p{L}][\p{L}\s\-&/]{0,79}$]; default message [must match "^[\p{L}][\p{L}\s\-&/]{0,79}$"]]
+INFO  MockServletContext - Initializing Spring TestDispatcherServlet ''
+INFO  TestDispatcherServlet - Initializing Servlet ''
+INFO  TestDispatcherServlet - Completed initialization in 0 ms
+DEBUG ExceptionControllerAdvice - Validation error at PUT /api/specialties/1: [Field error in object 'specialtyDto' on field 'name': rejected value []; codes [Pattern.specialtyDto.name,Pattern.name,Pattern.java.lang.String,Pattern]; arguments [org.springframework.context.support.DefaultMessageSourceResolvable: codes [specialtyDto.name,name]; arguments []; default message [name],[Ljakarta.validation.constraints.Pattern$Flag;@27b2e627,^[\p{L}][\p{L}\s\-&/]{0,79}$]; default message [must match "^[\p{L}][\p{L}\s\-&/]{0,79}$"], Field error in object 'specialtyDto' on field 'name': rejected value []; codes [Size.specialtyDto.name,Size.name,Size.java.lang.String,Size]; arguments [org.springframework.context.support.DefaultMessageSourceResolvable: codes [specialtyDto.name,name]; arguments []; default message [name],80,1]; default message [size must be between 1 and 80]]
+INFO  MockServletContext - Initializing Spring TestDispatcherServlet ''
+INFO  TestDispatcherServlet - Initializing Servlet ''
+INFO  TestDispatcherServlet - Completed initialization in 0 ms
+INFO  MockServletContext - Initializing Spring TestDispatcherServlet ''
+INFO  TestDispatcherServlet - Initializing Servlet ''
+INFO  TestDispatcherServlet - Completed initialization in 0 ms
+DEBUG ExceptionControllerAdvice - Validation error at POST /api/specialties: [Field error in object 'specialtyDto' on field 'name': rejected value [null]; codes [NotNull.specialtyDto.name,NotNull.name,NotNull.java.lang.String,NotNull]; arguments [org.springframework.context.support.DefaultMessageSourceResolvable: codes [specialtyDto.name,name]; arguments []; default message [name]]; default message [must not be null]]
+INFO  MockServletContext - Initializing Spring TestDispatcherServlet ''
+INFO  TestDispatcherServlet - Initializing Servlet ''
+INFO  TestDispatcherServlet - Completed initialization in 0 ms
+INFO  MockServletContext - Initializing Spring TestDispatcherServlet ''
+INFO  TestDispatcherServlet - Initializing Servlet ''
+INFO  TestDispatcherServlet - Completed initialization in 0 ms
+INFO  MockServletContext - Initializing Spring TestDispatcherServlet ''
+INFO  TestDispatcherServlet - Initializing Servlet ''
+INFO  TestDispatcherServlet - Completed initialization in 0 ms
+INFO  MockServletContext - Initializing Spring TestDispatcherServlet ''
+INFO  TestDispatcherServlet - Initializing Servlet ''
+INFO  TestDispatcherServlet - Completed initialization in 0 ms
+INFO  MockServletContext - Initializing Spring TestDispatcherServlet ''
+INFO  TestDispatcherServlet - Initializing Servlet ''
+INFO  TestDispatcherServlet - Completed initialization in 0 ms
+DEBUG ExceptionControllerAdvice - Validation error at POST /api/specialties: [Field error in object 'specialtyDto' on field 'name': rejected value [surgery!!!]; codes [Pattern.specialtyDto.name,Pattern.name,Pattern.java.lang.String,Pattern]; arguments [org.springframework.context.support.DefaultMessageSourceResolvable: codes [specialtyDto.name,name]; arguments []; default message [name],[Ljakarta.validation.constraints.Pattern$Flag;@27b2e627,^[\p{L}][\p{L}\s\-&/]{0,79}$]; default message [must match "^[\p{L}][\p{L}\s\-&/]{0,79}$"]]
+INFO  MockServletContext - Initializing Spring TestDispatcherServlet ''
+INFO  TestDispatcherServlet - Initializing Servlet ''
+INFO  TestDispatcherServlet - Completed initialization in 1 ms
+DEBUG ExceptionControllerAdvice - Validation error at POST /api/specialties: [Field error in object 'specialtyDto' on field 'name': rejected value [cat<script>]; codes [Pattern.specialtyDto.name,Pattern.name,Pattern.java.lang.String,Pattern]; arguments [org.springframework.context.support.DefaultMessageSourceResolvable: codes [specialtyDto.name,name]; arguments []; default message [name],[Ljakarta.validation.constraints.Pattern$Flag;@27b2e627,^[\p{L}][\p{L}\s\-&/]{0,79}$]; default message [must match "^[\p{L}][\p{L}\s\-&/]{0,79}$"]]
+INFO  MockServletContext - Initializing Spring TestDispatcherServlet ''
+INFO  TestDispatcherServlet - Initializing Servlet ''
+INFO  TestDispatcherServlet - Completed initialization in 0 ms
+DEBUG ExceptionControllerAdvice - Validation error at POST /api/specialties: [Field error in object 'specialtyDto' on field 'name': rejected value [123-test]; codes [Pattern.specialtyDto.name,Pattern.name,Pattern.java.lang.String,Pattern]; arguments [org.springframework.context.support.DefaultMessageSourceResolvable: codes [specialtyDto.name,name]; arguments []; default message [name],[Ljakarta.validation.constraints.Pattern$Flag;@27b2e627,^[\p{L}][\p{L}\s\-&/]{0,79}$]; default message [must match "^[\p{L}][\p{L}\s\-&/]{0,79}$"]]
+INFO  MockServletContext - Initializing Spring TestDispatcherServlet ''
+INFO  TestDispatcherServlet - Initializing Servlet ''
+INFO  TestDispatcherServlet - Completed initialization in 0 ms
+INFO  MockServletContext - Initializing Spring TestDispatcherServlet ''
+INFO  TestDispatcherServlet - Initializing Servlet ''
+INFO  TestDispatcherServlet - Completed initialization in 0 ms
+INFO  MockServletContext - Initializing Spring TestDispatcherServlet ''
+INFO  TestDispatcherServlet - Initializing Servlet ''
+INFO  TestDispatcherServlet - Completed initialization in 0 ms
+INFO  MockServletContext - Initializing Spring TestDispatcherServlet ''
+INFO  TestDispatcherServlet - Initializing Servlet ''
+INFO  TestDispatcherServlet - Completed initialization in 0 ms
+INFO  MockServletContext - Initializing Spring TestDispatcherServlet ''
+INFO  TestDispatcherServlet - Initializing Servlet ''
+INFO  TestDispatcherServlet - Completed initialization in 4 ms
+INFO  SpringBootTestContextBootstrapper - Found @SpringBootConfiguration org.springframework.samples.petclinic.PetClinicApplication for test class org.springframework.samples.petclinic.rest.controller.UserRestControllerV1Tests
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v4.2.0)
+
+INFO  UserRestControllerV1Tests - Starting UserRestControllerV1Tests using Java 22.0.2 with PID 3420 (started by Flowerf in <USER_HOME>\AppData\Local\Temp\verify-refactoring-l966mg26\checkout)
+DEBUG UserRestControllerV1Tests - Running with Spring Boot v4.2.0, Spring v7.1.0
+INFO  UserRestControllerV1Tests - The following 2 profiles are active: "hsqldb", "spring-data-jpa"
+INFO  RepositoryConfigurationDelegate - Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+INFO  RepositoryConfigurationDelegate - Finished Spring Data repository scanning in 457 ms. Found 7 JPA repository interfaces.
+INFO  HikariDataSource - HikariPool-2 - Starting...
+INFO  PoolBase - HikariPool-2 - Driver does not support get/set network timeout for connections. (feature not supported)
+INFO  HikariPool - HikariPool-2 - Added connection org.hsqldb.jdbc.JDBCConnection@74fe248a
+INFO  HikariDataSource - HikariPool-2 - Start completed.
+INFO  jpa - HHH008540: Processing PersistenceUnitInfo [name: default]
+INFO  SpringPersistenceUnitInfo - No LoadTimeWeaver setup: ignoring JPA class transformer
+INFO  pooling - HHH10001005: Database info:
+	Database JDBC URL [jdbc:hsqldb:mem:petclinic]
+	Database driver: HSQL Database Engine Driver
+	Database dialect: HSQLDialect
+	Database version: 2.7.3
+	Default catalog/schema: PUBLIC/PUBLIC
+	Autocommit mode: undefined/unknown
+	Isolation level: READ_COMMITTED [default READ_COMMITTED]
+	JDBC fetch size: none
+	Pool: DataSourceConnectionProvider
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+INFO  core - HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+INFO  LocalContainerEntityManagerFactoryBean - Initialized JPA EntityManagerFactory for persistence unit 'default'
+WARN  InitializeUserDetailsBeanManagerConfigurer$InitializeUserDetailsManagerConfigurer - Global AuthenticationManager configured with an AuthenticationProvider bean. UserDetailsService beans will not be used by Spring Security for automatically configuring username/password login. Consider removing the AuthenticationProvider bean. Alternatively, consider using the UserDetailsService in a manually instantiated DaoAuthenticationProvider. If the current configuration is intentional, to turn off this warning, increase the logging level of 'org.springframework.security.config.annotation.authentication.configuration.InitializeUserDetailsBeanManagerConfigurer' to ERROR
+WARN  UserDetailsServiceAutoConfiguration - 
+
+Using generated security password: d10e4131-b65d-4fcc-aff8-f5c27bfbcd00
+
+This generated password is for development use only. Your security configuration must be updated before running your application in production.
+
+INFO  EndpointLinksResolver - Exposing 1 endpoint beneath base path '/actuator'
+INFO  UserRestControllerV1Tests - Started UserRestControllerV1Tests in 11.269 seconds (process running for 86.828)
+WARN  SpringDocAppInitializer - SpringDoc /v3/api-docs endpoint is enabled by default. To disable it in production, set the property 'springdoc.api-docs.enabled=false'
+WARN  SpringDocAppInitializer - SpringDoc /swagger-ui.html endpoint is enabled by default. To disable it in production, set the property 'springdoc.swagger-ui.enabled=false'
+INFO  MockServletContext - Initializing Spring TestDispatcherServlet ''
+INFO  TestDispatcherServlet - Initializing Servlet ''
+INFO  TestDispatcherServlet - Completed initialization in 0 ms
+DEBUG ExceptionControllerAdvice - Validation error at POST /api/users: [Field error in object 'userDto' on field 'username': rejected value []; codes [Size.userDto.username,Size.username,Size.java.lang.String,Size]; arguments [org.springframework.context.support.DefaultMessageSourceResolvable: codes [userDto.username,username]; arguments []; default message [username],80,1]; default message [size must be between 1 and 80]]
+INFO  MockServletContext - Initializing Spring TestDispatcherServlet ''
+INFO  TestDispatcherServlet - Initializing Servlet ''
+INFO  TestDispatcherServlet - Completed initialization in 0 ms
+DEBUG ExceptionControllerAdvice - Validation error at POST /api/users: [Field error in object 'userDto' on field 'roles[0].name': rejected value [admin]; codes [Pattern.userDto.roles[0].name,Pattern.userDto.roles.name,Pattern.roles[0].name,Pattern.roles.name,Pattern.name,Pattern.java.lang.String,Pattern]; arguments [org.springframework.context.support.DefaultMessageSourceResolvable: codes [userDto.roles[0].name,roles[0].name]; arguments []; default message [roles[0].name],[Ljakarta.validation.constraints.Pattern$Flag;@27b2e627,^ROLE_[A-Z][A-Z0-9_]{1,74}$]; default message [must match "^ROLE_[A-Z][A-Z0-9_]{1,74}$"]]
+INFO  MockServletContext - Initializing Spring TestDispatcherServlet ''
+INFO  TestDispatcherServlet - Initializing Servlet ''
+INFO  TestDispatcherServlet - Completed initialization in 0 ms
+DEBUG ExceptionControllerAdvice - Validation error at POST /api/users: [Field error in object 'userDto' on field 'roles[0].name': rejected value [0ROLE_ADMIN]; codes [Pattern.userDto.roles[0].name,Pattern.userDto.roles.name,Pattern.roles[0].name,Pattern.roles.name,Pattern.name,Pattern.java.lang.String,Pattern]; arguments [org.springframework.context.support.DefaultMessageSourceResolvable: codes [userDto.roles[0].name,roles[0].name]; arguments []; default message [roles[0].name],[Ljakarta.validation.constraints.Pattern$Flag;@27b2e627,^ROLE_[A-Z][A-Z0-9_]{1,74}$]; default message [must match "^ROLE_[A-Z][A-Z0-9_]{1,74}$"]]
+INFO  MockServletContext - Initializing Spring TestDispatcherServlet ''
+INFO  TestDispatcherServlet - Initializing Servlet ''
+INFO  TestDispatcherServlet - Completed initialization in 0 ms
+DEBUG ExceptionControllerAdvice - Validation error at POST /api/users: [Field error in object 'userDto' on field 'roles[0].name': rejected value [ROLE_admin]; codes [Pattern.userDto.roles[0].name,Pattern.userDto.roles.name,Pattern.roles[0].name,Pattern.roles.name,Pattern.name,Pattern.java.lang.String,Pattern]; arguments [org.springframework.context.support.DefaultMessageSourceResolvable: codes [userDto.roles[0].name,roles[0].name]; arguments []; default message [roles[0].name],[Ljakarta.validation.constraints.Pattern$Flag;@27b2e627,^ROLE_[A-Z][A-Z0-9_]{1,74}$]; default message [must match "^ROLE_[A-Z][A-Z0-9_]{1,74}$"]]
+INFO  MockServletContext - Initializing Spring TestDispatcherServlet ''
+INFO  TestDispatcherServlet - Initializing Servlet ''
+INFO  TestDispatcherServlet - Completed initialization in 0 ms
+INFO  MockServletContext - Initializing Spring TestDispatcherServlet ''
+INFO  TestDispatcherServlet - Initializing Servlet ''
+INFO  TestDispatcherServlet - Completed initialization in 0 ms
+INFO  MockServletContext - Initializing Spring TestDispatcherServlet ''
+INFO  TestDispatcherServlet - Initializing Servlet ''
+INFO  TestDispatcherServlet - Completed initialization in 0 ms
+INFO  MockServletContext - Initializing Spring TestDispatcherServlet ''
+INFO  TestDispatcherServlet - Initializing Servlet ''
+INFO  TestDispatcherServlet - Completed initialization in 1 ms
+INFO  SpringBootTestContextBootstrapper - Found @SpringBootConfiguration org.springframework.samples.petclinic.PetClinicApplication for test class org.springframework.samples.petclinic.rest.controller.V2RestControllersTests
+INFO  MockServletContext - Initializing Spring TestDispatcherServlet ''
+INFO  TestDispatcherServlet - Initializing Servlet ''
+INFO  TestDispatcherServlet - Completed initialization in 1 ms
+INFO  MockServletContext - Initializing Spring TestDispatcherServlet ''
+INFO  TestDispatcherServlet - Initializing Servlet ''
+INFO  TestDispatcherServlet - Completed initialization in 0 ms
+INFO  SpringBootTestContextBootstrapper - Found @SpringBootConfiguration org.springframework.samples.petclinic.PetClinicApplication for test class org.springframework.samples.petclinic.rest.controller.VetRestControllerV1Tests
+INFO  MockServletContext - Initializing Spring TestDispatcherServlet ''
+INFO  TestDispatcherServlet - Initializing Servlet ''
+INFO  TestDispatcherServlet - Completed initialization in 1 ms
+INFO  MockServletContext - Initializing Spring TestDispatcherServlet ''
+INFO  TestDispatcherServlet - Initializing Servlet ''
+INFO  TestDispatcherServlet - Completed initialization in 12 ms
+INFO  MockServletContext - Initializing Spring TestDispatcherServlet ''
+INFO  TestDispatcherServlet - Initializing Servlet ''
+INFO  TestDispatcherServlet - Completed initialization in 2 ms
+INFO  MockServletContext - Initializing Spring TestDispatcherServlet ''
+INFO  TestDispatcherServlet - Initializing Servlet ''
+INFO  TestDispatcherServlet - Completed initialization in 0 ms
+INFO  MockServletContext - Initializing Spring TestDispatcherServlet ''
+INFO  TestDispatcherServlet - Initializing Servlet ''
+INFO  TestDispatcherServlet - Completed initialization in 1 ms
+INFO  MockServletContext - Initializing Spring TestDispatcherServlet ''
+INFO  TestDispatcherServlet - Initializing Servlet ''
+INFO  TestDispatcherServlet - Completed initialization in 0 ms
+INFO  MockServletContext - Initializing Spring TestDispatcherServlet ''
+INFO  TestDispatcherServlet - Initializing Servlet ''
+INFO  TestDispatcherServlet - Completed initialization in 0 ms
+INFO  MockServletContext - Initializing Spring TestDispatcherServlet ''
+INFO  TestDispatcherServlet - Initializing Servlet ''
+INFO  TestDispatcherServlet - Completed initialization in 0 ms
+DEBUG ExceptionControllerAdvice - Validation error at PUT /api/vets/1: [Field error in object 'vetDto' on field 'firstName': rejected value [null]; codes [NotNull.vetDto.firstName,NotNull.firstName,NotNull.java.lang.String,NotNull]; arguments [org.springframework.context.support.DefaultMessageSourceResolvable: codes [vetDto.firstName,firstName]; arguments []; default message [firstName]]; default message [must not be null]]
+INFO  MockServletContext - Initializing Spring TestDispatcherServlet ''
+INFO  TestDispatcherServlet - Initializing Servlet ''
+INFO  TestDispatcherServlet - Completed initialization in 0 ms
+DEBUG ExceptionControllerAdvice - Validation error at POST /api/vets: [Field error in object 'vetDto' on field 'firstName': rejected value [null]; codes [NotNull.vetDto.firstName,NotNull.firstName,NotNull.java.lang.String,NotNull]; arguments [org.springframework.context.support.DefaultMessageSourceResolvable: codes [vetDto.firstName,firstName]; arguments []; default message [firstName]]; default message [must not be null]]
+INFO  MockServletContext - Initializing Spring TestDispatcherServlet ''
+INFO  TestDispatcherServlet - Initializing Servlet ''
+INFO  TestDispatcherServlet - Completed initialization in 0 ms
+INFO  SpringBootTestContextBootstrapper - Found @SpringBootConfiguration org.springframework.samples.petclinic.PetClinicApplication for test class org.springframework.samples.petclinic.rest.controller.VisitRestControllerV1Tests
+INFO  MockServletContext - Initializing Spring TestDispatcherServlet ''
+INFO  TestDispatcherServlet - Initializing Servlet ''
+INFO  TestDispatcherServlet - Completed initialization in 0 ms
+INFO  MockServletContext - Initializing Spring TestDispatcherServlet ''
+INFO  TestDispatcherServlet - Initializing Servlet ''
+INFO  TestDispatcherServlet - Completed initialization in 0 ms
+INFO  MockServletContext - Initializing Spring TestDispatcherServlet ''
+INFO  TestDispatcherServlet - Initializing Servlet ''
+INFO  TestDispatcherServlet - Completed initialization in 0 ms
+DEBUG ExceptionControllerAdvice - Validation error at PUT /api/visits/2: [Field error in object 'visitFieldsDto' on field 'date': rejected value [null]; codes [NotNull.visitFieldsDto.date,NotNull.date,NotNull.java.time.LocalDate,NotNull]; arguments [org.springframework.context.support.DefaultMessageSourceResolvable: codes [visitFieldsDto.date,date]; arguments []; default message [date]]; default message [must not be null]]
+INFO  MockServletContext - Initializing Spring TestDispatcherServlet ''
+INFO  TestDispatcherServlet - Initializing Servlet ''
+INFO  TestDispatcherServlet - Completed initialization in 0 ms
+INFO  MockServletContext - Initializing Spring TestDispatcherServlet ''
+INFO  TestDispatcherServlet - Initializing Servlet ''
+INFO  TestDispatcherServlet - Completed initialization in 0 ms
+DEBUG ExceptionControllerAdvice - Validation error at POST /api/visits: [Field error in object 'visitDto' on field 'date': rejected value [null]; codes [NotNull.visitDto.date,NotNull.date,NotNull.java.time.LocalDate,NotNull]; arguments [org.springframework.context.support.DefaultMessageSourceResolvable: codes [visitDto.date,date]; arguments []; default message [date]]; default message [must not be null]]
+INFO  MockServletContext - Initializing Spring TestDispatcherServlet ''
+INFO  TestDispatcherServlet - Initializing Servlet ''
+INFO  TestDispatcherServlet - Completed initialization in 2 ms
+DEBUG ExceptionControllerAdvice - Validation error at POST /api/visits: [Field error in object 'visitDto' on field 'description': rejected value [   ]; codes [Pattern.visitDto.description,Pattern.description,Pattern.java.lang.String,Pattern]; arguments [org.springframework.context.support.DefaultMessageSourceResolvable: codes [visitDto.description,description]; arguments []; default message [description],[Ljakarta.validation.constraints.Pattern$Flag;@27b2e627,[\s\S]*\S[\s\S]*]; default message [must match "[\s\S]*\S[\s\S]*"]]
+INFO  MockServletContext - Initializing Spring TestDispatcherServlet ''
+INFO  TestDispatcherServlet - Initializing Servlet ''
+INFO  TestDispatcherServlet - Completed initialization in 0 ms
+DEBUG ExceptionControllerAdvice - Validation error at PUT /api/visits/2: [Field error in object 'visitFieldsDto' on field 'description': rejected value [   ]; codes [Pattern.visitFieldsDto.description,Pattern.description,Pattern.java.lang.String,Pattern]; arguments [org.springframework.context.support.DefaultMessageSourceResolvable: codes [visitFieldsDto.description,description]; arguments []; default message [description],[Ljakarta.validation.constraints.Pattern$Flag;@27b2e627,[\s\S]*\S[\s\S]*]; default message [must match "[\s\S]*\S[\s\S]*"]]
+INFO  MockServletContext - Initializing Spring TestDispatcherServlet ''
+INFO  TestDispatcherServlet - Initializing Servlet ''
+INFO  TestDispatcherServlet - Completed initialization in 0 ms
+DEBUG ExceptionControllerAdvice - Validation error at POST /api/visits: [Field error in object 'visitDto' on field 'description': rejected value [null]; codes [NotNull.visitDto.description,NotNull.description,NotNull.java.lang.String,NotNull]; arguments [org.springframework.context.support.DefaultMessageSourceResolvable: codes [visitDto.description,description]; arguments []; default message [description]]; default message [must not be null]]
+INFO  MockServletContext - Initializing Spring TestDispatcherServlet ''
+INFO  TestDispatcherServlet - Initializing Servlet ''
+INFO  TestDispatcherServlet - Completed initialization in 0 ms
+INFO  MockServletContext - Initializing Spring TestDispatcherServlet ''
+INFO  TestDispatcherServlet - Initializing Servlet ''
+INFO  TestDispatcherServlet - Completed initialization in 0 ms
+DEBUG ExceptionControllerAdvice - Validation error at PUT /api/visits/2: [Field error in object 'visitFieldsDto' on field 'description': rejected value [null]; codes [NotNull.visitFieldsDto.description,NotNull.description,NotNull.java.lang.String,NotNull]; arguments [org.springframework.context.support.DefaultMessageSourceResolvable: codes [visitFieldsDto.description,description]; arguments []; default message [description]]; default message [must not be null]]
+INFO  MockServletContext - Initializing Spring TestDispatcherServlet ''
+INFO  TestDispatcherServlet - Initializing Servlet ''
+INFO  TestDispatcherServlet - Completed initialization in 0 ms
+INFO  MockServletContext - Initializing Spring TestDispatcherServlet ''
+INFO  TestDispatcherServlet - Initializing Servlet ''
+INFO  TestDispatcherServlet - Completed initialization in 0 ms
+INFO  MockServletContext - Initializing Spring TestDispatcherServlet ''
+INFO  TestDispatcherServlet - Initializing Servlet ''
+INFO  TestDispatcherServlet - Completed initialization in 0 ms
+INFO  MockServletContext - Initializing Spring TestDispatcherServlet ''
+INFO  TestDispatcherServlet - Initializing Servlet ''
+INFO  TestDispatcherServlet - Completed initialization in 1 ms
+INFO  MockServletContext - Initializing Spring TestDispatcherServlet ''
+INFO  TestDispatcherServlet - Initializing Servlet ''
+INFO  TestDispatcherServlet - Completed initialization in 0 ms
+INFO  MockServletContext - Initializing Spring TestDispatcherServlet ''
+INFO  TestDispatcherServlet - Initializing Servlet ''
+INFO  TestDispatcherServlet - Completed initialization in 1 ms

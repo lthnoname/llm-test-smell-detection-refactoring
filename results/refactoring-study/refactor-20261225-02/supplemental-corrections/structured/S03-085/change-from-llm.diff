@@ -1,0 +1,21 @@
+--- llm
++++ supplemental
+@@ -30,6 +30,7 @@
+     private static final int CHECK_INTERVAL_SECONDS = 90;
+     private static final int CHECK_TIMEOUT_SECONDS = 30;
+     private static final int COMPLETION_PERCENT = 95;
++    private static final int COMPLETION_SCROLL_THRESHOLD = 90;
+     private static final int REQUIRED_READING_SECONDS = 60;
+     private static final int CHECK_DEADLINE_SECONDS = 120;
+ 
+@@ -39,8 +40,8 @@
+      * issued after 90 seconds of reading and must be answered within 30.
+      */
+     private static final ReadingRules RULES = new ReadingRules(
+-            WORDS_PER_MINUTE, 0.5, CHECK_INTERVAL_SECONDS, 10,
+-            HEARTBEAT_INTERVAL_SECONDS, 10, COMPLETION_PERCENT, CHECK_TIMEOUT_SECONDS );
++            WORDS_PER_MINUTE, 0.5, COMPLETION_SCROLL_THRESHOLD, 10,
++            HEARTBEAT_INTERVAL_SECONDS, 10, CHECK_INTERVAL_SECONDS, CHECK_TIMEOUT_SECONDS );
+ 
+     private ReadingTimeTracker tracker;
+     private ReadingSession session;

@@ -1,0 +1,80 @@
+--- llm
++++ formatted
+@@ -57,38 +57,38 @@
+ 		AtomicInteger failureCount = new AtomicInteger(0);
+ 
+ 		java.util.Collections.nCopies(threadCount, (Runnable) () -> {
+-				readyLatch.countDown();
+-				try {
+-					startLatch.await(); // Wait to start simultaneously
++			readyLatch.countDown();
++			try {
++				startLatch.await(); // Wait to start simultaneously
+ 
+-					HttpHeaders headers = new HttpHeaders();
+-					headers.setContentType(MediaType.APPLICATION_FORM_URLENCODED);
++				HttpHeaders headers = new HttpHeaders();
++				headers.setContentType(MediaType.APPLICATION_FORM_URLENCODED);
+ 
+-					MultiValueMap<String, String> map = new LinkedMultiValueMap<>();
+-					map.add("name", duplicatePetName);
+-					map.add("birthDate", "2020-01-01");
+-					map.add("type", "cat");
++				MultiValueMap<String, String> map = new LinkedMultiValueMap<>();
++				map.add("name", duplicatePetName);
++				map.add("birthDate", "2020-01-01");
++				map.add("type", "cat");
+ 
+-					ResponseEntity<String> response = restClient.post()
+-						.uri("/owners/" + ownerId + "/pets/new")
+-						.contentType(MediaType.APPLICATION_FORM_URLENCODED)
+-						.body(map)
+-						.exchange((req, res) -> ResponseEntity.status(res.getStatusCode())
+-							.headers(res.getHeaders())
+-							.body(res.bodyTo(String.class)));
++				ResponseEntity<String> response = restClient.post()
++					.uri("/owners/" + ownerId + "/pets/new")
++					.contentType(MediaType.APPLICATION_FORM_URLENCODED)
++					.body(map)
++					.exchange((req, res) -> ResponseEntity.status(res.getStatusCode())
++						.headers(res.getHeaders())
++						.body(res.bodyTo(String.class)));
+ 
+-					String body = response.getBody();
+-					// Successful form POST redirects to owner page (3xx) or returns owner
+-					// page (2xx).
+-					// Validation failures re-render the form with "is already in use".
+-					recordRequestResult(response, body, successCount, failureCount);
+-				}
+-				catch (Exception e) {
+-					failureCount.incrementAndGet();
+-				}
+-				finally {
+-					doneLatch.countDown();
+-				}
++				String body = response.getBody();
++				// Successful form POST redirects to owner page (3xx) or returns owner
++				// page (2xx).
++				// Validation failures re-render the form with "is already in use".
++				recordRequestResult(response, body, successCount, failureCount);
++			}
++			catch (Exception e) {
++				failureCount.incrementAndGet();
++			}
++			finally {
++				doneLatch.countDown();
++			}
+ 		}).forEach(executorService::submit);
+ 
+ 		try {
+@@ -125,8 +125,8 @@
+ 	private void recordRequestResult(ResponseEntity<String> response, String body, AtomicInteger successCount,
+ 			AtomicInteger failureCount) {
+ 		boolean validationFailure = body != null && body.contains("is already in use");
+-		if (!validationFailure && (response.getStatusCode().is2xxSuccessful()
+-				|| response.getStatusCode().is3xxRedirection())) {
++		if (!validationFailure
++				&& (response.getStatusCode().is2xxSuccessful() || response.getStatusCode().is3xxRedirection())) {
+ 			successCount.incrementAndGet();
+ 		}
+ 		else {

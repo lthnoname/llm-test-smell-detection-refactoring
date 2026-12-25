@@ -1,0 +1,2 @@
+project,strategy,case_id,target_smell,baseline,baseline_exit,generated,refactored,test_exit,baseline_tests,refactored_tests,smell_removed,baseline_log,test_log
+S03,few-shot,S03-087,Magic Number Test,PASS,0,True,PASS,0,18,18,PENDING_REVIEW,S03-module01-baseline.log,S03-module01-few-shot-round01.log

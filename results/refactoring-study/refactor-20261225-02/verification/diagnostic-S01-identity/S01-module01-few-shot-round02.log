@@ -1,0 +1,50 @@
+23:33:11.051 [main] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils -- Could not detect default configuration classes for test class [com.se113.movie_ticket_ms.modules.identity.IdentityIntegrationTests]: IdentityIntegrationTests does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+23:33:13.093 [main] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration com.se113.movie_ticket_ms.DemoApplication for test class com.se113.movie_ticket_ms.modules.identity.IdentityIntegrationTests
+23:33:14.004 [main] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils -- Could not detect default configuration classes for test class [com.se113.movie_ticket_ms.modules.identity.IdentityIntegrationTests]: IdentityIntegrationTests does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+23:33:14.208 [main] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration com.se113.movie_ticket_ms.DemoApplication for test class com.se113.movie_ticket_ms.modules.identity.IdentityIntegrationTests
+23:33:14.938 [main] INFO org.springframework.boot.devtools.restart.RestartApplicationListener -- Restart disabled due to context in which it is running
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v4.1.1)
+
+2026-12-25T23:33:26.664+07:00  INFO 12096 --- [demo] [           main] c.s.m.m.i.IdentityIntegrationTests       : Starting IdentityIntegrationTests using Java 22.0.2 with PID 12096 (started by Flowerf in <USER_HOME>\AppData\Local\Temp\verify-refactoring-y6qwvkx_\checkout\backend)
+2026-12-25T23:33:26.708+07:00  INFO 12096 --- [demo] [           main] c.s.m.m.i.IdentityIntegrationTests       : The following 1 profile is active: "test"
+2026-12-25T23:33:35.588+07:00  INFO 12096 --- [demo] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-12-25T23:33:35.977+07:00  INFO 12096 --- [demo] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 316 ms. Found 0 JPA repository interfaces.
+Mockito is currently self-attaching to enable the inline-mock-maker. This will no longer work in future releases of the JDK. Please add Mockito as an agent to your build as described in Mockito's documentation: https://javadoc.io/doc/org.mockito/mockito-core/latest/org.mockito/org/mockito/Mockito.html#0.3
+WARNING: A Java agent has been loaded dynamically (<USER_HOME>\.m2\repository\net\bytebuddy\byte-buddy-agent\1.18.11\byte-buddy-agent-1.18.11.jar)
+WARNING: If a serviceability tool is in use, please run with -XX:+EnableDynamicAgentLoading to hide this warning
+WARNING: If a serviceability tool is not in use, please run with -Djdk.instrument.traceUsage for more information
+WARNING: Dynamic loading of agents will be disallowed by default in a future release
+Java HotSpot(TM) 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+2026-12-25T23:33:54.217+07:00  INFO 12096 --- [demo] [           main] org.hibernate.orm.jpa                    : HHH008540: Processing PersistenceUnitInfo [name: default]
+2026-12-25T23:33:54.640+07:00  INFO 12096 --- [demo] [           main] org.hibernate.orm.core                   : HHH000001: Hibernate ORM core version 7.4.5.Final
+2026-12-25T23:33:57.281+07:00  INFO 12096 --- [demo] [           main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-12-25T23:33:57.594+07:00  INFO 12096 --- [demo] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-12-25T23:33:59.054+07:00  INFO 12096 --- [demo] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-12-25T23:33:59.762+07:00  INFO 12096 --- [demo] [           main] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+	Database JDBC URL [jdbc:postgresql://127.0.0.1:15432/identity_tests]
+	Database driver: PostgreSQL JDBC Driver
+	Database dialect: PostgreSQLDialect
+	Database version: 17.12
+	Default catalog/schema: identity_tests/public
+	Autocommit mode: undefined/unknown
+	Isolation level: READ_COMMITTED [default READ_COMMITTED]
+	JDBC fetch size: none
+	Pool: DataSourceConnectionProvider
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-12-25T23:34:02.796+07:00  INFO 12096 --- [demo] [           main] org.hibernate.orm.core                   : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-12-25T23:34:02.954+07:00  INFO 12096 --- [demo] [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-12-25T23:34:26.211+07:00  INFO 12096 --- [demo] [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-25T23:34:26.226+07:00  INFO 12096 --- [demo] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-25T23:34:26.282+07:00  INFO 12096 --- [demo] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 52 ms
+2026-12-25T23:34:27.389+07:00  INFO 12096 --- [demo] [           main] c.s.m.m.i.IdentityIntegrationTests       : Started IdentityIntegrationTests in 72.757 seconds (process running for 86.289)
+2026-12-25T23:34:55.793+07:00  INFO 12096 --- [demo] [           main] c.s.m.m.i.api.AdminUsersController       : Admin 2de9b0ba-99c5-48dd-802f-4401153bfb94 reset password for Staff 15ec11b7-f340-4c40-afd2-7d95e17e3e4b
+2026-12-25T23:34:57.305+07:00  INFO 12096 --- [demo] [           main] c.s.m.m.i.api.AdminUsersController       : Admin 2de9b0ba-99c5-48dd-802f-4401153bfb94 reset password for Staff 15ec11b7-f340-4c40-afd2-7d95e17e3e4b

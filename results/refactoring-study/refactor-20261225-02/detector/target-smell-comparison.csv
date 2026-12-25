@@ -1,0 +1,517 @@
+strategy,project,case_id,target_smell,baseline_count,after_count,detector_target_absent,note
+zero-shot,S01,S01-001,Assertion Roulette,0,0,UNDETERMINED,Detector signal only; manual review required
+zero-shot,S01,S01-002,Magic Number Test,0,0,UNDETERMINED,Detector signal only; manual review required
+zero-shot,S01,S01-003,Assertion Roulette,0,0,UNDETERMINED,Detector signal only; manual review required
+zero-shot,S01,S01-004,Magic Number Test,0,0,UNDETERMINED,Detector signal only; manual review required
+zero-shot,S01,S01-005,Assertion Roulette,0,0,UNDETERMINED,Detector signal only; manual review required
+zero-shot,S01,S01-006,Magic Number Test,0,0,UNDETERMINED,Detector signal only; manual review required
+zero-shot,S01,S01-007,Assertion Roulette,0,0,UNDETERMINED,Detector signal only; manual review required
+zero-shot,S01,S01-008,Magic Number Test,0,0,UNDETERMINED,Detector signal only; manual review required
+zero-shot,S01,S01-009,Assertion Roulette,0,0,UNDETERMINED,Detector signal only; manual review required
+zero-shot,S01,S01-010,Magic Number Test,0,0,UNDETERMINED,Detector signal only; manual review required
+zero-shot,S01,S01-011,Assertion Roulette,0,0,UNDETERMINED,Detector signal only; manual review required
+zero-shot,S01,S01-012,Magic Number Test,0,0,UNDETERMINED,Detector signal only; manual review required
+zero-shot,S01,S01-013,Assertion Roulette,0,0,UNDETERMINED,Detector signal only; manual review required
+zero-shot,S01,S01-014,Magic Number Test,0,0,UNDETERMINED,Detector signal only; manual review required
+zero-shot,S01,S01-015,Assertion Roulette,0,0,UNDETERMINED,Detector signal only; manual review required
+zero-shot,S01,S01-016,Assertion Roulette,0,0,UNDETERMINED,Detector signal only; manual review required
+zero-shot,S01,S01-017,Magic Number Test,0,0,UNDETERMINED,Detector signal only; manual review required
+zero-shot,S01,S01-018,Assertion Roulette,0,0,UNDETERMINED,Detector signal only; manual review required
+zero-shot,S01,S01-019,Conditional Test Logic,0,0,UNDETERMINED,Detector signal only; manual review required
+zero-shot,S01,S01-020,Magic Number Test,0,0,UNDETERMINED,Detector signal only; manual review required
+zero-shot,S01,S01-021,Assertion Roulette,0,0,UNDETERMINED,Detector signal only; manual review required
+zero-shot,S01,S01-022,Assertion Roulette,0,0,UNDETERMINED,Detector signal only; manual review required
+zero-shot,S01,S01-023,Conditional Test Logic,0,0,UNDETERMINED,Detector signal only; manual review required
+zero-shot,S01,S01-024,Magic Number Test,0,0,UNDETERMINED,Detector signal only; manual review required
+zero-shot,S01,S01-025,Assertion Roulette,0,0,UNDETERMINED,Detector signal only; manual review required
+zero-shot,S01,S01-026,Conditional Test Logic,0,0,UNDETERMINED,Detector signal only; manual review required
+zero-shot,S01,S01-027,Magic Number Test,0,0,UNDETERMINED,Detector signal only; manual review required
+zero-shot,S01,S01-028,Assertion Roulette,0,0,UNDETERMINED,Detector signal only; manual review required
+zero-shot,S01,S01-029,Assertion Roulette,0,0,UNDETERMINED,Detector signal only; manual review required
+zero-shot,S01,S01-030,Conditional Test Logic,0,0,UNDETERMINED,Detector signal only; manual review required
+zero-shot,S01,S01-031,Magic Number Test,0,0,UNDETERMINED,Detector signal only; manual review required
+zero-shot,S01,S01-032,Assertion Roulette,0,0,UNDETERMINED,Detector signal only; manual review required
+zero-shot,S01,S01-033,Conditional Test Logic,0,0,UNDETERMINED,Detector signal only; manual review required
+zero-shot,S01,S01-034,Magic Number Test,0,0,UNDETERMINED,Detector signal only; manual review required
+zero-shot,S01,S01-035,Assertion Roulette,0,0,UNDETERMINED,Detector signal only; manual review required
+zero-shot,S01,S01-036,Magic Number Test,0,0,UNDETERMINED,Detector signal only; manual review required
+zero-shot,S01,S01-037,Assertion Roulette,0,0,UNDETERMINED,Detector signal only; manual review required
+zero-shot,S01,S01-038,Magic Number Test,0,0,UNDETERMINED,Detector signal only; manual review required
+zero-shot,S01,S01-039,Assertion Roulette,0,0,UNDETERMINED,Detector signal only; manual review required
+zero-shot,S01,S01-040,Conditional Test Logic,0,0,UNDETERMINED,Detector signal only; manual review required
+zero-shot,S01,S01-041,Assertion Roulette,0,0,UNDETERMINED,Detector signal only; manual review required
+zero-shot,S01,S01-042,Conditional Test Logic,0,0,UNDETERMINED,Detector signal only; manual review required
+zero-shot,S01,S01-043,Magic Number Test,0,0,UNDETERMINED,Detector signal only; manual review required
+zero-shot,S01,S01-044,Assertion Roulette,0,0,UNDETERMINED,Detector signal only; manual review required
+zero-shot,S01,S01-045,Magic Number Test,0,0,UNDETERMINED,Detector signal only; manual review required
+zero-shot,S01,S01-046,Assertion Roulette,0,0,UNDETERMINED,Detector signal only; manual review required
+zero-shot,S01,S01-047,Magic Number Test,0,0,UNDETERMINED,Detector signal only; manual review required
+zero-shot,S01,S01-048,Assertion Roulette,0,0,UNDETERMINED,Detector signal only; manual review required
+zero-shot,S02,S02-049,Assertion Roulette,0,0,UNDETERMINED,Detector signal only; manual review required
+zero-shot,S02,S02-050,Magic Number Test,6,6,False,Detector signal only; manual review required
+zero-shot,S02,S02-051,Assertion Roulette,1,0,True,Detector signal only; manual review required
+zero-shot,S02,S02-052,Assertion Roulette,2,0,True,Detector signal only; manual review required
+zero-shot,S02,S02-053,Magic Number Test,5,5,False,Detector signal only; manual review required
+zero-shot,S02,S02-054,Assertion Roulette,0,0,UNDETERMINED,Detector signal only; manual review required
+zero-shot,S02,S02-055,Assertion Roulette,1,0,True,Detector signal only; manual review required
+zero-shot,S02,S02-056,Assertion Roulette,0,0,UNDETERMINED,Detector signal only; manual review required
+zero-shot,S02,S02-057,Assertion Roulette,1,0,True,Detector signal only; manual review required
+zero-shot,S02,S02-058,Magic Number Test,5,5,False,Detector signal only; manual review required
+zero-shot,S02,S02-059,Assertion Roulette,1,0,True,Detector signal only; manual review required
+zero-shot,S02,S02-060,Assertion Roulette,2,0,True,Detector signal only; manual review required
+zero-shot,S02,S02-061,Assertion Roulette,0,0,UNDETERMINED,Detector signal only; manual review required
+zero-shot,S02,S02-062,Magic Number Test,3,3,False,Detector signal only; manual review required
+zero-shot,S02,S02-063,Assertion Roulette,2,0,True,Detector signal only; manual review required
+zero-shot,S02,S02-064,Magic Number Test,2,2,False,Detector signal only; manual review required
+zero-shot,S02,S02-065,Assertion Roulette,1,0,True,Detector signal only; manual review required
+zero-shot,S02,S02-066,Magic Number Test,4,4,False,Detector signal only; manual review required
+zero-shot,S02,S02-067,Assertion Roulette,1,0,True,Detector signal only; manual review required
+zero-shot,S02,S02-068,Magic Number Test,4,4,False,Detector signal only; manual review required
+zero-shot,S03,S03-069,Assertion Roulette,0,0,UNDETERMINED,Detector signal only; manual review required
+zero-shot,S03,S03-070,Magic Number Test,0,0,UNDETERMINED,Detector signal only; manual review required
+zero-shot,S03,S03-071,Assertion Roulette,,,UNDETERMINED,Detector signal only; manual review required
+zero-shot,S03,S03-072,Assertion Roulette,,,UNDETERMINED,Detector signal only; manual review required
+zero-shot,S03,S03-073,Magic Number Test,,,UNDETERMINED,Detector signal only; manual review required
+zero-shot,S03,S03-074,Assertion Roulette,,,UNDETERMINED,Detector signal only; manual review required
+zero-shot,S03,S03-075,Magic Number Test,,,UNDETERMINED,Detector signal only; manual review required
+zero-shot,S03,S03-076,Assertion Roulette,0,0,UNDETERMINED,Detector signal only; manual review required
+zero-shot,S03,S03-077,Magic Number Test,0,0,UNDETERMINED,Detector signal only; manual review required
+zero-shot,S03,S03-078,Assertion Roulette,0,0,UNDETERMINED,Detector signal only; manual review required
+zero-shot,S03,S03-079,Magic Number Test,0,0,UNDETERMINED,Detector signal only; manual review required
+zero-shot,S03,S03-080,Assertion Roulette,0,0,UNDETERMINED,Detector signal only; manual review required
+zero-shot,S03,S03-081,Magic Number Test,0,0,UNDETERMINED,Detector signal only; manual review required
+zero-shot,S03,S03-082,Assertion Roulette,0,0,UNDETERMINED,Detector signal only; manual review required
+zero-shot,S03,S03-083,Magic Number Test,0,0,UNDETERMINED,Detector signal only; manual review required
+zero-shot,S03,S03-084,Assertion Roulette,0,0,UNDETERMINED,Detector signal only; manual review required
+zero-shot,S03,S03-085,Magic Number Test,0,0,UNDETERMINED,Detector signal only; manual review required
+zero-shot,S03,S03-086,Assertion Roulette,0,0,UNDETERMINED,Detector signal only; manual review required
+zero-shot,S03,S03-087,Magic Number Test,0,0,UNDETERMINED,Detector signal only; manual review required
+zero-shot,S03,S03-088,Assertion Roulette,0,0,UNDETERMINED,Detector signal only; manual review required
+zero-shot,S03,S03-089,Magic Number Test,0,0,UNDETERMINED,Detector signal only; manual review required
+zero-shot,S04,S04-090,Assertion Roulette,0,0,UNDETERMINED,Detector signal only; manual review required
+zero-shot,S04,S04-091,Assertion Roulette,0,0,UNDETERMINED,Detector signal only; manual review required
+zero-shot,S04,S04-092,Assertion Roulette,0,0,UNDETERMINED,Detector signal only; manual review required
+zero-shot,S04,S04-093,Assertion Roulette,0,0,UNDETERMINED,Detector signal only; manual review required
+zero-shot,S04,S04-094,Assertion Roulette,0,0,UNDETERMINED,Detector signal only; manual review required
+zero-shot,S04,S04-095,Magic Number Test,3,3,False,Detector signal only; manual review required
+zero-shot,S04,S04-096,Assertion Roulette,0,0,UNDETERMINED,Detector signal only; manual review required
+zero-shot,S04,S04-097,Assertion Roulette,0,0,UNDETERMINED,Detector signal only; manual review required
+zero-shot,S04,S04-098,Assertion Roulette,9,0,True,Detector signal only; manual review required
+zero-shot,S04,S04-099,Magic Number Test,9,9,False,Detector signal only; manual review required
+zero-shot,S04,S04-100,Assertion Roulette,1,0,True,Detector signal only; manual review required
+zero-shot,S04,S04-101,Magic Number Test,2,2,False,Detector signal only; manual review required
+zero-shot,S04,S04-102,Assertion Roulette,2,0,True,Detector signal only; manual review required
+zero-shot,S04,S04-103,Assertion Roulette,1,0,True,Detector signal only; manual review required
+zero-shot,S04,S04-104,Assertion Roulette,1,0,True,Detector signal only; manual review required
+zero-shot,S04,S04-105,Assertion Roulette,2,0,True,Detector signal only; manual review required
+zero-shot,S05,S05-106,Assertion Roulette,,,UNDETERMINED,Detector signal only; manual review required
+zero-shot,S06,S06-107,Assertion Roulette,1,1,False,Detector signal only; manual review required
+zero-shot,S06,S06-108,Conditional Test Logic,1,0,True,Detector signal only; manual review required
+zero-shot,S06,S06-109,Magic Number Test,1,1,False,Detector signal only; manual review required
+zero-shot,S06,S06-110,Assertion Roulette,0,0,UNDETERMINED,Detector signal only; manual review required
+zero-shot,S06,S06-111,Assertion Roulette,0,0,UNDETERMINED,Detector signal only; manual review required
+zero-shot,S06,S06-112,Assertion Roulette,0,0,UNDETERMINED,Detector signal only; manual review required
+zero-shot,S06,S06-113,Conditional Test Logic,0,0,UNDETERMINED,Detector signal only; manual review required
+zero-shot,S06,S06-114,Magic Number Test,0,0,UNDETERMINED,Detector signal only; manual review required
+zero-shot,S06,S06-115,Assertion Roulette,0,0,UNDETERMINED,Detector signal only; manual review required
+zero-shot,S06,S06-116,Magic Number Test,0,0,UNDETERMINED,Detector signal only; manual review required
+zero-shot,S06,S06-117,Assertion Roulette,0,0,UNDETERMINED,Detector signal only; manual review required
+zero-shot,S06,S06-118,Magic Number Test,0,0,UNDETERMINED,Detector signal only; manual review required
+zero-shot,S06,S06-119,Assertion Roulette,0,0,UNDETERMINED,Detector signal only; manual review required
+zero-shot,S06,S06-120,Magic Number Test,0,0,UNDETERMINED,Detector signal only; manual review required
+zero-shot,S06,S06-121,Assertion Roulette,0,0,UNDETERMINED,Detector signal only; manual review required
+zero-shot,S06,S06-122,Magic Number Test,0,0,UNDETERMINED,Detector signal only; manual review required
+zero-shot,S06,S06-123,Assertion Roulette,0,0,UNDETERMINED,Detector signal only; manual review required
+zero-shot,S06,S06-124,Conditional Test Logic,0,0,UNDETERMINED,Detector signal only; manual review required
+zero-shot,S06,S06-125,Assertion Roulette,0,0,UNDETERMINED,Detector signal only; manual review required
+zero-shot,S06,S06-126,Assertion Roulette,0,0,UNDETERMINED,Detector signal only; manual review required
+zero-shot,S06,S06-127,Conditional Test Logic,0,0,UNDETERMINED,Detector signal only; manual review required
+zero-shot,S06,S06-128,Assertion Roulette,0,0,UNDETERMINED,Detector signal only; manual review required
+zero-shot,S06,S06-129,Magic Number Test,0,0,UNDETERMINED,Detector signal only; manual review required
+zero-shot,S07,S07-130,Assertion Roulette,0,0,UNDETERMINED,Detector signal only; manual review required
+zero-shot,S07,S07-131,Assertion Roulette,,,UNDETERMINED,Detector signal only; manual review required
+zero-shot,S07,S07-132,Conditional Test Logic,,,UNDETERMINED,Detector signal only; manual review required
+zero-shot,S07,S07-133,Magic Number Test,,,UNDETERMINED,Detector signal only; manual review required
+zero-shot,S07,S07-134,Assertion Roulette,0,0,UNDETERMINED,Detector signal only; manual review required
+zero-shot,S07,S07-135,Magic Number Test,0,0,UNDETERMINED,Detector signal only; manual review required
+zero-shot,S07,S07-136,Assertion Roulette,0,0,UNDETERMINED,Detector signal only; manual review required
+zero-shot,S07,S07-137,Conditional Test Logic,0,0,UNDETERMINED,Detector signal only; manual review required
+zero-shot,S07,S07-138,Magic Number Test,0,0,UNDETERMINED,Detector signal only; manual review required
+zero-shot,S07,S07-139,Assertion Roulette,0,0,UNDETERMINED,Detector signal only; manual review required
+zero-shot,S07,S07-140,Conditional Test Logic,0,0,UNDETERMINED,Detector signal only; manual review required
+zero-shot,S07,S07-141,Magic Number Test,0,0,UNDETERMINED,Detector signal only; manual review required
+zero-shot,S07,S07-142,Assertion Roulette,0,0,UNDETERMINED,Detector signal only; manual review required
+zero-shot,S07,S07-143,Assertion Roulette,0,0,UNDETERMINED,Detector signal only; manual review required
+zero-shot,S07,S07-144,Magic Number Test,0,0,UNDETERMINED,Detector signal only; manual review required
+zero-shot,S07,S07-145,Assertion Roulette,0,0,UNDETERMINED,Detector signal only; manual review required
+zero-shot,S07,S07-146,Magic Number Test,0,0,UNDETERMINED,Detector signal only; manual review required
+zero-shot,S07,S07-147,Assertion Roulette,0,0,UNDETERMINED,Detector signal only; manual review required
+zero-shot,S07,S07-148,Conditional Test Logic,0,0,UNDETERMINED,Detector signal only; manual review required
+zero-shot,S07,S07-149,Magic Number Test,0,0,UNDETERMINED,Detector signal only; manual review required
+zero-shot,S07,S07-150,Assertion Roulette,0,0,UNDETERMINED,Detector signal only; manual review required
+zero-shot,S07,S07-151,Conditional Test Logic,0,0,UNDETERMINED,Detector signal only; manual review required
+zero-shot,S07,S07-152,Magic Number Test,0,0,UNDETERMINED,Detector signal only; manual review required
+zero-shot,S07,S07-153,Assertion Roulette,1,0,True,Detector signal only; manual review required
+zero-shot,S07,S07-154,Magic Number Test,0,0,UNDETERMINED,Detector signal only; manual review required
+zero-shot,S08,S08-155,Assertion Roulette,,,UNDETERMINED,Detector signal only; manual review required
+zero-shot,S08,S08-156,Assertion Roulette,0,0,UNDETERMINED,Detector signal only; manual review required
+zero-shot,S08,S08-157,Magic Number Test,0,0,UNDETERMINED,Detector signal only; manual review required
+zero-shot,S08,S08-158,Assertion Roulette,0,0,UNDETERMINED,Detector signal only; manual review required
+zero-shot,S08,S08-159,Magic Number Test,0,0,UNDETERMINED,Detector signal only; manual review required
+zero-shot,S08,S08-160,Assertion Roulette,,,UNDETERMINED,Detector signal only; manual review required
+zero-shot,S08,S08-161,Assertion Roulette,,,UNDETERMINED,Detector signal only; manual review required
+zero-shot,S08,S08-162,Assertion Roulette,,,UNDETERMINED,Detector signal only; manual review required
+zero-shot,S09,S09-163,Assertion Roulette,7,0,True,Detector signal only; manual review required
+zero-shot,S09,S09-164,Magic Number Test,12,12,False,Detector signal only; manual review required
+zero-shot,S09,S09-165,Assertion Roulette,5,2,False,Detector signal only; manual review required
+zero-shot,S09,S09-166,Magic Number Test,6,6,False,Detector signal only; manual review required
+zero-shot,S09,S09-167,Assertion Roulette,15,9,False,Detector signal only; manual review required
+zero-shot,S09,S09-168,Magic Number Test,16,16,False,Detector signal only; manual review required
+zero-shot,S09,S09-169,Assertion Roulette,8,0,True,Detector signal only; manual review required
+zero-shot,S09,S09-170,Magic Number Test,13,13,False,Detector signal only; manual review required
+zero-shot,S09,S09-171,Assertion Roulette,6,0,True,Detector signal only; manual review required
+zero-shot,S09,S09-172,Magic Number Test,9,9,False,Detector signal only; manual review required
+few-shot,S01,S01-001,Assertion Roulette,0,0,UNDETERMINED,Detector signal only; manual review required
+few-shot,S01,S01-002,Magic Number Test,0,0,UNDETERMINED,Detector signal only; manual review required
+few-shot,S01,S01-003,Assertion Roulette,0,0,UNDETERMINED,Detector signal only; manual review required
+few-shot,S01,S01-004,Magic Number Test,0,0,UNDETERMINED,Detector signal only; manual review required
+few-shot,S01,S01-005,Assertion Roulette,0,0,UNDETERMINED,Detector signal only; manual review required
+few-shot,S01,S01-006,Magic Number Test,0,0,UNDETERMINED,Detector signal only; manual review required
+few-shot,S01,S01-007,Assertion Roulette,0,0,UNDETERMINED,Detector signal only; manual review required
+few-shot,S01,S01-008,Magic Number Test,0,0,UNDETERMINED,Detector signal only; manual review required
+few-shot,S01,S01-009,Assertion Roulette,0,0,UNDETERMINED,Detector signal only; manual review required
+few-shot,S01,S01-010,Magic Number Test,0,0,UNDETERMINED,Detector signal only; manual review required
+few-shot,S01,S01-011,Assertion Roulette,0,0,UNDETERMINED,Detector signal only; manual review required
+few-shot,S01,S01-012,Magic Number Test,0,0,UNDETERMINED,Detector signal only; manual review required
+few-shot,S01,S01-013,Assertion Roulette,0,0,UNDETERMINED,Detector signal only; manual review required
+few-shot,S01,S01-014,Magic Number Test,0,0,UNDETERMINED,Detector signal only; manual review required
+few-shot,S01,S01-015,Assertion Roulette,0,0,UNDETERMINED,Detector signal only; manual review required
+few-shot,S01,S01-016,Assertion Roulette,0,0,UNDETERMINED,Detector signal only; manual review required
+few-shot,S01,S01-017,Magic Number Test,0,0,UNDETERMINED,Detector signal only; manual review required
+few-shot,S01,S01-018,Assertion Roulette,0,0,UNDETERMINED,Detector signal only; manual review required
+few-shot,S01,S01-019,Conditional Test Logic,0,0,UNDETERMINED,Detector signal only; manual review required
+few-shot,S01,S01-020,Magic Number Test,0,0,UNDETERMINED,Detector signal only; manual review required
+few-shot,S01,S01-021,Assertion Roulette,0,0,UNDETERMINED,Detector signal only; manual review required
+few-shot,S01,S01-022,Assertion Roulette,0,0,UNDETERMINED,Detector signal only; manual review required
+few-shot,S01,S01-023,Conditional Test Logic,0,0,UNDETERMINED,Detector signal only; manual review required
+few-shot,S01,S01-024,Magic Number Test,0,0,UNDETERMINED,Detector signal only; manual review required
+few-shot,S01,S01-025,Assertion Roulette,0,0,UNDETERMINED,Detector signal only; manual review required
+few-shot,S01,S01-026,Conditional Test Logic,0,0,UNDETERMINED,Detector signal only; manual review required
+few-shot,S01,S01-027,Magic Number Test,0,0,UNDETERMINED,Detector signal only; manual review required
+few-shot,S01,S01-028,Assertion Roulette,0,0,UNDETERMINED,Detector signal only; manual review required
+few-shot,S01,S01-029,Assertion Roulette,0,0,UNDETERMINED,Detector signal only; manual review required
+few-shot,S01,S01-030,Conditional Test Logic,0,0,UNDETERMINED,Detector signal only; manual review required
+few-shot,S01,S01-031,Magic Number Test,0,0,UNDETERMINED,Detector signal only; manual review required
+few-shot,S01,S01-032,Assertion Roulette,0,0,UNDETERMINED,Detector signal only; manual review required
+few-shot,S01,S01-033,Conditional Test Logic,0,0,UNDETERMINED,Detector signal only; manual review required
+few-shot,S01,S01-034,Magic Number Test,0,0,UNDETERMINED,Detector signal only; manual review required
+few-shot,S01,S01-035,Assertion Roulette,0,0,UNDETERMINED,Detector signal only; manual review required
+few-shot,S01,S01-036,Magic Number Test,0,0,UNDETERMINED,Detector signal only; manual review required
+few-shot,S01,S01-037,Assertion Roulette,0,0,UNDETERMINED,Detector signal only; manual review required
+few-shot,S01,S01-038,Magic Number Test,0,0,UNDETERMINED,Detector signal only; manual review required
+few-shot,S01,S01-039,Assertion Roulette,0,0,UNDETERMINED,Detector signal only; manual review required
+few-shot,S01,S01-040,Conditional Test Logic,0,0,UNDETERMINED,Detector signal only; manual review required
+few-shot,S01,S01-041,Assertion Roulette,0,0,UNDETERMINED,Detector signal only; manual review required
+few-shot,S01,S01-042,Conditional Test Logic,0,0,UNDETERMINED,Detector signal only; manual review required
+few-shot,S01,S01-043,Magic Number Test,0,0,UNDETERMINED,Detector signal only; manual review required
+few-shot,S01,S01-044,Assertion Roulette,0,0,UNDETERMINED,Detector signal only; manual review required
+few-shot,S01,S01-045,Magic Number Test,0,0,UNDETERMINED,Detector signal only; manual review required
+few-shot,S01,S01-046,Assertion Roulette,0,0,UNDETERMINED,Detector signal only; manual review required
+few-shot,S01,S01-047,Magic Number Test,0,0,UNDETERMINED,Detector signal only; manual review required
+few-shot,S01,S01-048,Assertion Roulette,0,0,UNDETERMINED,Detector signal only; manual review required
+few-shot,S02,S02-049,Assertion Roulette,0,0,UNDETERMINED,Detector signal only; manual review required
+few-shot,S02,S02-050,Magic Number Test,6,6,False,Detector signal only; manual review required
+few-shot,S02,S02-051,Assertion Roulette,1,0,True,Detector signal only; manual review required
+few-shot,S02,S02-052,Assertion Roulette,2,0,True,Detector signal only; manual review required
+few-shot,S02,S02-053,Magic Number Test,5,5,False,Detector signal only; manual review required
+few-shot,S02,S02-054,Assertion Roulette,0,0,UNDETERMINED,Detector signal only; manual review required
+few-shot,S02,S02-055,Assertion Roulette,1,0,True,Detector signal only; manual review required
+few-shot,S02,S02-056,Assertion Roulette,0,0,UNDETERMINED,Detector signal only; manual review required
+few-shot,S02,S02-057,Assertion Roulette,1,0,True,Detector signal only; manual review required
+few-shot,S02,S02-058,Magic Number Test,5,5,False,Detector signal only; manual review required
+few-shot,S02,S02-059,Assertion Roulette,1,0,True,Detector signal only; manual review required
+few-shot,S02,S02-060,Assertion Roulette,2,0,True,Detector signal only; manual review required
+few-shot,S02,S02-061,Assertion Roulette,0,0,UNDETERMINED,Detector signal only; manual review required
+few-shot,S02,S02-062,Magic Number Test,3,3,False,Detector signal only; manual review required
+few-shot,S02,S02-063,Assertion Roulette,2,0,True,Detector signal only; manual review required
+few-shot,S02,S02-064,Magic Number Test,2,2,False,Detector signal only; manual review required
+few-shot,S02,S02-065,Assertion Roulette,1,0,True,Detector signal only; manual review required
+few-shot,S02,S02-066,Magic Number Test,4,4,False,Detector signal only; manual review required
+few-shot,S02,S02-067,Assertion Roulette,1,0,True,Detector signal only; manual review required
+few-shot,S02,S02-068,Magic Number Test,4,4,False,Detector signal only; manual review required
+few-shot,S03,S03-069,Assertion Roulette,0,0,UNDETERMINED,Detector signal only; manual review required
+few-shot,S03,S03-070,Magic Number Test,0,0,UNDETERMINED,Detector signal only; manual review required
+few-shot,S03,S03-071,Assertion Roulette,,,UNDETERMINED,Detector signal only; manual review required
+few-shot,S03,S03-072,Assertion Roulette,,,UNDETERMINED,Detector signal only; manual review required
+few-shot,S03,S03-073,Magic Number Test,,,UNDETERMINED,Detector signal only; manual review required
+few-shot,S03,S03-074,Assertion Roulette,,,UNDETERMINED,Detector signal only; manual review required
+few-shot,S03,S03-075,Magic Number Test,,,UNDETERMINED,Detector signal only; manual review required
+few-shot,S03,S03-076,Assertion Roulette,0,0,UNDETERMINED,Detector signal only; manual review required
+few-shot,S03,S03-077,Magic Number Test,0,0,UNDETERMINED,Detector signal only; manual review required
+few-shot,S03,S03-078,Assertion Roulette,0,0,UNDETERMINED,Detector signal only; manual review required
+few-shot,S03,S03-079,Magic Number Test,0,0,UNDETERMINED,Detector signal only; manual review required
+few-shot,S03,S03-080,Assertion Roulette,0,0,UNDETERMINED,Detector signal only; manual review required
+few-shot,S03,S03-081,Magic Number Test,0,0,UNDETERMINED,Detector signal only; manual review required
+few-shot,S03,S03-082,Assertion Roulette,0,0,UNDETERMINED,Detector signal only; manual review required
+few-shot,S03,S03-083,Magic Number Test,0,0,UNDETERMINED,Detector signal only; manual review required
+few-shot,S03,S03-084,Assertion Roulette,0,0,UNDETERMINED,Detector signal only; manual review required
+few-shot,S03,S03-085,Magic Number Test,0,0,UNDETERMINED,Detector signal only; manual review required
+few-shot,S03,S03-086,Assertion Roulette,0,0,UNDETERMINED,Detector signal only; manual review required
+few-shot,S03,S03-087,Magic Number Test,0,0,UNDETERMINED,Detector signal only; manual review required
+few-shot,S03,S03-088,Assertion Roulette,0,0,UNDETERMINED,Detector signal only; manual review required
+few-shot,S03,S03-089,Magic Number Test,0,0,UNDETERMINED,Detector signal only; manual review required
+few-shot,S04,S04-090,Assertion Roulette,0,0,UNDETERMINED,Detector signal only; manual review required
+few-shot,S04,S04-091,Assertion Roulette,0,0,UNDETERMINED,Detector signal only; manual review required
+few-shot,S04,S04-092,Assertion Roulette,0,0,UNDETERMINED,Detector signal only; manual review required
+few-shot,S04,S04-093,Assertion Roulette,0,0,UNDETERMINED,Detector signal only; manual review required
+few-shot,S04,S04-094,Assertion Roulette,0,0,UNDETERMINED,Detector signal only; manual review required
+few-shot,S04,S04-095,Magic Number Test,3,3,False,Detector signal only; manual review required
+few-shot,S04,S04-096,Assertion Roulette,0,0,UNDETERMINED,Detector signal only; manual review required
+few-shot,S04,S04-097,Assertion Roulette,0,0,UNDETERMINED,Detector signal only; manual review required
+few-shot,S04,S04-098,Assertion Roulette,9,0,True,Detector signal only; manual review required
+few-shot,S04,S04-099,Magic Number Test,9,9,False,Detector signal only; manual review required
+few-shot,S04,S04-100,Assertion Roulette,1,0,True,Detector signal only; manual review required
+few-shot,S04,S04-101,Magic Number Test,2,2,False,Detector signal only; manual review required
+few-shot,S04,S04-102,Assertion Roulette,2,0,True,Detector signal only; manual review required
+few-shot,S04,S04-103,Assertion Roulette,1,0,True,Detector signal only; manual review required
+few-shot,S04,S04-104,Assertion Roulette,1,0,True,Detector signal only; manual review required
+few-shot,S04,S04-105,Assertion Roulette,2,0,True,Detector signal only; manual review required
+few-shot,S05,S05-106,Assertion Roulette,,,UNDETERMINED,Detector signal only; manual review required
+few-shot,S06,S06-107,Assertion Roulette,1,1,False,Detector signal only; manual review required
+few-shot,S06,S06-108,Conditional Test Logic,1,0,True,Detector signal only; manual review required
+few-shot,S06,S06-109,Magic Number Test,1,1,False,Detector signal only; manual review required
+few-shot,S06,S06-110,Assertion Roulette,0,0,UNDETERMINED,Detector signal only; manual review required
+few-shot,S06,S06-111,Assertion Roulette,0,0,UNDETERMINED,Detector signal only; manual review required
+few-shot,S06,S06-112,Assertion Roulette,0,0,UNDETERMINED,Detector signal only; manual review required
+few-shot,S06,S06-113,Conditional Test Logic,0,0,UNDETERMINED,Detector signal only; manual review required
+few-shot,S06,S06-114,Magic Number Test,0,0,UNDETERMINED,Detector signal only; manual review required
+few-shot,S06,S06-115,Assertion Roulette,0,0,UNDETERMINED,Detector signal only; manual review required
+few-shot,S06,S06-116,Magic Number Test,0,0,UNDETERMINED,Detector signal only; manual review required
+few-shot,S06,S06-117,Assertion Roulette,0,0,UNDETERMINED,Detector signal only; manual review required
+few-shot,S06,S06-118,Magic Number Test,0,0,UNDETERMINED,Detector signal only; manual review required
+few-shot,S06,S06-119,Assertion Roulette,0,0,UNDETERMINED,Detector signal only; manual review required
+few-shot,S06,S06-120,Magic Number Test,0,0,UNDETERMINED,Detector signal only; manual review required
+few-shot,S06,S06-121,Assertion Roulette,0,0,UNDETERMINED,Detector signal only; manual review required
+few-shot,S06,S06-122,Magic Number Test,0,0,UNDETERMINED,Detector signal only; manual review required
+few-shot,S06,S06-123,Assertion Roulette,0,0,UNDETERMINED,Detector signal only; manual review required
+few-shot,S06,S06-124,Conditional Test Logic,0,0,UNDETERMINED,Detector signal only; manual review required
+few-shot,S06,S06-125,Assertion Roulette,0,0,UNDETERMINED,Detector signal only; manual review required
+few-shot,S06,S06-126,Assertion Roulette,0,0,UNDETERMINED,Detector signal only; manual review required
+few-shot,S06,S06-127,Conditional Test Logic,0,0,UNDETERMINED,Detector signal only; manual review required
+few-shot,S06,S06-128,Assertion Roulette,0,0,UNDETERMINED,Detector signal only; manual review required
+few-shot,S06,S06-129,Magic Number Test,0,0,UNDETERMINED,Detector signal only; manual review required
+few-shot,S07,S07-130,Assertion Roulette,0,0,UNDETERMINED,Detector signal only; manual review required
+few-shot,S07,S07-131,Assertion Roulette,,,UNDETERMINED,Detector signal only; manual review required
+few-shot,S07,S07-132,Conditional Test Logic,,,UNDETERMINED,Detector signal only; manual review required
+few-shot,S07,S07-133,Magic Number Test,,,UNDETERMINED,Detector signal only; manual review required
+few-shot,S07,S07-134,Assertion Roulette,0,0,UNDETERMINED,Detector signal only; manual review required
+few-shot,S07,S07-135,Magic Number Test,0,0,UNDETERMINED,Detector signal only; manual review required
+few-shot,S07,S07-136,Assertion Roulette,0,0,UNDETERMINED,Detector signal only; manual review required
+few-shot,S07,S07-137,Conditional Test Logic,0,0,UNDETERMINED,Detector signal only; manual review required
+few-shot,S07,S07-138,Magic Number Test,0,0,UNDETERMINED,Detector signal only; manual review required
+few-shot,S07,S07-139,Assertion Roulette,0,0,UNDETERMINED,Detector signal only; manual review required
+few-shot,S07,S07-140,Conditional Test Logic,0,0,UNDETERMINED,Detector signal only; manual review required
+few-shot,S07,S07-141,Magic Number Test,0,0,UNDETERMINED,Detector signal only; manual review required
+few-shot,S07,S07-142,Assertion Roulette,0,0,UNDETERMINED,Detector signal only; manual review required
+few-shot,S07,S07-143,Assertion Roulette,0,0,UNDETERMINED,Detector signal only; manual review required
+few-shot,S07,S07-144,Magic Number Test,0,0,UNDETERMINED,Detector signal only; manual review required
+few-shot,S07,S07-145,Assertion Roulette,0,0,UNDETERMINED,Detector signal only; manual review required
+few-shot,S07,S07-146,Magic Number Test,0,0,UNDETERMINED,Detector signal only; manual review required
+few-shot,S07,S07-147,Assertion Roulette,0,0,UNDETERMINED,Detector signal only; manual review required
+few-shot,S07,S07-148,Conditional Test Logic,0,0,UNDETERMINED,Detector signal only; manual review required
+few-shot,S07,S07-149,Magic Number Test,0,0,UNDETERMINED,Detector signal only; manual review required
+few-shot,S07,S07-150,Assertion Roulette,0,0,UNDETERMINED,Detector signal only; manual review required
+few-shot,S07,S07-151,Conditional Test Logic,0,0,UNDETERMINED,Detector signal only; manual review required
+few-shot,S07,S07-152,Magic Number Test,0,0,UNDETERMINED,Detector signal only; manual review required
+few-shot,S07,S07-153,Assertion Roulette,1,0,True,Detector signal only; manual review required
+few-shot,S07,S07-154,Magic Number Test,0,0,UNDETERMINED,Detector signal only; manual review required
+few-shot,S08,S08-155,Assertion Roulette,,,UNDETERMINED,Detector signal only; manual review required
+few-shot,S08,S08-156,Assertion Roulette,0,0,UNDETERMINED,Detector signal only; manual review required
+few-shot,S08,S08-157,Magic Number Test,0,0,UNDETERMINED,Detector signal only; manual review required
+few-shot,S08,S08-158,Assertion Roulette,0,0,UNDETERMINED,Detector signal only; manual review required
+few-shot,S08,S08-159,Magic Number Test,0,0,UNDETERMINED,Detector signal only; manual review required
+few-shot,S08,S08-160,Assertion Roulette,,,UNDETERMINED,Detector signal only; manual review required
+few-shot,S08,S08-161,Assertion Roulette,,,UNDETERMINED,Detector signal only; manual review required
+few-shot,S08,S08-162,Assertion Roulette,,,UNDETERMINED,Detector signal only; manual review required
+few-shot,S09,S09-163,Assertion Roulette,7,3,False,Detector signal only; manual review required
+few-shot,S09,S09-164,Magic Number Test,12,12,False,Detector signal only; manual review required
+few-shot,S09,S09-165,Assertion Roulette,5,2,False,Detector signal only; manual review required
+few-shot,S09,S09-166,Magic Number Test,6,6,False,Detector signal only; manual review required
+few-shot,S09,S09-167,Assertion Roulette,15,9,False,Detector signal only; manual review required
+few-shot,S09,S09-168,Magic Number Test,16,16,False,Detector signal only; manual review required
+few-shot,S09,S09-169,Assertion Roulette,8,1,False,Detector signal only; manual review required
+few-shot,S09,S09-170,Magic Number Test,13,13,False,Detector signal only; manual review required
+few-shot,S09,S09-171,Assertion Roulette,6,1,False,Detector signal only; manual review required
+few-shot,S09,S09-172,Magic Number Test,9,9,False,Detector signal only; manual review required
+structured,S01,S01-001,Assertion Roulette,0,0,UNDETERMINED,Detector signal only; manual review required
+structured,S01,S01-002,Magic Number Test,0,0,UNDETERMINED,Detector signal only; manual review required
+structured,S01,S01-003,Assertion Roulette,0,0,UNDETERMINED,Detector signal only; manual review required
+structured,S01,S01-004,Magic Number Test,0,0,UNDETERMINED,Detector signal only; manual review required
+structured,S01,S01-005,Assertion Roulette,0,0,UNDETERMINED,Detector signal only; manual review required
+structured,S01,S01-006,Magic Number Test,0,0,UNDETERMINED,Detector signal only; manual review required
+structured,S01,S01-007,Assertion Roulette,0,0,UNDETERMINED,Detector signal only; manual review required
+structured,S01,S01-008,Magic Number Test,0,0,UNDETERMINED,Detector signal only; manual review required
+structured,S01,S01-009,Assertion Roulette,0,0,UNDETERMINED,Detector signal only; manual review required
+structured,S01,S01-010,Magic Number Test,0,0,UNDETERMINED,Detector signal only; manual review required
+structured,S01,S01-011,Assertion Roulette,0,0,UNDETERMINED,Detector signal only; manual review required
+structured,S01,S01-012,Magic Number Test,0,0,UNDETERMINED,Detector signal only; manual review required
+structured,S01,S01-013,Assertion Roulette,0,0,UNDETERMINED,Detector signal only; manual review required
+structured,S01,S01-014,Magic Number Test,0,0,UNDETERMINED,Detector signal only; manual review required
+structured,S01,S01-015,Assertion Roulette,0,0,UNDETERMINED,Detector signal only; manual review required
+structured,S01,S01-016,Assertion Roulette,0,0,UNDETERMINED,Detector signal only; manual review required
+structured,S01,S01-017,Magic Number Test,0,0,UNDETERMINED,Detector signal only; manual review required
+structured,S01,S01-018,Assertion Roulette,0,0,UNDETERMINED,Detector signal only; manual review required
+structured,S01,S01-019,Conditional Test Logic,0,0,UNDETERMINED,Detector signal only; manual review required
+structured,S01,S01-020,Magic Number Test,0,0,UNDETERMINED,Detector signal only; manual review required
+structured,S01,S01-021,Assertion Roulette,0,0,UNDETERMINED,Detector signal only; manual review required
+structured,S01,S01-022,Assertion Roulette,0,0,UNDETERMINED,Detector signal only; manual review required
+structured,S01,S01-023,Conditional Test Logic,0,0,UNDETERMINED,Detector signal only; manual review required
+structured,S01,S01-024,Magic Number Test,0,0,UNDETERMINED,Detector signal only; manual review required
+structured,S01,S01-025,Assertion Roulette,0,0,UNDETERMINED,Detector signal only; manual review required
+structured,S01,S01-026,Conditional Test Logic,0,0,UNDETERMINED,Detector signal only; manual review required
+structured,S01,S01-027,Magic Number Test,0,0,UNDETERMINED,Detector signal only; manual review required
+structured,S01,S01-028,Assertion Roulette,0,0,UNDETERMINED,Detector signal only; manual review required
+structured,S01,S01-029,Assertion Roulette,0,0,UNDETERMINED,Detector signal only; manual review required
+structured,S01,S01-030,Conditional Test Logic,0,0,UNDETERMINED,Detector signal only; manual review required
+structured,S01,S01-031,Magic Number Test,0,0,UNDETERMINED,Detector signal only; manual review required
+structured,S01,S01-032,Assertion Roulette,0,0,UNDETERMINED,Detector signal only; manual review required
+structured,S01,S01-033,Conditional Test Logic,0,0,UNDETERMINED,Detector signal only; manual review required
+structured,S01,S01-034,Magic Number Test,0,0,UNDETERMINED,Detector signal only; manual review required
+structured,S01,S01-035,Assertion Roulette,0,0,UNDETERMINED,Detector signal only; manual review required
+structured,S01,S01-036,Magic Number Test,0,0,UNDETERMINED,Detector signal only; manual review required
+structured,S01,S01-037,Assertion Roulette,0,0,UNDETERMINED,Detector signal only; manual review required
+structured,S01,S01-038,Magic Number Test,0,0,UNDETERMINED,Detector signal only; manual review required
+structured,S01,S01-039,Assertion Roulette,0,0,UNDETERMINED,Detector signal only; manual review required
+structured,S01,S01-040,Conditional Test Logic,0,0,UNDETERMINED,Detector signal only; manual review required
+structured,S01,S01-041,Assertion Roulette,0,0,UNDETERMINED,Detector signal only; manual review required
+structured,S01,S01-042,Conditional Test Logic,0,0,UNDETERMINED,Detector signal only; manual review required
+structured,S01,S01-043,Magic Number Test,0,0,UNDETERMINED,Detector signal only; manual review required
+structured,S01,S01-044,Assertion Roulette,0,0,UNDETERMINED,Detector signal only; manual review required
+structured,S01,S01-045,Magic Number Test,0,0,UNDETERMINED,Detector signal only; manual review required
+structured,S01,S01-046,Assertion Roulette,0,0,UNDETERMINED,Detector signal only; manual review required
+structured,S01,S01-047,Magic Number Test,0,0,UNDETERMINED,Detector signal only; manual review required
+structured,S01,S01-048,Assertion Roulette,0,0,UNDETERMINED,Detector signal only; manual review required
+structured,S02,S02-049,Assertion Roulette,0,0,UNDETERMINED,Detector signal only; manual review required
+structured,S02,S02-050,Magic Number Test,6,6,False,Detector signal only; manual review required
+structured,S02,S02-051,Assertion Roulette,1,0,True,Detector signal only; manual review required
+structured,S02,S02-052,Assertion Roulette,2,0,True,Detector signal only; manual review required
+structured,S02,S02-053,Magic Number Test,5,5,False,Detector signal only; manual review required
+structured,S02,S02-054,Assertion Roulette,0,0,UNDETERMINED,Detector signal only; manual review required
+structured,S02,S02-055,Assertion Roulette,1,0,True,Detector signal only; manual review required
+structured,S02,S02-056,Assertion Roulette,0,0,UNDETERMINED,Detector signal only; manual review required
+structured,S02,S02-057,Assertion Roulette,1,0,True,Detector signal only; manual review required
+structured,S02,S02-058,Magic Number Test,5,5,False,Detector signal only; manual review required
+structured,S02,S02-059,Assertion Roulette,1,0,True,Detector signal only; manual review required
+structured,S02,S02-060,Assertion Roulette,2,0,True,Detector signal only; manual review required
+structured,S02,S02-061,Assertion Roulette,0,0,UNDETERMINED,Detector signal only; manual review required
+structured,S02,S02-062,Magic Number Test,3,3,False,Detector signal only; manual review required
+structured,S02,S02-063,Assertion Roulette,2,0,True,Detector signal only; manual review required
+structured,S02,S02-064,Magic Number Test,2,2,False,Detector signal only; manual review required
+structured,S02,S02-065,Assertion Roulette,1,0,True,Detector signal only; manual review required
+structured,S02,S02-066,Magic Number Test,4,4,False,Detector signal only; manual review required
+structured,S02,S02-067,Assertion Roulette,1,0,True,Detector signal only; manual review required
+structured,S02,S02-068,Magic Number Test,4,4,False,Detector signal only; manual review required
+structured,S03,S03-069,Assertion Roulette,0,0,UNDETERMINED,Detector signal only; manual review required
+structured,S03,S03-070,Magic Number Test,0,0,UNDETERMINED,Detector signal only; manual review required
+structured,S03,S03-071,Assertion Roulette,,,UNDETERMINED,Detector signal only; manual review required
+structured,S03,S03-072,Assertion Roulette,,,UNDETERMINED,Detector signal only; manual review required
+structured,S03,S03-073,Magic Number Test,,,UNDETERMINED,Detector signal only; manual review required
+structured,S03,S03-074,Assertion Roulette,,,UNDETERMINED,Detector signal only; manual review required
+structured,S03,S03-075,Magic Number Test,,,UNDETERMINED,Detector signal only; manual review required
+structured,S03,S03-076,Assertion Roulette,0,0,UNDETERMINED,Detector signal only; manual review required
+structured,S03,S03-077,Magic Number Test,0,0,UNDETERMINED,Detector signal only; manual review required
+structured,S03,S03-078,Assertion Roulette,0,0,UNDETERMINED,Detector signal only; manual review required
+structured,S03,S03-079,Magic Number Test,0,0,UNDETERMINED,Detector signal only; manual review required
+structured,S03,S03-080,Assertion Roulette,0,0,UNDETERMINED,Detector signal only; manual review required
+structured,S03,S03-081,Magic Number Test,0,0,UNDETERMINED,Detector signal only; manual review required
+structured,S03,S03-082,Assertion Roulette,0,0,UNDETERMINED,Detector signal only; manual review required
+structured,S03,S03-083,Magic Number Test,0,0,UNDETERMINED,Detector signal only; manual review required
+structured,S03,S03-084,Assertion Roulette,0,0,UNDETERMINED,Detector signal only; manual review required
+structured,S03,S03-085,Magic Number Test,0,0,UNDETERMINED,Detector signal only; manual review required
+structured,S03,S03-086,Assertion Roulette,0,0,UNDETERMINED,Detector signal only; manual review required
+structured,S03,S03-087,Magic Number Test,0,0,UNDETERMINED,Detector signal only; manual review required
+structured,S03,S03-088,Assertion Roulette,0,0,UNDETERMINED,Detector signal only; manual review required
+structured,S03,S03-089,Magic Number Test,0,0,UNDETERMINED,Detector signal only; manual review required
+structured,S04,S04-090,Assertion Roulette,0,0,UNDETERMINED,Detector signal only; manual review required
+structured,S04,S04-091,Assertion Roulette,0,0,UNDETERMINED,Detector signal only; manual review required
+structured,S04,S04-092,Assertion Roulette,0,0,UNDETERMINED,Detector signal only; manual review required
+structured,S04,S04-093,Assertion Roulette,0,0,UNDETERMINED,Detector signal only; manual review required
+structured,S04,S04-094,Assertion Roulette,0,0,UNDETERMINED,Detector signal only; manual review required
+structured,S04,S04-095,Magic Number Test,3,3,False,Detector signal only; manual review required
+structured,S04,S04-096,Assertion Roulette,0,0,UNDETERMINED,Detector signal only; manual review required
+structured,S04,S04-097,Assertion Roulette,0,0,UNDETERMINED,Detector signal only; manual review required
+structured,S04,S04-098,Assertion Roulette,9,0,True,Detector signal only; manual review required
+structured,S04,S04-099,Magic Number Test,9,9,False,Detector signal only; manual review required
+structured,S04,S04-100,Assertion Roulette,1,0,True,Detector signal only; manual review required
+structured,S04,S04-101,Magic Number Test,2,2,False,Detector signal only; manual review required
+structured,S04,S04-102,Assertion Roulette,2,0,True,Detector signal only; manual review required
+structured,S04,S04-103,Assertion Roulette,1,0,True,Detector signal only; manual review required
+structured,S04,S04-104,Assertion Roulette,1,0,True,Detector signal only; manual review required
+structured,S04,S04-105,Assertion Roulette,2,0,True,Detector signal only; manual review required
+structured,S05,S05-106,Assertion Roulette,,,UNDETERMINED,Detector signal only; manual review required
+structured,S06,S06-107,Assertion Roulette,1,1,False,Detector signal only; manual review required
+structured,S06,S06-108,Conditional Test Logic,1,0,True,Detector signal only; manual review required
+structured,S06,S06-109,Magic Number Test,1,1,False,Detector signal only; manual review required
+structured,S06,S06-110,Assertion Roulette,0,0,UNDETERMINED,Detector signal only; manual review required
+structured,S06,S06-111,Assertion Roulette,0,0,UNDETERMINED,Detector signal only; manual review required
+structured,S06,S06-112,Assertion Roulette,0,0,UNDETERMINED,Detector signal only; manual review required
+structured,S06,S06-113,Conditional Test Logic,0,0,UNDETERMINED,Detector signal only; manual review required
+structured,S06,S06-114,Magic Number Test,0,0,UNDETERMINED,Detector signal only; manual review required
+structured,S06,S06-115,Assertion Roulette,0,0,UNDETERMINED,Detector signal only; manual review required
+structured,S06,S06-116,Magic Number Test,0,0,UNDETERMINED,Detector signal only; manual review required
+structured,S06,S06-117,Assertion Roulette,0,0,UNDETERMINED,Detector signal only; manual review required
+structured,S06,S06-118,Magic Number Test,0,0,UNDETERMINED,Detector signal only; manual review required
+structured,S06,S06-119,Assertion Roulette,0,0,UNDETERMINED,Detector signal only; manual review required
+structured,S06,S06-120,Magic Number Test,0,0,UNDETERMINED,Detector signal only; manual review required
+structured,S06,S06-121,Assertion Roulette,0,0,UNDETERMINED,Detector signal only; manual review required
+structured,S06,S06-122,Magic Number Test,0,0,UNDETERMINED,Detector signal only; manual review required
+structured,S06,S06-123,Assertion Roulette,0,0,UNDETERMINED,Detector signal only; manual review required
+structured,S06,S06-124,Conditional Test Logic,0,0,UNDETERMINED,Detector signal only; manual review required
+structured,S06,S06-125,Assertion Roulette,0,0,UNDETERMINED,Detector signal only; manual review required
+structured,S06,S06-126,Assertion Roulette,0,0,UNDETERMINED,Detector signal only; manual review required
+structured,S06,S06-127,Conditional Test Logic,0,0,UNDETERMINED,Detector signal only; manual review required
+structured,S06,S06-128,Assertion Roulette,0,0,UNDETERMINED,Detector signal only; manual review required
+structured,S06,S06-129,Magic Number Test,0,0,UNDETERMINED,Detector signal only; manual review required
+structured,S07,S07-130,Assertion Roulette,0,0,UNDETERMINED,Detector signal only; manual review required
+structured,S07,S07-131,Assertion Roulette,,,UNDETERMINED,Detector signal only; manual review required
+structured,S07,S07-132,Conditional Test Logic,,,UNDETERMINED,Detector signal only; manual review required
+structured,S07,S07-133,Magic Number Test,,,UNDETERMINED,Detector signal only; manual review required
+structured,S07,S07-134,Assertion Roulette,0,0,UNDETERMINED,Detector signal only; manual review required
+structured,S07,S07-135,Magic Number Test,0,0,UNDETERMINED,Detector signal only; manual review required
+structured,S07,S07-136,Assertion Roulette,0,0,UNDETERMINED,Detector signal only; manual review required
+structured,S07,S07-137,Conditional Test Logic,0,0,UNDETERMINED,Detector signal only; manual review required
+structured,S07,S07-138,Magic Number Test,0,0,UNDETERMINED,Detector signal only; manual review required
+structured,S07,S07-139,Assertion Roulette,0,0,UNDETERMINED,Detector signal only; manual review required
+structured,S07,S07-140,Conditional Test Logic,0,0,UNDETERMINED,Detector signal only; manual review required
+structured,S07,S07-141,Magic Number Test,0,0,UNDETERMINED,Detector signal only; manual review required
+structured,S07,S07-142,Assertion Roulette,0,0,UNDETERMINED,Detector signal only; manual review required
+structured,S07,S07-143,Assertion Roulette,0,0,UNDETERMINED,Detector signal only; manual review required
+structured,S07,S07-144,Magic Number Test,0,0,UNDETERMINED,Detector signal only; manual review required
+structured,S07,S07-145,Assertion Roulette,0,0,UNDETERMINED,Detector signal only; manual review required
+structured,S07,S07-146,Magic Number Test,0,0,UNDETERMINED,Detector signal only; manual review required
+structured,S07,S07-147,Assertion Roulette,0,0,UNDETERMINED,Detector signal only; manual review required
+structured,S07,S07-148,Conditional Test Logic,0,0,UNDETERMINED,Detector signal only; manual review required
+structured,S07,S07-149,Magic Number Test,0,0,UNDETERMINED,Detector signal only; manual review required
+structured,S07,S07-150,Assertion Roulette,0,0,UNDETERMINED,Detector signal only; manual review required
+structured,S07,S07-151,Conditional Test Logic,0,0,UNDETERMINED,Detector signal only; manual review required
+structured,S07,S07-152,Magic Number Test,0,0,UNDETERMINED,Detector signal only; manual review required
+structured,S07,S07-153,Assertion Roulette,1,0,True,Detector signal only; manual review required
+structured,S07,S07-154,Magic Number Test,0,0,UNDETERMINED,Detector signal only; manual review required
+structured,S08,S08-155,Assertion Roulette,,,UNDETERMINED,Detector signal only; manual review required
+structured,S08,S08-156,Assertion Roulette,0,0,UNDETERMINED,Detector signal only; manual review required
+structured,S08,S08-157,Magic Number Test,0,0,UNDETERMINED,Detector signal only; manual review required
+structured,S08,S08-158,Assertion Roulette,0,0,UNDETERMINED,Detector signal only; manual review required
+structured,S08,S08-159,Magic Number Test,0,0,UNDETERMINED,Detector signal only; manual review required
+structured,S08,S08-160,Assertion Roulette,,,UNDETERMINED,Detector signal only; manual review required
+structured,S08,S08-161,Assertion Roulette,,,UNDETERMINED,Detector signal only; manual review required
+structured,S08,S08-162,Assertion Roulette,,,UNDETERMINED,Detector signal only; manual review required
+structured,S09,S09-163,Assertion Roulette,7,0,True,Detector signal only; manual review required
+structured,S09,S09-164,Magic Number Test,12,12,False,Detector signal only; manual review required
+structured,S09,S09-165,Assertion Roulette,5,2,False,Detector signal only; manual review required
+structured,S09,S09-166,Magic Number Test,6,6,False,Detector signal only; manual review required
+structured,S09,S09-167,Assertion Roulette,15,1,False,Detector signal only; manual review required
+structured,S09,S09-168,Magic Number Test,16,16,False,Detector signal only; manual review required
+structured,S09,S09-169,Assertion Roulette,8,0,True,Detector signal only; manual review required
+structured,S09,S09-170,Magic Number Test,13,13,False,Detector signal only; manual review required
+structured,S09,S09-171,Assertion Roulette,6,1,False,Detector signal only; manual review required
+structured,S09,S09-172,Magic Number Test,9,9,False,Detector signal only; manual review required

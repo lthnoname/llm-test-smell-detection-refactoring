@@ -1,0 +1,1 @@
+Formatted with the project's spring-javaformat:apply in a disposable checkout. Original LLM output remains unchanged.

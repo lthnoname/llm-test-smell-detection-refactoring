@@ -1,0 +1,4 @@
+Self-referential initializers corrected using literals in the original edit pairs. Candidate requires verification.
+CART_ID: 101L
+CART_ITEM_ID: 201L
+MISSING_PRODUCT_ID: 999L

@@ -1,0 +1,32 @@
+strategy,project,case_id,candidate,original_baseline,original_refactored,review_baseline,review_refactored,verification
+few-shot,S03,S03-070,supplemental-corrections\few-shot\S03-070\AnalyticsIT.java,FAIL,COMPILED_TESTS_NOT_RUN,PASS,PASS,supplemental-S03-postgres
+few-shot,S03,S03-087,supplemental-corrections\few-shot\S03-087\SessionServiceTest.java,PASS,PASS,PASS,PASS,original supplemental-results.csv
+few-shot,S06,S06-108,supplemental-corrections\few-shot\S06-108\PetClinicConcurrencyTests.java,PASS,PASS,PASS,PASS,original supplemental-results.csv
+few-shot,S06,S06-110,supplemental-corrections\few-shot\S06-110\PetClinicIntegrationTests.java,PASS,PASS,PASS,PASS,original supplemental-results.csv
+few-shot,S06,S06-114,supplemental-corrections\few-shot\S06-114\OwnerControllerTests.java,PASS,PASS,PASS,PASS,original supplemental-results.csv
+few-shot,S06,S06-122,supplemental-corrections\few-shot\S06-122\ClinicServiceTests.java,PASS,PASS,PASS,PASS,original supplemental-results.csv
+few-shot,S06,S06-123,supplemental-corrections\few-shot\S06-123\CrashControllerIntegrationTests.java,PASS,PASS,PASS,PASS,original supplemental-results.csv
+few-shot,S09,S09-166,supplemental-corrections\few-shot\S09-166\CategoryServiceImplTest.java,PASS,PASS,PASS,PASS,original supplemental-results.csv
+few-shot,S09,S09-170,supplemental-corrections\few-shot\S09-170\ProductServiceImplTest.java,FAIL,BASELINE_FAIL,PASS,PASS,supplemental-S09-cache-fixture
+structured,S03,S03-085,supplemental-corrections\structured\S03-085\ReadingTimeTrackerTest.java,PASS,PASS,PASS,PASS,original supplemental-results.csv
+structured,S03,S03-087,supplemental-corrections\structured\S03-087\SessionServiceTest.java,PASS,PASS,PASS,PASS,original supplemental-results.csv
+structured,S06,S06-108,supplemental-corrections\structured\S06-108\PetClinicConcurrencyTests.java,PASS,PASS,PASS,PASS,original supplemental-results.csv
+structured,S06,S06-114,supplemental-corrections\structured\S06-114\OwnerControllerTests.java,PASS,PASS,PASS,PASS,original supplemental-results.csv
+structured,S06,S06-117,supplemental-corrections\structured\S06-117\PetControllerTests.java,PASS,PASS,PASS,PASS,original supplemental-results.csv
+structured,S06,S06-119,supplemental-corrections\structured\S06-119\VisitControllerTests.java,PASS,PASS,PASS,PASS,original supplemental-results.csv
+structured,S06,S06-122,supplemental-corrections\structured\S06-122\ClinicServiceTests.java,PASS,PASS,PASS,PASS,original supplemental-results.csv
+structured,S06,S06-123,supplemental-corrections\structured\S06-123\CrashControllerIntegrationTests.java,PASS,PASS,PASS,PASS,original supplemental-results.csv
+structured,S09,S09-164,supplemental-corrections\structured\S09-164\CartServiceImplTest.java,PASS,PASS,PASS,PASS,original supplemental-results.csv
+structured,S09,S09-166,supplemental-corrections\structured\S09-166\CategoryServiceImplTest.java,PASS,PASS,PASS,PASS,original supplemental-results.csv
+zero-shot,S02,S02-064,supplemental-corrections\zero-shot\S02-064\DataPointRepositoryTest.java,PASS,PASS,PASS,PASS,original supplemental-results.csv
+zero-shot,S03,S03-083,supplemental-corrections\zero-shot\S03-083\ReadingServiceTest.java,PASS,PASS,PASS,PASS,original supplemental-results.csv
+zero-shot,S03,S03-087,supplemental-corrections\zero-shot\S03-087\SessionServiceTest.java,PASS,PASS,PASS,PASS,original supplemental-results.csv
+zero-shot,S06,S06-108,supplemental-corrections\zero-shot\S06-108\PetClinicConcurrencyTests.java,PASS,PASS,PASS,PASS,original supplemental-results.csv
+zero-shot,S06,S06-110,supplemental-corrections\zero-shot\S06-110\PetClinicIntegrationTests.java,PASS,PASS,PASS,PASS,original supplemental-results.csv
+zero-shot,S06,S06-114,supplemental-corrections\zero-shot\S06-114\OwnerControllerTests.java,PASS,PASS,PASS,PASS,original supplemental-results.csv
+zero-shot,S06,S06-117,supplemental-corrections\zero-shot\S06-117\PetControllerTests.java,PASS,PASS,PASS,PASS,original supplemental-results.csv
+zero-shot,S06,S06-119,supplemental-corrections\zero-shot\S06-119\VisitControllerTests.java,PASS,PASS,PASS,PASS,original supplemental-results.csv
+zero-shot,S06,S06-122,supplemental-corrections\zero-shot\S06-122\ClinicServiceTests.java,PASS,PASS,PASS,PASS,original supplemental-results.csv
+zero-shot,S06,S06-123,supplemental-corrections\zero-shot\S06-123\CrashControllerIntegrationTests.java,PASS,PASS,PASS,PASS,original supplemental-results.csv
+zero-shot,S09,S09-164,supplemental-corrections\zero-shot\S09-164\CartServiceImplTest.java,PASS,PASS,PASS,PASS,original supplemental-results.csv
+zero-shot,S03,S03-072,supplemental-corrections/zero-shot/S03-072/BlogIT.java,,,PASS,PASS,supplemental-S03-blog-v2

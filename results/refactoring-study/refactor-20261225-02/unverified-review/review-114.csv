@@ -1,0 +1,115 @@
+strategy,project,case_id,smell,original_baseline,original_refactored,diagnostic_tag,diagnostic_scope,diagnostic_baseline,diagnostic_refactored,diagnostic_baseline_tests,diagnostic_refactored_tests,diagnostic_conclusion,formatted_S06_baseline,formatted_S06_refactored,supplemental_reference,supplemental_candidate,supplemental_baseline,supplemental_refactored
+zero-shot,S01,S01-011,Assertion Roulette,SKIPPED,SKIPPED,diagnostic-S01-g11-v2,isolated PostgreSQL and synthetic archive,PASS,PASS,1,1,DIAGNOSTIC_PAIRED_PASS,,,,,,
+zero-shot,S01,S01-012,Magic Number Test,SKIPPED,SKIPPED,diagnostic-S01-g11-v2,isolated PostgreSQL and synthetic archive,PASS,PASS,1,1,DIAGNOSTIC_PAIRED_PASS,,,,,,
+zero-shot,S01,S01-029,Assertion Roulette,SKIPPED,SKIPPED,diagnostic-S01-identity,isolated PostgreSQL,PASS,PASS,44,44,DIAGNOSTIC_PAIRED_PASS,,,,,,
+zero-shot,S01,S01-030,Conditional Test Logic,SKIPPED,SKIPPED,diagnostic-S01-identity,isolated PostgreSQL,PASS,PASS,44,44,DIAGNOSTIC_PAIRED_PASS,,,,,,
+zero-shot,S01,S01-031,Magic Number Test,SKIPPED,SKIPPED,diagnostic-S01-identity,isolated PostgreSQL,PASS,PASS,44,44,DIAGNOSTIC_PAIRED_PASS,,,,,,
+zero-shot,S02,S02-060,Assertion Roulette,FAIL,FAIL,diagnostic-S02-local-rates,local HTTP fixture,PASS,PASS,2,2,DIAGNOSTIC_PAIRED_PASS,,,,,,
+zero-shot,S03,S03-069,Assertion Roulette,FAIL,FAIL,diagnostic-S03-postgres,isolated PostgreSQL,PASS,PASS,9,9,DIAGNOSTIC_PAIRED_PASS,,,,,,
+zero-shot,S03,S03-070,Magic Number Test,FAIL,FAIL,diagnostic-S03-postgres,isolated PostgreSQL,PASS,PASS,9,9,DIAGNOSTIC_PAIRED_PASS,,,,,,
+zero-shot,S03,S03-071,Assertion Roulette,FAIL,FAIL,diagnostic-S03-postgres,isolated PostgreSQL,PASS,PASS,9,9,DIAGNOSTIC_PAIRED_PASS,,,,,,
+zero-shot,S03,S03-072,Assertion Roulette,FAIL,COMPILE_FAIL,diagnostic-S03-postgres,isolated PostgreSQL,PASS,COMPILE_FAIL,12,,DIAGNOSTIC_COMPILE_FAIL,,,supplemental-S03-blog-v2,supplemental-corrections/zero-shot/S03-072/BlogIT.java,PASS,PASS
+zero-shot,S03,S03-073,Magic Number Test,FAIL,FAIL,diagnostic-S03-postgres,isolated PostgreSQL,PASS,PASS,12,12,DIAGNOSTIC_PAIRED_PASS,,,,,,
+zero-shot,S03,S03-074,Assertion Roulette,FAIL,FAIL,diagnostic-S03-postgres,isolated PostgreSQL,PASS,PASS,18,18,DIAGNOSTIC_PAIRED_PASS,,,,,,
+zero-shot,S03,S03-075,Magic Number Test,FAIL,FAIL,diagnostic-S03-postgres,isolated PostgreSQL,PASS,PASS,18,18,DIAGNOSTIC_PAIRED_PASS,,,,,,
+zero-shot,S06,S06-107,Assertion Roulette,PASS,BLOCKED,diagnostic-S06-skip-format,format validation skipped,PASS,PASS,1,1,DIAGNOSTIC_PAIRED_PASS,PASS,PASS,,,,
+zero-shot,S06,S06-108,Conditional Test Logic,PASS,BLOCKED,diagnostic-S06-skip-format,format validation skipped,PASS,PASS,1,1,DIAGNOSTIC_PAIRED_PASS,PASS,PASS,original supplemental-results.csv,supplemental-corrections\zero-shot\S06-108\PetClinicConcurrencyTests.java,PASS,PASS
+zero-shot,S06,S06-109,Magic Number Test,PASS,BLOCKED,diagnostic-S06-skip-format,format validation skipped,PASS,PASS,1,1,DIAGNOSTIC_PAIRED_PASS,PASS,PASS,,,,
+zero-shot,S06,S06-110,Assertion Roulette,PASS,BLOCKED,diagnostic-S06-skip-format,format validation skipped,PASS,PASS,5,5,DIAGNOSTIC_PAIRED_PASS,PASS,PASS,original supplemental-results.csv,supplemental-corrections\zero-shot\S06-110\PetClinicIntegrationTests.java,PASS,PASS
+zero-shot,S06,S06-111,Assertion Roulette,PASS,BLOCKED,diagnostic-S06-skip-format,format validation skipped,PASS,PASS,2,2,DIAGNOSTIC_PAIRED_PASS,PASS,PASS,,,,
+zero-shot,S06,S06-112,Assertion Roulette,PASS,BLOCKED,diagnostic-S06-skip-format,format validation skipped,PASS,PASS,19,19,DIAGNOSTIC_PAIRED_PASS,PASS,PASS,,,,
+zero-shot,S06,S06-113,Conditional Test Logic,PASS,BLOCKED,diagnostic-S06-skip-format,format validation skipped,PASS,PASS,19,19,DIAGNOSTIC_PAIRED_PASS,PASS,PASS,,,,
+zero-shot,S06,S06-114,Magic Number Test,PASS,BLOCKED,diagnostic-S06-skip-format,format validation skipped,PASS,PASS,19,19,DIAGNOSTIC_PAIRED_PASS,PASS,PASS,original supplemental-results.csv,supplemental-corrections\zero-shot\S06-114\OwnerControllerTests.java,PASS,PASS
+zero-shot,S06,S06-115,Assertion Roulette,PASS,BLOCKED,diagnostic-S06-skip-format,format validation skipped,PASS,PASS,2,2,DIAGNOSTIC_PAIRED_PASS,PASS,PASS,,,,
+zero-shot,S06,S06-116,Magic Number Test,PASS,BLOCKED,diagnostic-S06-skip-format,format validation skipped,PASS,PASS,2,2,DIAGNOSTIC_PAIRED_PASS,PASS,PASS,,,,
+zero-shot,S06,S06-117,Assertion Roulette,PASS,BLOCKED,diagnostic-S06-skip-format,format validation skipped,PASS,PASS,14,14,DIAGNOSTIC_PAIRED_PASS,PASS,PASS,original supplemental-results.csv,supplemental-corrections\zero-shot\S06-117\PetControllerTests.java,PASS,PASS
+zero-shot,S06,S06-118,Magic Number Test,PASS,BLOCKED,diagnostic-S06-skip-format,format validation skipped,PASS,PASS,7,7,DIAGNOSTIC_PAIRED_PASS,PASS,PASS,,,,
+zero-shot,S06,S06-119,Assertion Roulette,PASS,BLOCKED,diagnostic-S06-skip-format,format validation skipped,PASS,PASS,5,5,DIAGNOSTIC_PAIRED_PASS,PASS,PASS,original supplemental-results.csv,supplemental-corrections\zero-shot\S06-119\VisitControllerTests.java,PASS,PASS
+zero-shot,S06,S06-120,Magic Number Test,PASS,BLOCKED,diagnostic-S06-skip-format,format validation skipped,PASS,PASS,5,5,DIAGNOSTIC_PAIRED_PASS,PASS,PASS,,,,
+zero-shot,S06,S06-121,Assertion Roulette,PASS,BLOCKED,diagnostic-S06-skip-format,format validation skipped,PASS,PASS,12,12,DIAGNOSTIC_PAIRED_PASS,PASS,PASS,,,,
+zero-shot,S06,S06-122,Magic Number Test,PASS,BLOCKED,diagnostic-S06-skip-format,format validation skipped,PASS,PASS,12,12,DIAGNOSTIC_PAIRED_PASS,PASS,PASS,original supplemental-results.csv,supplemental-corrections\zero-shot\S06-122\ClinicServiceTests.java,PASS,PASS
+zero-shot,S06,S06-123,Assertion Roulette,PASS,BLOCKED,diagnostic-S06-skip-format,format validation skipped,PASS,PASS,2,2,DIAGNOSTIC_PAIRED_PASS,PASS,PASS,original supplemental-results.csv,supplemental-corrections\zero-shot\S06-123\CrashControllerIntegrationTests.java,PASS,PASS
+zero-shot,S06,S06-124,Conditional Test Logic,PASS,BLOCKED,diagnostic-S06-skip-format,format validation skipped,PASS,PASS,2,2,DIAGNOSTIC_PAIRED_PASS,PASS,PASS,,,,
+zero-shot,S06,S06-125,Assertion Roulette,PASS,BLOCKED,diagnostic-S06-skip-format,format validation skipped,PASS,PASS,1,1,DIAGNOSTIC_PAIRED_PASS,PASS,PASS,,,,
+zero-shot,S06,S06-126,Assertion Roulette,PASS,BLOCKED,diagnostic-S06-skip-format,format validation skipped,PASS,PASS,3,3,DIAGNOSTIC_PAIRED_PASS,PASS,PASS,,,,
+zero-shot,S06,S06-127,Conditional Test Logic,PASS,BLOCKED,diagnostic-S06-skip-format,format validation skipped,PASS,PASS,3,3,DIAGNOSTIC_PAIRED_PASS,PASS,PASS,,,,
+zero-shot,S06,S06-128,Assertion Roulette,PASS,BLOCKED,diagnostic-S06-skip-format,format validation skipped,PASS,PASS,1,1,DIAGNOSTIC_PAIRED_PASS,PASS,PASS,,,,
+zero-shot,S06,S06-129,Magic Number Test,PASS,BLOCKED,diagnostic-S06-skip-format,format validation skipped,PASS,PASS,1,1,DIAGNOSTIC_PAIRED_PASS,PASS,PASS,,,,
+zero-shot,S09,S09-169,Assertion Roulette,FAIL,BASELINE_FAIL,diagnostic-S09-cache-fixture,mock CacheManager fixture,PASS,PASS,13,13,DIAGNOSTIC_PAIRED_PASS,,,,,,
+zero-shot,S09,S09-170,Magic Number Test,FAIL,BASELINE_FAIL,diagnostic-S09-cache-fixture,mock CacheManager fixture,PASS,PASS,13,13,DIAGNOSTIC_PAIRED_PASS,,,,,,
+few-shot,S01,S01-011,Assertion Roulette,SKIPPED,SKIPPED,diagnostic-S01-g11-v2,isolated PostgreSQL and synthetic archive,PASS,PASS,1,1,DIAGNOSTIC_PAIRED_PASS,,,,,,
+few-shot,S01,S01-012,Magic Number Test,SKIPPED,SKIPPED,diagnostic-S01-g11-v2,isolated PostgreSQL and synthetic archive,PASS,PASS,1,1,DIAGNOSTIC_PAIRED_PASS,,,,,,
+few-shot,S01,S01-029,Assertion Roulette,SKIPPED,SKIPPED,diagnostic-S01-identity,isolated PostgreSQL,PASS,PASS,44,44,DIAGNOSTIC_PAIRED_PASS,,,,,,
+few-shot,S01,S01-030,Conditional Test Logic,SKIPPED,SKIPPED,diagnostic-S01-identity,isolated PostgreSQL,PASS,PASS,44,44,DIAGNOSTIC_PAIRED_PASS,,,,,,
+few-shot,S01,S01-031,Magic Number Test,SKIPPED,SKIPPED,diagnostic-S01-identity,isolated PostgreSQL,PASS,PASS,44,44,DIAGNOSTIC_PAIRED_PASS,,,,,,
+few-shot,S02,S02-060,Assertion Roulette,FAIL,FAIL,diagnostic-S02-local-rates,local HTTP fixture,PASS,PASS,2,2,DIAGNOSTIC_PAIRED_PASS,,,,,,
+few-shot,S03,S03-069,Assertion Roulette,FAIL,FAIL,diagnostic-S03-postgres,isolated PostgreSQL,PASS,PASS,9,9,DIAGNOSTIC_PAIRED_PASS,,,,,,
+few-shot,S03,S03-070,Magic Number Test,FAIL,COMPILE_FAIL,diagnostic-S03-postgres,isolated PostgreSQL,PASS,COMPILE_FAIL,9,,DIAGNOSTIC_COMPILE_FAIL,,,supplemental-S03-postgres,supplemental-corrections\few-shot\S03-070\AnalyticsIT.java,PASS,PASS
+few-shot,S03,S03-071,Assertion Roulette,FAIL,FAIL,diagnostic-S03-postgres,isolated PostgreSQL,PASS,PASS,9,9,DIAGNOSTIC_PAIRED_PASS,,,,,,
+few-shot,S03,S03-072,Assertion Roulette,FAIL,FAIL,diagnostic-S03-postgres,isolated PostgreSQL,PASS,PASS,12,12,DIAGNOSTIC_PAIRED_PASS,,,,,,
+few-shot,S03,S03-073,Magic Number Test,FAIL,FAIL,diagnostic-S03-postgres,isolated PostgreSQL,PASS,PASS,12,12,DIAGNOSTIC_PAIRED_PASS,,,,,,
+few-shot,S03,S03-074,Assertion Roulette,FAIL,FAIL,diagnostic-S03-postgres,isolated PostgreSQL,PASS,PASS,18,18,DIAGNOSTIC_PAIRED_PASS,,,,,,
+few-shot,S03,S03-075,Magic Number Test,FAIL,FAIL,diagnostic-S03-postgres,isolated PostgreSQL,PASS,PASS,18,18,DIAGNOSTIC_PAIRED_PASS,,,,,,
+few-shot,S06,S06-107,Assertion Roulette,PASS,BLOCKED,diagnostic-S06-skip-format,format validation skipped,PASS,PASS,1,1,DIAGNOSTIC_PAIRED_PASS,PASS,PASS,,,,
+few-shot,S06,S06-108,Conditional Test Logic,PASS,BLOCKED,diagnostic-S06-skip-format,format validation skipped,PASS,PASS,1,1,DIAGNOSTIC_PAIRED_PASS,PASS,PASS,original supplemental-results.csv,supplemental-corrections\few-shot\S06-108\PetClinicConcurrencyTests.java,PASS,PASS
+few-shot,S06,S06-109,Magic Number Test,PASS,BLOCKED,diagnostic-S06-skip-format,format validation skipped,PASS,PASS,1,1,DIAGNOSTIC_PAIRED_PASS,PASS,PASS,,,,
+few-shot,S06,S06-110,Assertion Roulette,PASS,BLOCKED,diagnostic-S06-skip-format,format validation skipped,PASS,PASS,5,5,DIAGNOSTIC_PAIRED_PASS,PASS,PASS,original supplemental-results.csv,supplemental-corrections\few-shot\S06-110\PetClinicIntegrationTests.java,PASS,PASS
+few-shot,S06,S06-111,Assertion Roulette,PASS,BLOCKED,diagnostic-S06-skip-format,format validation skipped,PASS,PASS,2,2,DIAGNOSTIC_PAIRED_PASS,PASS,PASS,,,,
+few-shot,S06,S06-112,Assertion Roulette,PASS,BLOCKED,diagnostic-S06-skip-format,format validation skipped,PASS,PASS,19,19,DIAGNOSTIC_PAIRED_PASS,PASS,PASS,,,,
+few-shot,S06,S06-113,Conditional Test Logic,PASS,BLOCKED,diagnostic-S06-skip-format,format validation skipped,PASS,PASS,19,19,DIAGNOSTIC_PAIRED_PASS,PASS,PASS,,,,
+few-shot,S06,S06-114,Magic Number Test,PASS,BLOCKED,diagnostic-S06-skip-format,format validation skipped,PASS,PASS,19,19,DIAGNOSTIC_PAIRED_PASS,PASS,PASS,original supplemental-results.csv,supplemental-corrections\few-shot\S06-114\OwnerControllerTests.java,PASS,PASS
+few-shot,S06,S06-115,Assertion Roulette,PASS,BLOCKED,diagnostic-S06-skip-format,format validation skipped,PASS,PASS,2,2,DIAGNOSTIC_PAIRED_PASS,PASS,PASS,,,,
+few-shot,S06,S06-116,Magic Number Test,PASS,BLOCKED,diagnostic-S06-skip-format,format validation skipped,PASS,PASS,2,2,DIAGNOSTIC_PAIRED_PASS,PASS,PASS,,,,
+few-shot,S06,S06-117,Assertion Roulette,PASS,BLOCKED,diagnostic-S06-skip-format,format validation skipped,PASS,PASS,14,14,DIAGNOSTIC_PAIRED_PASS,PASS,PASS,,,,
+few-shot,S06,S06-118,Magic Number Test,PASS,BLOCKED,diagnostic-S06-skip-format,format validation skipped,PASS,PASS,7,7,DIAGNOSTIC_PAIRED_PASS,PASS,PASS,,,,
+few-shot,S06,S06-119,Assertion Roulette,PASS,BLOCKED,diagnostic-S06-skip-format,format validation skipped,PASS,PASS,5,5,DIAGNOSTIC_PAIRED_PASS,PASS,PASS,,,,
+few-shot,S06,S06-120,Magic Number Test,PASS,BLOCKED,diagnostic-S06-skip-format,format validation skipped,PASS,PASS,5,5,DIAGNOSTIC_PAIRED_PASS,PASS,PASS,,,,
+few-shot,S06,S06-121,Assertion Roulette,PASS,BLOCKED,diagnostic-S06-skip-format,format validation skipped,PASS,PASS,12,12,DIAGNOSTIC_PAIRED_PASS,PASS,PASS,,,,
+few-shot,S06,S06-122,Magic Number Test,PASS,BLOCKED,diagnostic-S06-skip-format,format validation skipped,PASS,PASS,12,12,DIAGNOSTIC_PAIRED_PASS,PASS,PASS,original supplemental-results.csv,supplemental-corrections\few-shot\S06-122\ClinicServiceTests.java,PASS,PASS
+few-shot,S06,S06-123,Assertion Roulette,PASS,BLOCKED,diagnostic-S06-skip-format,format validation skipped,PASS,PASS,2,2,DIAGNOSTIC_PAIRED_PASS,PASS,PASS,original supplemental-results.csv,supplemental-corrections\few-shot\S06-123\CrashControllerIntegrationTests.java,PASS,PASS
+few-shot,S06,S06-124,Conditional Test Logic,PASS,BLOCKED,diagnostic-S06-skip-format,format validation skipped,PASS,PASS,2,2,DIAGNOSTIC_PAIRED_PASS,PASS,PASS,,,,
+few-shot,S06,S06-125,Assertion Roulette,PASS,BLOCKED,diagnostic-S06-skip-format,format validation skipped,PASS,PASS,1,1,DIAGNOSTIC_PAIRED_PASS,PASS,PASS,,,,
+few-shot,S06,S06-126,Assertion Roulette,PASS,BLOCKED,diagnostic-S06-skip-format,format validation skipped,PASS,PASS,3,3,DIAGNOSTIC_PAIRED_PASS,PASS,PASS,,,,
+few-shot,S06,S06-127,Conditional Test Logic,PASS,BLOCKED,diagnostic-S06-skip-format,format validation skipped,PASS,PASS,3,4,DIAGNOSTIC_PAIRED_PASS,PASS,PASS,,,,
+few-shot,S06,S06-128,Assertion Roulette,PASS,BLOCKED,diagnostic-S06-skip-format,format validation skipped,PASS,PASS,1,1,DIAGNOSTIC_PAIRED_PASS,PASS,PASS,,,,
+few-shot,S06,S06-129,Magic Number Test,PASS,BLOCKED,diagnostic-S06-skip-format,format validation skipped,PASS,PASS,1,1,DIAGNOSTIC_PAIRED_PASS,PASS,PASS,,,,
+few-shot,S09,S09-169,Assertion Roulette,FAIL,BASELINE_FAIL,diagnostic-S09-cache-fixture,mock CacheManager fixture,PASS,PASS,13,13,DIAGNOSTIC_PAIRED_PASS,,,,,,
+few-shot,S09,S09-170,Magic Number Test,FAIL,COMPILE_FAIL,diagnostic-S09-cache-fixture,mock CacheManager fixture,PASS,COMPILE_FAIL,13,,DIAGNOSTIC_COMPILE_FAIL,,,supplemental-S09-cache-fixture,supplemental-corrections\few-shot\S09-170\ProductServiceImplTest.java,PASS,PASS
+structured,S01,S01-011,Assertion Roulette,SKIPPED,SKIPPED,diagnostic-S01-g11-v2,isolated PostgreSQL and synthetic archive,PASS,PASS,1,1,DIAGNOSTIC_PAIRED_PASS,,,,,,
+structured,S01,S01-012,Magic Number Test,SKIPPED,SKIPPED,diagnostic-S01-g11-v2,isolated PostgreSQL and synthetic archive,PASS,PASS,1,1,DIAGNOSTIC_PAIRED_PASS,,,,,,
+structured,S01,S01-029,Assertion Roulette,SKIPPED,SKIPPED,diagnostic-S01-identity,isolated PostgreSQL,PASS,PASS,44,44,DIAGNOSTIC_PAIRED_PASS,,,,,,
+structured,S01,S01-030,Conditional Test Logic,SKIPPED,SKIPPED,diagnostic-S01-identity,isolated PostgreSQL,PASS,PASS,44,44,DIAGNOSTIC_PAIRED_PASS,,,,,,
+structured,S01,S01-031,Magic Number Test,SKIPPED,SKIPPED,diagnostic-S01-identity,isolated PostgreSQL,PASS,PASS,44,44,DIAGNOSTIC_PAIRED_PASS,,,,,,
+structured,S02,S02-060,Assertion Roulette,FAIL,FAIL,diagnostic-S02-local-rates,local HTTP fixture,PASS,PASS,2,2,DIAGNOSTIC_PAIRED_PASS,,,,,,
+structured,S03,S03-069,Assertion Roulette,FAIL,FAIL,diagnostic-S03-postgres,isolated PostgreSQL,PASS,PASS,9,9,DIAGNOSTIC_PAIRED_PASS,,,,,,
+structured,S03,S03-070,Magic Number Test,FAIL,FAIL,diagnostic-S03-postgres,isolated PostgreSQL,PASS,PASS,9,9,DIAGNOSTIC_PAIRED_PASS,,,,,,
+structured,S03,S03-071,Assertion Roulette,FAIL,FAIL,diagnostic-S03-postgres,isolated PostgreSQL,PASS,PASS,9,9,DIAGNOSTIC_PAIRED_PASS,,,,,,
+structured,S03,S03-072,Assertion Roulette,FAIL,FAIL,diagnostic-S03-postgres,isolated PostgreSQL,PASS,PASS,12,12,DIAGNOSTIC_PAIRED_PASS,,,,,,
+structured,S03,S03-073,Magic Number Test,FAIL,FAIL,diagnostic-S03-postgres,isolated PostgreSQL,PASS,PASS,12,12,DIAGNOSTIC_PAIRED_PASS,,,,,,
+structured,S03,S03-074,Assertion Roulette,FAIL,FAIL,diagnostic-S03-postgres,isolated PostgreSQL,PASS,PASS,18,18,DIAGNOSTIC_PAIRED_PASS,,,,,,
+structured,S03,S03-075,Magic Number Test,FAIL,FAIL,diagnostic-S03-postgres,isolated PostgreSQL,PASS,PASS,18,18,DIAGNOSTIC_PAIRED_PASS,,,,,,
+structured,S06,S06-107,Assertion Roulette,PASS,BLOCKED,diagnostic-S06-skip-format,format validation skipped,PASS,PASS,1,1,DIAGNOSTIC_PAIRED_PASS,PASS,PASS,,,,
+structured,S06,S06-108,Conditional Test Logic,PASS,BLOCKED,diagnostic-S06-skip-format,format validation skipped,PASS,PASS,1,1,DIAGNOSTIC_PAIRED_PASS,PASS,PASS,original supplemental-results.csv,supplemental-corrections\structured\S06-108\PetClinicConcurrencyTests.java,PASS,PASS
+structured,S06,S06-109,Magic Number Test,PASS,BLOCKED,diagnostic-S06-skip-format,format validation skipped,PASS,PASS,1,1,DIAGNOSTIC_PAIRED_PASS,PASS,PASS,,,,
+structured,S06,S06-110,Assertion Roulette,PASS,BLOCKED,diagnostic-S06-skip-format,format validation skipped,PASS,PASS,5,5,DIAGNOSTIC_PAIRED_PASS,PASS,PASS,,,,
+structured,S06,S06-111,Assertion Roulette,PASS,BLOCKED,diagnostic-S06-skip-format,format validation skipped,PASS,PASS,2,2,DIAGNOSTIC_PAIRED_PASS,PASS,PASS,,,,
+structured,S06,S06-112,Assertion Roulette,PASS,BLOCKED,diagnostic-S06-skip-format,format validation skipped,PASS,PASS,19,19,DIAGNOSTIC_PAIRED_PASS,PASS,PASS,,,,
+structured,S06,S06-113,Conditional Test Logic,PASS,BLOCKED,diagnostic-S06-skip-format,format validation skipped,PASS,PASS,19,19,DIAGNOSTIC_PAIRED_PASS,PASS,PASS,,,,
+structured,S06,S06-114,Magic Number Test,PASS,BLOCKED,diagnostic-S06-skip-format,format validation skipped,PASS,PASS,19,19,DIAGNOSTIC_PAIRED_PASS,PASS,PASS,original supplemental-results.csv,supplemental-corrections\structured\S06-114\OwnerControllerTests.java,PASS,PASS
+structured,S06,S06-115,Assertion Roulette,PASS,BLOCKED,diagnostic-S06-skip-format,format validation skipped,PASS,PASS,2,2,DIAGNOSTIC_PAIRED_PASS,PASS,PASS,,,,
+structured,S06,S06-116,Magic Number Test,PASS,BLOCKED,diagnostic-S06-skip-format,format validation skipped,PASS,PASS,2,2,DIAGNOSTIC_PAIRED_PASS,PASS,PASS,,,,
+structured,S06,S06-117,Assertion Roulette,PASS,BLOCKED,diagnostic-S06-skip-format,format validation skipped,PASS,PASS,14,14,DIAGNOSTIC_PAIRED_PASS,PASS,PASS,original supplemental-results.csv,supplemental-corrections\structured\S06-117\PetControllerTests.java,PASS,PASS
+structured,S06,S06-118,Magic Number Test,PASS,BLOCKED,diagnostic-S06-skip-format,format validation skipped,PASS,PASS,7,7,DIAGNOSTIC_PAIRED_PASS,PASS,PASS,,,,
+structured,S06,S06-119,Assertion Roulette,PASS,BLOCKED,diagnostic-S06-skip-format,format validation skipped,PASS,PASS,5,5,DIAGNOSTIC_PAIRED_PASS,PASS,PASS,original supplemental-results.csv,supplemental-corrections\structured\S06-119\VisitControllerTests.java,PASS,PASS
+structured,S06,S06-120,Magic Number Test,PASS,BLOCKED,diagnostic-S06-skip-format,format validation skipped,PASS,PASS,5,5,DIAGNOSTIC_PAIRED_PASS,PASS,PASS,,,,
+structured,S06,S06-121,Assertion Roulette,PASS,BLOCKED,diagnostic-S06-skip-format,format validation skipped,PASS,PASS,12,12,DIAGNOSTIC_PAIRED_PASS,PASS,PASS,,,,
+structured,S06,S06-122,Magic Number Test,PASS,BLOCKED,diagnostic-S06-skip-format,format validation skipped,PASS,PASS,12,12,DIAGNOSTIC_PAIRED_PASS,PASS,PASS,original supplemental-results.csv,supplemental-corrections\structured\S06-122\ClinicServiceTests.java,PASS,PASS
+structured,S06,S06-123,Assertion Roulette,PASS,BLOCKED,diagnostic-S06-skip-format,format validation skipped,PASS,PASS,2,2,DIAGNOSTIC_PAIRED_PASS,PASS,PASS,original supplemental-results.csv,supplemental-corrections\structured\S06-123\CrashControllerIntegrationTests.java,PASS,PASS
+structured,S06,S06-124,Conditional Test Logic,PASS,BLOCKED,diagnostic-S06-skip-format,format validation skipped,PASS,PASS,2,2,DIAGNOSTIC_PAIRED_PASS,PASS,PASS,,,,
+structured,S06,S06-125,Assertion Roulette,PASS,BLOCKED,diagnostic-S06-skip-format,format validation skipped,PASS,PASS,1,1,DIAGNOSTIC_PAIRED_PASS,PASS,PASS,,,,
+structured,S06,S06-126,Assertion Roulette,PASS,BLOCKED,diagnostic-S06-skip-format,format validation skipped,PASS,PASS,3,3,DIAGNOSTIC_PAIRED_PASS,PASS,PASS,,,,
+structured,S06,S06-127,Conditional Test Logic,PASS,BLOCKED,diagnostic-S06-skip-format,format validation skipped,PASS,PASS,3,3,DIAGNOSTIC_PAIRED_PASS,PASS,PASS,,,,
+structured,S06,S06-128,Assertion Roulette,PASS,BLOCKED,diagnostic-S06-skip-format,format validation skipped,PASS,PASS,1,1,DIAGNOSTIC_PAIRED_PASS,PASS,PASS,,,,
+structured,S06,S06-129,Magic Number Test,PASS,BLOCKED,diagnostic-S06-skip-format,format validation skipped,PASS,PASS,1,1,DIAGNOSTIC_PAIRED_PASS,PASS,PASS,,,,
+structured,S09,S09-169,Assertion Roulette,FAIL,BASELINE_FAIL,diagnostic-S09-cache-fixture,mock CacheManager fixture,PASS,PASS,13,13,DIAGNOSTIC_PAIRED_PASS,,,,,,
+structured,S09,S09-170,Magic Number Test,FAIL,BASELINE_FAIL,diagnostic-S09-cache-fixture,mock CacheManager fixture,PASS,PASS,13,13,DIAGNOSTIC_PAIRED_PASS,,,,,,

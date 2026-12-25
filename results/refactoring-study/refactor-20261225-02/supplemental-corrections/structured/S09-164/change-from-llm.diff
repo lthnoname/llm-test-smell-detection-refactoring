@@ -1,0 +1,15 @@
+--- llm
++++ supplemental
+@@ -40,9 +40,9 @@
+ 
+ @ExtendWith(MockitoExtension.class)
+ public class CartServiceImplTest {
+-	private static final long CART_ID = CART_ID;
+-	private static final long CART_ITEM_ID = CART_ITEM_ID;
+-	private static final long MISSING_PRODUCT_ID = MISSING_PRODUCT_ID;
++	private static final long CART_ID = 101L;
++	private static final long CART_ITEM_ID = 201L;
++	private static final long MISSING_PRODUCT_ID = 999L;
+ 	private static final int PRODUCT_STOCK = 40;
+ 	private static final int INITIAL_ITEM_QUANTITY = 2;
+ 	private static final int ADD_QUANTITY = 2;

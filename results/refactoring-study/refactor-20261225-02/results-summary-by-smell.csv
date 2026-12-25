@@ -1,0 +1,13 @@
+strategy,smell,targets,changed,unchanged,test_pass,test_fail,compile_fail,other_test_statuses
+zero-shot,Assertion Roulette,95,93,2,75,4,1,15
+zero-shot,Conditional Test Logic,16,16,0,11,0,0,5
+zero-shot,Duplicate Assert,0,0,0,0,0,0,0
+zero-shot,Magic Number Test,61,61,0,44,3,4,10
+few-shot,Assertion Roulette,95,89,6,75,5,0,15
+few-shot,Conditional Test Logic,16,15,1,11,0,0,5
+few-shot,Duplicate Assert,0,0,0,0,0,0,0
+few-shot,Magic Number Test,61,61,0,46,2,4,9
+structured,Assertion Roulette,95,94,1,75,5,0,15
+structured,Conditional Test Logic,16,16,0,11,0,0,5
+structured,Duplicate Assert,0,0,0,0,0,0,0
+structured,Magic Number Test,61,61,0,44,4,3,10

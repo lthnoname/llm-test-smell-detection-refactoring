@@ -1,0 +1,4 @@
+Self-referential initializers corrected using literals in the original edit pairs. Candidate requires verification.
+BOOKS_CATEGORY_ID: 2L
+CLOTHING_CATEGORY_ID: 3L
+MISSING_CATEGORY_ID: 99L

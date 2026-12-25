@@ -1,0 +1,19 @@
+[ERROR] COMPILATION ERROR : 
+[ERROR] /<USER_HOME>/AppData/Local/Temp/verify-refactoring-4b3ieqa2/checkout/sb-ecom/src/test/java/com/ecommerce/project/service/ProductServiceImplTest.java:[43,56] self-reference in initializer
+[ERROR] /<USER_HOME>/AppData/Local/Temp/verify-refactoring-4b3ieqa2/checkout/sb-ecom/src/test/java/com/ecommerce/project/service/ProductServiceImplTest.java:[44,55] self-reference in initializer
+[ERROR] /<USER_HOME>/AppData/Local/Temp/verify-refactoring-4b3ieqa2/checkout/sb-ecom/src/test/java/com/ecommerce/project/service/ProductServiceImplTest.java:[45,53] self-reference in initializer
+[ERROR] /<USER_HOME>/AppData/Local/Temp/verify-refactoring-4b3ieqa2/checkout/sb-ecom/src/test/java/com/ecommerce/project/service/ProductServiceImplTest.java:[46,56] self-reference in initializer
+[ERROR] /<USER_HOME>/AppData/Local/Temp/verify-refactoring-4b3ieqa2/checkout/sb-ecom/src/test/java/com/ecommerce/project/service/ProductServiceImplTest.java:[47,63] self-reference in initializer
+[ERROR] Failed to execute goal org.apache.maven.plugins:maven-compiler-plugin:3.11.0:testCompile (default-testCompile) on project sb-ecom: Compilation failure: Compilation failure: 
+[ERROR] /<USER_HOME>/AppData/Local/Temp/verify-refactoring-4b3ieqa2/checkout/sb-ecom/src/test/java/com/ecommerce/project/service/ProductServiceImplTest.java:[43,56] self-reference in initializer
+[ERROR] /<USER_HOME>/AppData/Local/Temp/verify-refactoring-4b3ieqa2/checkout/sb-ecom/src/test/java/com/ecommerce/project/service/ProductServiceImplTest.java:[44,55] self-reference in initializer
+[ERROR] /<USER_HOME>/AppData/Local/Temp/verify-refactoring-4b3ieqa2/checkout/sb-ecom/src/test/java/com/ecommerce/project/service/ProductServiceImplTest.java:[45,53] self-reference in initializer
+[ERROR] /<USER_HOME>/AppData/Local/Temp/verify-refactoring-4b3ieqa2/checkout/sb-ecom/src/test/java/com/ecommerce/project/service/ProductServiceImplTest.java:[46,56] self-reference in initializer
+[ERROR] /<USER_HOME>/AppData/Local/Temp/verify-refactoring-4b3ieqa2/checkout/sb-ecom/src/test/java/com/ecommerce/project/service/ProductServiceImplTest.java:[47,63] self-reference in initializer
+[ERROR] -> [Help 1]
+[ERROR] 
+[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+[ERROR] Re-run Maven using the -X switch to enable full debug logging.
+[ERROR] 
+[ERROR] For more information about the errors and possible solutions, please read the following articles:
+[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException

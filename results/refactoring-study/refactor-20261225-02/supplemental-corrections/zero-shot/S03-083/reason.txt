@@ -1,0 +1,4 @@
+Self-referential initializers corrected using literals in the original edit pairs. Candidate requires verification.
+SESSION_ID: 10L
+POST_ID: 5L
+UNKNOWN_POST_ID: 99L

@@ -1,0 +1,32 @@
+--- llm
++++ formatted
+@@ -65,8 +65,9 @@
+ 				assertThat(body).as("JSON error timestamp").containsKey("timestamp");
+ 				assertThat(body).as("JSON error status").containsKey("status");
+ 				assertThat(body).as("JSON error field").containsKey("error");
+-				assertThat(body).as("JSON error message").containsEntry("message",
+-						"Expected: controller used to showcase what happens when an exception is thrown");
++				assertThat(body).as("JSON error message")
++					.containsEntry("message",
++							"Expected: controller used to showcase what happens when an exception is thrown");
+ 				assertThat(body).as("JSON error path").containsEntry("path", "/oups");
+ 			});
+ 	}
+@@ -81,11 +82,12 @@
+ 			.isEqualTo(HttpStatus.INTERNAL_SERVER_ERROR)
+ 			.expectBody(String.class)
+ 			.value(body -> {
+-				assertThat(body).as("HTML error body").containsSubsequence("<body>", "<h2>", "Something happened...", "</h2>", "<p>",
+-						"Expected:", "controller", "used", "to", "showcase", "what", "happens", "when", "an",
+-						"exception", "is", "thrown", "</p>", "</body>");
+-				assertThat(body).as("HTML excludes the default error page").doesNotContain("Whitelabel Error Page",
+-						"This application has no explicit mapping for");
++				assertThat(body).as("HTML error body")
++					.containsSubsequence("<body>", "<h2>", "Something happened...", "</h2>", "<p>", "Expected:",
++							"controller", "used", "to", "showcase", "what", "happens", "when", "an", "exception", "is",
++							"thrown", "</p>", "</body>");
++				assertThat(body).as("HTML excludes the default error page")
++					.doesNotContain("Whitelabel Error Page", "This application has no explicit mapping for");
+ 			});
+ 	}
+ 

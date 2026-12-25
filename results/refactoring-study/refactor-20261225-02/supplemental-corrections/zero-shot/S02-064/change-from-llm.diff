@@ -1,0 +1,19 @@
+--- llm
++++ supplemental
+@@ -22,11 +22,11 @@
+ @DataMongoTest
+ public class DataPointRepositoryTest {
+ 
+-	private static final BigDecimal SALARY_AMOUNT = SALARY_AMOUNT;
+-	private static final BigDecimal GROCERY_AMOUNT = GROCERY_AMOUNT;
+-	private static final BigDecimal VACATION_AMOUNT = VACATION_AMOUNT;
+-	private static final BigDecimal SAVING_STATISTIC = SAVING_STATISTIC;
+-	private static final BigDecimal EXPENSES_STATISTIC = EXPENSES_STATISTIC;
++	private static final BigDecimal SALARY_AMOUNT = new BigDecimal(20_000);
++	private static final BigDecimal GROCERY_AMOUNT = new BigDecimal(1_000);
++	private static final BigDecimal VACATION_AMOUNT = new BigDecimal(2_000);
++	private static final BigDecimal SAVING_STATISTIC = new BigDecimal(400_000);
++	private static final BigDecimal EXPENSES_STATISTIC = new BigDecimal(3_000);
+ 
+ 	@Autowired
+ 	private DataPointRepository repository;

@@ -1,0 +1,4 @@
+strategy,cases,changed,changed_paired_pass,removal_evaluable,candidate_removed,paired_pass_and_candidate_removed,regression_candidates,undetermined
+zero-shot,172,170,128,136,76,59,4,36
+few-shot,172,165,130,137,81,66,2,35
+structured,172,171,129,130,71,54,4,42

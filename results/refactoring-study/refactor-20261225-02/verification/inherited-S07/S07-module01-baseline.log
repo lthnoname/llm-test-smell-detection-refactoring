@@ -1,0 +1,286 @@
+############################################################################################
+# Thanks for using OpenAPI Generator.                                                      #
+# We appreciate your support! Please consider donating to help us maintain this project.   #
+# https://opencollective.com/openapi_generator/donate                                      #
+############################################################################################
+INFO  AnnotationConfigContextLoaderUtils - Could not detect default configuration classes for test class [org.springframework.samples.petclinic.service.clinicService.ClinicServiceH2JdbcTests]: ClinicServiceH2JdbcTests does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+INFO  AnnotationConfigContextLoaderUtils - Could not detect default configuration classes for test class [org.springframework.samples.petclinic.service.clinicService.AbstractClinicServiceTests]: AbstractClinicServiceTests does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+INFO  SpringBootTestContextBootstrapper - Found @SpringBootConfiguration org.springframework.samples.petclinic.PetClinicApplication for test class org.springframework.samples.petclinic.service.clinicService.ClinicServiceH2JdbcTests
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v4.2.0)
+
+INFO  ClinicServiceH2JdbcTests - Starting ClinicServiceH2JdbcTests using Java 22.0.2 with PID 8876 (started by Flowerf in <USER_HOME>\AppData\Local\Temp\verify-refactoring-v_4ysiul\checkout)
+DEBUG ClinicServiceH2JdbcTests - Running with Spring Boot v4.2.0, Spring v7.1.0
+INFO  ClinicServiceH2JdbcTests - The following 2 profiles are active: "h2", "jdbc"
+INFO  Version - HV000001: Hibernate Validator 9.1.6.Final
+INFO  RepositoryConfigurationDelegate - Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+INFO  RepositoryConfigurationDelegate - Finished Spring Data repository scanning in 105 ms. Found 0 JPA repository interfaces.
+INFO  HikariDataSource - HikariPool-1 - Starting...
+INFO  HikariPool - HikariPool-1 - Added connection conn0: url=jdbc:h2:mem:petclinic user=SA
+INFO  HikariDataSource - HikariPool-1 - Start completed.
+INFO  jpa - HHH008540: Processing PersistenceUnitInfo [name: default]
+INFO  core - HHH000001: Hibernate ORM core version 7.4.15.Final
+INFO  SpringPersistenceUnitInfo - No LoadTimeWeaver setup: ignoring JPA class transformer
+WARN  deprecation - HHH90000025: H2Dialect does not need to be specified explicitly using 'hibernate.dialect' (remove the property setting and it will be selected by default)
+INFO  pooling - HHH10001005: Database info:
+	Database JDBC URL [jdbc:h2:mem:petclinic]
+	Database driver: H2 JDBC Driver
+	Database dialect: H2Dialect
+	Database version: 2.5.252
+	Default catalog/schema: PETCLINIC/PUBLIC
+	Autocommit mode: undefined/unknown
+	Isolation level: READ_COMMITTED [default READ_COMMITTED]
+	JDBC fetch size: 100
+	Pool: DataSourceConnectionProvider
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+INFO  core - HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+Hibernate: alter table if exists owners alter column first_name set data type varchar(255)
+Hibernate: alter table if exists owners alter column last_name set data type varchar(255)
+Hibernate: alter table if exists owners alter column city set data type varchar(255)
+Hibernate: alter table if exists owners alter column telephone set data type varchar(255)
+Hibernate: alter table if exists pets alter column name set data type varchar(255)
+Hibernate: alter table if exists roles alter column role set data type varchar(255)
+Hibernate: alter table if exists roles alter column username set data type varchar(255)
+Hibernate: alter table if exists specialties alter column name set data type varchar(255)
+Hibernate: alter table if exists types alter column name set data type varchar(255)
+Hibernate: alter table if exists users alter column username set data type varchar(255)
+Hibernate: alter table if exists vets alter column first_name set data type varchar(255)
+Hibernate: alter table if exists vets alter column last_name set data type varchar(255)
+Hibernate: alter table if exists roles drop constraint if exists UKgbujo9d06xbax50ht1lakf6v0
+Hibernate: alter table if exists roles add constraint UKgbujo9d06xbax50ht1lakf6v0 unique (username, role)
+INFO  LocalContainerEntityManagerFactoryBean - Initialized JPA EntityManagerFactory for persistence unit 'default'
+WARN  InitializeUserDetailsBeanManagerConfigurer$InitializeUserDetailsManagerConfigurer - Global AuthenticationManager configured with an AuthenticationProvider bean. UserDetailsService beans will not be used by Spring Security for automatically configuring username/password login. Consider removing the AuthenticationProvider bean. Alternatively, consider using the UserDetailsService in a manually instantiated DaoAuthenticationProvider. If the current configuration is intentional, to turn off this warning, increase the logging level of 'org.springframework.security.config.annotation.authentication.configuration.InitializeUserDetailsBeanManagerConfigurer' to ERROR
+WARN  UserDetailsServiceAutoConfiguration - 
+
+Using generated security password: 9141ded9-3ba0-432c-b291-a9087419a0f7
+
+This generated password is for development use only. Your security configuration must be updated before running your application in production.
+
+INFO  EndpointLinksResolver - Exposing 1 endpoint beneath base path '/actuator'
+INFO  ClinicServiceH2JdbcTests - Started ClinicServiceH2JdbcTests in 27.612 seconds (process running for 34.421)
+WARN  SpringDocAppInitializer - SpringDoc /v3/api-docs endpoint is enabled by default. To disable it in production, set the property 'springdoc.api-docs.enabled=false'
+WARN  SpringDocAppInitializer - SpringDoc /swagger-ui.html endpoint is enabled by default. To disable it in production, set the property 'springdoc.swagger-ui.enabled=false'
+Mockito is currently self-attaching to enable the inline-mock-maker. This will no longer work in future releases of the JDK. Please add Mockito as an agent to your build as described in Mockito's documentation: https://javadoc.io/doc/org.mockito/mockito-core/latest/org.mockito/org/mockito/Mockito.html#0.3
+WARNING: A Java agent has been loaded dynamically (<USER_HOME>\.m2\repository\net\bytebuddy\byte-buddy-agent\1.18.17\byte-buddy-agent-1.18.17.jar)
+WARNING: If a serviceability tool is in use, please run with -XX:+EnableDynamicAgentLoading to hide this warning
+WARNING: If a serviceability tool is not in use, please run with -Djdk.instrument.traceUsage for more information
+WARNING: Dynamic loading of agents will be disallowed by default in a future release
+Java HotSpot(TM) 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+INFO  AnnotationConfigContextLoaderUtils - Could not detect default configuration classes for test class [org.springframework.samples.petclinic.service.clinicService.ClinicServiceHsqlJdbcTests]: ClinicServiceHsqlJdbcTests does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+INFO  AnnotationConfigContextLoaderUtils - Could not detect default configuration classes for test class [org.springframework.samples.petclinic.service.clinicService.AbstractClinicServiceTests]: AbstractClinicServiceTests does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+INFO  SpringBootTestContextBootstrapper - Found @SpringBootConfiguration org.springframework.samples.petclinic.PetClinicApplication for test class org.springframework.samples.petclinic.service.clinicService.ClinicServiceHsqlJdbcTests
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v4.2.0)
+
+INFO  ClinicServiceHsqlJdbcTests - Starting ClinicServiceHsqlJdbcTests using Java 22.0.2 with PID 8876 (started by Flowerf in <USER_HOME>\AppData\Local\Temp\verify-refactoring-v_4ysiul\checkout)
+DEBUG ClinicServiceHsqlJdbcTests - Running with Spring Boot v4.2.0, Spring v7.1.0
+INFO  ClinicServiceHsqlJdbcTests - The following 2 profiles are active: "hsqldb", "jdbc"
+INFO  RepositoryConfigurationDelegate - Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+INFO  RepositoryConfigurationDelegate - Finished Spring Data repository scanning in 429 ms. Found 0 JPA repository interfaces.
+INFO  HikariDataSource - HikariPool-2 - Starting...
+INFO  PoolBase - HikariPool-2 - Driver does not support get/set network timeout for connections. (feature not supported)
+INFO  HikariPool - HikariPool-2 - Added connection org.hsqldb.jdbc.JDBCConnection@5a2edda6
+INFO  HikariDataSource - HikariPool-2 - Start completed.
+INFO  jpa - HHH008540: Processing PersistenceUnitInfo [name: default]
+INFO  SpringPersistenceUnitInfo - No LoadTimeWeaver setup: ignoring JPA class transformer
+INFO  pooling - HHH10001005: Database info:
+	Database JDBC URL [jdbc:hsqldb:mem:petclinic]
+	Database driver: HSQL Database Engine Driver
+	Database dialect: HSQLDialect
+	Database version: 2.7.3
+	Default catalog/schema: PUBLIC/PUBLIC
+	Autocommit mode: undefined/unknown
+	Isolation level: READ_COMMITTED [default READ_COMMITTED]
+	JDBC fetch size: none
+	Pool: DataSourceConnectionProvider
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+INFO  core - HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+INFO  LocalContainerEntityManagerFactoryBean - Initialized JPA EntityManagerFactory for persistence unit 'default'
+WARN  InitializeUserDetailsBeanManagerConfigurer$InitializeUserDetailsManagerConfigurer - Global AuthenticationManager configured with an AuthenticationProvider bean. UserDetailsService beans will not be used by Spring Security for automatically configuring username/password login. Consider removing the AuthenticationProvider bean. Alternatively, consider using the UserDetailsService in a manually instantiated DaoAuthenticationProvider. If the current configuration is intentional, to turn off this warning, increase the logging level of 'org.springframework.security.config.annotation.authentication.configuration.InitializeUserDetailsBeanManagerConfigurer' to ERROR
+WARN  UserDetailsServiceAutoConfiguration - 
+
+Using generated security password: 6245273a-a013-42a5-8753-1935e261f3f3
+
+This generated password is for development use only. Your security configuration must be updated before running your application in production.
+
+INFO  EndpointLinksResolver - Exposing 1 endpoint beneath base path '/actuator'
+INFO  ClinicServiceHsqlJdbcTests - Started ClinicServiceHsqlJdbcTests in 6.982 seconds (process running for 43.598)
+WARN  SpringDocAppInitializer - SpringDoc /v3/api-docs endpoint is enabled by default. To disable it in production, set the property 'springdoc.api-docs.enabled=false'
+WARN  SpringDocAppInitializer - SpringDoc /swagger-ui.html endpoint is enabled by default. To disable it in production, set the property 'springdoc.swagger-ui.enabled=false'
+INFO  AnnotationConfigContextLoaderUtils - Could not detect default configuration classes for test class [org.springframework.samples.petclinic.service.clinicService.ClinicServiceJpaTests]: ClinicServiceJpaTests does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+INFO  AnnotationConfigContextLoaderUtils - Could not detect default configuration classes for test class [org.springframework.samples.petclinic.service.clinicService.AbstractClinicServiceTests]: AbstractClinicServiceTests does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+INFO  SpringBootTestContextBootstrapper - Found @SpringBootConfiguration org.springframework.samples.petclinic.PetClinicApplication for test class org.springframework.samples.petclinic.service.clinicService.ClinicServiceJpaTests
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v4.2.0)
+
+INFO  ClinicServiceJpaTests - Starting ClinicServiceJpaTests using Java 22.0.2 with PID 8876 (started by Flowerf in <USER_HOME>\AppData\Local\Temp\verify-refactoring-v_4ysiul\checkout)
+DEBUG ClinicServiceJpaTests - Running with Spring Boot v4.2.0, Spring v7.1.0
+INFO  ClinicServiceJpaTests - The following 2 profiles are active: "jpa", "hsqldb"
+INFO  RepositoryConfigurationDelegate - Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+INFO  RepositoryConfigurationDelegate - Finished Spring Data repository scanning in 56 ms. Found 0 JPA repository interfaces.
+INFO  HikariDataSource - HikariPool-3 - Starting...
+INFO  PoolBase - HikariPool-3 - Driver does not support get/set network timeout for connections. (feature not supported)
+INFO  HikariPool - HikariPool-3 - Added connection org.hsqldb.jdbc.JDBCConnection@29e2313e
+INFO  HikariDataSource - HikariPool-3 - Start completed.
+INFO  jpa - HHH008540: Processing PersistenceUnitInfo [name: default]
+INFO  SpringPersistenceUnitInfo - No LoadTimeWeaver setup: ignoring JPA class transformer
+INFO  pooling - HHH10001005: Database info:
+	Database JDBC URL [jdbc:hsqldb:mem:petclinic]
+	Database driver: HSQL Database Engine Driver
+	Database dialect: HSQLDialect
+	Database version: 2.7.3
+	Default catalog/schema: PUBLIC/PUBLIC
+	Autocommit mode: undefined/unknown
+	Isolation level: READ_COMMITTED [default READ_COMMITTED]
+	JDBC fetch size: none
+	Pool: DataSourceConnectionProvider
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+INFO  core - HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+INFO  LocalContainerEntityManagerFactoryBean - Initialized JPA EntityManagerFactory for persistence unit 'default'
+WARN  InitializeUserDetailsBeanManagerConfigurer$InitializeUserDetailsManagerConfigurer - Global AuthenticationManager configured with an AuthenticationProvider bean. UserDetailsService beans will not be used by Spring Security for automatically configuring username/password login. Consider removing the AuthenticationProvider bean. Alternatively, consider using the UserDetailsService in a manually instantiated DaoAuthenticationProvider. If the current configuration is intentional, to turn off this warning, increase the logging level of 'org.springframework.security.config.annotation.authentication.configuration.InitializeUserDetailsBeanManagerConfigurer' to ERROR
+WARN  UserDetailsServiceAutoConfiguration - 
+
+Using generated security password: c1a60ed2-b69e-4b29-8f8a-f55fedfee1ea
+
+This generated password is for development use only. Your security configuration must be updated before running your application in production.
+
+INFO  EndpointLinksResolver - Exposing 1 endpoint beneath base path '/actuator'
+INFO  ClinicServiceJpaTests - Started ClinicServiceJpaTests in 2.989 seconds (process running for 47.925)
+WARN  SpringDocAppInitializer - SpringDoc /v3/api-docs endpoint is enabled by default. To disable it in production, set the property 'springdoc.api-docs.enabled=false'
+WARN  SpringDocAppInitializer - SpringDoc /swagger-ui.html endpoint is enabled by default. To disable it in production, set the property 'springdoc.swagger-ui.enabled=false'
+WARN  error - HHH000247: ErrorCode: -8, SQLState: 23504
+WARN  error - integrity constraint violation: foreign key no action ; FK_PETS_TYPES table: PETS
+INFO  AnnotationConfigContextLoaderUtils - Could not detect default configuration classes for test class [org.springframework.samples.petclinic.service.clinicService.ClinicServiceSpringDataJpaTests]: ClinicServiceSpringDataJpaTests does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+INFO  AnnotationConfigContextLoaderUtils - Could not detect default configuration classes for test class [org.springframework.samples.petclinic.service.clinicService.AbstractClinicServiceTests]: AbstractClinicServiceTests does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+INFO  SpringBootTestContextBootstrapper - Found @SpringBootConfiguration org.springframework.samples.petclinic.PetClinicApplication for test class org.springframework.samples.petclinic.service.clinicService.ClinicServiceSpringDataJpaTests
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v4.2.0)
+
+INFO  ClinicServiceSpringDataJpaTests - Starting ClinicServiceSpringDataJpaTests using Java 22.0.2 with PID 8876 (started by Flowerf in <USER_HOME>\AppData\Local\Temp\verify-refactoring-v_4ysiul\checkout)
+DEBUG ClinicServiceSpringDataJpaTests - Running with Spring Boot v4.2.0, Spring v7.1.0
+INFO  ClinicServiceSpringDataJpaTests - The following 2 profiles are active: "spring-data-jpa", "hsqldb"
+INFO  RepositoryConfigurationDelegate - Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+INFO  RepositoryConfigurationDelegate - Finished Spring Data repository scanning in 165 ms. Found 7 JPA repository interfaces.
+INFO  HikariDataSource - HikariPool-4 - Starting...
+INFO  PoolBase - HikariPool-4 - Driver does not support get/set network timeout for connections. (feature not supported)
+INFO  HikariPool - HikariPool-4 - Added connection org.hsqldb.jdbc.JDBCConnection@6a783b48
+INFO  HikariDataSource - HikariPool-4 - Start completed.
+INFO  jpa - HHH008540: Processing PersistenceUnitInfo [name: default]
+INFO  SpringPersistenceUnitInfo - No LoadTimeWeaver setup: ignoring JPA class transformer
+INFO  pooling - HHH10001005: Database info:
+	Database JDBC URL [jdbc:hsqldb:mem:petclinic]
+	Database driver: HSQL Database Engine Driver
+	Database dialect: HSQLDialect
+	Database version: 2.7.3
+	Default catalog/schema: PUBLIC/PUBLIC
+	Autocommit mode: undefined/unknown
+	Isolation level: READ_COMMITTED [default READ_COMMITTED]
+	JDBC fetch size: none
+	Pool: DataSourceConnectionProvider
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+INFO  core - HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+INFO  LocalContainerEntityManagerFactoryBean - Initialized JPA EntityManagerFactory for persistence unit 'default'
+INFO  QueryEnhancerFactories - Hibernate is in classpath; If applicable, HQL parser will be used.
+WARN  InitializeUserDetailsBeanManagerConfigurer$InitializeUserDetailsManagerConfigurer - Global AuthenticationManager configured with an AuthenticationProvider bean. UserDetailsService beans will not be used by Spring Security for automatically configuring username/password login. Consider removing the AuthenticationProvider bean. Alternatively, consider using the UserDetailsService in a manually instantiated DaoAuthenticationProvider. If the current configuration is intentional, to turn off this warning, increase the logging level of 'org.springframework.security.config.annotation.authentication.configuration.InitializeUserDetailsBeanManagerConfigurer' to ERROR
+WARN  UserDetailsServiceAutoConfiguration - 
+
+Using generated security password: 38648e5f-2fdd-4972-9969-178386a8d0fa
+
+This generated password is for development use only. Your security configuration must be updated before running your application in production.
+
+INFO  EndpointLinksResolver - Exposing 1 endpoint beneath base path '/actuator'
+INFO  ClinicServiceSpringDataJpaTests - Started ClinicServiceSpringDataJpaTests in 3.41 seconds (process running for 54.082)
+WARN  SpringDocAppInitializer - SpringDoc /v3/api-docs endpoint is enabled by default. To disable it in production, set the property 'springdoc.api-docs.enabled=false'
+WARN  SpringDocAppInitializer - SpringDoc /swagger-ui.html endpoint is enabled by default. To disable it in production, set the property 'springdoc.swagger-ui.enabled=false'
+WARN  error - HHH000247: ErrorCode: -8, SQLState: 23504
+WARN  error - integrity constraint violation: foreign key no action ; FK_PETS_TYPES table: PETS
+INFO  AnnotationConfigContextLoaderUtils - Could not detect default configuration classes for test class [org.springframework.samples.petclinic.service.userService.UserServiceH2JdbcTests]: UserServiceH2JdbcTests does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+INFO  AnnotationConfigContextLoaderUtils - Could not detect default configuration classes for test class [org.springframework.samples.petclinic.service.userService.AbstractUserServiceTests]: AbstractUserServiceTests does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+INFO  SpringBootTestContextBootstrapper - Found @SpringBootConfiguration org.springframework.samples.petclinic.PetClinicApplication for test class org.springframework.samples.petclinic.service.userService.UserServiceH2JdbcTests
+INFO  AnnotationConfigContextLoaderUtils - Could not detect default configuration classes for test class [org.springframework.samples.petclinic.service.userService.UserServiceHsqlJdbcTests]: UserServiceHsqlJdbcTests does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+INFO  AnnotationConfigContextLoaderUtils - Could not detect default configuration classes for test class [org.springframework.samples.petclinic.service.userService.AbstractUserServiceTests]: AbstractUserServiceTests does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+INFO  SpringBootTestContextBootstrapper - Found @SpringBootConfiguration org.springframework.samples.petclinic.PetClinicApplication for test class org.springframework.samples.petclinic.service.userService.UserServiceHsqlJdbcTests
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v4.2.0)
+
+INFO  UserServiceHsqlJdbcTests - Starting UserServiceHsqlJdbcTests using Java 22.0.2 with PID 8876 (started by Flowerf in <USER_HOME>\AppData\Local\Temp\verify-refactoring-v_4ysiul\checkout)
+DEBUG UserServiceHsqlJdbcTests - Running with Spring Boot v4.2.0, Spring v7.1.0
+INFO  UserServiceHsqlJdbcTests - The following 2 profiles are active: "hsqldb", "jdbc"
+INFO  RepositoryConfigurationDelegate - Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+INFO  RepositoryConfigurationDelegate - Finished Spring Data repository scanning in 24 ms. Found 0 JPA repository interfaces.
+INFO  HikariDataSource - HikariPool-5 - Starting...
+INFO  PoolBase - HikariPool-5 - Driver does not support get/set network timeout for connections. (feature not supported)
+INFO  HikariPool - HikariPool-5 - Added connection org.hsqldb.jdbc.JDBCConnection@1d5f07df
+INFO  HikariDataSource - HikariPool-5 - Start completed.
+INFO  jpa - HHH008540: Processing PersistenceUnitInfo [name: default]
+INFO  SpringPersistenceUnitInfo - No LoadTimeWeaver setup: ignoring JPA class transformer
+INFO  pooling - HHH10001005: Database info:
+	Database JDBC URL [jdbc:hsqldb:mem:petclinic]
+	Database driver: HSQL Database Engine Driver
+	Database dialect: HSQLDialect
+	Database version: 2.7.3
+	Default catalog/schema: PUBLIC/PUBLIC
+	Autocommit mode: undefined/unknown
+	Isolation level: READ_COMMITTED [default READ_COMMITTED]
+	JDBC fetch size: none
+	Pool: DataSourceConnectionProvider
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+INFO  core - HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+INFO  LocalContainerEntityManagerFactoryBean - Initialized JPA EntityManagerFactory for persistence unit 'default'
+WARN  InitializeUserDetailsBeanManagerConfigurer$InitializeUserDetailsManagerConfigurer - Global AuthenticationManager configured with an AuthenticationProvider bean. UserDetailsService beans will not be used by Spring Security for automatically configuring username/password login. Consider removing the AuthenticationProvider bean. Alternatively, consider using the UserDetailsService in a manually instantiated DaoAuthenticationProvider. If the current configuration is intentional, to turn off this warning, increase the logging level of 'org.springframework.security.config.annotation.authentication.configuration.InitializeUserDetailsBeanManagerConfigurer' to ERROR
+WARN  UserDetailsServiceAutoConfiguration - 
+
+Using generated security password: ba94b289-8fa7-444c-a926-9ca4ae08c172
+
+This generated password is for development use only. Your security configuration must be updated before running your application in production.
+
+INFO  EndpointLinksResolver - Exposing 1 endpoint beneath base path '/actuator'
+INFO  UserServiceHsqlJdbcTests - Started UserServiceHsqlJdbcTests in 1.49 seconds (process running for 56.357)
+WARN  SpringDocAppInitializer - SpringDoc /v3/api-docs endpoint is enabled by default. To disable it in production, set the property 'springdoc.api-docs.enabled=false'
+WARN  SpringDocAppInitializer - SpringDoc /swagger-ui.html endpoint is enabled by default. To disable it in production, set the property 'springdoc.swagger-ui.enabled=false'
+INFO  AnnotationConfigContextLoaderUtils - Could not detect default configuration classes for test class [org.springframework.samples.petclinic.service.userService.UserServiceJpaTests]: UserServiceJpaTests does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+INFO  AnnotationConfigContextLoaderUtils - Could not detect default configuration classes for test class [org.springframework.samples.petclinic.service.userService.AbstractUserServiceTests]: AbstractUserServiceTests does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+INFO  SpringBootTestContextBootstrapper - Found @SpringBootConfiguration org.springframework.samples.petclinic.PetClinicApplication for test class org.springframework.samples.petclinic.service.userService.UserServiceJpaTests
+INFO  AnnotationConfigContextLoaderUtils - Could not detect default configuration classes for test class [org.springframework.samples.petclinic.service.userService.UserServiceSpringDataJpaTests]: UserServiceSpringDataJpaTests does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+INFO  AnnotationConfigContextLoaderUtils - Could not detect default configuration classes for test class [org.springframework.samples.petclinic.service.userService.AbstractUserServiceTests]: AbstractUserServiceTests does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+INFO  SpringBootTestContextBootstrapper - Found @SpringBootConfiguration org.springframework.samples.petclinic.PetClinicApplication for test class org.springframework.samples.petclinic.service.userService.UserServiceSpringDataJpaTests

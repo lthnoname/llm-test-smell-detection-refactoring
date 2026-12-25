@@ -1,0 +1,10 @@
+project,strategy,case_id,target_smell,baseline,baseline_exit,generated,refactored,test_exit,baseline_tests,refactored_tests,smell_removed,baseline_log,test_log
+S01,zero-shot,S01-029,Assertion Roulette,PASS,0,True,PASS,0,44,44,PENDING_REVIEW,S01-module01-baseline.log,S01-module01-zero-shot-round01.log
+S01,zero-shot,S01-030,Conditional Test Logic,PASS,0,True,PASS,0,44,44,PENDING_REVIEW,S01-module01-baseline.log,S01-module01-zero-shot-round02.log
+S01,zero-shot,S01-031,Magic Number Test,PASS,0,True,PASS,0,44,44,PENDING_REVIEW,S01-module01-baseline.log,S01-module01-zero-shot-round03.log
+S01,few-shot,S01-029,Assertion Roulette,PASS,0,True,PASS,0,44,44,PENDING_REVIEW,S01-module01-baseline.log,S01-module01-few-shot-round01.log
+S01,few-shot,S01-030,Conditional Test Logic,PASS,0,True,PASS,0,44,44,PENDING_REVIEW,S01-module01-baseline.log,S01-module01-few-shot-round02.log
+S01,few-shot,S01-031,Magic Number Test,PASS,0,True,PASS,0,44,44,PENDING_REVIEW,S01-module01-baseline.log,S01-module01-few-shot-round03.log
+S01,structured,S01-029,Assertion Roulette,PASS,0,True,PASS,0,44,44,PENDING_REVIEW,S01-module01-baseline.log,S01-module01-structured-round01.log
+S01,structured,S01-030,Conditional Test Logic,PASS,0,True,PASS,0,44,44,PENDING_REVIEW,S01-module01-baseline.log,S01-module01-structured-round02.log
+S01,structured,S01-031,Magic Number Test,PASS,0,True,PASS,0,44,44,PENDING_REVIEW,S01-module01-baseline.log,S01-module01-structured-round03.log

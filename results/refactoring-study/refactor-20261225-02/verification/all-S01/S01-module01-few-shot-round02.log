@@ -1,0 +1,35 @@
+Mockito is currently self-attaching to enable the inline-mock-maker. This will no longer work in future releases of the JDK. Please add Mockito as an agent to your build as described in Mockito's documentation: https://javadoc.io/doc/org.mockito/mockito-core/latest/org.mockito/org/mockito/Mockito.html#0.3
+WARNING: A Java agent has been loaded dynamically (<USER_HOME>\.m2\repository\net\bytebuddy\byte-buddy-agent\1.18.11\byte-buddy-agent-1.18.11.jar)
+WARNING: If a serviceability tool is in use, please run with -XX:+EnableDynamicAgentLoading to hide this warning
+WARNING: If a serviceability tool is not in use, please run with -Djdk.instrument.traceUsage for more information
+WARNING: Dynamic loading of agents will be disallowed by default in a future release
+Java HotSpot(TM) 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+16:30:55.542 [main] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils -- Could not detect default configuration classes for test class [com.se113.movie_ticket_ms.modules.booking.AdminDashboardSecurityTests]: AdminDashboardSecurityTests does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+16:30:57.043 [main] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration com.se113.movie_ticket_ms.DemoApplication for test class com.se113.movie_ticket_ms.modules.booking.AdminDashboardSecurityTests
+16:30:57.054 [main] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils -- Could not detect default configuration classes for test class [com.se113.movie_ticket_ms.modules.booking.AdminDashboardSecurityTests]: AdminDashboardSecurityTests does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+16:30:57.124 [main] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration com.se113.movie_ticket_ms.DemoApplication for test class com.se113.movie_ticket_ms.modules.booking.AdminDashboardSecurityTests
+16:30:57.552 [main] INFO org.springframework.boot.devtools.restart.RestartApplicationListener -- Restart disabled due to context in which it is running
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v4.1.1)
+
+2026-12-25T16:31:01.050+07:00  INFO 13028 --- [demo] [           main] c.s.m.m.b.AdminDashboardSecurityTests    : Starting AdminDashboardSecurityTests using Java 22.0.2 with PID 13028 (started by Flowerf in <USER_HOME>\AppData\Local\Temp\verify-refactoring-uoxg0int\checkout\backend)
+2026-12-25T16:31:01.067+07:00  INFO 13028 --- [demo] [           main] c.s.m.m.b.AdminDashboardSecurityTests    : No active profile set, falling back to 1 default profile: "default"
+2026-12-25T16:31:20.094+07:00  INFO 13028 --- [demo] [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-25T16:31:20.095+07:00  INFO 13028 --- [demo] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-25T16:31:20.105+07:00  INFO 13028 --- [demo] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 9 ms
+2026-12-25T16:31:20.729+07:00  INFO 13028 --- [demo] [           main] c.s.m.m.b.AdminDashboardSecurityTests    : Started AdminDashboardSecurityTests in 23.232 seconds (process running for 42.126)
+2026-12-25T16:31:34.105+07:00  WARN 13028 --- [demo] [           main] c.s.m.m.i.i.ResendIdentityMail           : Resend request failed for template email-verification
+2026-12-25T16:31:34.171+07:00  WARN 13028 --- [demo] [           main] c.s.m.m.i.i.ResendIdentityMail           : Resend delivery rejected for template email-verification (HTTP 401)
+2026-12-25T16:31:34.204+07:00  WARN 13028 --- [demo] [           main] c.s.m.m.i.i.ResendIdentityMail           : Resend delivery rejected for template email-verification (HTTP 403)
+2026-12-25T16:31:34.277+07:00  WARN 13028 --- [demo] [           main] c.s.m.m.i.i.ResendIdentityMail           : Resend delivery rejected for template email-verification (HTTP 422)
+2026-12-25T16:31:34.540+07:00  WARN 13028 --- [demo] [           main] c.s.m.m.i.i.ResendIdentityMail           : Resend delivery rejected for template email-verification (HTTP 429)
+2026-12-25T16:31:34.641+07:00  WARN 13028 --- [demo] [           main] c.s.m.m.i.i.ResendIdentityMail           : Resend delivery rejected for template email-verification (HTTP 500)
+2026-12-25T16:31:34.976+07:00  WARN 13028 --- [demo] [           main] c.s.m.m.i.i.ResendIdentityMail           : Resend request failed for template email-verification
+2026-12-25T16:31:35.131+07:00  WARN 13028 --- [demo] [           main] c.s.m.m.i.i.ResendIdentityMail           : Resend delivery rejected for template password-reset (HTTP 422)

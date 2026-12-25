@@ -1,0 +1,16 @@
+{
+  "run_id": "refactor-20261225-02",
+  "strategies": [
+    "zero-shot",
+    "few-shot",
+    "structured"
+  ],
+  "target_pairs": 172,
+  "model": "gpt-6-luna",
+  "reasoning_effort": "high",
+  "source_plan": "refactor-20261225-01",
+  "labels": "results/evaluation/labels.csv:reviewed_label (provisional)",
+  "method": "Independent class-smell cases; exact edits applied to pinned originals",
+  "few_shot": "Four fixed synthetic demonstrations in prompt",
+  "created_utc": "2026-12-25T08:25:16.482369+00:00"
+}

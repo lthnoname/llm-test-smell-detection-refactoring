@@ -1,0 +1,2 @@
+project,strategy,case_id,target_smell,baseline,baseline_exit,generated,refactored,test_exit,baseline_tests,refactored_tests,smell_removed,baseline_log,test_log
+S03,zero-shot,S03-072,Assertion Roulette,PASS,0,True,COMPILE_FAIL,1,12,,PENDING_REVIEW,S03-module01-baseline.log,S03-module01-zero-shot-round01.log

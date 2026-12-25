@@ -1,0 +1,11 @@
+--- llm
++++ supplemental
+@@ -20,7 +20,7 @@
+  */
+ class AnalyticsIT extends BaseIT {
+ 
+-    private static final int WORK_SECONDS = WORK_SECONDS;
++    private static final int WORK_SECONDS = 1500;
+     private static final int BREAK_SECONDS = 300;
+     private static final int DEFAULT_WINDOW_DAYS = 14;
+     private static final int REQUESTED_WINDOW_DAYS = 7;

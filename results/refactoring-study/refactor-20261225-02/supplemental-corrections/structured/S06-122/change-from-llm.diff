@@ -1,0 +1,24 @@
+--- llm
++++ formatted
+@@ -76,13 +76,21 @@
+ class ClinicServiceTests {
+ 
+ 	private static final int DAVIS_OWNER_COUNT = 2;
++
+ 	private static final int OWNER_WITH_PETS_ID = 6;
++
+ 	private static final int SECOND_OWNER_ID = 2;
++
+ 	private static final int PET_ID = 7;
++
+ 	private static final int NEW_PET_TYPE_ID = 2;
++
+ 	private static final int SNAKE_TYPE_ID = 4;
++
+ 	private static final int DOUGLAS_VET_ID = 3;
++
+ 	private static final int DOUGLAS_SPECIALTY_COUNT = 2;
++
+ 	private static final int PET_VISIT_COUNT = 2;
+ 
+ 	@Autowired

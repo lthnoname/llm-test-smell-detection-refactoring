@@ -1,0 +1,505 @@
+blind_id,smell,source_only_label
+cc1658e522ecb426,Assertion Roulette,1
+cc1658e522ecb426,Conditional Test Logic,1
+cc1658e522ecb426,Duplicate Assert,0
+cc1658e522ecb426,Magic Number Test,1
+bf1a5e2c69748312,Assertion Roulette,1
+bf1a5e2c69748312,Conditional Test Logic,0
+bf1a5e2c69748312,Duplicate Assert,0
+bf1a5e2c69748312,Magic Number Test,1
+a82e3c5c39d73ee7,Assertion Roulette,1
+a82e3c5c39d73ee7,Conditional Test Logic,0
+a82e3c5c39d73ee7,Duplicate Assert,0
+a82e3c5c39d73ee7,Magic Number Test,REVIEW
+71b2ada15be53096,Assertion Roulette,1
+71b2ada15be53096,Conditional Test Logic,0
+71b2ada15be53096,Duplicate Assert,0
+71b2ada15be53096,Magic Number Test,1
+812752ea420fe8f5,Assertion Roulette,1
+812752ea420fe8f5,Conditional Test Logic,0
+812752ea420fe8f5,Duplicate Assert,0
+812752ea420fe8f5,Magic Number Test,0
+0927c912fb898836,Assertion Roulette,1
+0927c912fb898836,Conditional Test Logic,0
+0927c912fb898836,Duplicate Assert,0
+0927c912fb898836,Magic Number Test,1
+df4887e2eddd240a,Assertion Roulette,1
+df4887e2eddd240a,Conditional Test Logic,0
+df4887e2eddd240a,Duplicate Assert,0
+df4887e2eddd240a,Magic Number Test,1
+1e644a185943da6d,Assertion Roulette,1
+1e644a185943da6d,Conditional Test Logic,0
+1e644a185943da6d,Duplicate Assert,0
+1e644a185943da6d,Magic Number Test,1
+25c33a380992c3c0,Assertion Roulette,0
+25c33a380992c3c0,Conditional Test Logic,0
+25c33a380992c3c0,Duplicate Assert,0
+25c33a380992c3c0,Magic Number Test,0
+5a4bcebc3ad82fb7,Assertion Roulette,1
+5a4bcebc3ad82fb7,Conditional Test Logic,1
+5a4bcebc3ad82fb7,Duplicate Assert,0
+5a4bcebc3ad82fb7,Magic Number Test,1
+00312af0c0d68196,Assertion Roulette,1
+00312af0c0d68196,Conditional Test Logic,0
+00312af0c0d68196,Duplicate Assert,0
+00312af0c0d68196,Magic Number Test,REVIEW
+acc530694047cd6e,Assertion Roulette,1
+acc530694047cd6e,Conditional Test Logic,0
+acc530694047cd6e,Duplicate Assert,0
+acc530694047cd6e,Magic Number Test,0
+77c3ccee3a5bad7b,Assertion Roulette,0
+77c3ccee3a5bad7b,Conditional Test Logic,0
+77c3ccee3a5bad7b,Duplicate Assert,0
+77c3ccee3a5bad7b,Magic Number Test,0
+3eb4d686865af288,Assertion Roulette,1
+3eb4d686865af288,Conditional Test Logic,1
+3eb4d686865af288,Duplicate Assert,REVIEW
+3eb4d686865af288,Magic Number Test,1
+fadfedd91cc06c68,Assertion Roulette,1
+fadfedd91cc06c68,Conditional Test Logic,1
+fadfedd91cc06c68,Duplicate Assert,REVIEW
+fadfedd91cc06c68,Magic Number Test,1
+0baa2d100f37fb39,Assertion Roulette,1
+0baa2d100f37fb39,Conditional Test Logic,0
+0baa2d100f37fb39,Duplicate Assert,0
+0baa2d100f37fb39,Magic Number Test,1
+d3d2e7ac0ac72f53,Assertion Roulette,1
+d3d2e7ac0ac72f53,Conditional Test Logic,0
+d3d2e7ac0ac72f53,Duplicate Assert,0
+d3d2e7ac0ac72f53,Magic Number Test,REVIEW
+bf21a6b9b0df86eb,Assertion Roulette,1
+bf21a6b9b0df86eb,Conditional Test Logic,1
+bf21a6b9b0df86eb,Duplicate Assert,0
+bf21a6b9b0df86eb,Magic Number Test,REVIEW
+0cbdc0f87b067067,Assertion Roulette,1
+0cbdc0f87b067067,Conditional Test Logic,0
+0cbdc0f87b067067,Duplicate Assert,REVIEW
+0cbdc0f87b067067,Magic Number Test,1
+d6b2f1b143ffc2eb,Assertion Roulette,1
+d6b2f1b143ffc2eb,Conditional Test Logic,1
+d6b2f1b143ffc2eb,Duplicate Assert,0
+d6b2f1b143ffc2eb,Magic Number Test,1
+18488680ec3833eb,Assertion Roulette,1
+18488680ec3833eb,Conditional Test Logic,0
+18488680ec3833eb,Duplicate Assert,0
+18488680ec3833eb,Magic Number Test,1
+d73174f54f24f33a,Assertion Roulette,1
+d73174f54f24f33a,Conditional Test Logic,0
+d73174f54f24f33a,Duplicate Assert,0
+d73174f54f24f33a,Magic Number Test,1
+a144be01d125ff94,Assertion Roulette,1
+a144be01d125ff94,Conditional Test Logic,1
+a144be01d125ff94,Duplicate Assert,0
+a144be01d125ff94,Magic Number Test,REVIEW
+bca0c4dc4a0f5101,Assertion Roulette,1
+bca0c4dc4a0f5101,Conditional Test Logic,0
+bca0c4dc4a0f5101,Duplicate Assert,0
+bca0c4dc4a0f5101,Magic Number Test,REVIEW
+d4574486722a728c,Assertion Roulette,1
+d4574486722a728c,Conditional Test Logic,0
+d4574486722a728c,Duplicate Assert,0
+d4574486722a728c,Magic Number Test,1
+ce6a1887316632ee,Assertion Roulette,1
+ce6a1887316632ee,Conditional Test Logic,0
+ce6a1887316632ee,Duplicate Assert,0
+ce6a1887316632ee,Magic Number Test,1
+01d3a11a5e5be675,Assertion Roulette,1
+01d3a11a5e5be675,Conditional Test Logic,0
+01d3a11a5e5be675,Duplicate Assert,0
+01d3a11a5e5be675,Magic Number Test,0
+a53a4a0d07b1097a,Assertion Roulette,0
+a53a4a0d07b1097a,Conditional Test Logic,0
+a53a4a0d07b1097a,Duplicate Assert,0
+a53a4a0d07b1097a,Magic Number Test,0
+a03db94c62ee84b7,Assertion Roulette,1
+a03db94c62ee84b7,Conditional Test Logic,0
+a03db94c62ee84b7,Duplicate Assert,0
+a03db94c62ee84b7,Magic Number Test,1
+163a2e87576db350,Assertion Roulette,0
+163a2e87576db350,Conditional Test Logic,0
+163a2e87576db350,Duplicate Assert,0
+163a2e87576db350,Magic Number Test,0
+e53ad3836fbbc526,Assertion Roulette,1
+e53ad3836fbbc526,Conditional Test Logic,0
+e53ad3836fbbc526,Duplicate Assert,0
+e53ad3836fbbc526,Magic Number Test,1
+2984842514029172,Assertion Roulette,0
+2984842514029172,Conditional Test Logic,0
+2984842514029172,Duplicate Assert,0
+2984842514029172,Magic Number Test,0
+069e8e0719c3af1c,Assertion Roulette,1
+069e8e0719c3af1c,Conditional Test Logic,0
+069e8e0719c3af1c,Duplicate Assert,0
+069e8e0719c3af1c,Magic Number Test,0
+c97f0eb14e2daaa4,Assertion Roulette,1
+c97f0eb14e2daaa4,Conditional Test Logic,0
+c97f0eb14e2daaa4,Duplicate Assert,0
+c97f0eb14e2daaa4,Magic Number Test,1
+3a53e0b6555ee078,Assertion Roulette,0
+3a53e0b6555ee078,Conditional Test Logic,0
+3a53e0b6555ee078,Duplicate Assert,0
+3a53e0b6555ee078,Magic Number Test,0
+eda2fe01ffccedcb,Assertion Roulette,0
+eda2fe01ffccedcb,Conditional Test Logic,0
+eda2fe01ffccedcb,Duplicate Assert,0
+eda2fe01ffccedcb,Magic Number Test,0
+af9b5eae4fcbffc2,Assertion Roulette,0
+af9b5eae4fcbffc2,Conditional Test Logic,0
+af9b5eae4fcbffc2,Duplicate Assert,0
+af9b5eae4fcbffc2,Magic Number Test,0
+bd1668b14a2b6e49,Assertion Roulette,0
+bd1668b14a2b6e49,Conditional Test Logic,0
+bd1668b14a2b6e49,Duplicate Assert,0
+bd1668b14a2b6e49,Magic Number Test,0
+0bb1c3c17b3781fb,Assertion Roulette,0
+0bb1c3c17b3781fb,Conditional Test Logic,0
+0bb1c3c17b3781fb,Duplicate Assert,0
+0bb1c3c17b3781fb,Magic Number Test,0
+985b9cafdf300cfa,Assertion Roulette,1
+985b9cafdf300cfa,Conditional Test Logic,0
+985b9cafdf300cfa,Duplicate Assert,0
+985b9cafdf300cfa,Magic Number Test,0
+0457259ca88b295e,Assertion Roulette,1
+0457259ca88b295e,Conditional Test Logic,0
+0457259ca88b295e,Duplicate Assert,0
+0457259ca88b295e,Magic Number Test,REVIEW
+1e3301a3268c92f1,Assertion Roulette,1
+1e3301a3268c92f1,Conditional Test Logic,0
+1e3301a3268c92f1,Duplicate Assert,0
+1e3301a3268c92f1,Magic Number Test,0
+9de735497257530a,Assertion Roulette,1
+9de735497257530a,Conditional Test Logic,0
+9de735497257530a,Duplicate Assert,0
+9de735497257530a,Magic Number Test,1
+bb0adcbfd27fcb81,Assertion Roulette,0
+bb0adcbfd27fcb81,Conditional Test Logic,0
+bb0adcbfd27fcb81,Duplicate Assert,0
+bb0adcbfd27fcb81,Magic Number Test,0
+02e96ad1777b1bb9,Assertion Roulette,0
+02e96ad1777b1bb9,Conditional Test Logic,0
+02e96ad1777b1bb9,Duplicate Assert,0
+02e96ad1777b1bb9,Magic Number Test,0
+c312c9035ff15cbc,Assertion Roulette,1
+c312c9035ff15cbc,Conditional Test Logic,0
+c312c9035ff15cbc,Duplicate Assert,0
+c312c9035ff15cbc,Magic Number Test,1
+d5eb2bfa4b1d78e3,Assertion Roulette,0
+d5eb2bfa4b1d78e3,Conditional Test Logic,0
+d5eb2bfa4b1d78e3,Duplicate Assert,0
+d5eb2bfa4b1d78e3,Magic Number Test,0
+547ea0ebfb98c5b3,Assertion Roulette,1
+547ea0ebfb98c5b3,Conditional Test Logic,0
+547ea0ebfb98c5b3,Duplicate Assert,0
+547ea0ebfb98c5b3,Magic Number Test,0
+da07c9ab3e89b0a0,Assertion Roulette,1
+da07c9ab3e89b0a0,Conditional Test Logic,0
+da07c9ab3e89b0a0,Duplicate Assert,0
+da07c9ab3e89b0a0,Magic Number Test,0
+3019302e8a3892b6,Assertion Roulette,0
+3019302e8a3892b6,Conditional Test Logic,0
+3019302e8a3892b6,Duplicate Assert,0
+3019302e8a3892b6,Magic Number Test,0
+4cd744ff169e7ad4,Assertion Roulette,1
+4cd744ff169e7ad4,Conditional Test Logic,0
+4cd744ff169e7ad4,Duplicate Assert,0
+4cd744ff169e7ad4,Magic Number Test,REVIEW
+3ea29298a479087c,Assertion Roulette,1
+3ea29298a479087c,Conditional Test Logic,0
+3ea29298a479087c,Duplicate Assert,0
+3ea29298a479087c,Magic Number Test,1
+5092551a08be6ff5,Assertion Roulette,1
+5092551a08be6ff5,Conditional Test Logic,0
+5092551a08be6ff5,Duplicate Assert,0
+5092551a08be6ff5,Magic Number Test,0
+8be8e81e74d52778,Assertion Roulette,1
+8be8e81e74d52778,Conditional Test Logic,0
+8be8e81e74d52778,Duplicate Assert,0
+8be8e81e74d52778,Magic Number Test,REVIEW
+4ecdff28b1f97a0f,Assertion Roulette,1
+4ecdff28b1f97a0f,Conditional Test Logic,0
+4ecdff28b1f97a0f,Duplicate Assert,0
+4ecdff28b1f97a0f,Magic Number Test,1
+59cef0efb7281038,Assertion Roulette,1
+59cef0efb7281038,Conditional Test Logic,0
+59cef0efb7281038,Duplicate Assert,0
+59cef0efb7281038,Magic Number Test,1
+c45b51906b9b63a2,Assertion Roulette,1
+c45b51906b9b63a2,Conditional Test Logic,0
+c45b51906b9b63a2,Duplicate Assert,0
+c45b51906b9b63a2,Magic Number Test,REVIEW
+bc65b687d3085385,Assertion Roulette,1
+bc65b687d3085385,Conditional Test Logic,0
+bc65b687d3085385,Duplicate Assert,0
+bc65b687d3085385,Magic Number Test,REVIEW
+378d08d611eb50df,Assertion Roulette,1
+378d08d611eb50df,Conditional Test Logic,0
+378d08d611eb50df,Duplicate Assert,0
+378d08d611eb50df,Magic Number Test,1
+7bd68f286a44d8a4,Assertion Roulette,1
+7bd68f286a44d8a4,Conditional Test Logic,0
+7bd68f286a44d8a4,Duplicate Assert,0
+7bd68f286a44d8a4,Magic Number Test,0
+addb6d19609b4733,Assertion Roulette,1
+addb6d19609b4733,Conditional Test Logic,0
+addb6d19609b4733,Duplicate Assert,0
+addb6d19609b4733,Magic Number Test,1
+025bc7e82f24107e,Assertion Roulette,1
+025bc7e82f24107e,Conditional Test Logic,0
+025bc7e82f24107e,Duplicate Assert,0
+025bc7e82f24107e,Magic Number Test,0
+2fd0b1110bce0f32,Assertion Roulette,1
+2fd0b1110bce0f32,Conditional Test Logic,0
+2fd0b1110bce0f32,Duplicate Assert,0
+2fd0b1110bce0f32,Magic Number Test,0
+d0327058d323b8d7,Assertion Roulette,1
+d0327058d323b8d7,Conditional Test Logic,0
+d0327058d323b8d7,Duplicate Assert,0
+d0327058d323b8d7,Magic Number Test,1
+72d0586c03eb25f9,Assertion Roulette,0
+72d0586c03eb25f9,Conditional Test Logic,0
+72d0586c03eb25f9,Duplicate Assert,0
+72d0586c03eb25f9,Magic Number Test,0
+4dbbeae730acb7e6,Assertion Roulette,0
+4dbbeae730acb7e6,Conditional Test Logic,0
+4dbbeae730acb7e6,Duplicate Assert,0
+4dbbeae730acb7e6,Magic Number Test,0
+27633a0193ea86c5,Assertion Roulette,1
+27633a0193ea86c5,Conditional Test Logic,0
+27633a0193ea86c5,Duplicate Assert,0
+27633a0193ea86c5,Magic Number Test,0
+6d5386e744af39af,Assertion Roulette,1
+6d5386e744af39af,Conditional Test Logic,0
+6d5386e744af39af,Duplicate Assert,0
+6d5386e744af39af,Magic Number Test,REVIEW
+892cd0d4b4ba421d,Assertion Roulette,1
+892cd0d4b4ba421d,Conditional Test Logic,0
+892cd0d4b4ba421d,Duplicate Assert,0
+892cd0d4b4ba421d,Magic Number Test,0
+b6b6567b51fadaa8,Assertion Roulette,1
+b6b6567b51fadaa8,Conditional Test Logic,0
+b6b6567b51fadaa8,Duplicate Assert,0
+b6b6567b51fadaa8,Magic Number Test,0
+96a9909cad203d06,Assertion Roulette,1
+96a9909cad203d06,Conditional Test Logic,0
+96a9909cad203d06,Duplicate Assert,0
+96a9909cad203d06,Magic Number Test,0
+f4de80ac189d9fc5,Assertion Roulette,0
+f4de80ac189d9fc5,Conditional Test Logic,0
+f4de80ac189d9fc5,Duplicate Assert,0
+f4de80ac189d9fc5,Magic Number Test,1
+64362bf423b719a4,Assertion Roulette,0
+64362bf423b719a4,Conditional Test Logic,0
+64362bf423b719a4,Duplicate Assert,0
+64362bf423b719a4,Magic Number Test,0
+9fa57abecf29ac10,Assertion Roulette,1
+9fa57abecf29ac10,Conditional Test Logic,0
+9fa57abecf29ac10,Duplicate Assert,0
+9fa57abecf29ac10,Magic Number Test,0
+b9d67d95ad0a6ed0,Assertion Roulette,1
+b9d67d95ad0a6ed0,Conditional Test Logic,0
+b9d67d95ad0a6ed0,Duplicate Assert,0
+b9d67d95ad0a6ed0,Magic Number Test,0
+434b4bfab71bef9a,Assertion Roulette,1
+434b4bfab71bef9a,Conditional Test Logic,0
+434b4bfab71bef9a,Duplicate Assert,0
+434b4bfab71bef9a,Magic Number Test,0
+a2d12bc62859bed7,Assertion Roulette,1
+a2d12bc62859bed7,Conditional Test Logic,0
+a2d12bc62859bed7,Duplicate Assert,0
+a2d12bc62859bed7,Magic Number Test,0
+e7f860fd9c774920,Assertion Roulette,0
+e7f860fd9c774920,Conditional Test Logic,0
+e7f860fd9c774920,Duplicate Assert,0
+e7f860fd9c774920,Magic Number Test,0
+8cdb97f39cd20a1c,Assertion Roulette,0
+8cdb97f39cd20a1c,Conditional Test Logic,0
+8cdb97f39cd20a1c,Duplicate Assert,0
+8cdb97f39cd20a1c,Magic Number Test,0
+a0a2c9806947bf4b,Assertion Roulette,0
+a0a2c9806947bf4b,Conditional Test Logic,0
+a0a2c9806947bf4b,Duplicate Assert,0
+a0a2c9806947bf4b,Magic Number Test,0
+b588f466524e724f,Assertion Roulette,1
+b588f466524e724f,Conditional Test Logic,0
+b588f466524e724f,Duplicate Assert,0
+b588f466524e724f,Magic Number Test,0
+7475d874d18cf002,Assertion Roulette,1
+7475d874d18cf002,Conditional Test Logic,0
+7475d874d18cf002,Duplicate Assert,0
+7475d874d18cf002,Magic Number Test,0
+460bdc6354e1100c,Assertion Roulette,0
+460bdc6354e1100c,Conditional Test Logic,0
+460bdc6354e1100c,Duplicate Assert,0
+460bdc6354e1100c,Magic Number Test,0
+82ed98053a5451ed,Assertion Roulette,1
+82ed98053a5451ed,Conditional Test Logic,0
+82ed98053a5451ed,Duplicate Assert,REVIEW
+82ed98053a5451ed,Magic Number Test,REVIEW
+438fcdb474358135,Assertion Roulette,1
+438fcdb474358135,Conditional Test Logic,0
+438fcdb474358135,Duplicate Assert,0
+438fcdb474358135,Magic Number Test,0
+65af45140462960b,Assertion Roulette,0
+65af45140462960b,Conditional Test Logic,0
+65af45140462960b,Duplicate Assert,0
+65af45140462960b,Magic Number Test,0
+75500a9936290642,Assertion Roulette,0
+75500a9936290642,Conditional Test Logic,1
+75500a9936290642,Duplicate Assert,0
+75500a9936290642,Magic Number Test,0
+015c9f5ca9d70ef3,Assertion Roulette,0
+015c9f5ca9d70ef3,Conditional Test Logic,0
+015c9f5ca9d70ef3,Duplicate Assert,0
+015c9f5ca9d70ef3,Magic Number Test,0
+d16759303156bb0f,Assertion Roulette,1
+d16759303156bb0f,Conditional Test Logic,1
+d16759303156bb0f,Duplicate Assert,0
+d16759303156bb0f,Magic Number Test,1
+4e38123ffcbd9c43,Assertion Roulette,1
+4e38123ffcbd9c43,Conditional Test Logic,0
+4e38123ffcbd9c43,Duplicate Assert,0
+4e38123ffcbd9c43,Magic Number Test,REVIEW
+91cea5af3cfeaaf0,Assertion Roulette,1
+91cea5af3cfeaaf0,Conditional Test Logic,1
+91cea5af3cfeaaf0,Duplicate Assert,0
+91cea5af3cfeaaf0,Magic Number Test,REVIEW
+af25d726c1378844,Assertion Roulette,1
+af25d726c1378844,Conditional Test Logic,0
+af25d726c1378844,Duplicate Assert,0
+af25d726c1378844,Magic Number Test,0
+93cc0383b3bc9f59,Assertion Roulette,1
+93cc0383b3bc9f59,Conditional Test Logic,0
+93cc0383b3bc9f59,Duplicate Assert,0
+93cc0383b3bc9f59,Magic Number Test,0
+3a0a57e45cb88dd0,Assertion Roulette,0
+3a0a57e45cb88dd0,Conditional Test Logic,0
+3a0a57e45cb88dd0,Duplicate Assert,0
+3a0a57e45cb88dd0,Magic Number Test,0
+74e358cbcdf5851b,Assertion Roulette,0
+74e358cbcdf5851b,Conditional Test Logic,0
+74e358cbcdf5851b,Duplicate Assert,0
+74e358cbcdf5851b,Magic Number Test,REVIEW
+c9fc6ce19062e18b,Assertion Roulette,0
+c9fc6ce19062e18b,Conditional Test Logic,0
+c9fc6ce19062e18b,Duplicate Assert,0
+c9fc6ce19062e18b,Magic Number Test,0
+8745a2bb9167d207,Assertion Roulette,1
+8745a2bb9167d207,Conditional Test Logic,0
+8745a2bb9167d207,Duplicate Assert,0
+8745a2bb9167d207,Magic Number Test,0
+54f5a4b4a43350e1,Assertion Roulette,1
+54f5a4b4a43350e1,Conditional Test Logic,1
+54f5a4b4a43350e1,Duplicate Assert,0
+54f5a4b4a43350e1,Magic Number Test,REVIEW
+194942557dc90edf,Assertion Roulette,1
+194942557dc90edf,Conditional Test Logic,0
+194942557dc90edf,Duplicate Assert,0
+194942557dc90edf,Magic Number Test,REVIEW
+2df67b39bb4145c6,Assertion Roulette,1
+2df67b39bb4145c6,Conditional Test Logic,0
+2df67b39bb4145c6,Duplicate Assert,0
+2df67b39bb4145c6,Magic Number Test,REVIEW
+06c69f51bdf6e656,Assertion Roulette,1
+06c69f51bdf6e656,Conditional Test Logic,0
+06c69f51bdf6e656,Duplicate Assert,0
+06c69f51bdf6e656,Magic Number Test,0
+87738fa38439d8bf,Assertion Roulette,1
+87738fa38439d8bf,Conditional Test Logic,1
+87738fa38439d8bf,Duplicate Assert,REVIEW
+87738fa38439d8bf,Magic Number Test,1
+8400c04b8c0e8057,Assertion Roulette,1
+8400c04b8c0e8057,Conditional Test Logic,0
+8400c04b8c0e8057,Duplicate Assert,0
+8400c04b8c0e8057,Magic Number Test,0
+f0a3ba1c4348b97c,Assertion Roulette,1
+f0a3ba1c4348b97c,Conditional Test Logic,1
+f0a3ba1c4348b97c,Duplicate Assert,0
+f0a3ba1c4348b97c,Magic Number Test,REVIEW
+67d9180476411ac2,Assertion Roulette,0
+67d9180476411ac2,Conditional Test Logic,0
+67d9180476411ac2,Duplicate Assert,0
+67d9180476411ac2,Magic Number Test,REVIEW
+a9534a6537d746ec,Assertion Roulette,1
+a9534a6537d746ec,Conditional Test Logic,0
+a9534a6537d746ec,Duplicate Assert,0
+a9534a6537d746ec,Magic Number Test,REVIEW
+91821a3d8a775108,Assertion Roulette,1
+91821a3d8a775108,Conditional Test Logic,1
+91821a3d8a775108,Duplicate Assert,0
+91821a3d8a775108,Magic Number Test,REVIEW
+06a2d6f2a306fee1,Assertion Roulette,1
+06a2d6f2a306fee1,Conditional Test Logic,1
+06a2d6f2a306fee1,Duplicate Assert,0
+06a2d6f2a306fee1,Magic Number Test,REVIEW
+f6aa63ea3f9be05e,Assertion Roulette,0
+f6aa63ea3f9be05e,Conditional Test Logic,0
+f6aa63ea3f9be05e,Duplicate Assert,0
+f6aa63ea3f9be05e,Magic Number Test,0
+49ed87bee260d957,Assertion Roulette,1
+49ed87bee260d957,Conditional Test Logic,0
+49ed87bee260d957,Duplicate Assert,0
+49ed87bee260d957,Magic Number Test,0
+7aa8a064d903d340,Assertion Roulette,1
+7aa8a064d903d340,Conditional Test Logic,0
+7aa8a064d903d340,Duplicate Assert,0
+7aa8a064d903d340,Magic Number Test,REVIEW
+e746223a684f1617,Assertion Roulette,1
+e746223a684f1617,Conditional Test Logic,0
+e746223a684f1617,Duplicate Assert,0
+e746223a684f1617,Magic Number Test,0
+e4fffb68b28fbedd,Assertion Roulette,1
+e4fffb68b28fbedd,Conditional Test Logic,0
+e4fffb68b28fbedd,Duplicate Assert,0
+e4fffb68b28fbedd,Magic Number Test,REVIEW
+697c96ef27424e61,Assertion Roulette,1
+697c96ef27424e61,Conditional Test Logic,1
+697c96ef27424e61,Duplicate Assert,0
+697c96ef27424e61,Magic Number Test,REVIEW
+37b4b779363bb497,Assertion Roulette,1
+37b4b779363bb497,Conditional Test Logic,0
+37b4b779363bb497,Duplicate Assert,0
+37b4b779363bb497,Magic Number Test,0
+0391a93ae3768c92,Assertion Roulette,1
+0391a93ae3768c92,Conditional Test Logic,0
+0391a93ae3768c92,Duplicate Assert,0
+0391a93ae3768c92,Magic Number Test,REVIEW
+27a2876b80e03c3d,Assertion Roulette,1
+27a2876b80e03c3d,Conditional Test Logic,0
+27a2876b80e03c3d,Duplicate Assert,0
+27a2876b80e03c3d,Magic Number Test,REVIEW
+f13a2b8af2ac0230,Assertion Roulette,1
+f13a2b8af2ac0230,Conditional Test Logic,0
+f13a2b8af2ac0230,Duplicate Assert,0
+f13a2b8af2ac0230,Magic Number Test,0
+b486d271773a914d,Assertion Roulette,1
+b486d271773a914d,Conditional Test Logic,0
+b486d271773a914d,Duplicate Assert,0
+b486d271773a914d,Magic Number Test,0
+01d067124788d045,Assertion Roulette,1
+01d067124788d045,Conditional Test Logic,0
+01d067124788d045,Duplicate Assert,0
+01d067124788d045,Magic Number Test,0
+401863a2e6bdafa4,Assertion Roulette,1
+401863a2e6bdafa4,Conditional Test Logic,0
+401863a2e6bdafa4,Duplicate Assert,0
+401863a2e6bdafa4,Magic Number Test,1
+274210a2189f7f34,Assertion Roulette,1
+274210a2189f7f34,Conditional Test Logic,0
+274210a2189f7f34,Duplicate Assert,0
+274210a2189f7f34,Magic Number Test,1
+7c9bd08acd32e8b4,Assertion Roulette,1
+7c9bd08acd32e8b4,Conditional Test Logic,0
+7c9bd08acd32e8b4,Duplicate Assert,0
+7c9bd08acd32e8b4,Magic Number Test,1
+e9a7b687f04e92e3,Assertion Roulette,1
+e9a7b687f04e92e3,Conditional Test Logic,0
+e9a7b687f04e92e3,Duplicate Assert,0
+e9a7b687f04e92e3,Magic Number Test,1
+1c6f02de9dff3c70,Assertion Roulette,0
+1c6f02de9dff3c70,Conditional Test Logic,0
+1c6f02de9dff3c70,Duplicate Assert,0
+1c6f02de9dff3c70,Magic Number Test,0
+44a309e225946204,Assertion Roulette,1
+44a309e225946204,Conditional Test Logic,0
+44a309e225946204,Duplicate Assert,0
+44a309e225946204,Magic Number Test,REVIEW

@@ -1,0 +1,98 @@
+--- llm
++++ formatted
+@@ -127,7 +127,8 @@
+ 				.andExpect(withMessage("Owner should have no binding errors", model().attributeHasNoErrors("owner")))
+ 				.andExpect(withMessage("Pet should have binding errors", model().attributeHasErrors("pet")))
+ 				.andExpect(withMessage("Pet name should have an error", model().attributeHasFieldErrors("pet", "name")))
+-				.andExpect(withMessage("Pet name should be required", model().attributeHasFieldErrorCode("pet", "name", "required")))
++				.andExpect(withMessage("Pet name should be required",
++						model().attributeHasFieldErrorCode("pet", "name", "required")))
+ 				.andExpect(withMessage("Response should be OK", status().isOk()))
+ 				.andExpect(withMessage("Pet form should be rendered", view().name("pets/createOrUpdatePetForm")));
+ 		}
+@@ -140,7 +141,8 @@
+ 				.andExpect(withMessage("Owner should have no binding errors", model().attributeHasNoErrors("owner")))
+ 				.andExpect(withMessage("Pet should have binding errors", model().attributeHasErrors("pet")))
+ 				.andExpect(withMessage("Pet name should have an error", model().attributeHasFieldErrors("pet", "name")))
+-				.andExpect(withMessage("Pet name should be rejected as a duplicate", model().attributeHasFieldErrorCode("pet", "name", "duplicate")))
++				.andExpect(withMessage("Pet name should be rejected as a duplicate",
++						model().attributeHasFieldErrorCode("pet", "name", "duplicate")))
+ 				.andExpect(withMessage("Response should be OK", status().isOk()))
+ 				.andExpect(withMessage("Pet form should be rendered", view().name("pets/createOrUpdatePetForm")));
+ 		}
+@@ -153,7 +155,8 @@
+ 				.andExpect(withMessage("Owner should have no binding errors", model().attributeHasNoErrors("owner")))
+ 				.andExpect(withMessage("Pet should have binding errors", model().attributeHasErrors("pet")))
+ 				.andExpect(withMessage("Pet type should have an error", model().attributeHasFieldErrors("pet", "type")))
+-				.andExpect(withMessage("Pet type should be required", model().attributeHasFieldErrorCode("pet", "type", "required")))
++				.andExpect(withMessage("Pet type should be required",
++						model().attributeHasFieldErrorCode("pet", "type", "required")))
+ 				.andExpect(withMessage("Response should be OK", status().isOk()))
+ 				.andExpect(withMessage("Pet form should be rendered", view().name("pets/createOrUpdatePetForm")));
+ 		}
+@@ -168,8 +171,10 @@
+ 					.param("birthDate", futureBirthDate))
+ 				.andExpect(withMessage("Owner should have no binding errors", model().attributeHasNoErrors("owner")))
+ 				.andExpect(withMessage("Pet should have binding errors", model().attributeHasErrors("pet")))
+-				.andExpect(withMessage("Pet birth date should have an error", model().attributeHasFieldErrors("pet", "birthDate")))
+-				.andExpect(withMessage("Future birth date should be rejected", model().attributeHasFieldErrorCode("pet", "birthDate", "typeMismatch.birthDate")))
++				.andExpect(withMessage("Pet birth date should have an error",
++						model().attributeHasFieldErrors("pet", "birthDate")))
++				.andExpect(withMessage("Future birth date should be rejected",
++						model().attributeHasFieldErrorCode("pet", "birthDate", "typeMismatch.birthDate")))
+ 				.andExpect(withMessage("Response should be OK", status().isOk()))
+ 				.andExpect(withMessage("Pet form should be rendered", view().name("pets/createOrUpdatePetForm")));
+ 		}
+@@ -185,7 +190,8 @@
+ 				.andExpect(withMessage("Owner should have no binding errors", model().attributeHasNoErrors("owner")))
+ 				.andExpect(withMessage("Pet should have binding errors", model().attributeHasErrors("pet")))
+ 				.andExpect(withMessage("Pet name should have an error", model().attributeHasFieldErrors("pet", "name")))
+-				.andExpect(withMessage("Pet name should be rejected as a duplicate", model().attributeHasFieldErrorCode("pet", "name", "duplicate")))
++				.andExpect(withMessage("Pet name should be rejected as a duplicate",
++						model().attributeHasFieldErrorCode("pet", "name", "duplicate")))
+ 				.andExpect(withMessage("Response should be OK", status().isOk()))
+ 				.andExpect(withMessage("Pet form should be rendered", view().name("pets/createOrUpdatePetForm")));
+ 		}
+@@ -236,7 +242,8 @@
+ 				.andExpect(withMessage("Owner should have no binding errors", model().attributeHasNoErrors("owner")))
+ 				.andExpect(withMessage("Pet should have binding errors", model().attributeHasErrors("pet")))
+ 				.andExpect(withMessage("Pet name should have an error", model().attributeHasFieldErrors("pet", "name")))
+-				.andExpect(withMessage("Pet name should be rejected as a duplicate", model().attributeHasFieldErrorCode("pet", "name", "duplicate")))
++				.andExpect(withMessage("Pet name should be rejected as a duplicate",
++						model().attributeHasFieldErrorCode("pet", "name", "duplicate")))
+ 				.andExpect(withMessage("Response should be OK", status().isOk()))
+ 				.andExpect(withMessage("Pet form should be rendered", view().name("pets/createOrUpdatePetForm")));
+ 		}
+@@ -248,8 +255,10 @@
+ 					.param("birthDate", "2015/02/12"))
+ 				.andExpect(withMessage("Owner should have no binding errors", model().attributeHasNoErrors("owner")))
+ 				.andExpect(withMessage("Pet should have binding errors", model().attributeHasErrors("pet")))
+-				.andExpect(withMessage("Pet birth date should have an error", model().attributeHasFieldErrors("pet", "birthDate")))
+-				.andExpect(withMessage("Malformed birth date should be rejected", model().attributeHasFieldErrorCode("pet", "birthDate", "typeMismatch")))
++				.andExpect(withMessage("Pet birth date should have an error",
++						model().attributeHasFieldErrors("pet", "birthDate")))
++				.andExpect(withMessage("Malformed birth date should be rejected",
++						model().attributeHasFieldErrorCode("pet", "birthDate", "typeMismatch")))
+ 				.andExpect(withMessage("Pet form should be rendered", view().name("pets/createOrUpdatePetForm")));
+ 		}
+ 
+@@ -261,7 +270,8 @@
+ 				.andExpect(withMessage("Owner should have no binding errors", model().attributeHasNoErrors("owner")))
+ 				.andExpect(withMessage("Pet should have binding errors", model().attributeHasErrors("pet")))
+ 				.andExpect(withMessage("Pet name should have an error", model().attributeHasFieldErrors("pet", "name")))
+-				.andExpect(withMessage("Pet name should be required", model().attributeHasFieldErrorCode("pet", "name", "required")))
++				.andExpect(withMessage("Pet name should be required",
++						model().attributeHasFieldErrorCode("pet", "name", "required")))
+ 				.andExpect(withMessage("Pet form should be rendered", view().name("pets/createOrUpdatePetForm")));
+ 		}
+ 
+@@ -276,7 +286,8 @@
+ 				.andExpect(withMessage("Owner should have no binding errors", model().attributeHasNoErrors("owner")))
+ 				.andExpect(withMessage("Pet should have binding errors", model().attributeHasErrors("pet")))
+ 				.andExpect(withMessage("Pet name should have an error", model().attributeHasFieldErrors("pet", "name")))
+-				.andExpect(withMessage("Pet name should be rejected as a duplicate", model().attributeHasFieldErrorCode("pet", "name", "duplicate")))
++				.andExpect(withMessage("Pet name should be rejected as a duplicate",
++						model().attributeHasFieldErrorCode("pet", "name", "duplicate")))
+ 				.andExpect(withMessage("Response should be OK", status().isOk()))
+ 				.andExpect(withMessage("Pet form should be rendered", view().name("pets/createOrUpdatePetForm")));
+ 		}

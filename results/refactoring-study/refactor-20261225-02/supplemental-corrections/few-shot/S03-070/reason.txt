@@ -1,0 +1,2 @@
+Self-referential initializers corrected using literals in the original edit pairs. Candidate requires verification.
+WORK_SECONDS: 1500

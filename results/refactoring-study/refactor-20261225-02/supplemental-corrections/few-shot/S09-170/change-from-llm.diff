@@ -1,0 +1,19 @@
+--- llm
++++ supplemental
+@@ -38,11 +38,11 @@
+ 
+ @ExtendWith(MockitoExtension.class)
+ public class ProductServiceImplTest {
+-	private static final long MACBOOK_PRODUCT_ID = MACBOOK_PRODUCT_ID;
+-	private static final long IPHONE_PRODUCT_ID = IPHONE_PRODUCT_ID;
+-	private static final long IPAD_PRODUCT_ID = IPAD_PRODUCT_ID;
+-	private static final long MISSING_PRODUCT_ID = MISSING_PRODUCT_ID;
+-	private static final long MISSING_DELETE_PRODUCT_ID = MISSING_DELETE_PRODUCT_ID;
++	private static final long MACBOOK_PRODUCT_ID = 1001L;
++	private static final long IPHONE_PRODUCT_ID = 1002L;
++	private static final long IPAD_PRODUCT_ID = 1003L;
++	private static final long MISSING_PRODUCT_ID = 99L;
++	private static final long MISSING_DELETE_PRODUCT_ID = 999L;
+ 	private static final int MACBOOK_STOCK = 50;
+ 	private static final int IPHONE_STOCK = 100;
+ 	private static final int IPAD_STOCK = 30;

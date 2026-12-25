@@ -1,0 +1,19 @@
+[ERROR] COMPILATION ERROR : 
+[ERROR] /<USER_HOME>/AppData/Local/Temp/verify-refactoring-glhpp4fm/checkout/backend/src/test/java/ut/org/pomodoro/service/reading/ReadingServiceTest.java:[46,44] self-reference in initializer
+[ERROR] /<USER_HOME>/AppData/Local/Temp/verify-refactoring-glhpp4fm/checkout/backend/src/test/java/ut/org/pomodoro/service/reading/ReadingServiceTest.java:[47,41] self-reference in initializer
+[ERROR] /<USER_HOME>/AppData/Local/Temp/verify-refactoring-glhpp4fm/checkout/backend/src/test/java/ut/org/pomodoro/service/reading/ReadingServiceTest.java:[48,49] self-reference in initializer
+[ERROR] /<USER_HOME>/AppData/Local/Temp/verify-refactoring-glhpp4fm/checkout/backend/src/test/java/ut/org/pomodoro/service/session/SessionServiceTest.java:[47,44] self-reference in initializer
+[ERROR] /<USER_HOME>/AppData/Local/Temp/verify-refactoring-glhpp4fm/checkout/backend/src/test/java/ut/org/pomodoro/service/session/SessionServiceTest.java:[48,52] self-reference in initializer
+[ERROR] Failed to execute goal org.apache.maven.plugins:maven-compiler-plugin:3.13.0:testCompile (default-testCompile) on project pomodoro-tracker: Compilation failure: Compilation failure: 
+[ERROR] /<USER_HOME>/AppData/Local/Temp/verify-refactoring-glhpp4fm/checkout/backend/src/test/java/ut/org/pomodoro/service/reading/ReadingServiceTest.java:[46,44] self-reference in initializer
+[ERROR] /<USER_HOME>/AppData/Local/Temp/verify-refactoring-glhpp4fm/checkout/backend/src/test/java/ut/org/pomodoro/service/reading/ReadingServiceTest.java:[47,41] self-reference in initializer
+[ERROR] /<USER_HOME>/AppData/Local/Temp/verify-refactoring-glhpp4fm/checkout/backend/src/test/java/ut/org/pomodoro/service/reading/ReadingServiceTest.java:[48,49] self-reference in initializer
+[ERROR] /<USER_HOME>/AppData/Local/Temp/verify-refactoring-glhpp4fm/checkout/backend/src/test/java/ut/org/pomodoro/service/session/SessionServiceTest.java:[47,44] self-reference in initializer
+[ERROR] /<USER_HOME>/AppData/Local/Temp/verify-refactoring-glhpp4fm/checkout/backend/src/test/java/ut/org/pomodoro/service/session/SessionServiceTest.java:[48,52] self-reference in initializer
+[ERROR] -> [Help 1]
+[ERROR] 
+[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+[ERROR] Re-run Maven using the -X switch to enable full debug logging.
+[ERROR] 
+[ERROR] For more information about the errors and possible solutions, please read the following articles:
+[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException

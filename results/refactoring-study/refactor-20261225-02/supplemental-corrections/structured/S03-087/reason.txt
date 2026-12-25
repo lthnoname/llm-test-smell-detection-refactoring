@@ -1,0 +1,10 @@
+Self-referential initializers corrected using literals in the original edit pairs. Candidate requires verification.
+SESSION_ID: 10L
+UNKNOWN_SESSION_ID: 99L
+FIVE_MINUTES: Duration.ofMinutes(5)
+TEN_MINUTES: Duration.ofMinutes(10)
+THREE_MINUTES: Duration.ofMinutes(3)
+FIRST_PAUSE_START_OFFSET: Duration.ofMinutes(20)
+FIRST_PAUSE_END_OFFSET: Duration.ofMinutes(18)
+SECOND_PAUSE_START_OFFSET: Duration.ofMinutes(9)
+SECOND_PAUSE_END_OFFSET: Duration.ofMinutes(6)

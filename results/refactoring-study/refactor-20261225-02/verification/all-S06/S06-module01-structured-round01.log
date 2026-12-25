@@ -1,0 +1,13 @@
+[ERROR] Failed to execute goal io.spring.javaformat:spring-javaformat-maven-plugin:0.0.48:validate (default) on project spring-petclinic: Formatting violations found in the following files:
+[ERROR]  * <USER_HOME>\AppData\Local\Temp\verify-refactoring-04jotc2k\checkout\src\test\java\org\springframework\samples\petclinic\owner\PetControllerTests.java
+[ERROR]  * <USER_HOME>\AppData\Local\Temp\verify-refactoring-04jotc2k\checkout\src\test\java\org\springframework\samples\petclinic\owner\VisitControllerTests.java
+[ERROR]  * <USER_HOME>\AppData\Local\Temp\verify-refactoring-04jotc2k\checkout\src\test\java\org\springframework\samples\petclinic\system\CrashControllerIntegrationTests.java
+[ERROR] 
+[ERROR] Run `spring-javaformat:apply` to fix.
+[ERROR] -> [Help 1]
+[ERROR] 
+[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+[ERROR] Re-run Maven using the -X switch to enable full debug logging.
+[ERROR] 
+[ERROR] For more information about the errors and possible solutions, please read the following articles:
+[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException

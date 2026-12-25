@@ -1,0 +1,15 @@
+--- llm
++++ supplemental
+@@ -43,9 +43,9 @@
+ class ReadingServiceTest {
+ 
+     private static final long OTHER_READER_ID = 2L;
+-    private static final long SESSION_ID = SESSION_ID;
+-    private static final long POST_ID = POST_ID;
+-    private static final long UNKNOWN_POST_ID = UNKNOWN_POST_ID;
++    private static final long SESSION_ID = 10L;
++    private static final long POST_ID = 5L;
++    private static final long UNKNOWN_POST_ID = 99L;
+     private static final int POST_WORD_COUNT = 400;
+     private static final long PRIOR_HEARTBEAT_AGE_SECONDS = 3_600;
+     private static final long HEARTBEAT_GAP_SECONDS = 12;

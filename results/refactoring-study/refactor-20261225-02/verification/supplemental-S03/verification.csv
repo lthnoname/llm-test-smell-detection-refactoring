@@ -1,0 +1,6 @@
+project,strategy,case_id,target_smell,baseline,baseline_exit,generated,refactored,test_exit,baseline_tests,refactored_tests,smell_removed,baseline_log,test_log
+S03,zero-shot,S03-083,Magic Number Test,PASS,1,True,PASS,0,6,6,PENDING_REVIEW,S03-module01-baseline.log,S03-module01-zero-shot-round01.log
+S03,zero-shot,S03-087,Magic Number Test,PASS,1,True,PASS,0,18,18,PENDING_REVIEW,S03-module01-baseline.log,S03-module01-zero-shot-round01.log
+S03,few-shot,S03-070,Magic Number Test,FAIL,1,True,COMPILED_TESTS_NOT_RUN,0,9,,PENDING_REVIEW,S03-module01-baseline.log,S03-module01-few-shot-round01.log
+S03,structured,S03-085,Magic Number Test,PASS,1,True,PASS,0,17,17,PENDING_REVIEW,S03-module01-baseline.log,S03-module01-structured-round01.log
+S03,structured,S03-087,Magic Number Test,PASS,1,True,PASS,0,18,18,PENDING_REVIEW,S03-module01-baseline.log,S03-module01-structured-round01.log

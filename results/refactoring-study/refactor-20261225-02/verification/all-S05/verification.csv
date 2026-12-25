@@ -1,0 +1,4 @@
+project,strategy,case_id,target_smell,baseline,baseline_exit,generated,refactored,test_exit,baseline_tests,refactored_tests,smell_removed,baseline_log,test_log
+S05,zero-shot,S05-106,Assertion Roulette,PASS,0,True,PASS,0,3,3,PENDING_REVIEW,S05-module01-baseline.log,S05-module01-zero-shot-round01.log
+S05,few-shot,S05-106,Assertion Roulette,PASS,0,True,PASS,0,3,3,PENDING_REVIEW,S05-module01-baseline.log,S05-module01-few-shot-round01.log
+S05,structured,S05-106,Assertion Roulette,PASS,0,True,PASS,0,3,3,PENDING_REVIEW,S05-module01-baseline.log,S05-module01-structured-round01.log

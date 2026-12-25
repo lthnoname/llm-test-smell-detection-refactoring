@@ -1,0 +1,11 @@
+--- a/sb-ecom/src/test/java/com/ecommerce/project/service/ProductServiceImplTest.java
++++ b/sb-ecom/src/test/java/com/ecommerce/project/service/ProductServiceImplTest.java
+@@ -38,6 +38,8 @@
+ 
+ @ExtendWith(MockitoExtension.class)
+ public class ProductServiceImplTest {
++    @org.mockito.Mock private org.springframework.cache.CacheManager cacheManager;
++
+ 	@Mock
+ 	private ProductRepository proRepo;
+ 	

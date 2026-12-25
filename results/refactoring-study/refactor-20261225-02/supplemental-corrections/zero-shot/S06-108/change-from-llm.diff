@@ -1,0 +1,13 @@
+--- llm
++++ formatted
+@@ -34,8 +34,8 @@
+ 
+ 	private static void recordResponse(ResponseEntity<String> response, boolean validationFailure,
+ 			AtomicInteger successCount, AtomicInteger failureCount) {
+-		if (!validationFailure && (response.getStatusCode().is2xxSuccessful()
+-				|| response.getStatusCode().is3xxRedirection())) {
++		if (!validationFailure
++				&& (response.getStatusCode().is2xxSuccessful() || response.getStatusCode().is3xxRedirection())) {
+ 			successCount.incrementAndGet();
+ 		}
+ 		else {

@@ -1,0 +1,2 @@
+project,strategy,case_id,target_smell,baseline,baseline_exit,generated,refactored,test_exit,baseline_tests,refactored_tests,smell_removed,baseline_log,test_log
+S02,zero-shot,S02-064,Magic Number Test,PASS,0,True,PASS,0,2,2,PENDING_REVIEW,S02-module01-baseline.log,S02-module01-zero-shot-round01.log

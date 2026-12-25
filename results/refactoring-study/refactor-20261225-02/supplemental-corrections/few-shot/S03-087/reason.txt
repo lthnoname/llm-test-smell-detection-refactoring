@@ -1,0 +1,1 @@
+Correct an invalid L suffix on the int constant while preserving the long value.

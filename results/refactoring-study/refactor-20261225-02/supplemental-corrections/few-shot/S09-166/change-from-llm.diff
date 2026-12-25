@@ -1,0 +1,15 @@
+--- llm
++++ supplemental
+@@ -30,9 +30,9 @@
+ 
+ @ExtendWith(MockitoExtension.class)
+ public class CategoryServiceImplTest {
+-	private static final long BOOKS_CATEGORY_ID = BOOKS_CATEGORY_ID;
+-	private static final long CLOTHING_CATEGORY_ID = CLOTHING_CATEGORY_ID;
+-	private static final long MISSING_CATEGORY_ID = MISSING_CATEGORY_ID;
++	private static final long BOOKS_CATEGORY_ID = 2L;
++	private static final long CLOTHING_CATEGORY_ID = 3L;
++	private static final long MISSING_CATEGORY_ID = 99L;
+ 	private static final int EXPECTED_CATEGORY_COUNT = 2;
+ 	@Mock
+ 	private CategoryRepository catRepo;

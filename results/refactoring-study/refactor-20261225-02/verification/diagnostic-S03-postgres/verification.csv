@@ -1,0 +1,22 @@
+project,strategy,case_id,target_smell,baseline,baseline_exit,generated,refactored,test_exit,baseline_tests,refactored_tests,smell_removed,baseline_log,test_log
+S03,zero-shot,S03-069,Assertion Roulette,PASS,0,True,PASS,0,9,9,PENDING_REVIEW,S03-module01-baseline.log,S03-module01-zero-shot-round01-isolate01.log
+S03,zero-shot,S03-071,Assertion Roulette,PASS,0,True,PASS,0,9,9,PENDING_REVIEW,S03-module01-baseline.log,S03-module01-zero-shot-round01-isolate01.log
+S03,zero-shot,S03-072,Assertion Roulette,PASS,0,True,COMPILE_FAIL,0,12,,PENDING_REVIEW,S03-module01-baseline.log,S03-module01-zero-shot-round01.log
+S03,zero-shot,S03-074,Assertion Roulette,PASS,0,True,PASS,0,18,18,PENDING_REVIEW,S03-module01-baseline.log,S03-module01-zero-shot-round01-isolate01.log
+S03,zero-shot,S03-070,Magic Number Test,PASS,0,True,PASS,0,9,9,PENDING_REVIEW,S03-module01-baseline.log,S03-module01-zero-shot-round02.log
+S03,zero-shot,S03-073,Magic Number Test,PASS,0,True,PASS,0,12,12,PENDING_REVIEW,S03-module01-baseline.log,S03-module01-zero-shot-round02.log
+S03,zero-shot,S03-075,Magic Number Test,PASS,0,True,PASS,0,18,18,PENDING_REVIEW,S03-module01-baseline.log,S03-module01-zero-shot-round02.log
+S03,few-shot,S03-069,Assertion Roulette,PASS,0,True,PASS,0,9,9,PENDING_REVIEW,S03-module01-baseline.log,S03-module01-few-shot-round01.log
+S03,few-shot,S03-071,Assertion Roulette,PASS,0,True,PASS,0,9,9,PENDING_REVIEW,S03-module01-baseline.log,S03-module01-few-shot-round01.log
+S03,few-shot,S03-072,Assertion Roulette,PASS,0,True,PASS,0,12,12,PENDING_REVIEW,S03-module01-baseline.log,S03-module01-few-shot-round01.log
+S03,few-shot,S03-074,Assertion Roulette,PASS,0,True,PASS,0,18,18,PENDING_REVIEW,S03-module01-baseline.log,S03-module01-few-shot-round01.log
+S03,few-shot,S03-070,Magic Number Test,PASS,0,True,COMPILE_FAIL,0,9,,PENDING_REVIEW,S03-module01-baseline.log,S03-module01-few-shot-round02.log
+S03,few-shot,S03-073,Magic Number Test,PASS,0,True,PASS,0,12,12,PENDING_REVIEW,S03-module01-baseline.log,S03-module01-few-shot-round02-isolate01.log
+S03,few-shot,S03-075,Magic Number Test,PASS,0,True,PASS,0,18,18,PENDING_REVIEW,S03-module01-baseline.log,S03-module01-few-shot-round02-isolate01.log
+S03,structured,S03-069,Assertion Roulette,PASS,0,True,PASS,0,9,9,PENDING_REVIEW,S03-module01-baseline.log,S03-module01-structured-round01.log
+S03,structured,S03-071,Assertion Roulette,PASS,0,True,PASS,0,9,9,PENDING_REVIEW,S03-module01-baseline.log,S03-module01-structured-round01.log
+S03,structured,S03-072,Assertion Roulette,PASS,0,True,PASS,0,12,12,PENDING_REVIEW,S03-module01-baseline.log,S03-module01-structured-round01.log
+S03,structured,S03-074,Assertion Roulette,PASS,0,True,PASS,0,18,18,PENDING_REVIEW,S03-module01-baseline.log,S03-module01-structured-round01.log
+S03,structured,S03-070,Magic Number Test,PASS,0,True,PASS,0,9,9,PENDING_REVIEW,S03-module01-baseline.log,S03-module01-structured-round02.log
+S03,structured,S03-073,Magic Number Test,PASS,0,True,PASS,0,12,12,PENDING_REVIEW,S03-module01-baseline.log,S03-module01-structured-round02.log
+S03,structured,S03-075,Magic Number Test,PASS,0,True,PASS,0,18,18,PENDING_REVIEW,S03-module01-baseline.log,S03-module01-structured-round02.log

@@ -1,0 +1,12 @@
+--- llm
++++ formatted
+@@ -112,7 +112,8 @@
+ 				.param("name", "George")
+ 				.param("date", LocalDate.now().toString())
+ 				.param("description", "Visit Description"))
+-			.andExpect(described("Visit date should have a field error", model().attributeHasFieldErrors("visit", "date")))
++			.andExpect(
++					described("Visit date should have a field error", model().attributeHasFieldErrors("visit", "date")))
+ 			.andExpect(described("Visit date should have the expected error code",
+ 					model().attributeHasFieldErrorCode("visit", "date", "typeMismatch.visitDate")))
+ 			.andExpect(described("Visit form should return OK", status().isOk()))

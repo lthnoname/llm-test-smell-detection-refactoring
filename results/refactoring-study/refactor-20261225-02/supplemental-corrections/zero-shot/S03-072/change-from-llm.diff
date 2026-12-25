@@ -1,0 +1,100 @@
+--- llm/BlogIT.java
++++ supplemental/BlogIT.java
+@@ -94,11 +94,11 @@
+                 .when().get( POSTS_URL )
+                 .then()
+                 .statusCode( 200 )
+-                .body( "The post listing should contain all seeded posts", "totalElements", equalTo( 4 ) )
+-                .body( "The newest post should appear first", "content[0].slug", equalTo( NEWEST_POST ) )
+-                .body( "Post listings should omit bodies", "content[0].body", nullValue() )
+-                .body( "The newest post should have the expected reading estimate", "content[0].estimatedReadingMinutes", equalTo( 1 ) )
+-                .body( "New readers should have unread progress for every post", "content.myProgress", everyItem( equalTo( "UNREAD" ) ) );
++                .body( "totalElements", org.hamcrest.core.DescribedAs.describedAs( "The post listing should contain all seeded posts", equalTo( 4 )  ) )
++                .body( "content[0].slug", org.hamcrest.core.DescribedAs.describedAs( "The newest post should appear first", equalTo( NEWEST_POST )  ) )
++                .body( "content[0].body", org.hamcrest.core.DescribedAs.describedAs( "Post listings should omit bodies", nullValue()  ) )
++                .body( "content[0].estimatedReadingMinutes", org.hamcrest.core.DescribedAs.describedAs( "The newest post should have the expected reading estimate", equalTo( 1 )  ) )
++                .body( "content.myProgress", org.hamcrest.core.DescribedAs.describedAs( "New readers should have unread progress for every post", everyItem( equalTo( "UNREAD" ) )  ) );
+     }
+ 
+ 
+@@ -123,7 +123,7 @@
+                 .when().get( POSTS_URL + "?maxReadingMinutes=0" )
+                 .then()
+                 .statusCode( 422 )
+-                .body( "The validation error should identify the reading time field", "fieldErrors[0].field", equalTo( "maxReadingMinutes" ) );
++                .body( "fieldErrors[0].field", org.hamcrest.core.DescribedAs.describedAs( "The validation error should identify the reading time field", equalTo( "maxReadingMinutes" )  ) );
+     }
+ 
+ 
+@@ -148,9 +148,9 @@
+                 .when().get( POSTS_URL + "/" + BREAKS_POST )
+                 .then()
+                 .statusCode( 200 )
+-                .body( "The post should have the expected title", "title", equalTo( "Taking breaks seriously" ) )
+-                .body( "The post detail should include its body", "body", notNullValue() )
+-                .body( "The post should meet the minimum word count", "wordCount", greaterThanOrEqualTo( 100 ) );
++                .body( "title", org.hamcrest.core.DescribedAs.describedAs( "The post should have the expected title", equalTo( "Taking breaks seriously" )  ) )
++                .body( "body", org.hamcrest.core.DescribedAs.describedAs( "The post detail should include its body", notNullValue()  ) )
++                .body( "wordCount", org.hamcrest.core.DescribedAs.describedAs( "The post should meet the minimum word count", greaterThanOrEqualTo( 100 )  ) );
+ 
+         api( user.getToken() ).when().get( POSTS_URL + "/no-such-post" ).then().statusCode( 404 );
+     }
+@@ -217,8 +217,8 @@
+                 .when().post( READING_URL + "/" + readingId + "/heartbeat" )
+                 .then()
+                 .statusCode( 200 )
+-                .body( "The client duration should not be credited", "activeSeconds", equalTo( 0 ) )
+-                .body( "The client completion flag should be ignored", "completed", equalTo( false ) );
++                .body( "activeSeconds", org.hamcrest.core.DescribedAs.describedAs( "The client duration should not be credited", equalTo( 0 )  ) )
++                .body( "completed", org.hamcrest.core.DescribedAs.describedAs( "The client completion flag should be ignored", equalTo( false )  ) );
+     }
+ 
+ 
+@@ -261,9 +261,9 @@
+                 .when().post( READING_URL + "/" + readingId + "/engagement" )
+                 .then()
+                 .statusCode( 200 )
+-                .body( "The accepted check should count as one pass", "engagementChecksPassed", equalTo( 1 ) )
+-                .body( "The accepted check should be cleared", "engagementCheck", nullValue() )
+-                .body( "The timer should resume after the check", "timerPaused", equalTo( false ) );
++                .body( "engagementChecksPassed", org.hamcrest.core.DescribedAs.describedAs( "The accepted check should count as one pass", equalTo( 1 )  ) )
++                .body( "engagementCheck", org.hamcrest.core.DescribedAs.describedAs( "The accepted check should be cleared", nullValue()  ) )
++                .body( "timerPaused", org.hamcrest.core.DescribedAs.describedAs( "The timer should resume after the check", equalTo( false )  ) );
+ 
+         // Answering the same check twice - a second tab - is a conflict, not a second pass.
+         api( user.getToken() )
+@@ -309,9 +309,9 @@
+                 .when().get( SUMMARY_URL )
+                 .then()
+                 .statusCode( 200 )
+-                .body( "A new reader should have no started posts", "postsStarted", equalTo( 0 ) )
+-                .body( "A new reader should have no active seconds", "totalActiveSeconds", equalTo( 0 ) )
+-                .body( "A new reader should have no engagement rate", "engagementRate", nullValue() );
++                .body( "postsStarted", org.hamcrest.core.DescribedAs.describedAs( "A new reader should have no started posts", equalTo( 0 )  ) )
++                .body( "totalActiveSeconds", org.hamcrest.core.DescribedAs.describedAs( "A new reader should have no active seconds", equalTo( 0 )  ) )
++                .body( "engagementRate", org.hamcrest.core.DescribedAs.describedAs( "A new reader should have no engagement rate", nullValue()  ) );
+ 
+         readFor( user.getToken(), BREAKS_POST, 100 );
+ 
+@@ -319,13 +319,13 @@
+                 .when().get( SUMMARY_URL )
+                 .then()
+                 .statusCode( 200 )
+-                .body( "The summary should count the started post", "postsStarted", equalTo( 1 ) )
+-                .body( "The summary should count the finished post", "postsFinished", equalTo( 1 ) )
+-                .body( "The summary should include credited time", "totalActiveSeconds", greaterThanOrEqualTo( 1 ) )
+-                .body( "The recent post should be the breaks post", "recent[0].slug", equalTo( BREAKS_POST ) )
+-                .body( "The recent post should be completed", "recent[0].completed", equalTo( true ) )
+-                .body( "The most-read report should include the breaks post", "mostRead.slug", hasItem( BREAKS_POST ) )
+-                .body( "The breaks post should have a positive median reading time", "mostRead.find { it.slug == '%s' }.medianActiveSeconds".formatted(
+-                        BREAKS_POST ), greaterThanOrEqualTo( 1 ) );
++                .body( "postsStarted", org.hamcrest.core.DescribedAs.describedAs( "The summary should count the started post", equalTo( 1 )  ) )
++                .body( "postsFinished", org.hamcrest.core.DescribedAs.describedAs( "The summary should count the finished post", equalTo( 1 )  ) )
++                .body( "totalActiveSeconds", org.hamcrest.core.DescribedAs.describedAs( "The summary should include credited time", greaterThanOrEqualTo( 1 )  ) )
++                .body( "recent[0].slug", org.hamcrest.core.DescribedAs.describedAs( "The recent post should be the breaks post", equalTo( BREAKS_POST )  ) )
++                .body( "recent[0].completed", org.hamcrest.core.DescribedAs.describedAs( "The recent post should be completed", equalTo( true )  ) )
++                .body( "mostRead.slug", org.hamcrest.core.DescribedAs.describedAs( "The most-read report should include the breaks post", hasItem( BREAKS_POST )  ) )
++                .body( "mostRead.find { it.slug == '%s' }.medianActiveSeconds".formatted(
++                        BREAKS_POST ), org.hamcrest.core.DescribedAs.describedAs( "The breaks post should have a positive median reading time", greaterThanOrEqualTo( 1 )  ) );
+     }
+ }

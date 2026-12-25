@@ -1,0 +1,163 @@
+[ERROR] COMPILATION ERROR : 
+[ERROR] /<USER_HOME>/AppData/Local/Temp/verify-refactoring-h9_r2m10/checkout/backend/src/test/java/org/pomodoro/blog/BlogIT.java:[97,17] no suitable method found for body(java.lang.String,java.lang.String,org.hamcrest.Matcher<java.lang.Integer>)
+    method io.restassured.response.ValidatableResponseOptions.body(java.lang.String,java.util.List<io.restassured.specification.Argument>,org.hamcrest.Matcher,java.lang.Object...) is not applicable
+      (argument mismatch; java.lang.String cannot be converted to java.util.List<io.restassured.specification.Argument>)
+    method io.restassured.response.ValidatableResponseOptions.body(java.util.List<io.restassured.specification.Argument>,org.hamcrest.Matcher,java.lang.Object...) is not applicable
+      (argument mismatch; java.lang.String cannot be converted to java.util.List<io.restassured.specification.Argument>)
+    method io.restassured.response.ValidatableResponseOptions.body(org.hamcrest.Matcher<?>,org.hamcrest.Matcher<?>...) is not applicable
+      (argument mismatch; java.lang.String cannot be converted to org.hamcrest.Matcher<?>)
+    method io.restassured.response.ValidatableResponseOptions.body(java.lang.String,java.util.List<io.restassured.specification.Argument>,io.restassured.matcher.ResponseAwareMatcher<io.restassured.response.Response>) is not applicable
+      (argument mismatch; java.lang.String cannot be converted to java.util.List<io.restassured.specification.Argument>)
+    method io.restassured.response.ValidatableResponseOptions.body(java.lang.String,org.hamcrest.Matcher<?>,java.lang.Object...) is not applicable
+      (argument mismatch; java.lang.String cannot be converted to org.hamcrest.Matcher<?>)
+[ERROR] /<USER_HOME>/AppData/Local/Temp/verify-refactoring-h9_r2m10/checkout/backend/src/test/java/org/pomodoro/blog/BlogIT.java:[126,17] no suitable method found for body(java.lang.String,java.lang.String,org.hamcrest.Matcher<java.lang.String>)
+    method io.restassured.response.ValidatableResponseOptions.body(java.lang.String,java.util.List<io.restassured.specification.Argument>,org.hamcrest.Matcher,java.lang.Object...) is not applicable
+      (argument mismatch; java.lang.String cannot be converted to java.util.List<io.restassured.specification.Argument>)
+    method io.restassured.response.ValidatableResponseOptions.body(java.util.List<io.restassured.specification.Argument>,org.hamcrest.Matcher,java.lang.Object...) is not applicable
+      (argument mismatch; java.lang.String cannot be converted to java.util.List<io.restassured.specification.Argument>)
+    method io.restassured.response.ValidatableResponseOptions.body(org.hamcrest.Matcher<?>,org.hamcrest.Matcher<?>...) is not applicable
+      (argument mismatch; java.lang.String cannot be converted to org.hamcrest.Matcher<?>)
+    method io.restassured.response.ValidatableResponseOptions.body(java.lang.String,java.util.List<io.restassured.specification.Argument>,io.restassured.matcher.ResponseAwareMatcher<io.restassured.response.Response>) is not applicable
+      (argument mismatch; java.lang.String cannot be converted to java.util.List<io.restassured.specification.Argument>)
+    method io.restassured.response.ValidatableResponseOptions.body(java.lang.String,org.hamcrest.Matcher<?>,java.lang.Object...) is not applicable
+      (argument mismatch; java.lang.String cannot be converted to org.hamcrest.Matcher<?>)
+[ERROR] /<USER_HOME>/AppData/Local/Temp/verify-refactoring-h9_r2m10/checkout/backend/src/test/java/org/pomodoro/blog/BlogIT.java:[151,17] no suitable method found for body(java.lang.String,java.lang.String,org.hamcrest.Matcher<java.lang.String>)
+    method io.restassured.response.ValidatableResponseOptions.body(java.lang.String,java.util.List<io.restassured.specification.Argument>,org.hamcrest.Matcher,java.lang.Object...) is not applicable
+      (argument mismatch; java.lang.String cannot be converted to java.util.List<io.restassured.specification.Argument>)
+    method io.restassured.response.ValidatableResponseOptions.body(java.util.List<io.restassured.specification.Argument>,org.hamcrest.Matcher,java.lang.Object...) is not applicable
+      (argument mismatch; java.lang.String cannot be converted to java.util.List<io.restassured.specification.Argument>)
+    method io.restassured.response.ValidatableResponseOptions.body(org.hamcrest.Matcher<?>,org.hamcrest.Matcher<?>...) is not applicable
+      (argument mismatch; java.lang.String cannot be converted to org.hamcrest.Matcher<?>)
+    method io.restassured.response.ValidatableResponseOptions.body(java.lang.String,java.util.List<io.restassured.specification.Argument>,io.restassured.matcher.ResponseAwareMatcher<io.restassured.response.Response>) is not applicable
+      (argument mismatch; java.lang.String cannot be converted to java.util.List<io.restassured.specification.Argument>)
+    method io.restassured.response.ValidatableResponseOptions.body(java.lang.String,org.hamcrest.Matcher<?>,java.lang.Object...) is not applicable
+      (argument mismatch; java.lang.String cannot be converted to org.hamcrest.Matcher<?>)
+[ERROR] /<USER_HOME>/AppData/Local/Temp/verify-refactoring-h9_r2m10/checkout/backend/src/test/java/org/pomodoro/blog/BlogIT.java:[220,17] no suitable method found for body(java.lang.String,java.lang.String,org.hamcrest.Matcher<java.lang.Integer>)
+    method io.restassured.response.ValidatableResponseOptions.body(java.lang.String,java.util.List<io.restassured.specification.Argument>,org.hamcrest.Matcher,java.lang.Object...) is not applicable
+      (argument mismatch; java.lang.String cannot be converted to java.util.List<io.restassured.specification.Argument>)
+    method io.restassured.response.ValidatableResponseOptions.body(java.util.List<io.restassured.specification.Argument>,org.hamcrest.Matcher,java.lang.Object...) is not applicable
+      (argument mismatch; java.lang.String cannot be converted to java.util.List<io.restassured.specification.Argument>)
+    method io.restassured.response.ValidatableResponseOptions.body(org.hamcrest.Matcher<?>,org.hamcrest.Matcher<?>...) is not applicable
+      (argument mismatch; java.lang.String cannot be converted to org.hamcrest.Matcher<?>)
+    method io.restassured.response.ValidatableResponseOptions.body(java.lang.String,java.util.List<io.restassured.specification.Argument>,io.restassured.matcher.ResponseAwareMatcher<io.restassured.response.Response>) is not applicable
+      (argument mismatch; java.lang.String cannot be converted to java.util.List<io.restassured.specification.Argument>)
+    method io.restassured.response.ValidatableResponseOptions.body(java.lang.String,org.hamcrest.Matcher<?>,java.lang.Object...) is not applicable
+      (argument mismatch; java.lang.String cannot be converted to org.hamcrest.Matcher<?>)
+[ERROR] /<USER_HOME>/AppData/Local/Temp/verify-refactoring-h9_r2m10/checkout/backend/src/test/java/org/pomodoro/blog/BlogIT.java:[264,17] no suitable method found for body(java.lang.String,java.lang.String,org.hamcrest.Matcher<java.lang.Integer>)
+    method io.restassured.response.ValidatableResponseOptions.body(java.lang.String,java.util.List<io.restassured.specification.Argument>,org.hamcrest.Matcher,java.lang.Object...) is not applicable
+      (argument mismatch; java.lang.String cannot be converted to java.util.List<io.restassured.specification.Argument>)
+    method io.restassured.response.ValidatableResponseOptions.body(java.util.List<io.restassured.specification.Argument>,org.hamcrest.Matcher,java.lang.Object...) is not applicable
+      (argument mismatch; java.lang.String cannot be converted to java.util.List<io.restassured.specification.Argument>)
+    method io.restassured.response.ValidatableResponseOptions.body(org.hamcrest.Matcher<?>,org.hamcrest.Matcher<?>...) is not applicable
+      (argument mismatch; java.lang.String cannot be converted to org.hamcrest.Matcher<?>)
+    method io.restassured.response.ValidatableResponseOptions.body(java.lang.String,java.util.List<io.restassured.specification.Argument>,io.restassured.matcher.ResponseAwareMatcher<io.restassured.response.Response>) is not applicable
+      (argument mismatch; java.lang.String cannot be converted to java.util.List<io.restassured.specification.Argument>)
+    method io.restassured.response.ValidatableResponseOptions.body(java.lang.String,org.hamcrest.Matcher<?>,java.lang.Object...) is not applicable
+      (argument mismatch; java.lang.String cannot be converted to org.hamcrest.Matcher<?>)
+[ERROR] /<USER_HOME>/AppData/Local/Temp/verify-refactoring-h9_r2m10/checkout/backend/src/test/java/org/pomodoro/blog/BlogIT.java:[312,17] no suitable method found for body(java.lang.String,java.lang.String,org.hamcrest.Matcher<java.lang.Integer>)
+    method io.restassured.response.ValidatableResponseOptions.body(java.lang.String,java.util.List<io.restassured.specification.Argument>,org.hamcrest.Matcher,java.lang.Object...) is not applicable
+      (argument mismatch; java.lang.String cannot be converted to java.util.List<io.restassured.specification.Argument>)
+    method io.restassured.response.ValidatableResponseOptions.body(java.util.List<io.restassured.specification.Argument>,org.hamcrest.Matcher,java.lang.Object...) is not applicable
+      (argument mismatch; java.lang.String cannot be converted to java.util.List<io.restassured.specification.Argument>)
+    method io.restassured.response.ValidatableResponseOptions.body(org.hamcrest.Matcher<?>,org.hamcrest.Matcher<?>...) is not applicable
+      (argument mismatch; java.lang.String cannot be converted to org.hamcrest.Matcher<?>)
+    method io.restassured.response.ValidatableResponseOptions.body(java.lang.String,java.util.List<io.restassured.specification.Argument>,io.restassured.matcher.ResponseAwareMatcher<io.restassured.response.Response>) is not applicable
+      (argument mismatch; java.lang.String cannot be converted to java.util.List<io.restassured.specification.Argument>)
+    method io.restassured.response.ValidatableResponseOptions.body(java.lang.String,org.hamcrest.Matcher<?>,java.lang.Object...) is not applicable
+      (argument mismatch; java.lang.String cannot be converted to org.hamcrest.Matcher<?>)
+[ERROR] /<USER_HOME>/AppData/Local/Temp/verify-refactoring-h9_r2m10/checkout/backend/src/test/java/org/pomodoro/blog/BlogIT.java:[322,17] no suitable method found for body(java.lang.String,java.lang.String,org.hamcrest.Matcher<java.lang.Integer>)
+    method io.restassured.response.ValidatableResponseOptions.body(java.lang.String,java.util.List<io.restassured.specification.Argument>,org.hamcrest.Matcher,java.lang.Object...) is not applicable
+      (argument mismatch; java.lang.String cannot be converted to java.util.List<io.restassured.specification.Argument>)
+    method io.restassured.response.ValidatableResponseOptions.body(java.util.List<io.restassured.specification.Argument>,org.hamcrest.Matcher,java.lang.Object...) is not applicable
+      (argument mismatch; java.lang.String cannot be converted to java.util.List<io.restassured.specification.Argument>)
+    method io.restassured.response.ValidatableResponseOptions.body(org.hamcrest.Matcher<?>,org.hamcrest.Matcher<?>...) is not applicable
+      (argument mismatch; java.lang.String cannot be converted to org.hamcrest.Matcher<?>)
+    method io.restassured.response.ValidatableResponseOptions.body(java.lang.String,java.util.List<io.restassured.specification.Argument>,io.restassured.matcher.ResponseAwareMatcher<io.restassured.response.Response>) is not applicable
+      (argument mismatch; java.lang.String cannot be converted to java.util.List<io.restassured.specification.Argument>)
+    method io.restassured.response.ValidatableResponseOptions.body(java.lang.String,org.hamcrest.Matcher<?>,java.lang.Object...) is not applicable
+      (argument mismatch; java.lang.String cannot be converted to org.hamcrest.Matcher<?>)
+[ERROR] Failed to execute goal org.apache.maven.plugins:maven-compiler-plugin:3.13.0:testCompile (default-testCompile) on project pomodoro-tracker: Compilation failure: Compilation failure: 
+[ERROR] /<USER_HOME>/AppData/Local/Temp/verify-refactoring-h9_r2m10/checkout/backend/src/test/java/org/pomodoro/blog/BlogIT.java:[97,17] no suitable method found for body(java.lang.String,java.lang.String,org.hamcrest.Matcher<java.lang.Integer>)
+[ERROR]     method io.restassured.response.ValidatableResponseOptions.body(java.lang.String,java.util.List<io.restassured.specification.Argument>,org.hamcrest.Matcher,java.lang.Object...) is not applicable
+[ERROR]       (argument mismatch; java.lang.String cannot be converted to java.util.List<io.restassured.specification.Argument>)
+[ERROR]     method io.restassured.response.ValidatableResponseOptions.body(java.util.List<io.restassured.specification.Argument>,org.hamcrest.Matcher,java.lang.Object...) is not applicable
+[ERROR]       (argument mismatch; java.lang.String cannot be converted to java.util.List<io.restassured.specification.Argument>)
+[ERROR]     method io.restassured.response.ValidatableResponseOptions.body(org.hamcrest.Matcher<?>,org.hamcrest.Matcher<?>...) is not applicable
+[ERROR]       (argument mismatch; java.lang.String cannot be converted to org.hamcrest.Matcher<?>)
+[ERROR]     method io.restassured.response.ValidatableResponseOptions.body(java.lang.String,java.util.List<io.restassured.specification.Argument>,io.restassured.matcher.ResponseAwareMatcher<io.restassured.response.Response>) is not applicable
+[ERROR]       (argument mismatch; java.lang.String cannot be converted to java.util.List<io.restassured.specification.Argument>)
+[ERROR]     method io.restassured.response.ValidatableResponseOptions.body(java.lang.String,org.hamcrest.Matcher<?>,java.lang.Object...) is not applicable
+[ERROR]       (argument mismatch; java.lang.String cannot be converted to org.hamcrest.Matcher<?>)
+[ERROR] /<USER_HOME>/AppData/Local/Temp/verify-refactoring-h9_r2m10/checkout/backend/src/test/java/org/pomodoro/blog/BlogIT.java:[126,17] no suitable method found for body(java.lang.String,java.lang.String,org.hamcrest.Matcher<java.lang.String>)
+[ERROR]     method io.restassured.response.ValidatableResponseOptions.body(java.lang.String,java.util.List<io.restassured.specification.Argument>,org.hamcrest.Matcher,java.lang.Object...) is not applicable
+[ERROR]       (argument mismatch; java.lang.String cannot be converted to java.util.List<io.restassured.specification.Argument>)
+[ERROR]     method io.restassured.response.ValidatableResponseOptions.body(java.util.List<io.restassured.specification.Argument>,org.hamcrest.Matcher,java.lang.Object...) is not applicable
+[ERROR]       (argument mismatch; java.lang.String cannot be converted to java.util.List<io.restassured.specification.Argument>)
+[ERROR]     method io.restassured.response.ValidatableResponseOptions.body(org.hamcrest.Matcher<?>,org.hamcrest.Matcher<?>...) is not applicable
+[ERROR]       (argument mismatch; java.lang.String cannot be converted to org.hamcrest.Matcher<?>)
+[ERROR]     method io.restassured.response.ValidatableResponseOptions.body(java.lang.String,java.util.List<io.restassured.specification.Argument>,io.restassured.matcher.ResponseAwareMatcher<io.restassured.response.Response>) is not applicable
+[ERROR]       (argument mismatch; java.lang.String cannot be converted to java.util.List<io.restassured.specification.Argument>)
+[ERROR]     method io.restassured.response.ValidatableResponseOptions.body(java.lang.String,org.hamcrest.Matcher<?>,java.lang.Object...) is not applicable
+[ERROR]       (argument mismatch; java.lang.String cannot be converted to org.hamcrest.Matcher<?>)
+[ERROR] /<USER_HOME>/AppData/Local/Temp/verify-refactoring-h9_r2m10/checkout/backend/src/test/java/org/pomodoro/blog/BlogIT.java:[151,17] no suitable method found for body(java.lang.String,java.lang.String,org.hamcrest.Matcher<java.lang.String>)
+[ERROR]     method io.restassured.response.ValidatableResponseOptions.body(java.lang.String,java.util.List<io.restassured.specification.Argument>,org.hamcrest.Matcher,java.lang.Object...) is not applicable
+[ERROR]       (argument mismatch; java.lang.String cannot be converted to java.util.List<io.restassured.specification.Argument>)
+[ERROR]     method io.restassured.response.ValidatableResponseOptions.body(java.util.List<io.restassured.specification.Argument>,org.hamcrest.Matcher,java.lang.Object...) is not applicable
+[ERROR]       (argument mismatch; java.lang.String cannot be converted to java.util.List<io.restassured.specification.Argument>)
+[ERROR]     method io.restassured.response.ValidatableResponseOptions.body(org.hamcrest.Matcher<?>,org.hamcrest.Matcher<?>...) is not applicable
+[ERROR]       (argument mismatch; java.lang.String cannot be converted to org.hamcrest.Matcher<?>)
+[ERROR]     method io.restassured.response.ValidatableResponseOptions.body(java.lang.String,java.util.List<io.restassured.specification.Argument>,io.restassured.matcher.ResponseAwareMatcher<io.restassured.response.Response>) is not applicable
+[ERROR]       (argument mismatch; java.lang.String cannot be converted to java.util.List<io.restassured.specification.Argument>)
+[ERROR]     method io.restassured.response.ValidatableResponseOptions.body(java.lang.String,org.hamcrest.Matcher<?>,java.lang.Object...) is not applicable
+[ERROR]       (argument mismatch; java.lang.String cannot be converted to org.hamcrest.Matcher<?>)
+[ERROR] /<USER_HOME>/AppData/Local/Temp/verify-refactoring-h9_r2m10/checkout/backend/src/test/java/org/pomodoro/blog/BlogIT.java:[220,17] no suitable method found for body(java.lang.String,java.lang.String,org.hamcrest.Matcher<java.lang.Integer>)
+[ERROR]     method io.restassured.response.ValidatableResponseOptions.body(java.lang.String,java.util.List<io.restassured.specification.Argument>,org.hamcrest.Matcher,java.lang.Object...) is not applicable
+[ERROR]       (argument mismatch; java.lang.String cannot be converted to java.util.List<io.restassured.specification.Argument>)
+[ERROR]     method io.restassured.response.ValidatableResponseOptions.body(java.util.List<io.restassured.specification.Argument>,org.hamcrest.Matcher,java.lang.Object...) is not applicable
+[ERROR]       (argument mismatch; java.lang.String cannot be converted to java.util.List<io.restassured.specification.Argument>)
+[ERROR]     method io.restassured.response.ValidatableResponseOptions.body(org.hamcrest.Matcher<?>,org.hamcrest.Matcher<?>...) is not applicable
+[ERROR]       (argument mismatch; java.lang.String cannot be converted to org.hamcrest.Matcher<?>)
+[ERROR]     method io.restassured.response.ValidatableResponseOptions.body(java.lang.String,java.util.List<io.restassured.specification.Argument>,io.restassured.matcher.ResponseAwareMatcher<io.restassured.response.Response>) is not applicable
+[ERROR]       (argument mismatch; java.lang.String cannot be converted to java.util.List<io.restassured.specification.Argument>)
+[ERROR]     method io.restassured.response.ValidatableResponseOptions.body(java.lang.String,org.hamcrest.Matcher<?>,java.lang.Object...) is not applicable
+[ERROR]       (argument mismatch; java.lang.String cannot be converted to org.hamcrest.Matcher<?>)
+[ERROR] /<USER_HOME>/AppData/Local/Temp/verify-refactoring-h9_r2m10/checkout/backend/src/test/java/org/pomodoro/blog/BlogIT.java:[264,17] no suitable method found for body(java.lang.String,java.lang.String,org.hamcrest.Matcher<java.lang.Integer>)
+[ERROR]     method io.restassured.response.ValidatableResponseOptions.body(java.lang.String,java.util.List<io.restassured.specification.Argument>,org.hamcrest.Matcher,java.lang.Object...) is not applicable
+[ERROR]       (argument mismatch; java.lang.String cannot be converted to java.util.List<io.restassured.specification.Argument>)
+[ERROR]     method io.restassured.response.ValidatableResponseOptions.body(java.util.List<io.restassured.specification.Argument>,org.hamcrest.Matcher,java.lang.Object...) is not applicable
+[ERROR]       (argument mismatch; java.lang.String cannot be converted to java.util.List<io.restassured.specification.Argument>)
+[ERROR]     method io.restassured.response.ValidatableResponseOptions.body(org.hamcrest.Matcher<?>,org.hamcrest.Matcher<?>...) is not applicable
+[ERROR]       (argument mismatch; java.lang.String cannot be converted to org.hamcrest.Matcher<?>)
+[ERROR]     method io.restassured.response.ValidatableResponseOptions.body(java.lang.String,java.util.List<io.restassured.specification.Argument>,io.restassured.matcher.ResponseAwareMatcher<io.restassured.response.Response>) is not applicable
+[ERROR]       (argument mismatch; java.lang.String cannot be converted to java.util.List<io.restassured.specification.Argument>)
+[ERROR]     method io.restassured.response.ValidatableResponseOptions.body(java.lang.String,org.hamcrest.Matcher<?>,java.lang.Object...) is not applicable
+[ERROR]       (argument mismatch; java.lang.String cannot be converted to org.hamcrest.Matcher<?>)
+[ERROR] /<USER_HOME>/AppData/Local/Temp/verify-refactoring-h9_r2m10/checkout/backend/src/test/java/org/pomodoro/blog/BlogIT.java:[312,17] no suitable method found for body(java.lang.String,java.lang.String,org.hamcrest.Matcher<java.lang.Integer>)
+[ERROR]     method io.restassured.response.ValidatableResponseOptions.body(java.lang.String,java.util.List<io.restassured.specification.Argument>,org.hamcrest.Matcher,java.lang.Object...) is not applicable
+[ERROR]       (argument mismatch; java.lang.String cannot be converted to java.util.List<io.restassured.specification.Argument>)
+[ERROR]     method io.restassured.response.ValidatableResponseOptions.body(java.util.List<io.restassured.specification.Argument>,org.hamcrest.Matcher,java.lang.Object...) is not applicable
+[ERROR]       (argument mismatch; java.lang.String cannot be converted to java.util.List<io.restassured.specification.Argument>)
+[ERROR]     method io.restassured.response.ValidatableResponseOptions.body(org.hamcrest.Matcher<?>,org.hamcrest.Matcher<?>...) is not applicable
+[ERROR]       (argument mismatch; java.lang.String cannot be converted to org.hamcrest.Matcher<?>)
+[ERROR]     method io.restassured.response.ValidatableResponseOptions.body(java.lang.String,java.util.List<io.restassured.specification.Argument>,io.restassured.matcher.ResponseAwareMatcher<io.restassured.response.Response>) is not applicable
+[ERROR]       (argument mismatch; java.lang.String cannot be converted to java.util.List<io.restassured.specification.Argument>)
+[ERROR]     method io.restassured.response.ValidatableResponseOptions.body(java.lang.String,org.hamcrest.Matcher<?>,java.lang.Object...) is not applicable
+[ERROR]       (argument mismatch; java.lang.String cannot be converted to org.hamcrest.Matcher<?>)
+[ERROR] /<USER_HOME>/AppData/Local/Temp/verify-refactoring-h9_r2m10/checkout/backend/src/test/java/org/pomodoro/blog/BlogIT.java:[322,17] no suitable method found for body(java.lang.String,java.lang.String,org.hamcrest.Matcher<java.lang.Integer>)
+[ERROR]     method io.restassured.response.ValidatableResponseOptions.body(java.lang.String,java.util.List<io.restassured.specification.Argument>,org.hamcrest.Matcher,java.lang.Object...) is not applicable
+[ERROR]       (argument mismatch; java.lang.String cannot be converted to java.util.List<io.restassured.specification.Argument>)
+[ERROR]     method io.restassured.response.ValidatableResponseOptions.body(java.util.List<io.restassured.specification.Argument>,org.hamcrest.Matcher,java.lang.Object...) is not applicable
+[ERROR]       (argument mismatch; java.lang.String cannot be converted to java.util.List<io.restassured.specification.Argument>)
+[ERROR]     method io.restassured.response.ValidatableResponseOptions.body(org.hamcrest.Matcher<?>,org.hamcrest.Matcher<?>...) is not applicable
+[ERROR]       (argument mismatch; java.lang.String cannot be converted to org.hamcrest.Matcher<?>)
+[ERROR]     method io.restassured.response.ValidatableResponseOptions.body(java.lang.String,java.util.List<io.restassured.specification.Argument>,io.restassured.matcher.ResponseAwareMatcher<io.restassured.response.Response>) is not applicable
+[ERROR]       (argument mismatch; java.lang.String cannot be converted to java.util.List<io.restassured.specification.Argument>)
+[ERROR]     method io.restassured.response.ValidatableResponseOptions.body(java.lang.String,org.hamcrest.Matcher<?>,java.lang.Object...) is not applicable
+[ERROR]       (argument mismatch; java.lang.String cannot be converted to org.hamcrest.Matcher<?>)
+[ERROR] -> [Help 1]
+[ERROR] 
+[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+[ERROR] Re-run Maven using the -X switch to enable full debug logging.
+[ERROR] 
+[ERROR] For more information about the errors and possible solutions, please read the following articles:
+[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException

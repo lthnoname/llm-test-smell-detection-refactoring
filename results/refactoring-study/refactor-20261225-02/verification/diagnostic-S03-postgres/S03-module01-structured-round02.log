@@ -1,0 +1,27 @@
+23:40:24.711 [main] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils -- Could not detect default configuration classes for test class [org.pomodoro.analytics.AnalyticsIT]: AnalyticsIT does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+23:40:25.647 [main] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration org.pomodoro.PomodoroApplication for test class org.pomodoro.analytics.AnalyticsIT
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v3.4.1)
+
+2026-12-25T23:40:30.330+07:00  INFO 13988 --- [pomodoro-tracker] [           main] org.pomodoro.analytics.AnalyticsIT       : Starting AnalyticsIT using Java 22.0.2 with PID 13988 (started by Flowerf in <USER_HOME>\AppData\Local\Temp\verify-refactoring-h9_r2m10\checkout\backend)
+2026-12-25T23:40:30.357+07:00  INFO 13988 --- [pomodoro-tracker] [           main] org.pomodoro.analytics.AnalyticsIT       : The following 1 profile is active: "integrationtest"
+2026-12-25T23:40:48.393+07:00  INFO 13988 --- [pomodoro-tracker] [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-12-25T23:40:48.395+07:00  INFO 13988 --- [pomodoro-tracker] [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.34]
+2026-12-25T23:40:49.006+07:00  INFO 13988 --- [pomodoro-tracker] [           main] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+2026-12-25T23:40:51.189+07:00  INFO 13988 --- [pomodoro-tracker] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-12-25T23:40:52.200+07:00  INFO 13988 --- [pomodoro-tracker] [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection org.postgresql.jdbc.PgConnection@3d7314b3
+2026-12-25T23:40:52.228+07:00  INFO 13988 --- [pomodoro-tracker] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-12-25T23:40:52.368+07:00  INFO 13988 --- [pomodoro-tracker] [           main] org.flywaydb.core.FlywayExecutor         : Database: jdbc:postgresql://127.0.0.1:53279/smell_review (PostgreSQL 16.16)
+2026-12-25T23:40:52.832+07:00  INFO 13988 --- [pomodoro-tracker] [           main] o.f.core.internal.command.DbValidate     : Successfully validated 4 migrations (execution time 00:00.221s)
+2026-12-25T23:40:52.943+07:00  INFO 13988 --- [pomodoro-tracker] [           main] o.f.core.internal.command.DbMigrate      : Current version of schema "public": 4
+2026-12-25T23:40:52.955+07:00  INFO 13988 --- [pomodoro-tracker] [           main] o.f.core.internal.command.DbMigrate      : Schema "public" is up to date. No migration necessary.
+2026-12-25T23:41:08.441+07:00  INFO 13988 --- [pomodoro-tracker] [           main] r$InitializeUserDetailsManagerConfigurer : Global AuthenticationManager configured with UserDetailsService bean with name userDetailsService
+2026-12-25T23:41:22.000+07:00  INFO 13988 --- [pomodoro-tracker] [           main] org.pomodoro.analytics.AnalyticsIT       : Started AnalyticsIT in 54.978 seconds (process running for 63.967)
+2026-12-25T23:41:31.269+07:00  INFO 13988 --- [pomodoro-tracker] [o-auto-1-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'

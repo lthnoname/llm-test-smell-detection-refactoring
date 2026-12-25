@@ -1,0 +1,6 @@
+Self-referential initializers corrected using literals in the original edit pairs. Candidate requires verification.
+MACBOOK_PRODUCT_ID: 1001L
+IPHONE_PRODUCT_ID: 1002L
+IPAD_PRODUCT_ID: 1003L
+MISSING_PRODUCT_ID: 99L
+MISSING_DELETE_PRODUCT_ID: 999L
