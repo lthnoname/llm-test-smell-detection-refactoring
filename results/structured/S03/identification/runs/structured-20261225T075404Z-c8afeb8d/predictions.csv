@@ -1,0 +1,57 @@
+project_id,test_class,source_path,smell,label,test_method,line_start,line_end,code_excerpt,reason
+S03,AnalyticsIT,backend/src/test/java/org/pomodoro/analytics/AnalyticsIT.java,Assertion Roulette,1,emptyAnalytics,45,46,"                .statusCode( 200 )
+                .body( ""todayFocusSeconds"", equalTo( 0 ) )",emptyAnalytics contains multiple assertions without individual diagnostic messages.
+S03,AnalyticsIT,backend/src/test/java/org/pomodoro/analytics/AnalyticsIT.java,Conditional Test Logic,0,,,,,No qualifying control flow occurs in the declared test methods.
+S03,AnalyticsIT,backend/src/test/java/org/pomodoro/analytics/AnalyticsIT.java,Duplicate Assert,0,,,,,No test method repeats an equivalent assertion on the same relevant state.
+S03,AnalyticsIT,backend/src/test/java/org/pomodoro/analytics/AnalyticsIT.java,Magic Number Test,1,emptyAnalytics,51,51,"                .body( ""daily"", hasSize( 14 ) );",emptyAnalytics uses an unnamed numeric test value directly.
+S03,AuthIT,backend/src/test/java/org/pomodoro/auth/AuthIT.java,Assertion Roulette,1,registerReturnsAToken,26,27,"        assertThat( response.getToken() ).isNotBlank();
+        assertThat( response.getUserId() ).isNotNull();",registerReturnsAToken contains multiple assertions without individual diagnostic messages.
+S03,AuthIT,backend/src/test/java/org/pomodoro/auth/AuthIT.java,Conditional Test Logic,0,,,,,No qualifying control flow occurs in the declared test methods.
+S03,AuthIT,backend/src/test/java/org/pomodoro/auth/AuthIT.java,Duplicate Assert,0,,,,,No test method repeats an equivalent assertion on the same relevant state.
+S03,AuthIT,backend/src/test/java/org/pomodoro/auth/AuthIT.java,Magic Number Test,0,,,,,No qualifying unnamed numeric test value occurs in the test methods or their parameter annotations.
+S03,BlogIT,backend/src/test/java/org/pomodoro/blog/BlogIT.java,Assertion Roulette,1,listsThePosts,96,97,"                .statusCode( 200 )
+                .body( ""totalElements"", equalTo( 4 ) )",listsThePosts contains multiple assertions without individual diagnostic messages.
+S03,BlogIT,backend/src/test/java/org/pomodoro/blog/BlogIT.java,Conditional Test Logic,0,,,,,No qualifying control flow occurs in the declared test methods.
+S03,BlogIT,backend/src/test/java/org/pomodoro/blog/BlogIT.java,Duplicate Assert,0,,,,,No test method repeats an equivalent assertion on the same relevant state.
+S03,BlogIT,backend/src/test/java/org/pomodoro/blog/BlogIT.java,Magic Number Test,1,listsThePosts,97,97,"                .body( ""totalElements"", equalTo( 4 ) )",listsThePosts uses an unnamed numeric test value directly.
+S03,SessionIT,backend/src/test/java/org/pomodoro/session/SessionIT.java,Assertion Roulette,1,startsASession,34,35,"                .statusCode( 201 )
+                .body( ""id"", notNullValue() )",startsASession contains multiple assertions without individual diagnostic messages.
+S03,SessionIT,backend/src/test/java/org/pomodoro/session/SessionIT.java,Conditional Test Logic,0,,,,,No qualifying control flow occurs in the declared test methods.
+S03,SessionIT,backend/src/test/java/org/pomodoro/session/SessionIT.java,Duplicate Assert,0,,,,,No test method repeats an equivalent assertion on the same relevant state.
+S03,SessionIT,backend/src/test/java/org/pomodoro/session/SessionIT.java,Magic Number Test,1,completesASession,78,78,"        long sessionId = startSession( user.getToken(), ""WORK"", 1500 );",completesASession uses an unnamed numeric test value directly.
+S03,StreakCalculatorTest,backend/src/test/java/ut/org/pomodoro/helper/streak/StreakCalculatorTest.java,Assertion Roulette,1,noActiveDays,31,32,"        assertThat( calculator.calculate( Set.of(), TODAY ) ).isEqualTo( Streaks.none() );
+        assertThat( calculator.calculate( null, TODAY ) ).isEqualTo( Streaks.none() );",noActiveDays contains multiple assertions without individual diagnostic messages.
+S03,StreakCalculatorTest,backend/src/test/java/ut/org/pomodoro/helper/streak/StreakCalculatorTest.java,Conditional Test Logic,0,,,,,No qualifying control flow occurs in the declared test methods.
+S03,StreakCalculatorTest,backend/src/test/java/ut/org/pomodoro/helper/streak/StreakCalculatorTest.java,Duplicate Assert,0,,,,,No test method repeats an equivalent assertion on the same relevant state.
+S03,StreakCalculatorTest,backend/src/test/java/ut/org/pomodoro/helper/streak/StreakCalculatorTest.java,Magic Number Test,1,consecutiveDaysEndingToday,52,52,"                Set.of( TODAY.minusDays( 2 ), TODAY.minusDays( 1 ), TODAY ), TODAY );",consecutiveDaysEndingToday uses an unnamed numeric test value directly.
+S03,AnalyticsServiceTest,backend/src/test/java/ut/org/pomodoro/service/analytics/AnalyticsServiceTest.java,Assertion Roulette,1,fillsInDaysWithNoSessions,127,128,"        assertThat( response.getDaily().get( 0 ).getFocusSeconds() ).isZero();
+        assertThat( response.getDaily().get( 6 ).getFocusSeconds() ).isEqualTo( 3000L );",fillsInDaysWithNoSessions contains multiple assertions without individual diagnostic messages.
+S03,AnalyticsServiceTest,backend/src/test/java/ut/org/pomodoro/service/analytics/AnalyticsServiceTest.java,Conditional Test Logic,0,,,,,No qualifying control flow occurs in the declared test methods.
+S03,AnalyticsServiceTest,backend/src/test/java/ut/org/pomodoro/service/analytics/AnalyticsServiceTest.java,Duplicate Assert,0,,,,,No test method repeats an equivalent assertion on the same relevant state.
+S03,AnalyticsServiceTest,backend/src/test/java/ut/org/pomodoro/service/analytics/AnalyticsServiceTest.java,Magic Number Test,1,fillsInDaysWithNoSessions,114,114,"        givenDailyFocus( List.of( day( TODAY, 3000L, 2L ) ) );",fillsInDaysWithNoSessions uses an unnamed numeric test value directly.
+S03,RegisterRequestValidatorTest,backend/src/test/java/ut/org/pomodoro/service/auth/register/RegisterRequestValidatorTest.java,Assertion Roulette,1,rejectsPasswordBCryptWouldTruncate,66,67,"                                    assertThat( error.getField() ).isEqualTo( ""password"" );
+                                    assertThat( error.getMessage() ).contains( ""at most 72"" );",rejectsPasswordBCryptWouldTruncate contains multiple assertions without individual diagnostic messages.
+S03,RegisterRequestValidatorTest,backend/src/test/java/ut/org/pomodoro/service/auth/register/RegisterRequestValidatorTest.java,Conditional Test Logic,0,,,,,No qualifying control flow occurs in the declared test methods.
+S03,RegisterRequestValidatorTest,backend/src/test/java/ut/org/pomodoro/service/auth/register/RegisterRequestValidatorTest.java,Duplicate Assert,0,,,,,No test method repeats an equivalent assertion on the same relevant state.
+S03,RegisterRequestValidatorTest,backend/src/test/java/ut/org/pomodoro/service/auth/register/RegisterRequestValidatorTest.java,Magic Number Test,1,rejectsPasswordBCryptWouldTruncate,60,60,"                ""a@b.com"", ""x"".repeat( 73 ), VALID_DISPLAY_NAME ) )",rejectsPasswordBCryptWouldTruncate uses an unnamed numeric test value directly.
+S03,ReadingServiceTest,backend/src/test/java/ut/org/pomodoro/service/reading/ReadingServiceTest.java,Assertion Roulette,1,openingResumesFromNow,113,114,"        assertThat( existing.getLastHeartbeatAt() ).isEqualTo( NOW );
+        assertThat( response.getActiveSeconds() ).isZero();",openingResumesFromNow contains multiple assertions without individual diagnostic messages.
+S03,ReadingServiceTest,backend/src/test/java/ut/org/pomodoro/service/reading/ReadingServiceTest.java,Conditional Test Logic,0,,,,,No qualifying control flow occurs in the declared test methods.
+S03,ReadingServiceTest,backend/src/test/java/ut/org/pomodoro/service/reading/ReadingServiceTest.java,Duplicate Assert,0,,,,,No test method repeats an equivalent assertion on the same relevant state.
+S03,ReadingServiceTest,backend/src/test/java/ut/org/pomodoro/service/reading/ReadingServiceTest.java,Magic Number Test,1,openingAnUnknownPost,89,89,        when( blogPostRepository.existsById( 99L ) ).thenReturn( false );,openingAnUnknownPost uses an unnamed numeric test value directly.
+S03,ReadingTimeTrackerTest,backend/src/test/java/ut/org/pomodoro/service/reading/ReadingTimeTrackerTest.java,Assertion Roulette,1,creditsTheTimeBetweenHeartbeats,72,73,"        assertThat( session.getActiveMillis() ).isEqualTo( 10_000L );
+        assertThat( session.getLastHeartbeatAt() ).isEqualTo( at( 10 ) );",creditsTheTimeBetweenHeartbeats contains multiple assertions without individual diagnostic messages.
+S03,ReadingTimeTrackerTest,backend/src/test/java/ut/org/pomodoro/service/reading/ReadingTimeTrackerTest.java,Conditional Test Logic,0,,,,,No qualifying control flow occurs in the declared test methods.
+S03,ReadingTimeTrackerTest,backend/src/test/java/ut/org/pomodoro/service/reading/ReadingTimeTrackerTest.java,Duplicate Assert,0,,,,,No test method repeats an equivalent assertion on the same relevant state.
+S03,ReadingTimeTrackerTest,backend/src/test/java/ut/org/pomodoro/service/reading/ReadingTimeTrackerTest.java,Magic Number Test,1,creditsTheTimeBetweenHeartbeats,72,72,        assertThat( session.getActiveMillis() ).isEqualTo( 10_000L );,creditsTheTimeBetweenHeartbeats uses an unnamed numeric test value directly.
+S03,SessionServiceTest,backend/src/test/java/ut/org/pomodoro/service/session/SessionServiceTest.java,Assertion Roulette,1,startStampsTheServerTime,100,101,"        assertThat( response.getStartedAt() ).isEqualTo( NOW );
+        assertThat( response.getStatus() ).isEqualTo( SessionStatus.ACTIVE );",startStampsTheServerTime contains multiple assertions without individual diagnostic messages.
+S03,SessionServiceTest,backend/src/test/java/ut/org/pomodoro/service/session/SessionServiceTest.java,Conditional Test Logic,0,,,,,No qualifying control flow occurs in the declared test methods.
+S03,SessionServiceTest,backend/src/test/java/ut/org/pomodoro/service/session/SessionServiceTest.java,Duplicate Assert,0,,,,,No test method repeats an equivalent assertion on the same relevant state.
+S03,SessionServiceTest,backend/src/test/java/ut/org/pomodoro/service/session/SessionServiceTest.java,Magic Number Test,1,startStampsTheServerTime,97,97,                        .plannedDurationSeconds( 1500 ),startStampsTheServerTime uses an unnamed numeric test value directly.
+S03,StartSessionRequestValidatorTest,backend/src/test/java/ut/org/pomodoro/service/session/StartSessionRequestValidatorTest.java,Assertion Roulette,1,rejectsDurationsUnderTheMinimum,53,55,"        assertThatThrownBy( () -> validator.validate( seconds ) )
+                .isInstanceOf( ValidationException.class )
+                .hasMessageContaining( ""at least 60 seconds"" );",rejectsDurationsUnderTheMinimum contains multiple assertions without individual diagnostic messages.
+S03,StartSessionRequestValidatorTest,backend/src/test/java/ut/org/pomodoro/service/session/StartSessionRequestValidatorTest.java,Conditional Test Logic,0,,,,,No qualifying control flow occurs in the declared test methods.
+S03,StartSessionRequestValidatorTest,backend/src/test/java/ut/org/pomodoro/service/session/StartSessionRequestValidatorTest.java,Duplicate Assert,0,,,,,No test method repeats an equivalent assertion on the same relevant state.
+S03,StartSessionRequestValidatorTest,backend/src/test/java/ut/org/pomodoro/service/session/StartSessionRequestValidatorTest.java,Magic Number Test,1,acceptsDurationsWithinBounds,40,40,"    @ValueSource( ints = { MINIMUM, 1500, MAXIMUM } )",acceptsDurationsWithinBounds uses an unnamed numeric test value directly.

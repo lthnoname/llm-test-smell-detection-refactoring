@@ -1,0 +1,676 @@
+{
+  "results": [
+    {
+      "project_id": "S04",
+      "test_class": "RealworldApplicationTests",
+      "source_path": "src/test/java/io/spring/RealworldApplicationTests.java",
+      "predictions": {
+        "Assertion Roulette": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No test method has two assertions without individual diagnostic messages."
+        },
+        "Conditional Test Logic": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No qualifying control flow occurs in the declared test methods."
+        },
+        "Duplicate Assert": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No test method repeats an equivalent assertion on the same relevant state."
+        },
+        "Magic Number Test": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No qualifying unnamed numeric test value occurs in the test methods or their parameter annotations."
+        }
+      },
+      "limitations": "Only supplied source and test parameter annotations were reviewed; helper implementations were excluded."
+    },
+    {
+      "project_id": "S04",
+      "test_class": "ArticleApiTest",
+      "source_path": "src/test/java/io/spring/api/ArticleApiTest.java",
+      "predictions": {
+        "Assertion Roulette": {
+          "label": 1,
+          "evidence": [
+            {
+              "test_method": "should_read_article_success",
+              "line_start": 74,
+              "line_end": 75,
+              "code_excerpt": "        .statusCode(200)\n        .body(\"article.slug\", equalTo(slug))"
+            }
+          ],
+          "reason": "should_read_article_success contains multiple assertions without individual diagnostic messages."
+        },
+        "Conditional Test Logic": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No qualifying control flow occurs in the declared test methods."
+        },
+        "Duplicate Assert": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No test method repeats an equivalent assertion on the same relevant state."
+        },
+        "Magic Number Test": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No qualifying unnamed numeric test value occurs in the test methods or their parameter annotations."
+        }
+      },
+      "limitations": "Only supplied source and test parameter annotations were reviewed; helper implementations were excluded."
+    },
+    {
+      "project_id": "S04",
+      "test_class": "ArticleFavoriteApiTest",
+      "source_path": "src/test/java/io/spring/api/ArticleFavoriteApiTest.java",
+      "predictions": {
+        "Assertion Roulette": {
+          "label": 1,
+          "evidence": [
+            {
+              "test_method": "should_favorite_an_article_success",
+              "line_start": 83,
+              "line_end": 84,
+              "code_excerpt": "        .statusCode(200)\n        .body(\"article.id\", equalTo(article.getId()));"
+            }
+          ],
+          "reason": "should_favorite_an_article_success contains multiple assertions without individual diagnostic messages."
+        },
+        "Conditional Test Logic": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No qualifying control flow occurs in the declared test methods."
+        },
+        "Duplicate Assert": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No test method repeats an equivalent assertion on the same relevant state."
+        },
+        "Magic Number Test": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No qualifying unnamed numeric test value occurs in the test methods or their parameter annotations."
+        }
+      },
+      "limitations": "Only supplied source and test parameter annotations were reviewed; helper implementations were excluded."
+    },
+    {
+      "project_id": "S04",
+      "test_class": "ArticlesApiTest",
+      "source_path": "src/test/java/io/spring/api/ArticlesApiTest.java",
+      "predictions": {
+        "Assertion Roulette": {
+          "label": 1,
+          "evidence": [
+            {
+              "test_method": "should_create_article_success",
+              "line_start": 86,
+              "line_end": 87,
+              "code_excerpt": "        .statusCode(200)\n        .body(\"article.title\", equalTo(title))"
+            }
+          ],
+          "reason": "should_create_article_success contains multiple assertions without individual diagnostic messages."
+        },
+        "Conditional Test Logic": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No qualifying control flow occurs in the declared test methods."
+        },
+        "Duplicate Assert": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No test method repeats an equivalent assertion on the same relevant state."
+        },
+        "Magic Number Test": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No qualifying unnamed numeric test value occurs in the test methods or their parameter annotations."
+        }
+      },
+      "limitations": "Only supplied source and test parameter annotations were reviewed; helper implementations were excluded."
+    },
+    {
+      "project_id": "S04",
+      "test_class": "CommentsApiTest",
+      "source_path": "src/test/java/io/spring/api/CommentsApiTest.java",
+      "predictions": {
+        "Assertion Roulette": {
+          "label": 1,
+          "evidence": [
+            {
+              "test_method": "should_create_comment_success",
+              "line_start": 89,
+              "line_end": 90,
+              "code_excerpt": "        .statusCode(201)\n        .body(\"comment.body\", equalTo(commentData.getBody()));"
+            }
+          ],
+          "reason": "should_create_comment_success contains multiple assertions without individual diagnostic messages."
+        },
+        "Conditional Test Logic": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No qualifying control flow occurs in the declared test methods."
+        },
+        "Duplicate Assert": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No test method repeats an equivalent assertion on the same relevant state."
+        },
+        "Magic Number Test": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No qualifying unnamed numeric test value occurs in the test methods or their parameter annotations."
+        }
+      },
+      "limitations": "Only supplied source and test parameter annotations were reviewed; helper implementations were excluded."
+    },
+    {
+      "project_id": "S04",
+      "test_class": "CurrentUserApiTest",
+      "source_path": "src/test/java/io/spring/api/CurrentUserApiTest.java",
+      "predictions": {
+        "Assertion Roulette": {
+          "label": 1,
+          "evidence": [
+            {
+              "test_method": "should_get_current_user_with_token",
+              "line_start": 59,
+              "line_end": 60,
+              "code_excerpt": "        .statusCode(200)\n        .body(\"user.email\", equalTo(email))"
+            }
+          ],
+          "reason": "should_get_current_user_with_token contains multiple assertions without individual diagnostic messages."
+        },
+        "Conditional Test Logic": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No qualifying control flow occurs in the declared test methods."
+        },
+        "Duplicate Assert": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No test method repeats an equivalent assertion on the same relevant state."
+        },
+        "Magic Number Test": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No qualifying unnamed numeric test value occurs in the test methods or their parameter annotations."
+        }
+      },
+      "limitations": "Only supplied source and test parameter annotations were reviewed; helper implementations were excluded."
+    },
+    {
+      "project_id": "S04",
+      "test_class": "ListArticleApiTest",
+      "source_path": "src/test/java/io/spring/api/ListArticleApiTest.java",
+      "predictions": {
+        "Assertion Roulette": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No test method has two assertions without individual diagnostic messages."
+        },
+        "Conditional Test Logic": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No qualifying control flow occurs in the declared test methods."
+        },
+        "Duplicate Assert": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No test method repeats an equivalent assertion on the same relevant state."
+        },
+        "Magic Number Test": {
+          "label": 1,
+          "evidence": [
+            {
+              "test_method": "should_get_default_article_list",
+              "line_start": 47,
+              "line_end": 47,
+              "code_excerpt": "            asList(articleDataFixture(\"1\", user), articleDataFixture(\"2\", user)), 2);"
+            }
+          ],
+          "reason": "should_get_default_article_list uses an unnamed numeric test value directly."
+        }
+      },
+      "limitations": "Only supplied source and test parameter annotations were reviewed; helper implementations were excluded."
+    },
+    {
+      "project_id": "S04",
+      "test_class": "ProfileApiTest",
+      "source_path": "src/test/java/io/spring/api/ProfileApiTest.java",
+      "predictions": {
+        "Assertion Roulette": {
+          "label": 1,
+          "evidence": [
+            {
+              "test_method": "should_get_user_profile_success",
+              "line_start": 60,
+              "line_end": 61,
+              "code_excerpt": "        .statusCode(200)\n        .body(\"profile.username\", equalTo(profileData.getUsername()));"
+            }
+          ],
+          "reason": "should_get_user_profile_success contains multiple assertions without individual diagnostic messages."
+        },
+        "Conditional Test Logic": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No qualifying control flow occurs in the declared test methods."
+        },
+        "Duplicate Assert": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No test method repeats an equivalent assertion on the same relevant state."
+        },
+        "Magic Number Test": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No qualifying unnamed numeric test value occurs in the test methods or their parameter annotations."
+        }
+      },
+      "limitations": "Only supplied source and test parameter annotations were reviewed; helper implementations were excluded."
+    },
+    {
+      "project_id": "S04",
+      "test_class": "UsersApiTest",
+      "source_path": "src/test/java/io/spring/api/UsersApiTest.java",
+      "predictions": {
+        "Assertion Roulette": {
+          "label": 1,
+          "evidence": [
+            {
+              "test_method": "should_create_user_success",
+              "line_start": 84,
+              "line_end": 85,
+              "code_excerpt": "        .statusCode(201)\n        .body(\"user.email\", equalTo(email))"
+            }
+          ],
+          "reason": "should_create_user_success contains multiple assertions without individual diagnostic messages."
+        },
+        "Conditional Test Logic": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No qualifying control flow occurs in the declared test methods."
+        },
+        "Duplicate Assert": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No test method repeats an equivalent assertion on the same relevant state."
+        },
+        "Magic Number Test": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No qualifying unnamed numeric test value occurs in the test methods or their parameter annotations."
+        }
+      },
+      "limitations": "Only supplied source and test parameter annotations were reviewed; helper implementations were excluded."
+    },
+    {
+      "project_id": "S04",
+      "test_class": "ArticleQueryServiceTest",
+      "source_path": "src/test/java/io/spring/application/article/ArticleQueryServiceTest.java",
+      "predictions": {
+        "Assertion Roulette": {
+          "label": 1,
+          "evidence": [
+            {
+              "test_method": "should_fetch_article_success",
+              "line_start": 65,
+              "line_end": 66,
+              "code_excerpt": "    Assertions.assertEquals(fetched.getFavoritesCount(), 0);\n    Assertions.assertFalse(fetched.isFavorited());"
+            }
+          ],
+          "reason": "should_fetch_article_success contains multiple assertions without individual diagnostic messages."
+        },
+        "Conditional Test Logic": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No qualifying control flow occurs in the declared test methods."
+        },
+        "Duplicate Assert": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No test method repeats an equivalent assertion on the same relevant state."
+        },
+        "Magic Number Test": {
+          "label": 1,
+          "evidence": [
+            {
+              "test_method": "should_get_default_article_list",
+              "line_start": 100,
+              "line_end": 100,
+              "code_excerpt": "    Assertions.assertEquals(recentArticles.getCount(), 2);"
+            }
+          ],
+          "reason": "should_get_default_article_list uses an unnamed numeric test value directly."
+        }
+      },
+      "limitations": "Only supplied source and test parameter annotations were reviewed; helper implementations were excluded."
+    },
+    {
+      "project_id": "S04",
+      "test_class": "CommentQueryServiceTest",
+      "source_path": "src/test/java/io/spring/application/comment/CommentQueryServiceTest.java",
+      "predictions": {
+        "Assertion Roulette": {
+          "label": 1,
+          "evidence": [
+            {
+              "test_method": "should_read_comment_success",
+              "line_start": 54,
+              "line_end": 56,
+              "code_excerpt": "    Assertions.assertTrue(optional.isPresent());\n    CommentData commentData = optional.get();\n    Assertions.assertEquals(commentData.getProfileData().getUsername(), user.getUsername());"
+            }
+          ],
+          "reason": "should_read_comment_success contains multiple assertions without individual diagnostic messages."
+        },
+        "Conditional Test Logic": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No qualifying control flow occurs in the declared test methods."
+        },
+        "Duplicate Assert": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No test method repeats an equivalent assertion on the same relevant state."
+        },
+        "Magic Number Test": {
+          "label": 1,
+          "evidence": [
+            {
+              "test_method": "should_read_comments_of_article",
+              "line_start": 74,
+              "line_end": 74,
+              "code_excerpt": "    Assertions.assertEquals(comments.size(), 2);"
+            }
+          ],
+          "reason": "should_read_comments_of_article uses an unnamed numeric test value directly."
+        }
+      },
+      "limitations": "Only supplied source and test parameter annotations were reviewed; helper implementations were excluded."
+    },
+    {
+      "project_id": "S04",
+      "test_class": "ProfileQueryServiceTest",
+      "source_path": "src/test/java/io/spring/application/profile/ProfileQueryServiceTest.java",
+      "predictions": {
+        "Assertion Roulette": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No test method has two assertions without individual diagnostic messages."
+        },
+        "Conditional Test Logic": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No qualifying control flow occurs in the declared test methods."
+        },
+        "Duplicate Assert": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No test method repeats an equivalent assertion on the same relevant state."
+        },
+        "Magic Number Test": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No qualifying unnamed numeric test value occurs in the test methods or their parameter annotations."
+        }
+      },
+      "limitations": "Only supplied source and test parameter annotations were reviewed; helper implementations were excluded."
+    },
+    {
+      "project_id": "S04",
+      "test_class": "TagsQueryServiceTest",
+      "source_path": "src/test/java/io/spring/application/tag/TagsQueryServiceTest.java",
+      "predictions": {
+        "Assertion Roulette": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No test method has two assertions without individual diagnostic messages."
+        },
+        "Conditional Test Logic": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No qualifying control flow occurs in the declared test methods."
+        },
+        "Duplicate Assert": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No test method repeats an equivalent assertion on the same relevant state."
+        },
+        "Magic Number Test": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No qualifying unnamed numeric test value occurs in the test methods or their parameter annotations."
+        }
+      },
+      "limitations": "Only supplied source and test parameter annotations were reviewed; helper implementations were excluded."
+    },
+    {
+      "project_id": "S04",
+      "test_class": "ArticleTest",
+      "source_path": "src/test/java/io/spring/core/article/ArticleTest.java",
+      "predictions": {
+        "Assertion Roulette": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No test method has two assertions without individual diagnostic messages."
+        },
+        "Conditional Test Logic": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No qualifying control flow occurs in the declared test methods."
+        },
+        "Duplicate Assert": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No test method repeats an equivalent assertion on the same relevant state."
+        },
+        "Magic Number Test": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No qualifying unnamed numeric test value occurs in the test methods or their parameter annotations."
+        }
+      },
+      "limitations": "Only supplied source and test parameter annotations were reviewed; helper implementations were excluded."
+    },
+    {
+      "project_id": "S04",
+      "test_class": "ArticleRepositoryTransactionTest",
+      "source_path": "src/test/java/io/spring/infrastructure/article/ArticleRepositoryTransactionTest.java",
+      "predictions": {
+        "Assertion Roulette": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No test method has two assertions without individual diagnostic messages."
+        },
+        "Conditional Test Logic": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No qualifying control flow occurs in the declared test methods."
+        },
+        "Duplicate Assert": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No test method repeats an equivalent assertion on the same relevant state."
+        },
+        "Magic Number Test": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No qualifying unnamed numeric test value occurs in the test methods or their parameter annotations."
+        }
+      },
+      "limitations": "Only supplied source and test parameter annotations were reviewed; helper implementations were excluded."
+    },
+    {
+      "project_id": "S04",
+      "test_class": "MyBatisArticleRepositoryTest",
+      "source_path": "src/test/java/io/spring/infrastructure/article/MyBatisArticleRepositoryTest.java",
+      "predictions": {
+        "Assertion Roulette": {
+          "label": 1,
+          "evidence": [
+            {
+              "test_method": "should_create_and_fetch_article_success",
+              "line_start": 38,
+              "line_end": 39,
+              "code_excerpt": "    Assertions.assertTrue(optional.isPresent());\n    Assertions.assertEquals(optional.get(), article);"
+            }
+          ],
+          "reason": "should_create_and_fetch_article_success contains multiple assertions without individual diagnostic messages."
+        },
+        "Conditional Test Logic": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No qualifying control flow occurs in the declared test methods."
+        },
+        "Duplicate Assert": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No test method repeats an equivalent assertion on the same relevant state."
+        },
+        "Magic Number Test": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No qualifying unnamed numeric test value occurs in the test methods or their parameter annotations."
+        }
+      },
+      "limitations": "Only supplied source and test parameter annotations were reviewed; helper implementations were excluded."
+    },
+    {
+      "project_id": "S04",
+      "test_class": "MyBatisCommentRepositoryTest",
+      "source_path": "src/test/java/io/spring/infrastructure/comment/MyBatisCommentRepositoryTest.java",
+      "predictions": {
+        "Assertion Roulette": {
+          "label": 1,
+          "evidence": [
+            {
+              "test_method": "should_create_and_fetch_comment_success",
+              "line_start": 23,
+              "line_end": 24,
+              "code_excerpt": "    Assertions.assertTrue(optional.isPresent());\n    Assertions.assertEquals(optional.get(), comment);"
+            }
+          ],
+          "reason": "should_create_and_fetch_comment_success contains multiple assertions without individual diagnostic messages."
+        },
+        "Conditional Test Logic": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No qualifying control flow occurs in the declared test methods."
+        },
+        "Duplicate Assert": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No test method repeats an equivalent assertion on the same relevant state."
+        },
+        "Magic Number Test": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No qualifying unnamed numeric test value occurs in the test methods or their parameter annotations."
+        }
+      },
+      "limitations": "Only supplied source and test parameter annotations were reviewed; helper implementations were excluded."
+    },
+    {
+      "project_id": "S04",
+      "test_class": "MyBatisArticleFavoriteRepositoryTest",
+      "source_path": "src/test/java/io/spring/infrastructure/favorite/MyBatisArticleFavoriteRepositoryTest.java",
+      "predictions": {
+        "Assertion Roulette": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No test method has two assertions without individual diagnostic messages."
+        },
+        "Conditional Test Logic": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No qualifying control flow occurs in the declared test methods."
+        },
+        "Duplicate Assert": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No test method repeats an equivalent assertion on the same relevant state."
+        },
+        "Magic Number Test": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No qualifying unnamed numeric test value occurs in the test methods or their parameter annotations."
+        }
+      },
+      "limitations": "Only supplied source and test parameter annotations were reviewed; helper implementations were excluded."
+    },
+    {
+      "project_id": "S04",
+      "test_class": "DefaultJwtServiceTest",
+      "source_path": "src/test/java/io/spring/infrastructure/service/DefaultJwtServiceTest.java",
+      "predictions": {
+        "Assertion Roulette": {
+          "label": 1,
+          "evidence": [
+            {
+              "test_method": "should_generate_and_parse_token",
+              "line_start": 25,
+              "line_end": 26,
+              "code_excerpt": "    Assertions.assertTrue(optional.isPresent());\n    Assertions.assertEquals(optional.get(), user.getId());"
+            }
+          ],
+          "reason": "should_generate_and_parse_token contains multiple assertions without individual diagnostic messages."
+        },
+        "Conditional Test Logic": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No qualifying control flow occurs in the declared test methods."
+        },
+        "Duplicate Assert": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No test method repeats an equivalent assertion on the same relevant state."
+        },
+        "Magic Number Test": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No qualifying unnamed numeric test value occurs in the test methods or their parameter annotations."
+        }
+      },
+      "limitations": "Only supplied source and test parameter annotations were reviewed; helper implementations were excluded."
+    },
+    {
+      "project_id": "S04",
+      "test_class": "MyBatisUserRepositoryTest",
+      "source_path": "src/test/java/io/spring/infrastructure/user/MyBatisUserRepositoryTest.java",
+      "predictions": {
+        "Assertion Roulette": {
+          "label": 1,
+          "evidence": [
+            {
+              "test_method": "should_update_user_success",
+              "line_start": 40,
+              "line_end": 41,
+              "code_excerpt": "    Assertions.assertTrue(optional.isPresent());\n    Assertions.assertEquals(optional.get().getEmail(), newEmail);"
+            }
+          ],
+          "reason": "should_update_user_success contains multiple assertions without individual diagnostic messages."
+        },
+        "Conditional Test Logic": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No qualifying control flow occurs in the declared test methods."
+        },
+        "Duplicate Assert": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No test method repeats an equivalent assertion on the same relevant state."
+        },
+        "Magic Number Test": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No qualifying unnamed numeric test value occurs in the test methods or their parameter annotations."
+        }
+      },
+      "limitations": "Only supplied source and test parameter annotations were reviewed; helper implementations were excluded."
+    }
+  ]
+}

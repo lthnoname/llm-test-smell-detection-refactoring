@@ -1,0 +1,543 @@
+{
+  "results": [
+    {
+      "project_id": "S07",
+      "test_class": "SpringConfigTests",
+      "source_path": "src/test/java/org/springframework/samples/petclinic/SpringConfigTests.java",
+      "predictions": {
+        "Assertion Roulette": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No test method has two assertions without individual diagnostic messages."
+        },
+        "Conditional Test Logic": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No qualifying control flow occurs in the declared test methods."
+        },
+        "Duplicate Assert": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No test method repeats an equivalent assertion on the same relevant state."
+        },
+        "Magic Number Test": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No qualifying unnamed numeric test value occurs in the test methods or their parameter annotations."
+        }
+      },
+      "limitations": "Only supplied source and test parameter annotations were reviewed; helper implementations were excluded."
+    },
+    {
+      "project_id": "S07",
+      "test_class": "ValidatorTests",
+      "source_path": "src/test/java/org/springframework/samples/petclinic/model/ValidatorTests.java",
+      "predictions": {
+        "Assertion Roulette": {
+          "label": 1,
+          "evidence": [
+            {
+              "test_method": "shouldNotValidateWhenFirstNameEmpty",
+              "line_start": 44,
+              "line_end": 45,
+              "code_excerpt": "        assertThat(violation.getPropertyPath().toString()).isEqualTo(\"firstName\");\n        assertThat(violation.getMessage()).isEqualTo(\"must not be blank\");"
+            }
+          ],
+          "reason": "shouldNotValidateWhenFirstNameEmpty contains multiple assertions without individual diagnostic messages."
+        },
+        "Conditional Test Logic": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No qualifying control flow occurs in the declared test methods."
+        },
+        "Duplicate Assert": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No test method repeats an equivalent assertion on the same relevant state."
+        },
+        "Magic Number Test": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No qualifying unnamed numeric test value occurs in the test methods or their parameter annotations."
+        }
+      },
+      "limitations": "Only supplied source and test parameter annotations were reviewed; helper implementations were excluded."
+    },
+    {
+      "project_id": "S07",
+      "test_class": "OwnerRestControllerV1Tests",
+      "source_path": "src/test/java/org/springframework/samples/petclinic/rest/controller/OwnerRestControllerV1Tests.java",
+      "predictions": {
+        "Assertion Roulette": {
+          "label": 1,
+          "evidence": [
+            {
+              "test_method": "testBlankOwnerFieldShouldReturnBadRequest",
+              "line_start": 162,
+              "line_end": 163,
+              "code_excerpt": "            .andExpect(status().isBadRequest())\n            .andExpect(jsonPath(\"$.schemaValidationErrors[0].field\").value(field));"
+            }
+          ],
+          "reason": "testBlankOwnerFieldShouldReturnBadRequest contains multiple assertions without individual diagnostic messages."
+        },
+        "Conditional Test Logic": {
+          "label": 1,
+          "evidence": [
+            {
+              "test_method": "testBlankOwnerFieldShouldReturnBadRequest",
+              "line_start": 157,
+              "line_end": 157,
+              "code_excerpt": "        String path = method.equals(\"POST\") ? \"/api/owners\" : \"/api/owners/1\";"
+            }
+          ],
+          "reason": "testBlankOwnerFieldShouldReturnBadRequest contains qualifying conditional or loop control flow."
+        },
+        "Duplicate Assert": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No test method repeats an equivalent assertion on the same relevant state."
+        },
+        "Magic Number Test": {
+          "label": 1,
+          "evidence": [
+            {
+              "test_method": "testBlankPetNameShouldReturnBadRequest",
+              "line_start": 172,
+              "line_end": 172,
+              "code_excerpt": "        given(this.clinicService.findPetById(3)).willReturn(petMapper.toPet(pets.get(0)));"
+            }
+          ],
+          "reason": "testBlankPetNameShouldReturnBadRequest uses an unnamed numeric test value directly."
+        }
+      },
+      "limitations": "Only supplied source and test parameter annotations were reviewed; helper implementations were excluded."
+    },
+    {
+      "project_id": "S07",
+      "test_class": "PetRestControllerV1Tests",
+      "source_path": "src/test/java/org/springframework/samples/petclinic/rest/controller/PetRestControllerV1Tests.java",
+      "predictions": {
+        "Assertion Roulette": {
+          "label": 1,
+          "evidence": [
+            {
+              "test_method": "testGetPetSuccess",
+              "line_start": 115,
+              "line_end": 116,
+              "code_excerpt": "            .andExpect(status().isOk())\n            .andExpect(content().contentType(\"application/json\"))"
+            }
+          ],
+          "reason": "testGetPetSuccess contains multiple assertions without individual diagnostic messages."
+        },
+        "Conditional Test Logic": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No qualifying control flow occurs in the declared test methods."
+        },
+        "Duplicate Assert": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No test method repeats an equivalent assertion on the same relevant state."
+        },
+        "Magic Number Test": {
+          "label": 1,
+          "evidence": [
+            {
+              "test_method": "testGetPetSuccess",
+              "line_start": 112,
+              "line_end": 112,
+              "code_excerpt": "        given(this.clinicService.findPetById(3)).willReturn(petMapper.toPet(pets.get(0)));"
+            }
+          ],
+          "reason": "testGetPetSuccess uses an unnamed numeric test value directly."
+        }
+      },
+      "limitations": "Only supplied source and test parameter annotations were reviewed; helper implementations were excluded."
+    },
+    {
+      "project_id": "S07",
+      "test_class": "PetTypeRestControllerV1Tests",
+      "source_path": "src/test/java/org/springframework/samples/petclinic/rest/controller/PetTypeRestControllerV1Tests.java",
+      "predictions": {
+        "Assertion Roulette": {
+          "label": 1,
+          "evidence": [
+            {
+              "test_method": "testBlankPetTypeNameShouldReturnBadRequest",
+              "line_start": 121,
+              "line_end": 122,
+              "code_excerpt": "        .andExpect(status().isBadRequest())\n        .andExpect(jsonPath(\"$.schemaValidationErrors[0].field\").value(\"name\"));"
+            }
+          ],
+          "reason": "testBlankPetTypeNameShouldReturnBadRequest contains multiple assertions without individual diagnostic messages."
+        },
+        "Conditional Test Logic": {
+          "label": 1,
+          "evidence": [
+            {
+              "test_method": "testBlankPetTypeNameShouldReturnBadRequest",
+              "line_start": 113,
+              "line_end": 113,
+              "code_excerpt": "        String path = method.equals(\"POST\") ? \"/api/pettypes\" : \"/api/pettypes/1\";"
+            }
+          ],
+          "reason": "testBlankPetTypeNameShouldReturnBadRequest contains qualifying conditional or loop control flow."
+        },
+        "Duplicate Assert": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No test method repeats an equivalent assertion on the same relevant state."
+        },
+        "Magic Number Test": {
+          "label": 1,
+          "evidence": [
+            {
+              "test_method": "testGetPetTypeNotFound",
+              "line_start": 182,
+              "line_end": 182,
+              "code_excerpt": "    \tgiven(this.clinicService.findPetTypeById(999)).willReturn(null);"
+            }
+          ],
+          "reason": "testGetPetTypeNotFound uses an unnamed numeric test value directly."
+        }
+      },
+      "limitations": "Only supplied source and test parameter annotations were reviewed; helper implementations were excluded."
+    },
+    {
+      "project_id": "S07",
+      "test_class": "SpecialtyRestControllerV1Tests",
+      "source_path": "src/test/java/org/springframework/samples/petclinic/rest/controller/SpecialtyRestControllerV1Tests.java",
+      "predictions": {
+        "Assertion Roulette": {
+          "label": 1,
+          "evidence": [
+            {
+              "test_method": "testBlankSpecialtyNameShouldReturnBadRequest",
+              "line_start": 113,
+              "line_end": 114,
+              "code_excerpt": "            .andExpect(status().isBadRequest())\n            .andExpect(jsonPath(\"$.schemaValidationErrors[0].field\").value(\"name\"));"
+            }
+          ],
+          "reason": "testBlankSpecialtyNameShouldReturnBadRequest contains multiple assertions without individual diagnostic messages."
+        },
+        "Conditional Test Logic": {
+          "label": 1,
+          "evidence": [
+            {
+              "test_method": "testBlankSpecialtyNameShouldReturnBadRequest",
+              "line_start": 108,
+              "line_end": 108,
+              "code_excerpt": "        String path = method.equals(\"POST\") ? \"/api/specialties\" : \"/api/specialties/1\";"
+            }
+          ],
+          "reason": "testBlankSpecialtyNameShouldReturnBadRequest contains qualifying conditional or loop control flow."
+        },
+        "Duplicate Assert": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No test method repeats an equivalent assertion on the same relevant state."
+        },
+        "Magic Number Test": {
+          "label": 1,
+          "evidence": [
+            {
+              "test_method": "testCreateSpecialtyValidNameSuccess",
+              "line_start": 129,
+              "line_end": 129,
+              "code_excerpt": "        newSpecialty.setId(999);"
+            }
+          ],
+          "reason": "testCreateSpecialtyValidNameSuccess uses an unnamed numeric test value directly."
+        }
+      },
+      "limitations": "Only supplied source and test parameter annotations were reviewed; helper implementations were excluded."
+    },
+    {
+      "project_id": "S07",
+      "test_class": "UserRestControllerV1Tests",
+      "source_path": "src/test/java/org/springframework/samples/petclinic/rest/controller/UserRestControllerV1Tests.java",
+      "predictions": {
+        "Assertion Roulette": {
+          "label": 1,
+          "evidence": [
+            {
+              "test_method": "testCreateUserInvalidRoleError",
+              "line_start": 82,
+              "line_end": 83,
+              "code_excerpt": "        postUser(user).andExpect(status().isBadRequest())\n            .andExpect(jsonPath(\"$.title\").value(\"MethodArgumentNotValidException\"))"
+            }
+          ],
+          "reason": "testCreateUserInvalidRoleError contains multiple assertions without individual diagnostic messages."
+        },
+        "Conditional Test Logic": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No qualifying control flow occurs in the declared test methods."
+        },
+        "Duplicate Assert": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No test method repeats an equivalent assertion on the same relevant state."
+        },
+        "Magic Number Test": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No qualifying unnamed numeric test value occurs in the test methods or their parameter annotations."
+        }
+      },
+      "limitations": "Only supplied source and test parameter annotations were reviewed; helper implementations were excluded."
+    },
+    {
+      "project_id": "S07",
+      "test_class": "V2RestControllersTests",
+      "source_path": "src/test/java/org/springframework/samples/petclinic/rest/controller/V2RestControllersTests.java",
+      "predictions": {
+        "Assertion Roulette": {
+          "label": 1,
+          "evidence": [
+            {
+              "test_method": "testGetOwnersPageSuccess",
+              "line_start": 105,
+              "line_end": 106,
+              "code_excerpt": "            .andExpect(status().isOk())\n            .andExpect(content().contentType(\"application/json\"))"
+            }
+          ],
+          "reason": "testGetOwnersPageSuccess contains multiple assertions without individual diagnostic messages."
+        },
+        "Conditional Test Logic": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No qualifying control flow occurs in the declared test methods."
+        },
+        "Duplicate Assert": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No test method repeats an equivalent assertion on the same relevant state."
+        },
+        "Magic Number Test": {
+          "label": 1,
+          "evidence": [
+            {
+              "test_method": "testGetOwnersPageSuccess",
+              "line_start": 99,
+              "line_end": 99,
+              "code_excerpt": "        var pageRequest = PageRequest.of(0, 2, Sort.by(\"id\"));"
+            }
+          ],
+          "reason": "testGetOwnersPageSuccess uses an unnamed numeric test value directly."
+        }
+      },
+      "limitations": "Only supplied source and test parameter annotations were reviewed; helper implementations were excluded."
+    },
+    {
+      "project_id": "S07",
+      "test_class": "VetRestControllerV1Tests",
+      "source_path": "src/test/java/org/springframework/samples/petclinic/rest/controller/VetRestControllerV1Tests.java",
+      "predictions": {
+        "Assertion Roulette": {
+          "label": 1,
+          "evidence": [
+            {
+              "test_method": "testGetVetSuccess",
+              "line_start": 101,
+              "line_end": 102,
+              "code_excerpt": "            .andExpect(status().isOk())\n            .andExpect(content().contentType(\"application/json\"))"
+            }
+          ],
+          "reason": "testGetVetSuccess contains multiple assertions without individual diagnostic messages."
+        },
+        "Conditional Test Logic": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No qualifying control flow occurs in the declared test methods."
+        },
+        "Duplicate Assert": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No test method repeats an equivalent assertion on the same relevant state."
+        },
+        "Magic Number Test": {
+          "label": 1,
+          "evidence": [
+            {
+              "test_method": "testGetVetNotFound",
+              "line_start": 110,
+              "line_end": 110,
+              "code_excerpt": "    \tgiven(this.clinicService.findVetById(999)).willReturn(null);"
+            }
+          ],
+          "reason": "testGetVetNotFound uses an unnamed numeric test value directly."
+        }
+      },
+      "limitations": "Only supplied source and test parameter annotations were reviewed; helper implementations were excluded."
+    },
+    {
+      "project_id": "S07",
+      "test_class": "VisitRestControllerV1Tests",
+      "source_path": "src/test/java/org/springframework/samples/petclinic/rest/controller/VisitRestControllerV1Tests.java",
+      "predictions": {
+        "Assertion Roulette": {
+          "label": 1,
+          "evidence": [
+            {
+              "test_method": "testBlankVisitDescriptionShouldReturnBadRequest",
+              "line_start": 135,
+              "line_end": 136,
+              "code_excerpt": "            .andExpect(status().isBadRequest())\n            .andExpect(jsonPath(\"$.schemaValidationErrors[0].field\").value(\"description\"));"
+            }
+          ],
+          "reason": "testBlankVisitDescriptionShouldReturnBadRequest contains multiple assertions without individual diagnostic messages."
+        },
+        "Conditional Test Logic": {
+          "label": 1,
+          "evidence": [
+            {
+              "test_method": "testBlankVisitDescriptionShouldReturnBadRequest",
+              "line_start": 130,
+              "line_end": 130,
+              "code_excerpt": "        String path = method.equals(\"POST\") ? \"/api/visits\" : \"/api/visits/2\";"
+            }
+          ],
+          "reason": "testBlankVisitDescriptionShouldReturnBadRequest contains qualifying conditional or loop control flow."
+        },
+        "Duplicate Assert": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No test method repeats an equivalent assertion on the same relevant state."
+        },
+        "Magic Number Test": {
+          "label": 1,
+          "evidence": [
+            {
+              "test_method": "testBlankVisitDescriptionShouldReturnBadRequest",
+              "line_start": 127,
+              "line_end": 127,
+              "code_excerpt": "        given(this.clinicService.findVisitById(2)).willReturn(visits.get(0));"
+            }
+          ],
+          "reason": "testBlankVisitDescriptionShouldReturnBadRequest uses an unnamed numeric test value directly."
+        }
+      },
+      "limitations": "Only supplied source and test parameter annotations were reviewed; helper implementations were excluded."
+    },
+    {
+      "project_id": "S07",
+      "test_class": "AbstractClinicServiceTests",
+      "source_path": "src/test/java/org/springframework/samples/petclinic/service/clinicService/AbstractClinicServiceTests.java",
+      "predictions": {
+        "Assertion Roulette": {
+          "label": 1,
+          "evidence": [
+            {
+              "test_method": "shouldFindSingleOwnerWithPet",
+              "line_start": 74,
+              "line_end": 75,
+              "code_excerpt": "        assertThat(owner.getLastName()).startsWith(\"Franklin\");\n        assertThat(owner.getPets().size()).isEqualTo(1);"
+            }
+          ],
+          "reason": "shouldFindSingleOwnerWithPet contains multiple assertions without individual diagnostic messages."
+        },
+        "Conditional Test Logic": {
+          "label": 1,
+          "evidence": [
+            {
+              "test_method": "shouldFindSpecialtiesByNameIn",
+              "line_start": 520,
+              "line_end": 520,
+              "code_excerpt": "        for (Specialty expected : expectedSpecialties) {"
+            }
+          ],
+          "reason": "shouldFindSpecialtiesByNameIn contains qualifying conditional or loop control flow."
+        },
+        "Duplicate Assert": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No test method repeats an equivalent assertion on the same relevant state."
+        },
+        "Magic Number Test": {
+          "label": 1,
+          "evidence": [
+            {
+              "test_method": "shouldFindOwnersByLastName",
+              "line_start": 65,
+              "line_end": 65,
+              "code_excerpt": "        assertThat(owners.size()).isEqualTo(2);"
+            }
+          ],
+          "reason": "shouldFindOwnersByLastName uses an unnamed numeric test value directly."
+        }
+      },
+      "limitations": "Only supplied source and test parameter annotations were reviewed; helper implementations were excluded."
+    },
+    {
+      "project_id": "S07",
+      "test_class": "AbstractUserServiceTests",
+      "source_path": "src/test/java/org/springframework/samples/petclinic/service/userService/AbstractUserServiceTests.java",
+      "predictions": {
+        "Assertion Roulette": {
+          "label": 1,
+          "evidence": [
+            {
+              "test_method": "shouldAddUser",
+              "line_start": 32,
+              "line_end": 33,
+              "code_excerpt": "        assertThat(user.getRoles().parallelStream().allMatch(role -> role.getName().startsWith(\"ROLE_\")), is(true));\n        assertThat(user.getRoles().parallelStream().allMatch(role -> role.getUser() != null), is(true));"
+            }
+          ],
+          "reason": "shouldAddUser contains multiple assertions without individual diagnostic messages."
+        },
+        "Conditional Test Logic": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No qualifying control flow occurs in the declared test methods."
+        },
+        "Duplicate Assert": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No test method repeats an equivalent assertion on the same relevant state."
+        },
+        "Magic Number Test": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No qualifying unnamed numeric test value occurs in the test methods or their parameter annotations."
+        }
+      },
+      "limitations": "Only supplied source and test parameter annotations were reviewed; helper implementations were excluded."
+    },
+    {
+      "project_id": "S07",
+      "test_class": "PetAgeValidatorTest",
+      "source_path": "src/test/java/org/springframework/validation/PetAgeValidatorTest.java",
+      "predictions": {
+        "Assertion Roulette": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No test method has two assertions without individual diagnostic messages."
+        },
+        "Conditional Test Logic": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No qualifying control flow occurs in the declared test methods."
+        },
+        "Duplicate Assert": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No test method repeats an equivalent assertion on the same relevant state."
+        },
+        "Magic Number Test": {
+          "label": 1,
+          "evidence": [
+            {
+              "test_method": "shouldReturnFalseWhenBirthDateIsOlderThan50Years",
+              "line_start": 32,
+              "line_end": 32,
+              "code_excerpt": "        LocalDate tooOldDate = LocalDate.now().minusYears(51);"
+            }
+          ],
+          "reason": "shouldReturnFalseWhenBirthDateIsOlderThan50Years uses an unnamed numeric test value directly."
+        }
+      },
+      "limitations": "Only supplied source and test parameter annotations were reviewed; helper implementations were excluded."
+    }
+  ]
+}

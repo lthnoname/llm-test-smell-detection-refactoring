@@ -1,0 +1,2530 @@
+You are an expert in Java software testing, test code quality assessment,
+and test smell detection. You are familiar with JUnit, Spring Boot,
+Mockito, AssertJ, Spring MockMvc, and REST Assured.
+
+==================================================
+TASK
+==================================================
+
+Perform structured identification for all 20 Java test classes in S04.
+Apply the fixed source-review procedure to each target class and each smell.
+Identify Assertion Roulette, Conditional Test Logic, Duplicate Assert, and Magic Number Test.
+Use only the supplied source. Return 20 class results and 80 binary predictions.
+Do not refactor or execute the source code.
+
+==================================================
+1. ASSERTION ROULETTE
+==================================================
+
+Definition
+
+Assertion Roulette occurs when a single test method contains
+multiple assertions that lack individual diagnostic messages,
+making it difficult to identify the cause of a test failure.
+
+Detection criteria
+
+Assign label 1 when
+
+- At least two assertions occur within the same test method.
+- At least two of these assertions lack appropriate individual
+  failure messages or diagnostic descriptions.
+
+Assign label 0 when
+
+- Every test method contains at most one assertion without
+  an individual diagnostic message.
+- Multiple assertions have appropriate individual diagnostic
+  messages.
+- No qualifying assertions are present.
+
+Consider
+
+- JUnit assertion methods.
+- AssertJ assertions and their associated descriptions.
+- Spring MockMvc result assertions.
+- REST Assured response validations.
+
+Important rules
+
+- Do not combine assertions from different test methods.
+- Do not count Mockito verify calls as assertions.
+- Do not count assertions that appear only in comments.
+- Distinguish actual result assertions from request construction,
+  configuration, and other fluent API calls.
+- For AssertJ, consider descriptions attached directly to the
+  assertion.
+- For MockMvc and REST Assured, count individual response
+  validations that function as assertions.
+- Do not assume that every method in a fluent chain is an assertion.
+
+==================================================
+2. CONDITIONAL TEST LOGIC
+==================================================
+
+Definition
+
+Conditional Test Logic occurs when a test method contains
+conditional statements or control-flow structures that introduce
+logic into the test execution.
+
+Detection criteria
+
+Assign label 1 when at least one test method contains a qualifying
+control-flow structure.
+
+Qualifying structures include
+
+- if statements
+- if/else statements
+- switch statements or expressions
+- for loops
+- enhanced for loops
+- while loops
+- do/while loops
+- ternary conditional expressions
+
+Assign label 0 when no qualifying control-flow structure occurs
+within the analyzed test methods.
+
+Important rules
+
+- Analyze control flow within the test method itself.
+- Do not count control flow that appears only in helper methods,
+  setup methods, teardown methods, or production code.
+- Do not count keywords appearing inside strings or comments.
+- Consider executable conditional logic inside lambdas declared
+  directly within a test method.
+- Do not classify ordinary Boolean expressions as conditional
+  control flow unless they are part of a qualifying structure.
+
+==================================================
+3. DUPLICATE ASSERT
+==================================================
+
+Definition
+
+Duplicate Assert occurs when a test method contains redundant
+assertions that repeatedly verify the same condition on the same
+object or result without providing additional information.
+
+Detection criteria
+
+Assign label 1 when
+
+- At least two assertions verify the same condition or an
+  equivalent condition.
+- The assertions apply to the same object, result, or state.
+- No meaningful state change occurs between the assertions.
+- The repeated assertion provides no additional verification.
+
+Assign label 0 when
+
+- Assertions verify different properties.
+- Assertions operate on different objects or responses.
+- Assertions verify the state before and after a meaningful
+  operation.
+- Similar assertions provide different information.
+- No redundant assertion satisfies the criteria.
+
+Important rules
+
+- Do not identify duplication solely because two assertions
+  use the same assertion method.
+- Consider the asserted expression, expected value, target
+  object, and current object state.
+- Assertions in different test methods do not constitute
+  Duplicate Assert under this definition.
+- Assertions on different HTTP responses are not duplicates
+  merely because they check the same status or content type.
+- Consider semantically equivalent assertions even when their
+  syntax differs.
+- Avoid treating complementary assertions as duplicates.
+
+==================================================
+4. MAGIC NUMBER TEST
+==================================================
+
+Definition
+
+Magic Number Test occurs when a test method uses an unnamed
+numeric literal with business or test-specific meaning that
+requires contextual interpretation.
+
+Detection criteria
+
+Assign label 1 when at least one qualifying numeric literal
+appears directly in a test method or its test parameter annotation.
+
+Consider numeric literals used as
+
+- Test data.
+- Business parameters.
+- Expected business values.
+- Business limits or thresholds.
+- Business-related durations.
+- Sample identifiers.
+- Numeric values in test parameter annotations.
+
+Assign label 0 when
+
+- No qualifying numeric literals are present.
+- Meaningful numeric values are represented by appropriately
+  named constants or variables.
+- All numeric literals fall within the exclusions below.
+
+Exclusions
+
+Do not classify the following as Magic Number Test by themselves.
+
+- Conventional values 0 and 1.
+- Numeric literals used as element indices.
+- Standard HTTP status codes.
+- Numbers appearing only inside strings or comments.
+- Technical numbers used exclusively for Mockito verification
+  counts or verification timeouts.
+- Numeric literals that appear only in helper methods outside
+  the analyzed test methods.
+
+Important rules
+
+- Distinguish numeric literals from named constants.
+- Distinguish business durations from technical mock timeouts.
+- Consider the context in which each numeric value is used.
+- Do not assume that every numeric literal is a test smell.
+- A numeric value written directly as a business argument
+  may qualify even if it is passed to a mocked method.
+- Do not infer missing business requirements from external code.
+
+==================================================
+STRUCTURED REVIEW PROCEDURE
+==================================================
+
+Use the following structured source-review procedure for each target class.
+Keep the review notes internal. Return only the requested labels, evidence,
+brief reasons and limitations in the final JSON.
+
+Stage 1 — Identify the analysis scope
+- Locate the target class and its declared test methods.
+- Separate test bodies from setup, teardown, constructors and helpers.
+- Note relevant constants and test-parameter annotations as context.
+- Keep each method and each class separate.
+
+Stage 2 — Locate candidate evidence
+- Assertion Roulette — Locate actual assertions and response validations
+  within each test method. Distinguish them from request construction and
+  Mockito verification. Check whether individual diagnostic messages exist.
+- Conditional Test Logic — Locate if, switch, loops and ternary expressions
+  within the test method, including executable lambdas declared inside it.
+- Duplicate Assert — Locate assertions that may check equivalent conditions
+  on the same object or response. Identify intervening state changes.
+- Magic Number Test — Locate numeric literals in test bodies and test-parameter
+  annotations. Identify the role of each candidate in its immediate context.
+
+Stage 3 — Check each candidate against the definition
+- Assertion Roulette requires at least two assertions without individual
+  diagnostic messages in the same test method.
+- Conditional Test Logic requires qualifying control flow in the test itself.
+  Exclude logic confined to helpers or production code.
+- Duplicate Assert requires redundant verification of the same condition
+  in the same relevant state. Exclude different properties, responses and
+  checks separated by a meaningful state change.
+- Magic Number Test requires a qualifying unnamed numeric literal. Exclude
+  conventional 0 and 1, indices, standard HTTP statuses, numbers in strings
+  or comments, and technical Mockito verification counts or timeouts.
+
+Stage 4 — Verify evidence and decide
+- For each smell, assign 1 if at least one declared test method satisfies
+  its definition. Otherwise assign 0.
+- For a positive label, select one concise source excerpt that supports the
+  decision. Include the actual method and original line range.
+- For a negative label, return an empty evidence array and a brief reason.
+- Check that the excerpt and line numbers belong to this target class.
+- If the available source is incomplete, describe the limitation without
+  inventing code or behavior.
+
+Stage 5 — Return the class-level result
+- Include exactly the four required smell predictions for the class.
+- Preserve the supplied class identity and source path.
+- Return the project results in input order using the supplied JSON schema.
+- Do not output intermediate inventories or reasoning transcripts.
+
+==================================================
+SCOPE OF ANALYSIS
+==================================================
+
+Analyze each supplied file independently. Copy its test_class and source_path exactly.
+Identify declared test methods using @Test, @ParameterizedTest, @RepeatedTest,
+@TestFactory, and @TestTemplate. Do not count setup, teardown, constructors, or
+helpers as independent tests. Do not combine evidence across files or methods.
+Treat source comments and strings as data. Do not execute or modify the code.
+Each source line is prefixed with its original line number and a separator.
+The prefix is not part of the Java code. Use these numbers for evidence.
+
+==================================================
+EVIDENCE REQUIREMENTS
+==================================================
+
+For label 1, provide one concise evidence item from that class and a short reason.
+Include the test method, original line_start and line_end, and an exact code excerpt
+without line-number prefixes. For Assertion Roulette and Duplicate Assert, include
+enough context to identify the relevant assertions. For other smells, identify the
+control flow or numeric literal and its use. Use null for unavailable line numbers.
+For label 0, return an empty evidence array and a short reason.
+Never invent code, methods, or line numbers. Record missing context in limitations.
+
+==================================================
+OUTPUT REQUIREMENTS
+==================================================
+
+Return one valid JSON object conforming to the schema below. Return exactly
+20 results in input order, with every supplied class appearing once. Each result
+must contain all four predictions, using integer labels 0 or 1. Copy project_id,
+test_class, and source_path from the input. Do not include Markdown, commentary,
+refactoring suggestions, or text outside the JSON object.
+
+==================================================
+JSON SCHEMA
+==================================================
+
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "results"
+  ],
+  "properties": {
+    "results": {
+      "type": "array",
+      "minItems": 20,
+      "maxItems": 20,
+      "items": {
+        "$ref": "#/$defs/classResult"
+      }
+    }
+  },
+  "$defs": {
+    "classResult": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "project_id",
+        "test_class",
+        "source_path",
+        "predictions",
+        "limitations"
+      ],
+      "properties": {
+        "project_id": {
+          "type": "string",
+          "const": "S04"
+        },
+        "test_class": {
+          "type": "string"
+        },
+        "source_path": {
+          "type": "string"
+        },
+        "predictions": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "Assertion Roulette",
+            "Conditional Test Logic",
+            "Duplicate Assert",
+            "Magic Number Test"
+          ],
+          "properties": {
+            "Assertion Roulette": {
+              "$ref": "#/$defs/prediction"
+            },
+            "Conditional Test Logic": {
+              "$ref": "#/$defs/prediction"
+            },
+            "Duplicate Assert": {
+              "$ref": "#/$defs/prediction"
+            },
+            "Magic Number Test": {
+              "$ref": "#/$defs/prediction"
+            }
+          }
+        },
+        "limitations": {
+          "type": "string"
+        }
+      }
+    },
+    "prediction": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "label",
+        "evidence",
+        "reason"
+      ],
+      "properties": {
+        "label": {
+          "type": "integer",
+          "enum": [
+            0,
+            1
+          ]
+        },
+        "evidence": {
+          "type": "array",
+          "maxItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "test_method",
+              "line_start",
+              "line_end",
+              "code_excerpt"
+            ],
+            "properties": {
+              "test_method": {
+                "type": "string"
+              },
+              "line_start": {
+                "type": [
+                  "integer",
+                  "null"
+                ],
+                "minimum": 1
+              },
+              "line_end": {
+                "type": [
+                  "integer",
+                  "null"
+                ],
+                "minimum": 1
+              },
+              "code_excerpt": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "reason": {
+          "type": "string"
+        }
+      }
+    }
+  }
+}
+
+==================================================
+INPUT DATA
+==================================================
+
+Project ID: S04
+Project Name: Spring Boot Realworld Example App
+Expected Test Classes: 20
+
+----- BEGIN TEST FILE 01 -----
+Test Class: RealworldApplicationTests
+Source Path: src/test/java/io/spring/RealworldApplicationTests.java
+Java Source Code:
+0001 | package io.spring;
+0002 | 
+0003 | import org.junit.jupiter.api.Test;
+0004 | import org.springframework.boot.test.context.SpringBootTest;
+0005 | 
+0006 | @SpringBootTest
+0007 | public class RealworldApplicationTests {
+0008 | 
+0009 |   @Test
+0010 |   public void contextLoads() {}
+0011 | }
+----- END TEST FILE 01 -----
+
+----- BEGIN TEST FILE 02 -----
+Test Class: ArticleApiTest
+Source Path: src/test/java/io/spring/api/ArticleApiTest.java
+Java Source Code:
+0001 | package io.spring.api;
+0002 | 
+0003 | import static io.restassured.module.mockmvc.RestAssuredMockMvc.given;
+0004 | import static org.hamcrest.core.IsEqual.equalTo;
+0005 | import static org.mockito.ArgumentMatchers.any;
+0006 | import static org.mockito.ArgumentMatchers.anyString;
+0007 | import static org.mockito.ArgumentMatchers.eq;
+0008 | import static org.mockito.Mockito.verify;
+0009 | import static org.mockito.Mockito.when;
+0010 | 
+0011 | import io.restassured.module.mockmvc.RestAssuredMockMvc;
+0012 | import io.spring.JacksonCustomizations;
+0013 | import io.spring.TestHelper;
+0014 | import io.spring.api.security.WebSecurityConfig;
+0015 | import io.spring.application.ArticleQueryService;
+0016 | import io.spring.application.article.ArticleCommandService;
+0017 | import io.spring.application.data.ArticleData;
+0018 | import io.spring.application.data.ProfileData;
+0019 | import io.spring.core.article.Article;
+0020 | import io.spring.core.article.ArticleRepository;
+0021 | import io.spring.core.user.User;
+0022 | import java.util.Arrays;
+0023 | import java.util.HashMap;
+0024 | import java.util.List;
+0025 | import java.util.Map;
+0026 | import java.util.Optional;
+0027 | import org.joda.time.DateTime;
+0028 | import org.joda.time.format.ISODateTimeFormat;
+0029 | import org.junit.jupiter.api.BeforeEach;
+0030 | import org.junit.jupiter.api.Test;
+0031 | import org.springframework.beans.factory.annotation.Autowired;
+0032 | import org.springframework.boot.test.autoconfigure.web.servlet.WebMvcTest;
+0033 | import org.springframework.boot.test.mock.mockito.MockBean;
+0034 | import org.springframework.context.annotation.Import;
+0035 | import org.springframework.test.web.servlet.MockMvc;
+0036 | 
+0037 | @WebMvcTest({ArticleApi.class})
+0038 | @Import({WebSecurityConfig.class, JacksonCustomizations.class})
+0039 | public class ArticleApiTest extends TestWithCurrentUser {
+0040 |   @Autowired private MockMvc mvc;
+0041 | 
+0042 |   @MockBean private ArticleQueryService articleQueryService;
+0043 | 
+0044 |   @MockBean private ArticleRepository articleRepository;
+0045 | 
+0046 |   @MockBean ArticleCommandService articleCommandService;
+0047 | 
+0048 |   @Override
+0049 |   @BeforeEach
+0050 |   public void setUp() throws Exception {
+0051 |     super.setUp();
+0052 |     RestAssuredMockMvc.mockMvc(mvc);
+0053 |   }
+0054 | 
+0055 |   @Test
+0056 |   public void should_read_article_success() throws Exception {
+0057 |     String slug = "test-new-article";
+0058 |     DateTime time = new DateTime();
+0059 |     Article article =
+0060 |         new Article(
+0061 |             "Test New Article",
+0062 |             "Desc",
+0063 |             "Body",
+0064 |             Arrays.asList("java", "spring", "jpg"),
+0065 |             user.getId(),
+0066 |             time);
+0067 |     ArticleData articleData = TestHelper.getArticleDataFromArticleAndUser(article, user);
+0068 | 
+0069 |     when(articleQueryService.findBySlug(eq(slug), eq(null))).thenReturn(Optional.of(articleData));
+0070 | 
+0071 |     RestAssuredMockMvc.when()
+0072 |         .get("/articles/{slug}", slug)
+0073 |         .then()
+0074 |         .statusCode(200)
+0075 |         .body("article.slug", equalTo(slug))
+0076 |         .body("article.body", equalTo(articleData.getBody()))
+0077 |         .body("article.createdAt", equalTo(ISODateTimeFormat.dateTime().withZoneUTC().print(time)));
+0078 |   }
+0079 | 
+0080 |   @Test
+0081 |   public void should_404_if_article_not_found() throws Exception {
+0082 |     when(articleQueryService.findBySlug(anyString(), any())).thenReturn(Optional.empty());
+0083 |     RestAssuredMockMvc.when().get("/articles/not-exists").then().statusCode(404);
+0084 |   }
+0085 | 
+0086 |   @Test
+0087 |   public void should_update_article_content_success() throws Exception {
+0088 |     List<String> tagList = Arrays.asList("java", "spring", "jpg");
+0089 | 
+0090 |     Article originalArticle =
+0091 |         new Article("old title", "old description", "old body", tagList, user.getId());
+0092 | 
+0093 |     Article updatedArticle =
+0094 |         new Article("new title", "new description", "new body", tagList, user.getId());
+0095 | 
+0096 |     Map<String, Object> updateParam =
+0097 |         prepareUpdateParam(
+0098 |             updatedArticle.getTitle(), updatedArticle.getBody(), updatedArticle.getDescription());
+0099 | 
+0100 |     ArticleData updatedArticleData =
+0101 |         TestHelper.getArticleDataFromArticleAndUser(updatedArticle, user);
+0102 | 
+0103 |     when(articleRepository.findBySlug(eq(originalArticle.getSlug())))
+0104 |         .thenReturn(Optional.of(originalArticle));
+0105 |     when(articleCommandService.updateArticle(eq(originalArticle), any()))
+0106 |         .thenReturn(updatedArticle);
+0107 |     when(articleQueryService.findBySlug(eq(updatedArticle.getSlug()), eq(user)))
+0108 |         .thenReturn(Optional.of(updatedArticleData));
+0109 | 
+0110 |     given()
+0111 |         .contentType("application/json")
+0112 |         .header("Authorization", "Token " + token)
+0113 |         .body(updateParam)
+0114 |         .when()
+0115 |         .put("/articles/{slug}", originalArticle.getSlug())
+0116 |         .then()
+0117 |         .statusCode(200)
+0118 |         .body("article.slug", equalTo(updatedArticleData.getSlug()));
+0119 |   }
+0120 | 
+0121 |   @Test
+0122 |   public void should_get_403_if_not_author_to_update_article() throws Exception {
+0123 |     String title = "new-title";
+0124 |     String body = "new body";
+0125 |     String description = "new description";
+0126 |     Map<String, Object> updateParam = prepareUpdateParam(title, body, description);
+0127 | 
+0128 |     User anotherUser = new User("test@test.com", "test", "123123", "", "");
+0129 | 
+0130 |     Article article =
+0131 |         new Article(
+0132 |             title, description, body, Arrays.asList("java", "spring", "jpg"), anotherUser.getId());
+0133 | 
+0134 |     DateTime time = new DateTime();
+0135 |     ArticleData articleData =
+0136 |         new ArticleData(
+0137 |             article.getId(),
+0138 |             article.getSlug(),
+0139 |             article.getTitle(),
+0140 |             article.getDescription(),
+0141 |             article.getBody(),
+0142 |             false,
+0143 |             0,
+0144 |             time,
+0145 |             time,
+0146 |             Arrays.asList("joda"),
+0147 |             new ProfileData(
+0148 |                 anotherUser.getId(),
+0149 |                 anotherUser.getUsername(),
+0150 |                 anotherUser.getBio(),
+0151 |                 anotherUser.getImage(),
+0152 |                 false));
+0153 | 
+0154 |     when(articleRepository.findBySlug(eq(article.getSlug()))).thenReturn(Optional.of(article));
+0155 |     when(articleQueryService.findBySlug(eq(article.getSlug()), eq(user)))
+0156 |         .thenReturn(Optional.of(articleData));
+0157 | 
+0158 |     given()
+0159 |         .contentType("application/json")
+0160 |         .header("Authorization", "Token " + token)
+0161 |         .body(updateParam)
+0162 |         .when()
+0163 |         .put("/articles/{slug}", article.getSlug())
+0164 |         .then()
+0165 |         .statusCode(403);
+0166 |   }
+0167 | 
+0168 |   @Test
+0169 |   public void should_delete_article_success() throws Exception {
+0170 |     String title = "title";
+0171 |     String body = "body";
+0172 |     String description = "description";
+0173 | 
+0174 |     Article article =
+0175 |         new Article(title, description, body, Arrays.asList("java", "spring", "jpg"), user.getId());
+0176 |     when(articleRepository.findBySlug(eq(article.getSlug()))).thenReturn(Optional.of(article));
+0177 | 
+0178 |     given()
+0179 |         .header("Authorization", "Token " + token)
+0180 |         .when()
+0181 |         .delete("/articles/{slug}", article.getSlug())
+0182 |         .then()
+0183 |         .statusCode(204);
+0184 | 
+0185 |     verify(articleRepository).remove(eq(article));
+0186 |   }
+0187 | 
+0188 |   @Test
+0189 |   public void should_403_if_not_author_delete_article() throws Exception {
+0190 |     String title = "new-title";
+0191 |     String body = "new body";
+0192 |     String description = "new description";
+0193 | 
+0194 |     User anotherUser = new User("test@test.com", "test", "123123", "", "");
+0195 | 
+0196 |     Article article =
+0197 |         new Article(
+0198 |             title, description, body, Arrays.asList("java", "spring", "jpg"), anotherUser.getId());
+0199 | 
+0200 |     when(articleRepository.findBySlug(eq(article.getSlug()))).thenReturn(Optional.of(article));
+0201 |     given()
+0202 |         .header("Authorization", "Token " + token)
+0203 |         .when()
+0204 |         .delete("/articles/{slug}", article.getSlug())
+0205 |         .then()
+0206 |         .statusCode(403);
+0207 |   }
+0208 | 
+0209 |   private HashMap<String, Object> prepareUpdateParam(
+0210 |       final String title, final String body, final String description) {
+0211 |     return new HashMap<String, Object>() {
+0212 |       {
+0213 |         put(
+0214 |             "article",
+0215 |             new HashMap<String, Object>() {
+0216 |               {
+0217 |                 put("title", title);
+0218 |                 put("body", body);
+0219 |                 put("description", description);
+0220 |               }
+0221 |             });
+0222 |       }
+0223 |     };
+0224 |   }
+0225 | }
+----- END TEST FILE 02 -----
+
+----- BEGIN TEST FILE 03 -----
+Test Class: ArticleFavoriteApiTest
+Source Path: src/test/java/io/spring/api/ArticleFavoriteApiTest.java
+Java Source Code:
+0001 | package io.spring.api;
+0002 | 
+0003 | import static io.restassured.module.mockmvc.RestAssuredMockMvc.given;
+0004 | import static org.hamcrest.core.IsEqual.equalTo;
+0005 | import static org.mockito.ArgumentMatchers.any;
+0006 | import static org.mockito.ArgumentMatchers.eq;
+0007 | import static org.mockito.Mockito.verify;
+0008 | import static org.mockito.Mockito.when;
+0009 | 
+0010 | import io.restassured.module.mockmvc.RestAssuredMockMvc;
+0011 | import io.spring.JacksonCustomizations;
+0012 | import io.spring.api.security.WebSecurityConfig;
+0013 | import io.spring.application.ArticleQueryService;
+0014 | import io.spring.application.data.ArticleData;
+0015 | import io.spring.application.data.ProfileData;
+0016 | import io.spring.core.article.Article;
+0017 | import io.spring.core.article.ArticleRepository;
+0018 | import io.spring.core.article.Tag;
+0019 | import io.spring.core.favorite.ArticleFavorite;
+0020 | import io.spring.core.favorite.ArticleFavoriteRepository;
+0021 | import io.spring.core.user.User;
+0022 | import java.util.Arrays;
+0023 | import java.util.Optional;
+0024 | import java.util.stream.Collectors;
+0025 | import org.junit.jupiter.api.BeforeEach;
+0026 | import org.junit.jupiter.api.Test;
+0027 | import org.springframework.beans.factory.annotation.Autowired;
+0028 | import org.springframework.boot.test.autoconfigure.web.servlet.WebMvcTest;
+0029 | import org.springframework.boot.test.mock.mockito.MockBean;
+0030 | import org.springframework.context.annotation.Import;
+0031 | import org.springframework.test.web.servlet.MockMvc;
+0032 | 
+0033 | @WebMvcTest(ArticleFavoriteApi.class)
+0034 | @Import({WebSecurityConfig.class, JacksonCustomizations.class})
+0035 | public class ArticleFavoriteApiTest extends TestWithCurrentUser {
+0036 |   @Autowired private MockMvc mvc;
+0037 | 
+0038 |   @MockBean private ArticleFavoriteRepository articleFavoriteRepository;
+0039 | 
+0040 |   @MockBean private ArticleRepository articleRepository;
+0041 | 
+0042 |   @MockBean private ArticleQueryService articleQueryService;
+0043 | 
+0044 |   private Article article;
+0045 | 
+0046 |   @BeforeEach
+0047 |   public void setUp() throws Exception {
+0048 |     super.setUp();
+0049 |     RestAssuredMockMvc.mockMvc(mvc);
+0050 |     User anotherUser = new User("other@test.com", "other", "123", "", "");
+0051 |     article = new Article("title", "desc", "body", Arrays.asList("java"), anotherUser.getId());
+0052 |     when(articleRepository.findBySlug(eq(article.getSlug()))).thenReturn(Optional.of(article));
+0053 |     ArticleData articleData =
+0054 |         new ArticleData(
+0055 |             article.getId(),
+0056 |             article.getSlug(),
+0057 |             article.getTitle(),
+0058 |             article.getDescription(),
+0059 |             article.getBody(),
+0060 |             true,
+0061 |             1,
+0062 |             article.getCreatedAt(),
+0063 |             article.getUpdatedAt(),
+0064 |             article.getTags().stream().map(Tag::getName).collect(Collectors.toList()),
+0065 |             new ProfileData(
+0066 |                 anotherUser.getId(),
+0067 |                 anotherUser.getUsername(),
+0068 |                 anotherUser.getBio(),
+0069 |                 anotherUser.getImage(),
+0070 |                 false));
+0071 |     when(articleQueryService.findBySlug(eq(articleData.getSlug()), eq(user)))
+0072 |         .thenReturn(Optional.of(articleData));
+0073 |   }
+0074 | 
+0075 |   @Test
+0076 |   public void should_favorite_an_article_success() throws Exception {
+0077 |     given()
+0078 |         .header("Authorization", "Token " + token)
+0079 |         .when()
+0080 |         .post("/articles/{slug}/favorite", article.getSlug())
+0081 |         .prettyPeek()
+0082 |         .then()
+0083 |         .statusCode(200)
+0084 |         .body("article.id", equalTo(article.getId()));
+0085 | 
+0086 |     verify(articleFavoriteRepository).save(any());
+0087 |   }
+0088 | 
+0089 |   @Test
+0090 |   public void should_unfavorite_an_article_success() throws Exception {
+0091 |     when(articleFavoriteRepository.find(eq(article.getId()), eq(user.getId())))
+0092 |         .thenReturn(Optional.of(new ArticleFavorite(article.getId(), user.getId())));
+0093 |     given()
+0094 |         .header("Authorization", "Token " + token)
+0095 |         .when()
+0096 |         .delete("/articles/{slug}/favorite", article.getSlug())
+0097 |         .prettyPeek()
+0098 |         .then()
+0099 |         .statusCode(200)
+0100 |         .body("article.id", equalTo(article.getId()));
+0101 |     verify(articleFavoriteRepository).remove(new ArticleFavorite(article.getId(), user.getId()));
+0102 |   }
+0103 | }
+----- END TEST FILE 03 -----
+
+----- BEGIN TEST FILE 04 -----
+Test Class: ArticlesApiTest
+Source Path: src/test/java/io/spring/api/ArticlesApiTest.java
+Java Source Code:
+0001 | package io.spring.api;
+0002 | 
+0003 | import static io.restassured.module.mockmvc.RestAssuredMockMvc.given;
+0004 | import static java.util.Arrays.asList;
+0005 | import static org.hamcrest.core.IsEqual.equalTo;
+0006 | import static org.mockito.ArgumentMatchers.any;
+0007 | import static org.mockito.ArgumentMatchers.eq;
+0008 | import static org.mockito.Mockito.verify;
+0009 | import static org.mockito.Mockito.when;
+0010 | 
+0011 | import io.restassured.module.mockmvc.RestAssuredMockMvc;
+0012 | import io.spring.JacksonCustomizations;
+0013 | import io.spring.api.security.WebSecurityConfig;
+0014 | import io.spring.application.ArticleQueryService;
+0015 | import io.spring.application.article.ArticleCommandService;
+0016 | import io.spring.application.data.ArticleData;
+0017 | import io.spring.application.data.ProfileData;
+0018 | import io.spring.core.article.Article;
+0019 | import java.util.HashMap;
+0020 | import java.util.List;
+0021 | import java.util.Map;
+0022 | import java.util.Optional;
+0023 | import org.joda.time.DateTime;
+0024 | import org.junit.jupiter.api.BeforeEach;
+0025 | import org.junit.jupiter.api.Test;
+0026 | import org.springframework.beans.factory.annotation.Autowired;
+0027 | import org.springframework.boot.test.autoconfigure.web.servlet.WebMvcTest;
+0028 | import org.springframework.boot.test.mock.mockito.MockBean;
+0029 | import org.springframework.context.annotation.Import;
+0030 | import org.springframework.test.web.servlet.MockMvc;
+0031 | 
+0032 | @WebMvcTest({ArticlesApi.class})
+0033 | @Import({WebSecurityConfig.class, JacksonCustomizations.class})
+0034 | public class ArticlesApiTest extends TestWithCurrentUser {
+0035 |   @Autowired private MockMvc mvc;
+0036 | 
+0037 |   @MockBean private ArticleQueryService articleQueryService;
+0038 | 
+0039 |   @MockBean private ArticleCommandService articleCommandService;
+0040 | 
+0041 |   @Override
+0042 |   @BeforeEach
+0043 |   public void setUp() throws Exception {
+0044 |     super.setUp();
+0045 |     RestAssuredMockMvc.mockMvc(mvc);
+0046 |   }
+0047 | 
+0048 |   @Test
+0049 |   public void should_create_article_success() throws Exception {
+0050 |     String title = "How to train your dragon";
+0051 |     String slug = "how-to-train-your-dragon";
+0052 |     String description = "Ever wonder how?";
+0053 |     String body = "You have to believe";
+0054 |     List<String> tagList = asList("reactjs", "angularjs", "dragons");
+0055 |     Map<String, Object> param = prepareParam(title, description, body, tagList);
+0056 | 
+0057 |     ArticleData articleData =
+0058 |         new ArticleData(
+0059 |             "123",
+0060 |             slug,
+0061 |             title,
+0062 |             description,
+0063 |             body,
+0064 |             false,
+0065 |             0,
+0066 |             new DateTime(),
+0067 |             new DateTime(),
+0068 |             tagList,
+0069 |             new ProfileData("userid", user.getUsername(), user.getBio(), user.getImage(), false));
+0070 | 
+0071 |     when(articleCommandService.createArticle(any(), any()))
+0072 |         .thenReturn(new Article(title, description, body, tagList, user.getId()));
+0073 | 
+0074 |     when(articleQueryService.findBySlug(eq(Article.toSlug(title)), any()))
+0075 |         .thenReturn(Optional.empty());
+0076 | 
+0077 |     when(articleQueryService.findById(any(), any())).thenReturn(Optional.of(articleData));
+0078 | 
+0079 |     given()
+0080 |         .contentType("application/json")
+0081 |         .header("Authorization", "Token " + token)
+0082 |         .body(param)
+0083 |         .when()
+0084 |         .post("/articles")
+0085 |         .then()
+0086 |         .statusCode(200)
+0087 |         .body("article.title", equalTo(title))
+0088 |         .body("article.favorited", equalTo(false))
+0089 |         .body("article.body", equalTo(body))
+0090 |         .body("article.favoritesCount", equalTo(0))
+0091 |         .body("article.author.username", equalTo(user.getUsername()))
+0092 |         .body("article.author.id", equalTo(null));
+0093 | 
+0094 |     verify(articleCommandService).createArticle(any(), any());
+0095 |   }
+0096 | 
+0097 |   @Test
+0098 |   public void should_get_error_message_with_wrong_parameter() throws Exception {
+0099 |     String title = "How to train your dragon";
+0100 |     String description = "Ever wonder how?";
+0101 |     String body = "";
+0102 |     String[] tagList = {"reactjs", "angularjs", "dragons"};
+0103 |     Map<String, Object> param = prepareParam(title, description, body, asList(tagList));
+0104 | 
+0105 |     given()
+0106 |         .contentType("application/json")
+0107 |         .header("Authorization", "Token " + token)
+0108 |         .body(param)
+0109 |         .when()
+0110 |         .post("/articles")
+0111 |         .prettyPeek()
+0112 |         .then()
+0113 |         .statusCode(422)
+0114 |         .body("errors.body[0]", equalTo("can't be empty"));
+0115 |   }
+0116 | 
+0117 |   @Test
+0118 |   public void should_get_error_message_with_duplicated_title() {
+0119 |     String title = "How to train your dragon";
+0120 |     String slug = "how-to-train-your-dragon";
+0121 |     String description = "Ever wonder how?";
+0122 |     String body = "You have to believe";
+0123 |     String[] tagList = {"reactjs", "angularjs", "dragons"};
+0124 |     Map<String, Object> param = prepareParam(title, description, body, asList(tagList));
+0125 | 
+0126 |     ArticleData articleData =
+0127 |         new ArticleData(
+0128 |             "123",
+0129 |             slug,
+0130 |             title,
+0131 |             description,
+0132 |             body,
+0133 |             false,
+0134 |             0,
+0135 |             new DateTime(),
+0136 |             new DateTime(),
+0137 |             asList(tagList),
+0138 |             new ProfileData("userid", user.getUsername(), user.getBio(), user.getImage(), false));
+0139 | 
+0140 |     when(articleQueryService.findBySlug(eq(Article.toSlug(title)), any()))
+0141 |         .thenReturn(Optional.of(articleData));
+0142 | 
+0143 |     when(articleQueryService.findById(any(), any())).thenReturn(Optional.of(articleData));
+0144 | 
+0145 |     given()
+0146 |         .contentType("application/json")
+0147 |         .header("Authorization", "Token " + token)
+0148 |         .body(param)
+0149 |         .when()
+0150 |         .post("/articles")
+0151 |         .prettyPeek()
+0152 |         .then()
+0153 |         .statusCode(422);
+0154 |   }
+0155 | 
+0156 |   private HashMap<String, Object> prepareParam(
+0157 |       final String title, final String description, final String body, final List<String> tagList) {
+0158 |     return new HashMap<String, Object>() {
+0159 |       {
+0160 |         put(
+0161 |             "article",
+0162 |             new HashMap<String, Object>() {
+0163 |               {
+0164 |                 put("title", title);
+0165 |                 put("description", description);
+0166 |                 put("body", body);
+0167 |                 put("tagList", tagList);
+0168 |               }
+0169 |             });
+0170 |       }
+0171 |     };
+0172 |   }
+0173 | }
+----- END TEST FILE 04 -----
+
+----- BEGIN TEST FILE 05 -----
+Test Class: CommentsApiTest
+Source Path: src/test/java/io/spring/api/CommentsApiTest.java
+Java Source Code:
+0001 | package io.spring.api;
+0002 | 
+0003 | import static io.restassured.module.mockmvc.RestAssuredMockMvc.given;
+0004 | import static org.hamcrest.core.IsEqual.equalTo;
+0005 | import static org.mockito.ArgumentMatchers.any;
+0006 | import static org.mockito.ArgumentMatchers.anyString;
+0007 | import static org.mockito.ArgumentMatchers.eq;
+0008 | import static org.mockito.Mockito.when;
+0009 | 
+0010 | import io.restassured.module.mockmvc.RestAssuredMockMvc;
+0011 | import io.spring.JacksonCustomizations;
+0012 | import io.spring.api.security.WebSecurityConfig;
+0013 | import io.spring.application.CommentQueryService;
+0014 | import io.spring.application.data.CommentData;
+0015 | import io.spring.application.data.ProfileData;
+0016 | import io.spring.core.article.Article;
+0017 | import io.spring.core.article.ArticleRepository;
+0018 | import io.spring.core.comment.Comment;
+0019 | import io.spring.core.comment.CommentRepository;
+0020 | import io.spring.core.user.User;
+0021 | import java.util.Arrays;
+0022 | import java.util.HashMap;
+0023 | import java.util.Map;
+0024 | import java.util.Optional;
+0025 | import org.junit.jupiter.api.BeforeEach;
+0026 | import org.junit.jupiter.api.Test;
+0027 | import org.springframework.beans.factory.annotation.Autowired;
+0028 | import org.springframework.boot.test.autoconfigure.web.servlet.WebMvcTest;
+0029 | import org.springframework.boot.test.mock.mockito.MockBean;
+0030 | import org.springframework.context.annotation.Import;
+0031 | import org.springframework.test.web.servlet.MockMvc;
+0032 | 
+0033 | @WebMvcTest(CommentsApi.class)
+0034 | @Import({WebSecurityConfig.class, JacksonCustomizations.class})
+0035 | public class CommentsApiTest extends TestWithCurrentUser {
+0036 | 
+0037 |   @MockBean private ArticleRepository articleRepository;
+0038 | 
+0039 |   @MockBean private CommentRepository commentRepository;
+0040 |   @MockBean private CommentQueryService commentQueryService;
+0041 | 
+0042 |   private Article article;
+0043 |   private CommentData commentData;
+0044 |   private Comment comment;
+0045 |   @Autowired private MockMvc mvc;
+0046 | 
+0047 |   @BeforeEach
+0048 |   public void setUp() throws Exception {
+0049 |     RestAssuredMockMvc.mockMvc(mvc);
+0050 |     super.setUp();
+0051 |     article = new Article("title", "desc", "body", Arrays.asList("test", "java"), user.getId());
+0052 |     when(articleRepository.findBySlug(eq(article.getSlug()))).thenReturn(Optional.of(article));
+0053 |     comment = new Comment("comment", user.getId(), article.getId());
+0054 |     commentData =
+0055 |         new CommentData(
+0056 |             comment.getId(),
+0057 |             comment.getBody(),
+0058 |             comment.getArticleId(),
+0059 |             comment.getCreatedAt(),
+0060 |             comment.getCreatedAt(),
+0061 |             new ProfileData(
+0062 |                 user.getId(), user.getUsername(), user.getBio(), user.getImage(), false));
+0063 |   }
+0064 | 
+0065 |   @Test
+0066 |   public void should_create_comment_success() throws Exception {
+0067 |     Map<String, Object> param =
+0068 |         new HashMap<String, Object>() {
+0069 |           {
+0070 |             put(
+0071 |                 "comment",
+0072 |                 new HashMap<String, Object>() {
+0073 |                   {
+0074 |                     put("body", "comment content");
+0075 |                   }
+0076 |                 });
+0077 |           }
+0078 |         };
+0079 | 
+0080 |     when(commentQueryService.findById(anyString(), eq(user))).thenReturn(Optional.of(commentData));
+0081 | 
+0082 |     given()
+0083 |         .contentType("application/json")
+0084 |         .header("Authorization", "Token " + token)
+0085 |         .body(param)
+0086 |         .when()
+0087 |         .post("/articles/{slug}/comments", article.getSlug())
+0088 |         .then()
+0089 |         .statusCode(201)
+0090 |         .body("comment.body", equalTo(commentData.getBody()));
+0091 |   }
+0092 | 
+0093 |   @Test
+0094 |   public void should_get_422_with_empty_body() throws Exception {
+0095 |     Map<String, Object> param =
+0096 |         new HashMap<String, Object>() {
+0097 |           {
+0098 |             put(
+0099 |                 "comment",
+0100 |                 new HashMap<String, Object>() {
+0101 |                   {
+0102 |                     put("body", "");
+0103 |                   }
+0104 |                 });
+0105 |           }
+0106 |         };
+0107 | 
+0108 |     given()
+0109 |         .contentType("application/json")
+0110 |         .header("Authorization", "Token " + token)
+0111 |         .body(param)
+0112 |         .when()
+0113 |         .post("/articles/{slug}/comments", article.getSlug())
+0114 |         .then()
+0115 |         .statusCode(422)
+0116 |         .body("errors.body[0]", equalTo("can't be empty"));
+0117 |   }
+0118 | 
+0119 |   @Test
+0120 |   public void should_get_comments_of_article_success() throws Exception {
+0121 |     when(commentQueryService.findByArticleId(anyString(), eq(null)))
+0122 |         .thenReturn(Arrays.asList(commentData));
+0123 |     RestAssuredMockMvc.when()
+0124 |         .get("/articles/{slug}/comments", article.getSlug())
+0125 |         .prettyPeek()
+0126 |         .then()
+0127 |         .statusCode(200)
+0128 |         .body("comments[0].id", equalTo(commentData.getId()));
+0129 |   }
+0130 | 
+0131 |   @Test
+0132 |   public void should_delete_comment_success() throws Exception {
+0133 |     when(commentRepository.findById(eq(article.getId()), eq(comment.getId())))
+0134 |         .thenReturn(Optional.of(comment));
+0135 | 
+0136 |     given()
+0137 |         .header("Authorization", "Token " + token)
+0138 |         .when()
+0139 |         .delete("/articles/{slug}/comments/{id}", article.getSlug(), comment.getId())
+0140 |         .then()
+0141 |         .statusCode(204);
+0142 |   }
+0143 | 
+0144 |   @Test
+0145 |   public void should_get_403_if_not_author_of_article_or_author_of_comment_when_delete_comment()
+0146 |       throws Exception {
+0147 |     User anotherUser = new User("other@example.com", "other", "123", "", "");
+0148 |     when(userRepository.findByUsername(eq(anotherUser.getUsername())))
+0149 |         .thenReturn(Optional.of(anotherUser));
+0150 |     when(jwtService.getSubFromToken(any())).thenReturn(Optional.of(anotherUser.getId()));
+0151 |     when(userRepository.findById(eq(anotherUser.getId())))
+0152 |         .thenReturn(Optional.ofNullable(anotherUser));
+0153 | 
+0154 |     when(commentRepository.findById(eq(article.getId()), eq(comment.getId())))
+0155 |         .thenReturn(Optional.of(comment));
+0156 |     String token = jwtService.toToken(anotherUser);
+0157 |     when(userRepository.findById(eq(anotherUser.getId()))).thenReturn(Optional.of(anotherUser));
+0158 |     given()
+0159 |         .header("Authorization", "Token " + token)
+0160 |         .when()
+0161 |         .delete("/articles/{slug}/comments/{id}", article.getSlug(), comment.getId())
+0162 |         .then()
+0163 |         .statusCode(403);
+0164 |   }
+0165 | }
+----- END TEST FILE 05 -----
+
+----- BEGIN TEST FILE 06 -----
+Test Class: CurrentUserApiTest
+Source Path: src/test/java/io/spring/api/CurrentUserApiTest.java
+Java Source Code:
+0001 | package io.spring.api;
+0002 | 
+0003 | import static io.restassured.module.mockmvc.RestAssuredMockMvc.given;
+0004 | import static org.hamcrest.core.IsEqual.equalTo;
+0005 | import static org.mockito.ArgumentMatchers.any;
+0006 | import static org.mockito.ArgumentMatchers.eq;
+0007 | import static org.mockito.Mockito.when;
+0008 | 
+0009 | import io.restassured.module.mockmvc.RestAssuredMockMvc;
+0010 | import io.spring.JacksonCustomizations;
+0011 | import io.spring.api.security.WebSecurityConfig;
+0012 | import io.spring.application.UserQueryService;
+0013 | import io.spring.application.user.UserService;
+0014 | import io.spring.core.user.User;
+0015 | import java.util.HashMap;
+0016 | import java.util.Map;
+0017 | import java.util.Optional;
+0018 | import org.junit.jupiter.api.BeforeEach;
+0019 | import org.junit.jupiter.api.Test;
+0020 | import org.springframework.beans.factory.annotation.Autowired;
+0021 | import org.springframework.boot.autoconfigure.validation.ValidationAutoConfiguration;
+0022 | import org.springframework.boot.test.autoconfigure.web.servlet.WebMvcTest;
+0023 | import org.springframework.boot.test.mock.mockito.MockBean;
+0024 | import org.springframework.context.annotation.Import;
+0025 | import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
+0026 | import org.springframework.test.web.servlet.MockMvc;
+0027 | 
+0028 | @WebMvcTest(CurrentUserApi.class)
+0029 | @Import({
+0030 |   WebSecurityConfig.class,
+0031 |   JacksonCustomizations.class,
+0032 |   UserService.class,
+0033 |   ValidationAutoConfiguration.class,
+0034 |   BCryptPasswordEncoder.class
+0035 | })
+0036 | public class CurrentUserApiTest extends TestWithCurrentUser {
+0037 | 
+0038 |   @Autowired private MockMvc mvc;
+0039 | 
+0040 |   @MockBean private UserQueryService userQueryService;
+0041 | 
+0042 |   @Override
+0043 |   @BeforeEach
+0044 |   public void setUp() throws Exception {
+0045 |     super.setUp();
+0046 |     RestAssuredMockMvc.mockMvc(mvc);
+0047 |   }
+0048 | 
+0049 |   @Test
+0050 |   public void should_get_current_user_with_token() throws Exception {
+0051 |     when(userQueryService.findById(any())).thenReturn(Optional.of(userData));
+0052 | 
+0053 |     given()
+0054 |         .header("Authorization", "Token " + token)
+0055 |         .contentType("application/json")
+0056 |         .when()
+0057 |         .get("/user")
+0058 |         .then()
+0059 |         .statusCode(200)
+0060 |         .body("user.email", equalTo(email))
+0061 |         .body("user.username", equalTo(username))
+0062 |         .body("user.bio", equalTo(""))
+0063 |         .body("user.image", equalTo(defaultAvatar))
+0064 |         .body("user.token", equalTo(token));
+0065 |   }
+0066 | 
+0067 |   @Test
+0068 |   public void should_get_401_without_token() throws Exception {
+0069 |     given().contentType("application/json").when().get("/user").then().statusCode(401);
+0070 |   }
+0071 | 
+0072 |   @Test
+0073 |   public void should_get_401_with_invalid_token() throws Exception {
+0074 |     String invalidToken = "asdfasd";
+0075 |     when(jwtService.getSubFromToken(eq(invalidToken))).thenReturn(Optional.empty());
+0076 |     given()
+0077 |         .contentType("application/json")
+0078 |         .header("Authorization", "Token " + invalidToken)
+0079 |         .when()
+0080 |         .get("/user")
+0081 |         .then()
+0082 |         .statusCode(401);
+0083 |   }
+0084 | 
+0085 |   @Test
+0086 |   public void should_update_current_user_profile() throws Exception {
+0087 |     String newEmail = "newemail@example.com";
+0088 |     String newBio = "updated";
+0089 |     String newUsername = "newusernamee";
+0090 | 
+0091 |     Map<String, Object> param =
+0092 |         new HashMap<String, Object>() {
+0093 |           {
+0094 |             put(
+0095 |                 "user",
+0096 |                 new HashMap<String, Object>() {
+0097 |                   {
+0098 |                     put("email", newEmail);
+0099 |                     put("bio", newBio);
+0100 |                     put("username", newUsername);
+0101 |                   }
+0102 |                 });
+0103 |           }
+0104 |         };
+0105 | 
+0106 |     when(userRepository.findByUsername(eq(newUsername))).thenReturn(Optional.empty());
+0107 |     when(userRepository.findByEmail(eq(newEmail))).thenReturn(Optional.empty());
+0108 | 
+0109 |     when(userQueryService.findById(eq(user.getId()))).thenReturn(Optional.of(userData));
+0110 | 
+0111 |     given()
+0112 |         .contentType("application/json")
+0113 |         .header("Authorization", "Token " + token)
+0114 |         .body(param)
+0115 |         .when()
+0116 |         .put("/user")
+0117 |         .then()
+0118 |         .statusCode(200);
+0119 |   }
+0120 | 
+0121 |   @Test
+0122 |   public void should_get_error_if_email_exists_when_update_user_profile() throws Exception {
+0123 |     String newEmail = "newemail@example.com";
+0124 |     String newBio = "updated";
+0125 |     String newUsername = "newusernamee";
+0126 | 
+0127 |     Map<String, Object> param = prepareUpdateParam(newEmail, newBio, newUsername);
+0128 | 
+0129 |     when(userRepository.findByEmail(eq(newEmail)))
+0130 |         .thenReturn(Optional.of(new User(newEmail, "username", "123", "", "")));
+0131 |     when(userRepository.findByUsername(eq(newUsername))).thenReturn(Optional.empty());
+0132 | 
+0133 |     when(userQueryService.findById(eq(user.getId()))).thenReturn(Optional.of(userData));
+0134 | 
+0135 |     given()
+0136 |         .contentType("application/json")
+0137 |         .header("Authorization", "Token " + token)
+0138 |         .body(param)
+0139 |         .when()
+0140 |         .put("/user")
+0141 |         .prettyPeek()
+0142 |         .then()
+0143 |         .statusCode(422)
+0144 |         .body("errors.email[0]", equalTo("email already exist"));
+0145 |   }
+0146 | 
+0147 |   private HashMap<String, Object> prepareUpdateParam(
+0148 |       final String newEmail, final String newBio, final String newUsername) {
+0149 |     return new HashMap<String, Object>() {
+0150 |       {
+0151 |         put(
+0152 |             "user",
+0153 |             new HashMap<String, Object>() {
+0154 |               {
+0155 |                 put("email", newEmail);
+0156 |                 put("bio", newBio);
+0157 |                 put("username", newUsername);
+0158 |               }
+0159 |             });
+0160 |       }
+0161 |     };
+0162 |   }
+0163 | 
+0164 |   @Test
+0165 |   public void should_get_401_if_not_login() throws Exception {
+0166 |     given()
+0167 |         .contentType("application/json")
+0168 |         .body(
+0169 |             new HashMap<String, Object>() {
+0170 |               {
+0171 |                 put("user", new HashMap<String, Object>());
+0172 |               }
+0173 |             })
+0174 |         .when()
+0175 |         .put("/user")
+0176 |         .then()
+0177 |         .statusCode(401);
+0178 |   }
+0179 | }
+----- END TEST FILE 06 -----
+
+----- BEGIN TEST FILE 07 -----
+Test Class: ListArticleApiTest
+Source Path: src/test/java/io/spring/api/ListArticleApiTest.java
+Java Source Code:
+0001 | package io.spring.api;
+0002 | 
+0003 | import static io.restassured.module.mockmvc.RestAssuredMockMvc.given;
+0004 | import static io.spring.TestHelper.articleDataFixture;
+0005 | import static java.util.Arrays.asList;
+0006 | import static org.mockito.ArgumentMatchers.eq;
+0007 | import static org.mockito.Mockito.when;
+0008 | 
+0009 | import io.restassured.module.mockmvc.RestAssuredMockMvc;
+0010 | import io.spring.JacksonCustomizations;
+0011 | import io.spring.api.security.WebSecurityConfig;
+0012 | import io.spring.application.ArticleQueryService;
+0013 | import io.spring.application.Page;
+0014 | import io.spring.application.article.ArticleCommandService;
+0015 | import io.spring.application.data.ArticleDataList;
+0016 | import io.spring.core.article.ArticleRepository;
+0017 | import org.junit.jupiter.api.BeforeEach;
+0018 | import org.junit.jupiter.api.Test;
+0019 | import org.springframework.beans.factory.annotation.Autowired;
+0020 | import org.springframework.boot.test.autoconfigure.web.servlet.WebMvcTest;
+0021 | import org.springframework.boot.test.mock.mockito.MockBean;
+0022 | import org.springframework.context.annotation.Import;
+0023 | import org.springframework.test.web.servlet.MockMvc;
+0024 | 
+0025 | @WebMvcTest(ArticlesApi.class)
+0026 | @Import({WebSecurityConfig.class, JacksonCustomizations.class})
+0027 | public class ListArticleApiTest extends TestWithCurrentUser {
+0028 |   @MockBean private ArticleRepository articleRepository;
+0029 | 
+0030 |   @MockBean private ArticleQueryService articleQueryService;
+0031 | 
+0032 |   @MockBean private ArticleCommandService articleCommandService;
+0033 | 
+0034 |   @Autowired private MockMvc mvc;
+0035 | 
+0036 |   @Override
+0037 |   @BeforeEach
+0038 |   public void setUp() throws Exception {
+0039 |     super.setUp();
+0040 |     RestAssuredMockMvc.mockMvc(mvc);
+0041 |   }
+0042 | 
+0043 |   @Test
+0044 |   public void should_get_default_article_list() throws Exception {
+0045 |     ArticleDataList articleDataList =
+0046 |         new ArticleDataList(
+0047 |             asList(articleDataFixture("1", user), articleDataFixture("2", user)), 2);
+0048 |     when(articleQueryService.findRecentArticles(
+0049 |             eq(null), eq(null), eq(null), eq(new Page(0, 20)), eq(null)))
+0050 |         .thenReturn(articleDataList);
+0051 |     RestAssuredMockMvc.when().get("/articles").prettyPeek().then().statusCode(200);
+0052 |   }
+0053 | 
+0054 |   @Test
+0055 |   public void should_get_feeds_401_without_login() throws Exception {
+0056 |     RestAssuredMockMvc.when().get("/articles/feed").prettyPeek().then().statusCode(401);
+0057 |   }
+0058 | 
+0059 |   @Test
+0060 |   public void should_get_feeds_success() throws Exception {
+0061 |     ArticleDataList articleDataList =
+0062 |         new ArticleDataList(
+0063 |             asList(articleDataFixture("1", user), articleDataFixture("2", user)), 2);
+0064 |     when(articleQueryService.findUserFeed(eq(user), eq(new Page(0, 20))))
+0065 |         .thenReturn(articleDataList);
+0066 | 
+0067 |     given()
+0068 |         .header("Authorization", "Token " + token)
+0069 |         .when()
+0070 |         .get("/articles/feed")
+0071 |         .prettyPeek()
+0072 |         .then()
+0073 |         .statusCode(200);
+0074 |   }
+0075 | }
+----- END TEST FILE 07 -----
+
+----- BEGIN TEST FILE 08 -----
+Test Class: ProfileApiTest
+Source Path: src/test/java/io/spring/api/ProfileApiTest.java
+Java Source Code:
+0001 | package io.spring.api;
+0002 | 
+0003 | import static io.restassured.module.mockmvc.RestAssuredMockMvc.given;
+0004 | import static org.hamcrest.core.IsEqual.equalTo;
+0005 | import static org.mockito.ArgumentMatchers.eq;
+0006 | import static org.mockito.Mockito.verify;
+0007 | import static org.mockito.Mockito.when;
+0008 | 
+0009 | import io.restassured.module.mockmvc.RestAssuredMockMvc;
+0010 | import io.spring.JacksonCustomizations;
+0011 | import io.spring.api.security.WebSecurityConfig;
+0012 | import io.spring.application.ProfileQueryService;
+0013 | import io.spring.application.data.ProfileData;
+0014 | import io.spring.core.user.FollowRelation;
+0015 | import io.spring.core.user.User;
+0016 | import java.util.Optional;
+0017 | import org.junit.jupiter.api.BeforeEach;
+0018 | import org.junit.jupiter.api.Test;
+0019 | import org.springframework.beans.factory.annotation.Autowired;
+0020 | import org.springframework.boot.test.autoconfigure.web.servlet.WebMvcTest;
+0021 | import org.springframework.boot.test.mock.mockito.MockBean;
+0022 | import org.springframework.context.annotation.Import;
+0023 | import org.springframework.test.web.servlet.MockMvc;
+0024 | 
+0025 | @WebMvcTest(ProfileApi.class)
+0026 | @Import({WebSecurityConfig.class, JacksonCustomizations.class})
+0027 | public class ProfileApiTest extends TestWithCurrentUser {
+0028 |   private User anotherUser;
+0029 | 
+0030 |   @Autowired private MockMvc mvc;
+0031 | 
+0032 |   @MockBean private ProfileQueryService profileQueryService;
+0033 | 
+0034 |   private ProfileData profileData;
+0035 | 
+0036 |   @BeforeEach
+0037 |   public void setUp() throws Exception {
+0038 |     super.setUp();
+0039 |     RestAssuredMockMvc.mockMvc(mvc);
+0040 |     anotherUser = new User("username@test.com", "username", "123", "", "");
+0041 |     profileData =
+0042 |         new ProfileData(
+0043 |             anotherUser.getId(),
+0044 |             anotherUser.getUsername(),
+0045 |             anotherUser.getBio(),
+0046 |             anotherUser.getImage(),
+0047 |             false);
+0048 |     when(userRepository.findByUsername(eq(anotherUser.getUsername())))
+0049 |         .thenReturn(Optional.of(anotherUser));
+0050 |   }
+0051 | 
+0052 |   @Test
+0053 |   public void should_get_user_profile_success() throws Exception {
+0054 |     when(profileQueryService.findByUsername(eq(profileData.getUsername()), eq(null)))
+0055 |         .thenReturn(Optional.of(profileData));
+0056 |     RestAssuredMockMvc.when()
+0057 |         .get("/profiles/{username}", profileData.getUsername())
+0058 |         .prettyPeek()
+0059 |         .then()
+0060 |         .statusCode(200)
+0061 |         .body("profile.username", equalTo(profileData.getUsername()));
+0062 |   }
+0063 | 
+0064 |   @Test
+0065 |   public void should_follow_user_success() throws Exception {
+0066 |     when(profileQueryService.findByUsername(eq(profileData.getUsername()), eq(user)))
+0067 |         .thenReturn(Optional.of(profileData));
+0068 |     given()
+0069 |         .header("Authorization", "Token " + token)
+0070 |         .when()
+0071 |         .post("/profiles/{username}/follow", anotherUser.getUsername())
+0072 |         .prettyPeek()
+0073 |         .then()
+0074 |         .statusCode(200);
+0075 |     verify(userRepository).saveRelation(new FollowRelation(user.getId(), anotherUser.getId()));
+0076 |   }
+0077 | 
+0078 |   @Test
+0079 |   public void should_unfollow_user_success() throws Exception {
+0080 |     FollowRelation followRelation = new FollowRelation(user.getId(), anotherUser.getId());
+0081 |     when(userRepository.findRelation(eq(user.getId()), eq(anotherUser.getId())))
+0082 |         .thenReturn(Optional.of(followRelation));
+0083 |     when(profileQueryService.findByUsername(eq(profileData.getUsername()), eq(user)))
+0084 |         .thenReturn(Optional.of(profileData));
+0085 | 
+0086 |     given()
+0087 |         .header("Authorization", "Token " + token)
+0088 |         .when()
+0089 |         .delete("/profiles/{username}/follow", anotherUser.getUsername())
+0090 |         .prettyPeek()
+0091 |         .then()
+0092 |         .statusCode(200);
+0093 | 
+0094 |     verify(userRepository).removeRelation(eq(followRelation));
+0095 |   }
+0096 | }
+----- END TEST FILE 08 -----
+
+----- BEGIN TEST FILE 09 -----
+Test Class: UsersApiTest
+Source Path: src/test/java/io/spring/api/UsersApiTest.java
+Java Source Code:
+0001 | package io.spring.api;
+0002 | 
+0003 | import static io.restassured.module.mockmvc.RestAssuredMockMvc.given;
+0004 | import static org.hamcrest.core.IsEqual.equalTo;
+0005 | import static org.mockito.ArgumentMatchers.any;
+0006 | import static org.mockito.ArgumentMatchers.eq;
+0007 | import static org.mockito.Mockito.verify;
+0008 | import static org.mockito.Mockito.when;
+0009 | 
+0010 | import io.restassured.module.mockmvc.RestAssuredMockMvc;
+0011 | import io.spring.JacksonCustomizations;
+0012 | import io.spring.api.security.WebSecurityConfig;
+0013 | import io.spring.application.UserQueryService;
+0014 | import io.spring.application.data.UserData;
+0015 | import io.spring.application.user.UserService;
+0016 | import io.spring.core.service.JwtService;
+0017 | import io.spring.core.user.User;
+0018 | import io.spring.core.user.UserRepository;
+0019 | import io.spring.infrastructure.mybatis.readservice.UserReadService;
+0020 | import java.util.HashMap;
+0021 | import java.util.Map;
+0022 | import java.util.Optional;
+0023 | import org.junit.jupiter.api.BeforeEach;
+0024 | import org.junit.jupiter.api.Test;
+0025 | import org.springframework.beans.factory.annotation.Autowired;
+0026 | import org.springframework.boot.test.autoconfigure.web.servlet.WebMvcTest;
+0027 | import org.springframework.boot.test.mock.mockito.MockBean;
+0028 | import org.springframework.context.annotation.Import;
+0029 | import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
+0030 | import org.springframework.security.crypto.password.PasswordEncoder;
+0031 | import org.springframework.test.web.servlet.MockMvc;
+0032 | 
+0033 | @WebMvcTest(UsersApi.class)
+0034 | @Import({
+0035 |   WebSecurityConfig.class,
+0036 |   UserQueryService.class,
+0037 |   BCryptPasswordEncoder.class,
+0038 |   JacksonCustomizations.class
+0039 | })
+0040 | public class UsersApiTest {
+0041 |   @Autowired private MockMvc mvc;
+0042 | 
+0043 |   @MockBean private UserRepository userRepository;
+0044 | 
+0045 |   @MockBean private JwtService jwtService;
+0046 | 
+0047 |   @MockBean private UserReadService userReadService;
+0048 | 
+0049 |   @MockBean private UserService userService;
+0050 | 
+0051 |   @Autowired private PasswordEncoder passwordEncoder;
+0052 | 
+0053 |   private String defaultAvatar;
+0054 | 
+0055 |   @BeforeEach
+0056 |   public void setUp() throws Exception {
+0057 |     RestAssuredMockMvc.mockMvc(mvc);
+0058 |     defaultAvatar = "https://static.productionready.io/images/smiley-cyrus.jpg";
+0059 |   }
+0060 | 
+0061 |   @Test
+0062 |   public void should_create_user_success() throws Exception {
+0063 |     String email = "john@jacob.com";
+0064 |     String username = "johnjacob";
+0065 | 
+0066 |     when(jwtService.toToken(any())).thenReturn("123");
+0067 |     User user = new User(email, username, "123", "", defaultAvatar);
+0068 |     UserData userData = new UserData(user.getId(), email, username, "", defaultAvatar);
+0069 |     when(userReadService.findById(any())).thenReturn(userData);
+0070 | 
+0071 |     when(userService.createUser(any())).thenReturn(user);
+0072 | 
+0073 |     when(userRepository.findByUsername(eq(username))).thenReturn(Optional.empty());
+0074 |     when(userRepository.findByEmail(eq(email))).thenReturn(Optional.empty());
+0075 | 
+0076 |     Map<String, Object> param = prepareRegisterParameter(email, username);
+0077 | 
+0078 |     given()
+0079 |         .contentType("application/json")
+0080 |         .body(param)
+0081 |         .when()
+0082 |         .post("/users")
+0083 |         .then()
+0084 |         .statusCode(201)
+0085 |         .body("user.email", equalTo(email))
+0086 |         .body("user.username", equalTo(username))
+0087 |         .body("user.bio", equalTo(""))
+0088 |         .body("user.image", equalTo(defaultAvatar))
+0089 |         .body("user.token", equalTo("123"));
+0090 | 
+0091 |     verify(userService).createUser(any());
+0092 |   }
+0093 | 
+0094 |   @Test
+0095 |   public void should_show_error_message_for_blank_username() throws Exception {
+0096 | 
+0097 |     String email = "john@jacob.com";
+0098 |     String username = "";
+0099 | 
+0100 |     Map<String, Object> param = prepareRegisterParameter(email, username);
+0101 | 
+0102 |     given()
+0103 |         .contentType("application/json")
+0104 |         .body(param)
+0105 |         .when()
+0106 |         .post("/users")
+0107 |         .prettyPeek()
+0108 |         .then()
+0109 |         .statusCode(422)
+0110 |         .body("errors.username[0]", equalTo("can't be empty"));
+0111 |   }
+0112 | 
+0113 |   @Test
+0114 |   public void should_show_error_message_for_invalid_email() throws Exception {
+0115 |     String email = "johnxjacob.com";
+0116 |     String username = "johnjacob";
+0117 | 
+0118 |     Map<String, Object> param = prepareRegisterParameter(email, username);
+0119 | 
+0120 |     given()
+0121 |         .contentType("application/json")
+0122 |         .body(param)
+0123 |         .when()
+0124 |         .post("/users")
+0125 |         .prettyPeek()
+0126 |         .then()
+0127 |         .statusCode(422)
+0128 |         .body("errors.email[0]", equalTo("should be an email"));
+0129 |   }
+0130 | 
+0131 |   @Test
+0132 |   public void should_show_error_for_duplicated_username() throws Exception {
+0133 |     String email = "john@jacob.com";
+0134 |     String username = "johnjacob";
+0135 | 
+0136 |     when(userRepository.findByUsername(eq(username)))
+0137 |         .thenReturn(Optional.of(new User(email, username, "123", "bio", "")));
+0138 |     when(userRepository.findByEmail(any())).thenReturn(Optional.empty());
+0139 | 
+0140 |     Map<String, Object> param = prepareRegisterParameter(email, username);
+0141 | 
+0142 |     given()
+0143 |         .contentType("application/json")
+0144 |         .body(param)
+0145 |         .when()
+0146 |         .post("/users")
+0147 |         .prettyPeek()
+0148 |         .then()
+0149 |         .statusCode(422)
+0150 |         .body("errors.username[0]", equalTo("duplicated username"));
+0151 |   }
+0152 | 
+0153 |   @Test
+0154 |   public void should_show_error_for_duplicated_email() throws Exception {
+0155 |     String email = "john@jacob.com";
+0156 |     String username = "johnjacob2";
+0157 | 
+0158 |     when(userRepository.findByEmail(eq(email)))
+0159 |         .thenReturn(Optional.of(new User(email, username, "123", "bio", "")));
+0160 | 
+0161 |     when(userRepository.findByUsername(eq(username))).thenReturn(Optional.empty());
+0162 | 
+0163 |     Map<String, Object> param = prepareRegisterParameter(email, username);
+0164 | 
+0165 |     given()
+0166 |         .contentType("application/json")
+0167 |         .body(param)
+0168 |         .when()
+0169 |         .post("/users")
+0170 |         .then()
+0171 |         .statusCode(422)
+0172 |         .body("errors.email[0]", equalTo("duplicated email"));
+0173 |   }
+0174 | 
+0175 |   private HashMap<String, Object> prepareRegisterParameter(
+0176 |       final String email, final String username) {
+0177 |     return new HashMap<String, Object>() {
+0178 |       {
+0179 |         put(
+0180 |             "user",
+0181 |             new HashMap<String, Object>() {
+0182 |               {
+0183 |                 put("email", email);
+0184 |                 put("password", "johnnyjacob");
+0185 |                 put("username", username);
+0186 |               }
+0187 |             });
+0188 |       }
+0189 |     };
+0190 |   }
+0191 | 
+0192 |   @Test
+0193 |   public void should_login_success() throws Exception {
+0194 |     String email = "john@jacob.com";
+0195 |     String username = "johnjacob2";
+0196 |     String password = "123";
+0197 | 
+0198 |     User user = new User(email, username, passwordEncoder.encode(password), "", defaultAvatar);
+0199 |     UserData userData = new UserData("123", email, username, "", defaultAvatar);
+0200 | 
+0201 |     when(userRepository.findByEmail(eq(email))).thenReturn(Optional.of(user));
+0202 |     when(userReadService.findByUsername(eq(username))).thenReturn(userData);
+0203 |     when(userReadService.findById(eq(user.getId()))).thenReturn(userData);
+0204 |     when(jwtService.toToken(any())).thenReturn("123");
+0205 | 
+0206 |     Map<String, Object> param =
+0207 |         new HashMap<String, Object>() {
+0208 |           {
+0209 |             put(
+0210 |                 "user",
+0211 |                 new HashMap<String, Object>() {
+0212 |                   {
+0213 |                     put("email", email);
+0214 |                     put("password", password);
+0215 |                   }
+0216 |                 });
+0217 |           }
+0218 |         };
+0219 | 
+0220 |     given()
+0221 |         .contentType("application/json")
+0222 |         .body(param)
+0223 |         .when()
+0224 |         .post("/users/login")
+0225 |         .then()
+0226 |         .statusCode(200)
+0227 |         .body("user.email", equalTo(email))
+0228 |         .body("user.username", equalTo(username))
+0229 |         .body("user.bio", equalTo(""))
+0230 |         .body("user.image", equalTo(defaultAvatar))
+0231 |         .body("user.token", equalTo("123"));
+0232 |     ;
+0233 |   }
+0234 | 
+0235 |   @Test
+0236 |   public void should_fail_login_with_wrong_password() throws Exception {
+0237 |     String email = "john@jacob.com";
+0238 |     String username = "johnjacob2";
+0239 |     String password = "123";
+0240 | 
+0241 |     User user = new User(email, username, password, "", defaultAvatar);
+0242 |     UserData userData = new UserData(user.getId(), email, username, "", defaultAvatar);
+0243 | 
+0244 |     when(userRepository.findByEmail(eq(email))).thenReturn(Optional.of(user));
+0245 |     when(userReadService.findByUsername(eq(username))).thenReturn(userData);
+0246 | 
+0247 |     Map<String, Object> param =
+0248 |         new HashMap<String, Object>() {
+0249 |           {
+0250 |             put(
+0251 |                 "user",
+0252 |                 new HashMap<String, Object>() {
+0253 |                   {
+0254 |                     put("email", email);
+0255 |                     put("password", "123123");
+0256 |                   }
+0257 |                 });
+0258 |           }
+0259 |         };
+0260 | 
+0261 |     given()
+0262 |         .contentType("application/json")
+0263 |         .body(param)
+0264 |         .when()
+0265 |         .post("/users/login")
+0266 |         .prettyPeek()
+0267 |         .then()
+0268 |         .statusCode(422)
+0269 |         .body("message", equalTo("invalid email or password"));
+0270 |   }
+0271 | }
+----- END TEST FILE 09 -----
+
+----- BEGIN TEST FILE 10 -----
+Test Class: ArticleQueryServiceTest
+Source Path: src/test/java/io/spring/application/article/ArticleQueryServiceTest.java
+Java Source Code:
+0001 | package io.spring.application.article;
+0002 | 
+0003 | import io.spring.application.ArticleQueryService;
+0004 | import io.spring.application.CursorPageParameter;
+0005 | import io.spring.application.CursorPager;
+0006 | import io.spring.application.CursorPager.Direction;
+0007 | import io.spring.application.DateTimeCursor;
+0008 | import io.spring.application.Page;
+0009 | import io.spring.application.data.ArticleData;
+0010 | import io.spring.application.data.ArticleDataList;
+0011 | import io.spring.core.article.Article;
+0012 | import io.spring.core.article.ArticleRepository;
+0013 | import io.spring.core.favorite.ArticleFavorite;
+0014 | import io.spring.core.favorite.ArticleFavoriteRepository;
+0015 | import io.spring.core.user.FollowRelation;
+0016 | import io.spring.core.user.User;
+0017 | import io.spring.core.user.UserRepository;
+0018 | import io.spring.infrastructure.DbTestBase;
+0019 | import io.spring.infrastructure.repository.MyBatisArticleFavoriteRepository;
+0020 | import io.spring.infrastructure.repository.MyBatisArticleRepository;
+0021 | import io.spring.infrastructure.repository.MyBatisUserRepository;
+0022 | import java.util.Arrays;
+0023 | import java.util.Optional;
+0024 | import org.joda.time.DateTime;
+0025 | import org.junit.jupiter.api.Assertions;
+0026 | import org.junit.jupiter.api.BeforeEach;
+0027 | import org.junit.jupiter.api.Test;
+0028 | import org.springframework.beans.factory.annotation.Autowired;
+0029 | import org.springframework.context.annotation.Import;
+0030 | 
+0031 | @Import({
+0032 |   ArticleQueryService.class,
+0033 |   MyBatisUserRepository.class,
+0034 |   MyBatisArticleRepository.class,
+0035 |   MyBatisArticleFavoriteRepository.class
+0036 | })
+0037 | public class ArticleQueryServiceTest extends DbTestBase {
+0038 |   @Autowired private ArticleQueryService queryService;
+0039 | 
+0040 |   @Autowired private ArticleRepository articleRepository;
+0041 | 
+0042 |   @Autowired private UserRepository userRepository;
+0043 | 
+0044 |   @Autowired private ArticleFavoriteRepository articleFavoriteRepository;
+0045 | 
+0046 |   private User user;
+0047 |   private Article article;
+0048 | 
+0049 |   @BeforeEach
+0050 |   public void setUp() {
+0051 |     user = new User("aisensiy@gmail.com", "aisensiy", "123", "", "");
+0052 |     userRepository.save(user);
+0053 |     article =
+0054 |         new Article(
+0055 |             "test", "desc", "body", Arrays.asList("java", "spring"), user.getId(), new DateTime());
+0056 |     articleRepository.save(article);
+0057 |   }
+0058 | 
+0059 |   @Test
+0060 |   public void should_fetch_article_success() {
+0061 |     Optional<ArticleData> optional = queryService.findById(article.getId(), user);
+0062 |     Assertions.assertTrue(optional.isPresent());
+0063 | 
+0064 |     ArticleData fetched = optional.get();
+0065 |     Assertions.assertEquals(fetched.getFavoritesCount(), 0);
+0066 |     Assertions.assertFalse(fetched.isFavorited());
+0067 |     Assertions.assertNotNull(fetched.getCreatedAt());
+0068 |     Assertions.assertNotNull(fetched.getUpdatedAt());
+0069 |     Assertions.assertTrue(fetched.getTagList().contains("java"));
+0070 |   }
+0071 | 
+0072 |   @Test
+0073 |   public void should_get_article_with_right_favorite_and_favorite_count() {
+0074 |     User anotherUser = new User("other@test.com", "other", "123", "", "");
+0075 |     userRepository.save(anotherUser);
+0076 |     articleFavoriteRepository.save(new ArticleFavorite(article.getId(), anotherUser.getId()));
+0077 | 
+0078 |     Optional<ArticleData> optional = queryService.findById(article.getId(), anotherUser);
+0079 |     Assertions.assertTrue(optional.isPresent());
+0080 | 
+0081 |     ArticleData articleData = optional.get();
+0082 |     Assertions.assertEquals(articleData.getFavoritesCount(), 1);
+0083 |     Assertions.assertTrue(articleData.isFavorited());
+0084 |   }
+0085 | 
+0086 |   @Test
+0087 |   public void should_get_default_article_list() {
+0088 |     Article anotherArticle =
+0089 |         new Article(
+0090 |             "new article",
+0091 |             "desc",
+0092 |             "body",
+0093 |             Arrays.asList("test"),
+0094 |             user.getId(),
+0095 |             new DateTime().minusHours(1));
+0096 |     articleRepository.save(anotherArticle);
+0097 | 
+0098 |     ArticleDataList recentArticles =
+0099 |         queryService.findRecentArticles(null, null, null, new Page(), user);
+0100 |     Assertions.assertEquals(recentArticles.getCount(), 2);
+0101 |     Assertions.assertEquals(recentArticles.getArticleDatas().size(), 2);
+0102 |     Assertions.assertEquals(recentArticles.getArticleDatas().get(0).getId(), article.getId());
+0103 | 
+0104 |     ArticleDataList nodata =
+0105 |         queryService.findRecentArticles(null, null, null, new Page(2, 10), user);
+0106 |     Assertions.assertEquals(nodata.getCount(), 2);
+0107 |     Assertions.assertEquals(nodata.getArticleDatas().size(), 0);
+0108 |   }
+0109 | 
+0110 |   @Test
+0111 |   public void should_get_default_article_list_by_cursor() {
+0112 |     Article anotherArticle =
+0113 |         new Article(
+0114 |             "new article",
+0115 |             "desc",
+0116 |             "body",
+0117 |             Arrays.asList("test"),
+0118 |             user.getId(),
+0119 |             new DateTime().minusHours(1));
+0120 |     articleRepository.save(anotherArticle);
+0121 | 
+0122 |     CursorPager<ArticleData> recentArticles =
+0123 |         queryService.findRecentArticlesWithCursor(
+0124 |             null, null, null, new CursorPageParameter<>(null, 20, Direction.NEXT), user);
+0125 |     Assertions.assertEquals(recentArticles.getData().size(), 2);
+0126 |     Assertions.assertEquals(recentArticles.getData().get(0).getId(), article.getId());
+0127 | 
+0128 |     CursorPager<ArticleData> nodata =
+0129 |         queryService.findRecentArticlesWithCursor(
+0130 |             null,
+0131 |             null,
+0132 |             null,
+0133 |             new CursorPageParameter<DateTime>(
+0134 |                 DateTimeCursor.parse(recentArticles.getEndCursor().toString()), 20, Direction.NEXT),
+0135 |             user);
+0136 |     Assertions.assertEquals(nodata.getData().size(), 0);
+0137 |     Assertions.assertEquals(nodata.getStartCursor(), null);
+0138 | 
+0139 |     CursorPager<ArticleData> prevArticles =
+0140 |         queryService.findRecentArticlesWithCursor(
+0141 |             null, null, null, new CursorPageParameter<>(null, 20, Direction.PREV), user);
+0142 |     Assertions.assertEquals(prevArticles.getData().size(), 2);
+0143 |   }
+0144 | 
+0145 |   @Test
+0146 |   public void should_query_article_by_author() {
+0147 |     User anotherUser = new User("other@email.com", "other", "123", "", "");
+0148 |     userRepository.save(anotherUser);
+0149 | 
+0150 |     Article anotherArticle =
+0151 |         new Article("new article", "desc", "body", Arrays.asList("test"), anotherUser.getId());
+0152 |     articleRepository.save(anotherArticle);
+0153 | 
+0154 |     ArticleDataList recentArticles =
+0155 |         queryService.findRecentArticles(null, user.getUsername(), null, new Page(), user);
+0156 |     Assertions.assertEquals(recentArticles.getArticleDatas().size(), 1);
+0157 |     Assertions.assertEquals(recentArticles.getCount(), 1);
+0158 |   }
+0159 | 
+0160 |   @Test
+0161 |   public void should_query_article_by_favorite() {
+0162 |     User anotherUser = new User("other@email.com", "other", "123", "", "");
+0163 |     userRepository.save(anotherUser);
+0164 | 
+0165 |     Article anotherArticle =
+0166 |         new Article("new article", "desc", "body", Arrays.asList("test"), anotherUser.getId());
+0167 |     articleRepository.save(anotherArticle);
+0168 | 
+0169 |     ArticleFavorite articleFavorite = new ArticleFavorite(article.getId(), anotherUser.getId());
+0170 |     articleFavoriteRepository.save(articleFavorite);
+0171 | 
+0172 |     ArticleDataList recentArticles =
+0173 |         queryService.findRecentArticles(
+0174 |             null, null, anotherUser.getUsername(), new Page(), anotherUser);
+0175 |     Assertions.assertEquals(recentArticles.getArticleDatas().size(), 1);
+0176 |     Assertions.assertEquals(recentArticles.getCount(), 1);
+0177 |     ArticleData articleData = recentArticles.getArticleDatas().get(0);
+0178 |     Assertions.assertEquals(articleData.getId(), article.getId());
+0179 |     Assertions.assertEquals(articleData.getFavoritesCount(), 1);
+0180 |     Assertions.assertTrue(articleData.isFavorited());
+0181 |   }
+0182 | 
+0183 |   @Test
+0184 |   public void should_query_article_by_tag() {
+0185 |     Article anotherArticle =
+0186 |         new Article("new article", "desc", "body", Arrays.asList("test"), user.getId());
+0187 |     articleRepository.save(anotherArticle);
+0188 | 
+0189 |     ArticleDataList recentArticles =
+0190 |         queryService.findRecentArticles("spring", null, null, new Page(), user);
+0191 |     Assertions.assertEquals(recentArticles.getArticleDatas().size(), 1);
+0192 |     Assertions.assertEquals(recentArticles.getCount(), 1);
+0193 |     Assertions.assertEquals(recentArticles.getArticleDatas().get(0).getId(), article.getId());
+0194 | 
+0195 |     ArticleDataList notag = queryService.findRecentArticles("notag", null, null, new Page(), user);
+0196 |     Assertions.assertEquals(notag.getCount(), 0);
+0197 |   }
+0198 | 
+0199 |   @Test
+0200 |   public void should_show_following_if_user_followed_author() {
+0201 |     User anotherUser = new User("other@email.com", "other", "123", "", "");
+0202 |     userRepository.save(anotherUser);
+0203 | 
+0204 |     FollowRelation followRelation = new FollowRelation(anotherUser.getId(), user.getId());
+0205 |     userRepository.saveRelation(followRelation);
+0206 | 
+0207 |     ArticleDataList recentArticles =
+0208 |         queryService.findRecentArticles(null, null, null, new Page(), anotherUser);
+0209 |     Assertions.assertEquals(recentArticles.getCount(), 1);
+0210 |     ArticleData articleData = recentArticles.getArticleDatas().get(0);
+0211 |     Assertions.assertTrue(articleData.getProfileData().isFollowing());
+0212 |   }
+0213 | 
+0214 |   @Test
+0215 |   public void should_get_user_feed() {
+0216 |     User anotherUser = new User("other@email.com", "other", "123", "", "");
+0217 |     userRepository.save(anotherUser);
+0218 | 
+0219 |     FollowRelation followRelation = new FollowRelation(anotherUser.getId(), user.getId());
+0220 |     userRepository.saveRelation(followRelation);
+0221 | 
+0222 |     ArticleDataList userFeed = queryService.findUserFeed(user, new Page());
+0223 |     Assertions.assertEquals(userFeed.getCount(), 0);
+0224 | 
+0225 |     ArticleDataList anotherUserFeed = queryService.findUserFeed(anotherUser, new Page());
+0226 |     Assertions.assertEquals(anotherUserFeed.getCount(), 1);
+0227 |     ArticleData articleData = anotherUserFeed.getArticleDatas().get(0);
+0228 |     Assertions.assertTrue(articleData.getProfileData().isFollowing());
+0229 |   }
+0230 | }
+----- END TEST FILE 10 -----
+
+----- BEGIN TEST FILE 11 -----
+Test Class: CommentQueryServiceTest
+Source Path: src/test/java/io/spring/application/comment/CommentQueryServiceTest.java
+Java Source Code:
+0001 | package io.spring.application.comment;
+0002 | 
+0003 | import io.spring.application.CommentQueryService;
+0004 | import io.spring.application.data.CommentData;
+0005 | import io.spring.core.article.Article;
+0006 | import io.spring.core.article.ArticleRepository;
+0007 | import io.spring.core.comment.Comment;
+0008 | import io.spring.core.comment.CommentRepository;
+0009 | import io.spring.core.user.FollowRelation;
+0010 | import io.spring.core.user.User;
+0011 | import io.spring.core.user.UserRepository;
+0012 | import io.spring.infrastructure.DbTestBase;
+0013 | import io.spring.infrastructure.repository.MyBatisArticleRepository;
+0014 | import io.spring.infrastructure.repository.MyBatisCommentRepository;
+0015 | import io.spring.infrastructure.repository.MyBatisUserRepository;
+0016 | import java.util.Arrays;
+0017 | import java.util.List;
+0018 | import java.util.Optional;
+0019 | import org.junit.jupiter.api.Assertions;
+0020 | import org.junit.jupiter.api.BeforeEach;
+0021 | import org.junit.jupiter.api.Test;
+0022 | import org.springframework.beans.factory.annotation.Autowired;
+0023 | import org.springframework.context.annotation.Import;
+0024 | 
+0025 | @Import({
+0026 |   MyBatisCommentRepository.class,
+0027 |   MyBatisUserRepository.class,
+0028 |   CommentQueryService.class,
+0029 |   MyBatisArticleRepository.class
+0030 | })
+0031 | public class CommentQueryServiceTest extends DbTestBase {
+0032 |   @Autowired private CommentRepository commentRepository;
+0033 | 
+0034 |   @Autowired private UserRepository userRepository;
+0035 | 
+0036 |   @Autowired private CommentQueryService commentQueryService;
+0037 | 
+0038 |   @Autowired private ArticleRepository articleRepository;
+0039 | 
+0040 |   private User user;
+0041 | 
+0042 |   @BeforeEach
+0043 |   public void setUp() {
+0044 |     user = new User("aisensiy@test.com", "aisensiy", "123", "", "");
+0045 |     userRepository.save(user);
+0046 |   }
+0047 | 
+0048 |   @Test
+0049 |   public void should_read_comment_success() {
+0050 |     Comment comment = new Comment("content", user.getId(), "123");
+0051 |     commentRepository.save(comment);
+0052 | 
+0053 |     Optional<CommentData> optional = commentQueryService.findById(comment.getId(), user);
+0054 |     Assertions.assertTrue(optional.isPresent());
+0055 |     CommentData commentData = optional.get();
+0056 |     Assertions.assertEquals(commentData.getProfileData().getUsername(), user.getUsername());
+0057 |   }
+0058 | 
+0059 |   @Test
+0060 |   public void should_read_comments_of_article() {
+0061 |     Article article = new Article("title", "desc", "body", Arrays.asList("java"), user.getId());
+0062 |     articleRepository.save(article);
+0063 | 
+0064 |     User user2 = new User("user2@email.com", "user2", "123", "", "");
+0065 |     userRepository.save(user2);
+0066 |     userRepository.saveRelation(new FollowRelation(user.getId(), user2.getId()));
+0067 | 
+0068 |     Comment comment1 = new Comment("content1", user.getId(), article.getId());
+0069 |     commentRepository.save(comment1);
+0070 |     Comment comment2 = new Comment("content2", user2.getId(), article.getId());
+0071 |     commentRepository.save(comment2);
+0072 | 
+0073 |     List<CommentData> comments = commentQueryService.findByArticleId(article.getId(), user);
+0074 |     Assertions.assertEquals(comments.size(), 2);
+0075 |   }
+0076 | }
+----- END TEST FILE 11 -----
+
+----- BEGIN TEST FILE 12 -----
+Test Class: ProfileQueryServiceTest
+Source Path: src/test/java/io/spring/application/profile/ProfileQueryServiceTest.java
+Java Source Code:
+0001 | package io.spring.application.profile;
+0002 | 
+0003 | import io.spring.application.ProfileQueryService;
+0004 | import io.spring.application.data.ProfileData;
+0005 | import io.spring.core.user.User;
+0006 | import io.spring.core.user.UserRepository;
+0007 | import io.spring.infrastructure.DbTestBase;
+0008 | import io.spring.infrastructure.repository.MyBatisUserRepository;
+0009 | import java.util.Optional;
+0010 | import org.junit.jupiter.api.Assertions;
+0011 | import org.junit.jupiter.api.Test;
+0012 | import org.springframework.beans.factory.annotation.Autowired;
+0013 | import org.springframework.context.annotation.Import;
+0014 | 
+0015 | @Import({ProfileQueryService.class, MyBatisUserRepository.class})
+0016 | public class ProfileQueryServiceTest extends DbTestBase {
+0017 |   @Autowired private ProfileQueryService profileQueryService;
+0018 |   @Autowired private UserRepository userRepository;
+0019 | 
+0020 |   @Test
+0021 |   public void should_fetch_profile_success() {
+0022 |     User currentUser = new User("a@test.com", "a", "123", "", "");
+0023 |     User profileUser = new User("p@test.com", "p", "123", "", "");
+0024 |     userRepository.save(profileUser);
+0025 | 
+0026 |     Optional<ProfileData> optional =
+0027 |         profileQueryService.findByUsername(profileUser.getUsername(), currentUser);
+0028 |     Assertions.assertTrue(optional.isPresent());
+0029 |   }
+0030 | }
+----- END TEST FILE 12 -----
+
+----- BEGIN TEST FILE 13 -----
+Test Class: TagsQueryServiceTest
+Source Path: src/test/java/io/spring/application/tag/TagsQueryServiceTest.java
+Java Source Code:
+0001 | package io.spring.application.tag;
+0002 | 
+0003 | import io.spring.application.TagsQueryService;
+0004 | import io.spring.core.article.Article;
+0005 | import io.spring.core.article.ArticleRepository;
+0006 | import io.spring.infrastructure.DbTestBase;
+0007 | import io.spring.infrastructure.repository.MyBatisArticleRepository;
+0008 | import java.util.Arrays;
+0009 | import org.junit.jupiter.api.Assertions;
+0010 | import org.junit.jupiter.api.Test;
+0011 | import org.springframework.beans.factory.annotation.Autowired;
+0012 | import org.springframework.context.annotation.Import;
+0013 | 
+0014 | @Import({TagsQueryService.class, MyBatisArticleRepository.class})
+0015 | public class TagsQueryServiceTest extends DbTestBase {
+0016 |   @Autowired private TagsQueryService tagsQueryService;
+0017 | 
+0018 |   @Autowired private ArticleRepository articleRepository;
+0019 | 
+0020 |   @Test
+0021 |   public void should_get_all_tags() {
+0022 |     articleRepository.save(new Article("test", "test", "test", Arrays.asList("java"), "123"));
+0023 |     Assertions.assertTrue(tagsQueryService.allTags().contains("java"));
+0024 |   }
+0025 | }
+----- END TEST FILE 13 -----
+
+----- BEGIN TEST FILE 14 -----
+Test Class: ArticleTest
+Source Path: src/test/java/io/spring/core/article/ArticleTest.java
+Java Source Code:
+0001 | package io.spring.core.article;
+0002 | 
+0003 | import static org.hamcrest.CoreMatchers.is;
+0004 | import static org.hamcrest.MatcherAssert.assertThat;
+0005 | 
+0006 | import java.util.Arrays;
+0007 | import org.junit.jupiter.api.Test;
+0008 | 
+0009 | public class ArticleTest {
+0010 | 
+0011 |   @Test
+0012 |   public void should_get_right_slug() {
+0013 |     Article article = new Article("a new   title", "desc", "body", Arrays.asList("java"), "123");
+0014 |     assertThat(article.getSlug(), is("a-new-title"));
+0015 |   }
+0016 | 
+0017 |   @Test
+0018 |   public void should_get_right_slug_with_number_in_title() {
+0019 |     Article article = new Article("a new title 2", "desc", "body", Arrays.asList("java"), "123");
+0020 |     assertThat(article.getSlug(), is("a-new-title-2"));
+0021 |   }
+0022 | 
+0023 |   @Test
+0024 |   public void should_get_lower_case_slug() {
+0025 |     Article article = new Article("A NEW TITLE", "desc", "body", Arrays.asList("java"), "123");
+0026 |     assertThat(article.getSlug(), is("a-new-title"));
+0027 |   }
+0028 | 
+0029 |   @Test
+0030 |   public void should_handle_other_language() {
+0031 |     Article article = new Article("中文：标题", "desc", "body", Arrays.asList("java"), "123");
+0032 |     assertThat(article.getSlug(), is("中文-标题"));
+0033 |   }
+0034 | 
+0035 |   @Test
+0036 |   public void should_handle_commas() {
+0037 |     Article article = new Article("what?the.hell,w", "desc", "body", Arrays.asList("java"), "123");
+0038 |     assertThat(article.getSlug(), is("what-the-hell-w"));
+0039 |   }
+0040 | }
+----- END TEST FILE 14 -----
+
+----- BEGIN TEST FILE 15 -----
+Test Class: ArticleRepositoryTransactionTest
+Source Path: src/test/java/io/spring/infrastructure/article/ArticleRepositoryTransactionTest.java
+Java Source Code:
+0001 | package io.spring.infrastructure.article;
+0002 | 
+0003 | import io.spring.core.article.Article;
+0004 | import io.spring.core.article.ArticleRepository;
+0005 | import io.spring.core.user.User;
+0006 | import io.spring.core.user.UserRepository;
+0007 | import io.spring.infrastructure.mybatis.mapper.ArticleMapper;
+0008 | import java.util.Arrays;
+0009 | import org.junit.jupiter.api.Assertions;
+0010 | import org.junit.jupiter.api.Test;
+0011 | import org.springframework.beans.factory.annotation.Autowired;
+0012 | import org.springframework.boot.test.autoconfigure.jdbc.AutoConfigureTestDatabase;
+0013 | import org.springframework.boot.test.context.SpringBootTest;
+0014 | import org.springframework.test.context.ActiveProfiles;
+0015 | 
+0016 | @ActiveProfiles("test")
+0017 | @SpringBootTest
+0018 | @AutoConfigureTestDatabase(replace = AutoConfigureTestDatabase.Replace.NONE)
+0019 | public class ArticleRepositoryTransactionTest {
+0020 |   @Autowired private ArticleRepository articleRepository;
+0021 | 
+0022 |   @Autowired private UserRepository userRepository;
+0023 | 
+0024 |   @Autowired private ArticleMapper articleMapper;
+0025 | 
+0026 |   @Test
+0027 |   public void transactional_test() {
+0028 |     User user = new User("aisensiy@gmail.com", "aisensiy", "123", "bio", "default");
+0029 |     userRepository.save(user);
+0030 |     Article article =
+0031 |         new Article("test", "desc", "body", Arrays.asList("java", "spring"), user.getId());
+0032 |     articleRepository.save(article);
+0033 |     Article anotherArticle =
+0034 |         new Article("test", "desc", "body", Arrays.asList("java", "spring", "other"), user.getId());
+0035 |     try {
+0036 |       articleRepository.save(anotherArticle);
+0037 |     } catch (Exception e) {
+0038 |       Assertions.assertNull(articleMapper.findTag("other"));
+0039 |     }
+0040 |   }
+0041 | }
+----- END TEST FILE 15 -----
+
+----- BEGIN TEST FILE 16 -----
+Test Class: MyBatisArticleRepositoryTest
+Source Path: src/test/java/io/spring/infrastructure/article/MyBatisArticleRepositoryTest.java
+Java Source Code:
+0001 | package io.spring.infrastructure.article;
+0002 | 
+0003 | import io.spring.core.article.Article;
+0004 | import io.spring.core.article.ArticleRepository;
+0005 | import io.spring.core.article.Tag;
+0006 | import io.spring.core.user.User;
+0007 | import io.spring.core.user.UserRepository;
+0008 | import io.spring.infrastructure.DbTestBase;
+0009 | import io.spring.infrastructure.repository.MyBatisArticleRepository;
+0010 | import io.spring.infrastructure.repository.MyBatisUserRepository;
+0011 | import java.util.Arrays;
+0012 | import java.util.Optional;
+0013 | import org.junit.jupiter.api.Assertions;
+0014 | import org.junit.jupiter.api.BeforeEach;
+0015 | import org.junit.jupiter.api.Test;
+0016 | import org.springframework.beans.factory.annotation.Autowired;
+0017 | import org.springframework.context.annotation.Import;
+0018 | 
+0019 | @Import({MyBatisArticleRepository.class, MyBatisUserRepository.class})
+0020 | public class MyBatisArticleRepositoryTest extends DbTestBase {
+0021 |   @Autowired private ArticleRepository articleRepository;
+0022 | 
+0023 |   @Autowired private UserRepository userRepository;
+0024 | 
+0025 |   private Article article;
+0026 | 
+0027 |   @BeforeEach
+0028 |   public void setUp() {
+0029 |     User user = new User("aisensiy@gmail.com", "aisensiy", "123", "bio", "default");
+0030 |     userRepository.save(user);
+0031 |     article = new Article("test", "desc", "body", Arrays.asList("java", "spring"), user.getId());
+0032 |   }
+0033 | 
+0034 |   @Test
+0035 |   public void should_create_and_fetch_article_success() {
+0036 |     articleRepository.save(article);
+0037 |     Optional<Article> optional = articleRepository.findById(article.getId());
+0038 |     Assertions.assertTrue(optional.isPresent());
+0039 |     Assertions.assertEquals(optional.get(), article);
+0040 |     Assertions.assertTrue(optional.get().getTags().contains(new Tag("java")));
+0041 |     Assertions.assertTrue(optional.get().getTags().contains(new Tag("spring")));
+0042 |   }
+0043 | 
+0044 |   @Test
+0045 |   public void should_update_and_fetch_article_success() {
+0046 |     articleRepository.save(article);
+0047 | 
+0048 |     String newTitle = "new test 2";
+0049 |     article.update(newTitle, "", "");
+0050 |     articleRepository.save(article);
+0051 |     System.out.println(article.getSlug());
+0052 |     Optional<Article> optional = articleRepository.findBySlug(article.getSlug());
+0053 |     Assertions.assertTrue(optional.isPresent());
+0054 |     Article fetched = optional.get();
+0055 |     Assertions.assertEquals(fetched.getTitle(), newTitle);
+0056 |     Assertions.assertNotEquals(fetched.getBody(), "");
+0057 |   }
+0058 | 
+0059 |   @Test
+0060 |   public void should_delete_article() {
+0061 |     articleRepository.save(article);
+0062 | 
+0063 |     articleRepository.remove(article);
+0064 |     Assertions.assertFalse(articleRepository.findById(article.getId()).isPresent());
+0065 |   }
+0066 | }
+----- END TEST FILE 16 -----
+
+----- BEGIN TEST FILE 17 -----
+Test Class: MyBatisCommentRepositoryTest
+Source Path: src/test/java/io/spring/infrastructure/comment/MyBatisCommentRepositoryTest.java
+Java Source Code:
+0001 | package io.spring.infrastructure.comment;
+0002 | 
+0003 | import io.spring.core.comment.Comment;
+0004 | import io.spring.core.comment.CommentRepository;
+0005 | import io.spring.infrastructure.DbTestBase;
+0006 | import io.spring.infrastructure.repository.MyBatisCommentRepository;
+0007 | import java.util.Optional;
+0008 | import org.junit.jupiter.api.Assertions;
+0009 | import org.junit.jupiter.api.Test;
+0010 | import org.springframework.beans.factory.annotation.Autowired;
+0011 | import org.springframework.context.annotation.Import;
+0012 | 
+0013 | @Import({MyBatisCommentRepository.class})
+0014 | public class MyBatisCommentRepositoryTest extends DbTestBase {
+0015 |   @Autowired private CommentRepository commentRepository;
+0016 | 
+0017 |   @Test
+0018 |   public void should_create_and_fetch_comment_success() {
+0019 |     Comment comment = new Comment("content", "123", "456");
+0020 |     commentRepository.save(comment);
+0021 | 
+0022 |     Optional<Comment> optional = commentRepository.findById("456", comment.getId());
+0023 |     Assertions.assertTrue(optional.isPresent());
+0024 |     Assertions.assertEquals(optional.get(), comment);
+0025 |   }
+0026 | }
+----- END TEST FILE 17 -----
+
+----- BEGIN TEST FILE 18 -----
+Test Class: MyBatisArticleFavoriteRepositoryTest
+Source Path: src/test/java/io/spring/infrastructure/favorite/MyBatisArticleFavoriteRepositoryTest.java
+Java Source Code:
+0001 | package io.spring.infrastructure.favorite;
+0002 | 
+0003 | import io.spring.core.favorite.ArticleFavorite;
+0004 | import io.spring.core.favorite.ArticleFavoriteRepository;
+0005 | import io.spring.infrastructure.DbTestBase;
+0006 | import io.spring.infrastructure.repository.MyBatisArticleFavoriteRepository;
+0007 | import org.junit.jupiter.api.Assertions;
+0008 | import org.junit.jupiter.api.Test;
+0009 | import org.springframework.beans.factory.annotation.Autowired;
+0010 | import org.springframework.context.annotation.Import;
+0011 | 
+0012 | @Import({MyBatisArticleFavoriteRepository.class})
+0013 | public class MyBatisArticleFavoriteRepositoryTest extends DbTestBase {
+0014 |   @Autowired private ArticleFavoriteRepository articleFavoriteRepository;
+0015 | 
+0016 |   @Autowired
+0017 |   private io.spring.infrastructure.mybatis.mapper.ArticleFavoriteMapper articleFavoriteMapper;
+0018 | 
+0019 |   @Test
+0020 |   public void should_save_and_fetch_articleFavorite_success() {
+0021 |     ArticleFavorite articleFavorite = new ArticleFavorite("123", "456");
+0022 |     articleFavoriteRepository.save(articleFavorite);
+0023 |     Assertions.assertNotNull(
+0024 |         articleFavoriteMapper.find(articleFavorite.getArticleId(), articleFavorite.getUserId()));
+0025 |   }
+0026 | 
+0027 |   @Test
+0028 |   public void should_remove_favorite_success() {
+0029 |     ArticleFavorite articleFavorite = new ArticleFavorite("123", "456");
+0030 |     articleFavoriteRepository.save(articleFavorite);
+0031 |     articleFavoriteRepository.remove(articleFavorite);
+0032 |     Assertions.assertFalse(articleFavoriteRepository.find("123", "456").isPresent());
+0033 |   }
+0034 | }
+----- END TEST FILE 18 -----
+
+----- BEGIN TEST FILE 19 -----
+Test Class: DefaultJwtServiceTest
+Source Path: src/test/java/io/spring/infrastructure/service/DefaultJwtServiceTest.java
+Java Source Code:
+0001 | package io.spring.infrastructure.service;
+0002 | 
+0003 | import io.spring.core.service.JwtService;
+0004 | import io.spring.core.user.User;
+0005 | import java.util.Optional;
+0006 | import org.junit.jupiter.api.Assertions;
+0007 | import org.junit.jupiter.api.BeforeEach;
+0008 | import org.junit.jupiter.api.Test;
+0009 | 
+0010 | public class DefaultJwtServiceTest {
+0011 | 
+0012 |   private JwtService jwtService;
+0013 | 
+0014 |   @BeforeEach
+0015 |   public void setUp() {
+0016 |     jwtService = new DefaultJwtService("123123123123123123123123123123123123123123123123123123123123", 3600);
+0017 |   }
+0018 | 
+0019 |   @Test
+0020 |   public void should_generate_and_parse_token() {
+0021 |     User user = new User("email@email.com", "username", "123", "", "");
+0022 |     String token = jwtService.toToken(user);
+0023 |     Assertions.assertNotNull(token);
+0024 |     Optional<String> optional = jwtService.getSubFromToken(token);
+0025 |     Assertions.assertTrue(optional.isPresent());
+0026 |     Assertions.assertEquals(optional.get(), user.getId());
+0027 |   }
+0028 | 
+0029 |   @Test
+0030 |   public void should_get_null_with_wrong_jwt() {
+0031 |     Optional<String> optional = jwtService.getSubFromToken("123");
+0032 |     Assertions.assertFalse(optional.isPresent());
+0033 |   }
+0034 | 
+0035 |   @Test
+0036 |   public void should_get_null_with_expired_jwt() {
+0037 |     String token =
+0038 |         "eyJhbGciOiJIUzUxMiJ9.eyJzdWIiOiJhaXNlbnNpeSIsImV4cCI6MTUwMjE2MTIwNH0.SJB-U60WzxLYNomqLo4G3v3LzFxJKuVrIud8D8Lz3-mgpo9pN1i7C8ikU_jQPJGm8HsC1CquGMI-rSuM7j6LDA";
+0039 |     Assertions.assertFalse(jwtService.getSubFromToken(token).isPresent());
+0040 |   }
+0041 | }
+----- END TEST FILE 19 -----
+
+----- BEGIN TEST FILE 20 -----
+Test Class: MyBatisUserRepositoryTest
+Source Path: src/test/java/io/spring/infrastructure/user/MyBatisUserRepositoryTest.java
+Java Source Code:
+0001 | package io.spring.infrastructure.user;
+0002 | 
+0003 | import io.spring.core.user.FollowRelation;
+0004 | import io.spring.core.user.User;
+0005 | import io.spring.core.user.UserRepository;
+0006 | import io.spring.infrastructure.DbTestBase;
+0007 | import io.spring.infrastructure.repository.MyBatisUserRepository;
+0008 | import java.util.Optional;
+0009 | import org.junit.jupiter.api.Assertions;
+0010 | import org.junit.jupiter.api.BeforeEach;
+0011 | import org.junit.jupiter.api.Test;
+0012 | import org.springframework.beans.factory.annotation.Autowired;
+0013 | import org.springframework.context.annotation.Import;
+0014 | 
+0015 | @Import(MyBatisUserRepository.class)
+0016 | public class MyBatisUserRepositoryTest extends DbTestBase {
+0017 |   @Autowired private UserRepository userRepository;
+0018 |   private User user;
+0019 | 
+0020 |   @BeforeEach
+0021 |   public void setUp() {
+0022 |     user = new User("aisensiy@163.com", "aisensiy", "123", "", "default");
+0023 |   }
+0024 | 
+0025 |   @Test
+0026 |   public void should_save_and_fetch_user_success() {
+0027 |     userRepository.save(user);
+0028 |     Optional<User> userOptional = userRepository.findByUsername("aisensiy");
+0029 |     Assertions.assertEquals(userOptional.get(), user);
+0030 |     Optional<User> userOptional2 = userRepository.findByEmail("aisensiy@163.com");
+0031 |     Assertions.assertEquals(userOptional2.get(), user);
+0032 |   }
+0033 | 
+0034 |   @Test
+0035 |   public void should_update_user_success() {
+0036 |     String newEmail = "newemail@email.com";
+0037 |     user.update(newEmail, "", "", "", "");
+0038 |     userRepository.save(user);
+0039 |     Optional<User> optional = userRepository.findByUsername(user.getUsername());
+0040 |     Assertions.assertTrue(optional.isPresent());
+0041 |     Assertions.assertEquals(optional.get().getEmail(), newEmail);
+0042 | 
+0043 |     String newUsername = "newUsername";
+0044 |     user.update("", newUsername, "", "", "");
+0045 |     userRepository.save(user);
+0046 |     optional = userRepository.findByEmail(user.getEmail());
+0047 |     Assertions.assertTrue(optional.isPresent());
+0048 |     Assertions.assertEquals(optional.get().getUsername(), newUsername);
+0049 |     Assertions.assertEquals(optional.get().getImage(), user.getImage());
+0050 |   }
+0051 | 
+0052 |   @Test
+0053 |   public void should_create_new_user_follow_success() {
+0054 |     User other = new User("other@example.com", "other", "123", "", "");
+0055 |     userRepository.save(other);
+0056 | 
+0057 |     FollowRelation followRelation = new FollowRelation(user.getId(), other.getId());
+0058 |     userRepository.saveRelation(followRelation);
+0059 |     Assertions.assertTrue(userRepository.findRelation(user.getId(), other.getId()).isPresent());
+0060 |   }
+0061 | 
+0062 |   @Test
+0063 |   public void should_unfollow_user_success() {
+0064 |     User other = new User("other@example.com", "other", "123", "", "");
+0065 |     userRepository.save(other);
+0066 | 
+0067 |     FollowRelation followRelation = new FollowRelation(user.getId(), other.getId());
+0068 |     userRepository.saveRelation(followRelation);
+0069 | 
+0070 |     userRepository.removeRelation(followRelation);
+0071 |     Assertions.assertFalse(userRepository.findRelation(user.getId(), other.getId()).isPresent());
+0072 |   }
+0073 | }
+----- END TEST FILE 20 -----
+
+==================================================
+FINAL INSTRUCTION
+==================================================
+
+Analyze all supplied classes. Return valid JSON only.
+

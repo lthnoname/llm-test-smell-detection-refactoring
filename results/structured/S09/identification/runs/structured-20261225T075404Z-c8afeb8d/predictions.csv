@@ -1,0 +1,30 @@
+project_id,test_class,source_path,smell,label,test_method,line_start,line_end,code_excerpt,reason
+S09,SbEcomApplicationTests,sb-ecom/src/test/java/com/ecommerce/project/SbEcomApplicationTests.java,Assertion Roulette,0,,,,,No test method has two assertions without individual diagnostic messages.
+S09,SbEcomApplicationTests,sb-ecom/src/test/java/com/ecommerce/project/SbEcomApplicationTests.java,Conditional Test Logic,0,,,,,No qualifying control flow occurs in the declared test methods.
+S09,SbEcomApplicationTests,sb-ecom/src/test/java/com/ecommerce/project/SbEcomApplicationTests.java,Duplicate Assert,0,,,,,No test method repeats an equivalent assertion on the same relevant state.
+S09,SbEcomApplicationTests,sb-ecom/src/test/java/com/ecommerce/project/SbEcomApplicationTests.java,Magic Number Test,0,,,,,No qualifying unnamed numeric test value occurs in the test methods or their parameter annotations.
+S09,CartServiceImplTest,sb-ecom/src/test/java/com/ecommerce/project/service/CartServiceImplTest.java,Assertion Roulette,1,addToCart_ShouldUpdateQuantity_WhenProductExists,163,164,"		assertNotNull(res);
+		assertEquals(4, cartItem.getQuantity());",addToCart_ShouldUpdateQuantity_WhenProductExists contains multiple assertions without individual diagnostic messages.
+S09,CartServiceImplTest,sb-ecom/src/test/java/com/ecommerce/project/service/CartServiceImplTest.java,Conditional Test Logic,0,,,,,No qualifying control flow occurs in the declared test methods.
+S09,CartServiceImplTest,sb-ecom/src/test/java/com/ecommerce/project/service/CartServiceImplTest.java,Duplicate Assert,0,,,,,No test method repeats an equivalent assertion on the same relevant state.
+S09,CartServiceImplTest,sb-ecom/src/test/java/com/ecommerce/project/service/CartServiceImplTest.java,Magic Number Test,1,addToCart_ShouldAddNewItem_WhenProductNotInCart,133,133,"        when(cartItemRepo.findByCartCartIdAndProductProductId(101L, 1L))",addToCart_ShouldAddNewItem_WhenProductNotInCart uses an unnamed numeric test value directly.
+S09,CategoryServiceImplTest,sb-ecom/src/test/java/com/ecommerce/project/service/CategoryServiceImplTest.java,Assertion Roulette,1,testGetAllcategories_ReturnsListOfCategories,68,69,"		assertNotNull(result);
+		assertEquals(2, result.size());",testGetAllcategories_ReturnsListOfCategories contains multiple assertions without individual diagnostic messages.
+S09,CategoryServiceImplTest,sb-ecom/src/test/java/com/ecommerce/project/service/CategoryServiceImplTest.java,Conditional Test Logic,0,,,,,No qualifying control flow occurs in the declared test methods.
+S09,CategoryServiceImplTest,sb-ecom/src/test/java/com/ecommerce/project/service/CategoryServiceImplTest.java,Duplicate Assert,0,,,,,No test method repeats an equivalent assertion on the same relevant state.
+S09,CategoryServiceImplTest,sb-ecom/src/test/java/com/ecommerce/project/service/CategoryServiceImplTest.java,Magic Number Test,1,testGetAllcategories_ReturnsListOfCategories,69,69,"		assertEquals(2, result.size());",testGetAllcategories_ReturnsListOfCategories uses an unnamed numeric test value directly.
+S09,OrderServiceImplTest,sb-ecom/src/test/java/com/ecommerce/project/service/OrderServiceImplTest.java,Assertion Roulette,1,placeOrder_ShouldSuccess,140,141,"        assertNotNull(result);
+        assertEquals(""ORD-test-uuid"", result.getOrderId());",placeOrder_ShouldSuccess contains multiple assertions without individual diagnostic messages.
+S09,OrderServiceImplTest,sb-ecom/src/test/java/com/ecommerce/project/service/OrderServiceImplTest.java,Conditional Test Logic,0,,,,,No qualifying control flow occurs in the declared test methods.
+S09,OrderServiceImplTest,sb-ecom/src/test/java/com/ecommerce/project/service/OrderServiceImplTest.java,Duplicate Assert,0,,,,,No test method repeats an equivalent assertion on the same relevant state.
+S09,OrderServiceImplTest,sb-ecom/src/test/java/com/ecommerce/project/service/OrderServiceImplTest.java,Magic Number Test,1,placeOrder_ShouldFail_WhenInsufficientStock,179,179,        cartItem.setQuantity(5);  // Cart has 5,placeOrder_ShouldFail_WhenInsufficientStock uses an unnamed numeric test value directly.
+S09,ProductServiceImplTest,sb-ecom/src/test/java/com/ecommerce/project/service/ProductServiceImplTest.java,Assertion Roulette,1,getAllProducts_ShouldReturnList,98,99,"		assertNotNull(result);
+		assertEquals(2, result.size());",getAllProducts_ShouldReturnList contains multiple assertions without individual diagnostic messages.
+S09,ProductServiceImplTest,sb-ecom/src/test/java/com/ecommerce/project/service/ProductServiceImplTest.java,Conditional Test Logic,0,,,,,No qualifying control flow occurs in the declared test methods.
+S09,ProductServiceImplTest,sb-ecom/src/test/java/com/ecommerce/project/service/ProductServiceImplTest.java,Duplicate Assert,0,,,,,No test method repeats an equivalent assertion on the same relevant state.
+S09,ProductServiceImplTest,sb-ecom/src/test/java/com/ecommerce/project/service/ProductServiceImplTest.java,Magic Number Test,1,getAllProducts_ShouldReturnList,99,99,"		assertEquals(2, result.size());",getAllProducts_ShouldReturnList uses an unnamed numeric test value directly.
+S09,UserServiceImplTest,sb-ecom/src/test/java/com/ecommerce/project/service/UserServiceImplTest.java,Assertion Roulette,1,registerUser_ShouldSuccess,104,105,"		assertNotNull(res);
+		assertEquals(""U0003"", res.getUserId());",registerUser_ShouldSuccess contains multiple assertions without individual diagnostic messages.
+S09,UserServiceImplTest,sb-ecom/src/test/java/com/ecommerce/project/service/UserServiceImplTest.java,Conditional Test Logic,0,,,,,No qualifying control flow occurs in the declared test methods.
+S09,UserServiceImplTest,sb-ecom/src/test/java/com/ecommerce/project/service/UserServiceImplTest.java,Duplicate Assert,0,,,,,No test method repeats an equivalent assertion on the same relevant state.
+S09,UserServiceImplTest,sb-ecom/src/test/java/com/ecommerce/project/service/UserServiceImplTest.java,Magic Number Test,1,registerUser_ShouldSuccess,87,87,		savedUser.setId(3L);,registerUser_ShouldSuccess uses an unnamed numeric test value directly.

@@ -1,0 +1,67 @@
+{
+  "results": [
+    {
+      "project_id": "S05",
+      "test_class": "SpringBootStarterKitApplicationTests",
+      "source_path": "src/test/java/com/allydevs/starter/SpringBootStarterKitApplicationTests.java",
+      "predictions": {
+        "Assertion Roulette": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No test method has two assertions without individual diagnostic messages."
+        },
+        "Conditional Test Logic": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No qualifying control flow occurs in the declared test methods."
+        },
+        "Duplicate Assert": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No test method repeats an equivalent assertion on the same relevant state."
+        },
+        "Magic Number Test": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No qualifying unnamed numeric test value occurs in the test methods or their parameter annotations."
+        }
+      },
+      "limitations": "Only supplied source and test parameter annotations were reviewed; helper implementations were excluded."
+    },
+    {
+      "project_id": "S05",
+      "test_class": "ApiControllerTests",
+      "source_path": "src/test/java/com/allydevs/starter/web/ApiControllerTests.java",
+      "predictions": {
+        "Assertion Roulette": {
+          "label": 1,
+          "evidence": [
+            {
+              "test_method": "returnsApplicationInfo",
+              "line_start": 25,
+              "line_end": 26,
+              "code_excerpt": "        .andExpect(status().isOk())\n        .andExpect(jsonPath(\"$.name\").value(\"Spring Boot Starter Kit\"))"
+            }
+          ],
+          "reason": "returnsApplicationInfo contains multiple assertions without individual diagnostic messages."
+        },
+        "Conditional Test Logic": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No qualifying control flow occurs in the declared test methods."
+        },
+        "Duplicate Assert": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No test method repeats an equivalent assertion on the same relevant state."
+        },
+        "Magic Number Test": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No qualifying unnamed numeric test value occurs in the test methods or their parameter annotations."
+        }
+      },
+      "limitations": "Only supplied source and test parameter annotations were reviewed; helper implementations were excluded."
+    }
+  ]
+}

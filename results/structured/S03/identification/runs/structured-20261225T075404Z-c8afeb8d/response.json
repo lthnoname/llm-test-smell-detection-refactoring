@@ -1,0 +1,459 @@
+{
+  "results": [
+    {
+      "project_id": "S03",
+      "test_class": "AnalyticsIT",
+      "source_path": "backend/src/test/java/org/pomodoro/analytics/AnalyticsIT.java",
+      "predictions": {
+        "Assertion Roulette": {
+          "label": 1,
+          "evidence": [
+            {
+              "test_method": "emptyAnalytics",
+              "line_start": 45,
+              "line_end": 46,
+              "code_excerpt": "                .statusCode( 200 )\n                .body( \"todayFocusSeconds\", equalTo( 0 ) )"
+            }
+          ],
+          "reason": "emptyAnalytics contains multiple assertions without individual diagnostic messages."
+        },
+        "Conditional Test Logic": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No qualifying control flow occurs in the declared test methods."
+        },
+        "Duplicate Assert": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No test method repeats an equivalent assertion on the same relevant state."
+        },
+        "Magic Number Test": {
+          "label": 1,
+          "evidence": [
+            {
+              "test_method": "emptyAnalytics",
+              "line_start": 51,
+              "line_end": 51,
+              "code_excerpt": "                .body( \"daily\", hasSize( 14 ) );"
+            }
+          ],
+          "reason": "emptyAnalytics uses an unnamed numeric test value directly."
+        }
+      },
+      "limitations": "Only supplied source and test parameter annotations were reviewed; helper implementations were excluded."
+    },
+    {
+      "project_id": "S03",
+      "test_class": "AuthIT",
+      "source_path": "backend/src/test/java/org/pomodoro/auth/AuthIT.java",
+      "predictions": {
+        "Assertion Roulette": {
+          "label": 1,
+          "evidence": [
+            {
+              "test_method": "registerReturnsAToken",
+              "line_start": 26,
+              "line_end": 27,
+              "code_excerpt": "        assertThat( response.getToken() ).isNotBlank();\n        assertThat( response.getUserId() ).isNotNull();"
+            }
+          ],
+          "reason": "registerReturnsAToken contains multiple assertions without individual diagnostic messages."
+        },
+        "Conditional Test Logic": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No qualifying control flow occurs in the declared test methods."
+        },
+        "Duplicate Assert": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No test method repeats an equivalent assertion on the same relevant state."
+        },
+        "Magic Number Test": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No qualifying unnamed numeric test value occurs in the test methods or their parameter annotations."
+        }
+      },
+      "limitations": "Only supplied source and test parameter annotations were reviewed; helper implementations were excluded."
+    },
+    {
+      "project_id": "S03",
+      "test_class": "BlogIT",
+      "source_path": "backend/src/test/java/org/pomodoro/blog/BlogIT.java",
+      "predictions": {
+        "Assertion Roulette": {
+          "label": 1,
+          "evidence": [
+            {
+              "test_method": "listsThePosts",
+              "line_start": 96,
+              "line_end": 97,
+              "code_excerpt": "                .statusCode( 200 )\n                .body( \"totalElements\", equalTo( 4 ) )"
+            }
+          ],
+          "reason": "listsThePosts contains multiple assertions without individual diagnostic messages."
+        },
+        "Conditional Test Logic": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No qualifying control flow occurs in the declared test methods."
+        },
+        "Duplicate Assert": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No test method repeats an equivalent assertion on the same relevant state."
+        },
+        "Magic Number Test": {
+          "label": 1,
+          "evidence": [
+            {
+              "test_method": "listsThePosts",
+              "line_start": 97,
+              "line_end": 97,
+              "code_excerpt": "                .body( \"totalElements\", equalTo( 4 ) )"
+            }
+          ],
+          "reason": "listsThePosts uses an unnamed numeric test value directly."
+        }
+      },
+      "limitations": "Only supplied source and test parameter annotations were reviewed; helper implementations were excluded."
+    },
+    {
+      "project_id": "S03",
+      "test_class": "SessionIT",
+      "source_path": "backend/src/test/java/org/pomodoro/session/SessionIT.java",
+      "predictions": {
+        "Assertion Roulette": {
+          "label": 1,
+          "evidence": [
+            {
+              "test_method": "startsASession",
+              "line_start": 34,
+              "line_end": 35,
+              "code_excerpt": "                .statusCode( 201 )\n                .body( \"id\", notNullValue() )"
+            }
+          ],
+          "reason": "startsASession contains multiple assertions without individual diagnostic messages."
+        },
+        "Conditional Test Logic": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No qualifying control flow occurs in the declared test methods."
+        },
+        "Duplicate Assert": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No test method repeats an equivalent assertion on the same relevant state."
+        },
+        "Magic Number Test": {
+          "label": 1,
+          "evidence": [
+            {
+              "test_method": "completesASession",
+              "line_start": 78,
+              "line_end": 78,
+              "code_excerpt": "        long sessionId = startSession( user.getToken(), \"WORK\", 1500 );"
+            }
+          ],
+          "reason": "completesASession uses an unnamed numeric test value directly."
+        }
+      },
+      "limitations": "Only supplied source and test parameter annotations were reviewed; helper implementations were excluded."
+    },
+    {
+      "project_id": "S03",
+      "test_class": "StreakCalculatorTest",
+      "source_path": "backend/src/test/java/ut/org/pomodoro/helper/streak/StreakCalculatorTest.java",
+      "predictions": {
+        "Assertion Roulette": {
+          "label": 1,
+          "evidence": [
+            {
+              "test_method": "noActiveDays",
+              "line_start": 31,
+              "line_end": 32,
+              "code_excerpt": "        assertThat( calculator.calculate( Set.of(), TODAY ) ).isEqualTo( Streaks.none() );\n        assertThat( calculator.calculate( null, TODAY ) ).isEqualTo( Streaks.none() );"
+            }
+          ],
+          "reason": "noActiveDays contains multiple assertions without individual diagnostic messages."
+        },
+        "Conditional Test Logic": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No qualifying control flow occurs in the declared test methods."
+        },
+        "Duplicate Assert": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No test method repeats an equivalent assertion on the same relevant state."
+        },
+        "Magic Number Test": {
+          "label": 1,
+          "evidence": [
+            {
+              "test_method": "consecutiveDaysEndingToday",
+              "line_start": 52,
+              "line_end": 52,
+              "code_excerpt": "                Set.of( TODAY.minusDays( 2 ), TODAY.minusDays( 1 ), TODAY ), TODAY );"
+            }
+          ],
+          "reason": "consecutiveDaysEndingToday uses an unnamed numeric test value directly."
+        }
+      },
+      "limitations": "Only supplied source and test parameter annotations were reviewed; helper implementations were excluded."
+    },
+    {
+      "project_id": "S03",
+      "test_class": "AnalyticsServiceTest",
+      "source_path": "backend/src/test/java/ut/org/pomodoro/service/analytics/AnalyticsServiceTest.java",
+      "predictions": {
+        "Assertion Roulette": {
+          "label": 1,
+          "evidence": [
+            {
+              "test_method": "fillsInDaysWithNoSessions",
+              "line_start": 127,
+              "line_end": 128,
+              "code_excerpt": "        assertThat( response.getDaily().get( 0 ).getFocusSeconds() ).isZero();\n        assertThat( response.getDaily().get( 6 ).getFocusSeconds() ).isEqualTo( 3000L );"
+            }
+          ],
+          "reason": "fillsInDaysWithNoSessions contains multiple assertions without individual diagnostic messages."
+        },
+        "Conditional Test Logic": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No qualifying control flow occurs in the declared test methods."
+        },
+        "Duplicate Assert": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No test method repeats an equivalent assertion on the same relevant state."
+        },
+        "Magic Number Test": {
+          "label": 1,
+          "evidence": [
+            {
+              "test_method": "fillsInDaysWithNoSessions",
+              "line_start": 114,
+              "line_end": 114,
+              "code_excerpt": "        givenDailyFocus( List.of( day( TODAY, 3000L, 2L ) ) );"
+            }
+          ],
+          "reason": "fillsInDaysWithNoSessions uses an unnamed numeric test value directly."
+        }
+      },
+      "limitations": "Only supplied source and test parameter annotations were reviewed; helper implementations were excluded."
+    },
+    {
+      "project_id": "S03",
+      "test_class": "RegisterRequestValidatorTest",
+      "source_path": "backend/src/test/java/ut/org/pomodoro/service/auth/register/RegisterRequestValidatorTest.java",
+      "predictions": {
+        "Assertion Roulette": {
+          "label": 1,
+          "evidence": [
+            {
+              "test_method": "rejectsPasswordBCryptWouldTruncate",
+              "line_start": 66,
+              "line_end": 67,
+              "code_excerpt": "                                    assertThat( error.getField() ).isEqualTo( \"password\" );\n                                    assertThat( error.getMessage() ).contains( \"at most 72\" );"
+            }
+          ],
+          "reason": "rejectsPasswordBCryptWouldTruncate contains multiple assertions without individual diagnostic messages."
+        },
+        "Conditional Test Logic": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No qualifying control flow occurs in the declared test methods."
+        },
+        "Duplicate Assert": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No test method repeats an equivalent assertion on the same relevant state."
+        },
+        "Magic Number Test": {
+          "label": 1,
+          "evidence": [
+            {
+              "test_method": "rejectsPasswordBCryptWouldTruncate",
+              "line_start": 60,
+              "line_end": 60,
+              "code_excerpt": "                \"a@b.com\", \"x\".repeat( 73 ), VALID_DISPLAY_NAME ) )"
+            }
+          ],
+          "reason": "rejectsPasswordBCryptWouldTruncate uses an unnamed numeric test value directly."
+        }
+      },
+      "limitations": "Only supplied source and test parameter annotations were reviewed; helper implementations were excluded."
+    },
+    {
+      "project_id": "S03",
+      "test_class": "ReadingServiceTest",
+      "source_path": "backend/src/test/java/ut/org/pomodoro/service/reading/ReadingServiceTest.java",
+      "predictions": {
+        "Assertion Roulette": {
+          "label": 1,
+          "evidence": [
+            {
+              "test_method": "openingResumesFromNow",
+              "line_start": 113,
+              "line_end": 114,
+              "code_excerpt": "        assertThat( existing.getLastHeartbeatAt() ).isEqualTo( NOW );\n        assertThat( response.getActiveSeconds() ).isZero();"
+            }
+          ],
+          "reason": "openingResumesFromNow contains multiple assertions without individual diagnostic messages."
+        },
+        "Conditional Test Logic": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No qualifying control flow occurs in the declared test methods."
+        },
+        "Duplicate Assert": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No test method repeats an equivalent assertion on the same relevant state."
+        },
+        "Magic Number Test": {
+          "label": 1,
+          "evidence": [
+            {
+              "test_method": "openingAnUnknownPost",
+              "line_start": 89,
+              "line_end": 89,
+              "code_excerpt": "        when( blogPostRepository.existsById( 99L ) ).thenReturn( false );"
+            }
+          ],
+          "reason": "openingAnUnknownPost uses an unnamed numeric test value directly."
+        }
+      },
+      "limitations": "Only supplied source and test parameter annotations were reviewed; helper implementations were excluded."
+    },
+    {
+      "project_id": "S03",
+      "test_class": "ReadingTimeTrackerTest",
+      "source_path": "backend/src/test/java/ut/org/pomodoro/service/reading/ReadingTimeTrackerTest.java",
+      "predictions": {
+        "Assertion Roulette": {
+          "label": 1,
+          "evidence": [
+            {
+              "test_method": "creditsTheTimeBetweenHeartbeats",
+              "line_start": 72,
+              "line_end": 73,
+              "code_excerpt": "        assertThat( session.getActiveMillis() ).isEqualTo( 10_000L );\n        assertThat( session.getLastHeartbeatAt() ).isEqualTo( at( 10 ) );"
+            }
+          ],
+          "reason": "creditsTheTimeBetweenHeartbeats contains multiple assertions without individual diagnostic messages."
+        },
+        "Conditional Test Logic": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No qualifying control flow occurs in the declared test methods."
+        },
+        "Duplicate Assert": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No test method repeats an equivalent assertion on the same relevant state."
+        },
+        "Magic Number Test": {
+          "label": 1,
+          "evidence": [
+            {
+              "test_method": "creditsTheTimeBetweenHeartbeats",
+              "line_start": 72,
+              "line_end": 72,
+              "code_excerpt": "        assertThat( session.getActiveMillis() ).isEqualTo( 10_000L );"
+            }
+          ],
+          "reason": "creditsTheTimeBetweenHeartbeats uses an unnamed numeric test value directly."
+        }
+      },
+      "limitations": "Only supplied source and test parameter annotations were reviewed; helper implementations were excluded."
+    },
+    {
+      "project_id": "S03",
+      "test_class": "SessionServiceTest",
+      "source_path": "backend/src/test/java/ut/org/pomodoro/service/session/SessionServiceTest.java",
+      "predictions": {
+        "Assertion Roulette": {
+          "label": 1,
+          "evidence": [
+            {
+              "test_method": "startStampsTheServerTime",
+              "line_start": 100,
+              "line_end": 101,
+              "code_excerpt": "        assertThat( response.getStartedAt() ).isEqualTo( NOW );\n        assertThat( response.getStatus() ).isEqualTo( SessionStatus.ACTIVE );"
+            }
+          ],
+          "reason": "startStampsTheServerTime contains multiple assertions without individual diagnostic messages."
+        },
+        "Conditional Test Logic": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No qualifying control flow occurs in the declared test methods."
+        },
+        "Duplicate Assert": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No test method repeats an equivalent assertion on the same relevant state."
+        },
+        "Magic Number Test": {
+          "label": 1,
+          "evidence": [
+            {
+              "test_method": "startStampsTheServerTime",
+              "line_start": 97,
+              "line_end": 97,
+              "code_excerpt": "                        .plannedDurationSeconds( 1500 )"
+            }
+          ],
+          "reason": "startStampsTheServerTime uses an unnamed numeric test value directly."
+        }
+      },
+      "limitations": "Only supplied source and test parameter annotations were reviewed; helper implementations were excluded."
+    },
+    {
+      "project_id": "S03",
+      "test_class": "StartSessionRequestValidatorTest",
+      "source_path": "backend/src/test/java/ut/org/pomodoro/service/session/StartSessionRequestValidatorTest.java",
+      "predictions": {
+        "Assertion Roulette": {
+          "label": 1,
+          "evidence": [
+            {
+              "test_method": "rejectsDurationsUnderTheMinimum",
+              "line_start": 53,
+              "line_end": 55,
+              "code_excerpt": "        assertThatThrownBy( () -> validator.validate( seconds ) )\n                .isInstanceOf( ValidationException.class )\n                .hasMessageContaining( \"at least 60 seconds\" );"
+            }
+          ],
+          "reason": "rejectsDurationsUnderTheMinimum contains multiple assertions without individual diagnostic messages."
+        },
+        "Conditional Test Logic": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No qualifying control flow occurs in the declared test methods."
+        },
+        "Duplicate Assert": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No test method repeats an equivalent assertion on the same relevant state."
+        },
+        "Magic Number Test": {
+          "label": 1,
+          "evidence": [
+            {
+              "test_method": "acceptsDurationsWithinBounds",
+              "line_start": 40,
+              "line_end": 40,
+              "code_excerpt": "    @ValueSource( ints = { MINIMUM, 1500, MAXIMUM } )"
+            }
+          ],
+          "reason": "acceptsDurationsWithinBounds uses an unnamed numeric test value directly."
+        }
+      },
+      "limitations": "Only supplied source and test parameter annotations were reviewed; helper implementations were excluded."
+    }
+  ]
+}

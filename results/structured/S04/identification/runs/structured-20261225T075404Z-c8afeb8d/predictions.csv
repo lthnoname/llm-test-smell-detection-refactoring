@@ -1,0 +1,95 @@
+project_id,test_class,source_path,smell,label,test_method,line_start,line_end,code_excerpt,reason
+S04,RealworldApplicationTests,src/test/java/io/spring/RealworldApplicationTests.java,Assertion Roulette,0,,,,,No test method has two assertions without individual diagnostic messages.
+S04,RealworldApplicationTests,src/test/java/io/spring/RealworldApplicationTests.java,Conditional Test Logic,0,,,,,No qualifying control flow occurs in the declared test methods.
+S04,RealworldApplicationTests,src/test/java/io/spring/RealworldApplicationTests.java,Duplicate Assert,0,,,,,No test method repeats an equivalent assertion on the same relevant state.
+S04,RealworldApplicationTests,src/test/java/io/spring/RealworldApplicationTests.java,Magic Number Test,0,,,,,No qualifying unnamed numeric test value occurs in the test methods or their parameter annotations.
+S04,ArticleApiTest,src/test/java/io/spring/api/ArticleApiTest.java,Assertion Roulette,1,should_read_article_success,74,75,"        .statusCode(200)
+        .body(""article.slug"", equalTo(slug))",should_read_article_success contains multiple assertions without individual diagnostic messages.
+S04,ArticleApiTest,src/test/java/io/spring/api/ArticleApiTest.java,Conditional Test Logic,0,,,,,No qualifying control flow occurs in the declared test methods.
+S04,ArticleApiTest,src/test/java/io/spring/api/ArticleApiTest.java,Duplicate Assert,0,,,,,No test method repeats an equivalent assertion on the same relevant state.
+S04,ArticleApiTest,src/test/java/io/spring/api/ArticleApiTest.java,Magic Number Test,0,,,,,No qualifying unnamed numeric test value occurs in the test methods or their parameter annotations.
+S04,ArticleFavoriteApiTest,src/test/java/io/spring/api/ArticleFavoriteApiTest.java,Assertion Roulette,1,should_favorite_an_article_success,83,84,"        .statusCode(200)
+        .body(""article.id"", equalTo(article.getId()));",should_favorite_an_article_success contains multiple assertions without individual diagnostic messages.
+S04,ArticleFavoriteApiTest,src/test/java/io/spring/api/ArticleFavoriteApiTest.java,Conditional Test Logic,0,,,,,No qualifying control flow occurs in the declared test methods.
+S04,ArticleFavoriteApiTest,src/test/java/io/spring/api/ArticleFavoriteApiTest.java,Duplicate Assert,0,,,,,No test method repeats an equivalent assertion on the same relevant state.
+S04,ArticleFavoriteApiTest,src/test/java/io/spring/api/ArticleFavoriteApiTest.java,Magic Number Test,0,,,,,No qualifying unnamed numeric test value occurs in the test methods or their parameter annotations.
+S04,ArticlesApiTest,src/test/java/io/spring/api/ArticlesApiTest.java,Assertion Roulette,1,should_create_article_success,86,87,"        .statusCode(200)
+        .body(""article.title"", equalTo(title))",should_create_article_success contains multiple assertions without individual diagnostic messages.
+S04,ArticlesApiTest,src/test/java/io/spring/api/ArticlesApiTest.java,Conditional Test Logic,0,,,,,No qualifying control flow occurs in the declared test methods.
+S04,ArticlesApiTest,src/test/java/io/spring/api/ArticlesApiTest.java,Duplicate Assert,0,,,,,No test method repeats an equivalent assertion on the same relevant state.
+S04,ArticlesApiTest,src/test/java/io/spring/api/ArticlesApiTest.java,Magic Number Test,0,,,,,No qualifying unnamed numeric test value occurs in the test methods or their parameter annotations.
+S04,CommentsApiTest,src/test/java/io/spring/api/CommentsApiTest.java,Assertion Roulette,1,should_create_comment_success,89,90,"        .statusCode(201)
+        .body(""comment.body"", equalTo(commentData.getBody()));",should_create_comment_success contains multiple assertions without individual diagnostic messages.
+S04,CommentsApiTest,src/test/java/io/spring/api/CommentsApiTest.java,Conditional Test Logic,0,,,,,No qualifying control flow occurs in the declared test methods.
+S04,CommentsApiTest,src/test/java/io/spring/api/CommentsApiTest.java,Duplicate Assert,0,,,,,No test method repeats an equivalent assertion on the same relevant state.
+S04,CommentsApiTest,src/test/java/io/spring/api/CommentsApiTest.java,Magic Number Test,0,,,,,No qualifying unnamed numeric test value occurs in the test methods or their parameter annotations.
+S04,CurrentUserApiTest,src/test/java/io/spring/api/CurrentUserApiTest.java,Assertion Roulette,1,should_get_current_user_with_token,59,60,"        .statusCode(200)
+        .body(""user.email"", equalTo(email))",should_get_current_user_with_token contains multiple assertions without individual diagnostic messages.
+S04,CurrentUserApiTest,src/test/java/io/spring/api/CurrentUserApiTest.java,Conditional Test Logic,0,,,,,No qualifying control flow occurs in the declared test methods.
+S04,CurrentUserApiTest,src/test/java/io/spring/api/CurrentUserApiTest.java,Duplicate Assert,0,,,,,No test method repeats an equivalent assertion on the same relevant state.
+S04,CurrentUserApiTest,src/test/java/io/spring/api/CurrentUserApiTest.java,Magic Number Test,0,,,,,No qualifying unnamed numeric test value occurs in the test methods or their parameter annotations.
+S04,ListArticleApiTest,src/test/java/io/spring/api/ListArticleApiTest.java,Assertion Roulette,0,,,,,No test method has two assertions without individual diagnostic messages.
+S04,ListArticleApiTest,src/test/java/io/spring/api/ListArticleApiTest.java,Conditional Test Logic,0,,,,,No qualifying control flow occurs in the declared test methods.
+S04,ListArticleApiTest,src/test/java/io/spring/api/ListArticleApiTest.java,Duplicate Assert,0,,,,,No test method repeats an equivalent assertion on the same relevant state.
+S04,ListArticleApiTest,src/test/java/io/spring/api/ListArticleApiTest.java,Magic Number Test,1,should_get_default_article_list,47,47,"            asList(articleDataFixture(""1"", user), articleDataFixture(""2"", user)), 2);",should_get_default_article_list uses an unnamed numeric test value directly.
+S04,ProfileApiTest,src/test/java/io/spring/api/ProfileApiTest.java,Assertion Roulette,1,should_get_user_profile_success,60,61,"        .statusCode(200)
+        .body(""profile.username"", equalTo(profileData.getUsername()));",should_get_user_profile_success contains multiple assertions without individual diagnostic messages.
+S04,ProfileApiTest,src/test/java/io/spring/api/ProfileApiTest.java,Conditional Test Logic,0,,,,,No qualifying control flow occurs in the declared test methods.
+S04,ProfileApiTest,src/test/java/io/spring/api/ProfileApiTest.java,Duplicate Assert,0,,,,,No test method repeats an equivalent assertion on the same relevant state.
+S04,ProfileApiTest,src/test/java/io/spring/api/ProfileApiTest.java,Magic Number Test,0,,,,,No qualifying unnamed numeric test value occurs in the test methods or their parameter annotations.
+S04,UsersApiTest,src/test/java/io/spring/api/UsersApiTest.java,Assertion Roulette,1,should_create_user_success,84,85,"        .statusCode(201)
+        .body(""user.email"", equalTo(email))",should_create_user_success contains multiple assertions without individual diagnostic messages.
+S04,UsersApiTest,src/test/java/io/spring/api/UsersApiTest.java,Conditional Test Logic,0,,,,,No qualifying control flow occurs in the declared test methods.
+S04,UsersApiTest,src/test/java/io/spring/api/UsersApiTest.java,Duplicate Assert,0,,,,,No test method repeats an equivalent assertion on the same relevant state.
+S04,UsersApiTest,src/test/java/io/spring/api/UsersApiTest.java,Magic Number Test,0,,,,,No qualifying unnamed numeric test value occurs in the test methods or their parameter annotations.
+S04,ArticleQueryServiceTest,src/test/java/io/spring/application/article/ArticleQueryServiceTest.java,Assertion Roulette,1,should_fetch_article_success,65,66,"    Assertions.assertEquals(fetched.getFavoritesCount(), 0);
+    Assertions.assertFalse(fetched.isFavorited());",should_fetch_article_success contains multiple assertions without individual diagnostic messages.
+S04,ArticleQueryServiceTest,src/test/java/io/spring/application/article/ArticleQueryServiceTest.java,Conditional Test Logic,0,,,,,No qualifying control flow occurs in the declared test methods.
+S04,ArticleQueryServiceTest,src/test/java/io/spring/application/article/ArticleQueryServiceTest.java,Duplicate Assert,0,,,,,No test method repeats an equivalent assertion on the same relevant state.
+S04,ArticleQueryServiceTest,src/test/java/io/spring/application/article/ArticleQueryServiceTest.java,Magic Number Test,1,should_get_default_article_list,100,100,"    Assertions.assertEquals(recentArticles.getCount(), 2);",should_get_default_article_list uses an unnamed numeric test value directly.
+S04,CommentQueryServiceTest,src/test/java/io/spring/application/comment/CommentQueryServiceTest.java,Assertion Roulette,1,should_read_comment_success,54,56,"    Assertions.assertTrue(optional.isPresent());
+    CommentData commentData = optional.get();
+    Assertions.assertEquals(commentData.getProfileData().getUsername(), user.getUsername());",should_read_comment_success contains multiple assertions without individual diagnostic messages.
+S04,CommentQueryServiceTest,src/test/java/io/spring/application/comment/CommentQueryServiceTest.java,Conditional Test Logic,0,,,,,No qualifying control flow occurs in the declared test methods.
+S04,CommentQueryServiceTest,src/test/java/io/spring/application/comment/CommentQueryServiceTest.java,Duplicate Assert,0,,,,,No test method repeats an equivalent assertion on the same relevant state.
+S04,CommentQueryServiceTest,src/test/java/io/spring/application/comment/CommentQueryServiceTest.java,Magic Number Test,1,should_read_comments_of_article,74,74,"    Assertions.assertEquals(comments.size(), 2);",should_read_comments_of_article uses an unnamed numeric test value directly.
+S04,ProfileQueryServiceTest,src/test/java/io/spring/application/profile/ProfileQueryServiceTest.java,Assertion Roulette,0,,,,,No test method has two assertions without individual diagnostic messages.
+S04,ProfileQueryServiceTest,src/test/java/io/spring/application/profile/ProfileQueryServiceTest.java,Conditional Test Logic,0,,,,,No qualifying control flow occurs in the declared test methods.
+S04,ProfileQueryServiceTest,src/test/java/io/spring/application/profile/ProfileQueryServiceTest.java,Duplicate Assert,0,,,,,No test method repeats an equivalent assertion on the same relevant state.
+S04,ProfileQueryServiceTest,src/test/java/io/spring/application/profile/ProfileQueryServiceTest.java,Magic Number Test,0,,,,,No qualifying unnamed numeric test value occurs in the test methods or their parameter annotations.
+S04,TagsQueryServiceTest,src/test/java/io/spring/application/tag/TagsQueryServiceTest.java,Assertion Roulette,0,,,,,No test method has two assertions without individual diagnostic messages.
+S04,TagsQueryServiceTest,src/test/java/io/spring/application/tag/TagsQueryServiceTest.java,Conditional Test Logic,0,,,,,No qualifying control flow occurs in the declared test methods.
+S04,TagsQueryServiceTest,src/test/java/io/spring/application/tag/TagsQueryServiceTest.java,Duplicate Assert,0,,,,,No test method repeats an equivalent assertion on the same relevant state.
+S04,TagsQueryServiceTest,src/test/java/io/spring/application/tag/TagsQueryServiceTest.java,Magic Number Test,0,,,,,No qualifying unnamed numeric test value occurs in the test methods or their parameter annotations.
+S04,ArticleTest,src/test/java/io/spring/core/article/ArticleTest.java,Assertion Roulette,0,,,,,No test method has two assertions without individual diagnostic messages.
+S04,ArticleTest,src/test/java/io/spring/core/article/ArticleTest.java,Conditional Test Logic,0,,,,,No qualifying control flow occurs in the declared test methods.
+S04,ArticleTest,src/test/java/io/spring/core/article/ArticleTest.java,Duplicate Assert,0,,,,,No test method repeats an equivalent assertion on the same relevant state.
+S04,ArticleTest,src/test/java/io/spring/core/article/ArticleTest.java,Magic Number Test,0,,,,,No qualifying unnamed numeric test value occurs in the test methods or their parameter annotations.
+S04,ArticleRepositoryTransactionTest,src/test/java/io/spring/infrastructure/article/ArticleRepositoryTransactionTest.java,Assertion Roulette,0,,,,,No test method has two assertions without individual diagnostic messages.
+S04,ArticleRepositoryTransactionTest,src/test/java/io/spring/infrastructure/article/ArticleRepositoryTransactionTest.java,Conditional Test Logic,0,,,,,No qualifying control flow occurs in the declared test methods.
+S04,ArticleRepositoryTransactionTest,src/test/java/io/spring/infrastructure/article/ArticleRepositoryTransactionTest.java,Duplicate Assert,0,,,,,No test method repeats an equivalent assertion on the same relevant state.
+S04,ArticleRepositoryTransactionTest,src/test/java/io/spring/infrastructure/article/ArticleRepositoryTransactionTest.java,Magic Number Test,0,,,,,No qualifying unnamed numeric test value occurs in the test methods or their parameter annotations.
+S04,MyBatisArticleRepositoryTest,src/test/java/io/spring/infrastructure/article/MyBatisArticleRepositoryTest.java,Assertion Roulette,1,should_create_and_fetch_article_success,38,39,"    Assertions.assertTrue(optional.isPresent());
+    Assertions.assertEquals(optional.get(), article);",should_create_and_fetch_article_success contains multiple assertions without individual diagnostic messages.
+S04,MyBatisArticleRepositoryTest,src/test/java/io/spring/infrastructure/article/MyBatisArticleRepositoryTest.java,Conditional Test Logic,0,,,,,No qualifying control flow occurs in the declared test methods.
+S04,MyBatisArticleRepositoryTest,src/test/java/io/spring/infrastructure/article/MyBatisArticleRepositoryTest.java,Duplicate Assert,0,,,,,No test method repeats an equivalent assertion on the same relevant state.
+S04,MyBatisArticleRepositoryTest,src/test/java/io/spring/infrastructure/article/MyBatisArticleRepositoryTest.java,Magic Number Test,0,,,,,No qualifying unnamed numeric test value occurs in the test methods or their parameter annotations.
+S04,MyBatisCommentRepositoryTest,src/test/java/io/spring/infrastructure/comment/MyBatisCommentRepositoryTest.java,Assertion Roulette,1,should_create_and_fetch_comment_success,23,24,"    Assertions.assertTrue(optional.isPresent());
+    Assertions.assertEquals(optional.get(), comment);",should_create_and_fetch_comment_success contains multiple assertions without individual diagnostic messages.
+S04,MyBatisCommentRepositoryTest,src/test/java/io/spring/infrastructure/comment/MyBatisCommentRepositoryTest.java,Conditional Test Logic,0,,,,,No qualifying control flow occurs in the declared test methods.
+S04,MyBatisCommentRepositoryTest,src/test/java/io/spring/infrastructure/comment/MyBatisCommentRepositoryTest.java,Duplicate Assert,0,,,,,No test method repeats an equivalent assertion on the same relevant state.
+S04,MyBatisCommentRepositoryTest,src/test/java/io/spring/infrastructure/comment/MyBatisCommentRepositoryTest.java,Magic Number Test,0,,,,,No qualifying unnamed numeric test value occurs in the test methods or their parameter annotations.
+S04,MyBatisArticleFavoriteRepositoryTest,src/test/java/io/spring/infrastructure/favorite/MyBatisArticleFavoriteRepositoryTest.java,Assertion Roulette,0,,,,,No test method has two assertions without individual diagnostic messages.
+S04,MyBatisArticleFavoriteRepositoryTest,src/test/java/io/spring/infrastructure/favorite/MyBatisArticleFavoriteRepositoryTest.java,Conditional Test Logic,0,,,,,No qualifying control flow occurs in the declared test methods.
+S04,MyBatisArticleFavoriteRepositoryTest,src/test/java/io/spring/infrastructure/favorite/MyBatisArticleFavoriteRepositoryTest.java,Duplicate Assert,0,,,,,No test method repeats an equivalent assertion on the same relevant state.
+S04,MyBatisArticleFavoriteRepositoryTest,src/test/java/io/spring/infrastructure/favorite/MyBatisArticleFavoriteRepositoryTest.java,Magic Number Test,0,,,,,No qualifying unnamed numeric test value occurs in the test methods or their parameter annotations.
+S04,DefaultJwtServiceTest,src/test/java/io/spring/infrastructure/service/DefaultJwtServiceTest.java,Assertion Roulette,1,should_generate_and_parse_token,25,26,"    Assertions.assertTrue(optional.isPresent());
+    Assertions.assertEquals(optional.get(), user.getId());",should_generate_and_parse_token contains multiple assertions without individual diagnostic messages.
+S04,DefaultJwtServiceTest,src/test/java/io/spring/infrastructure/service/DefaultJwtServiceTest.java,Conditional Test Logic,0,,,,,No qualifying control flow occurs in the declared test methods.
+S04,DefaultJwtServiceTest,src/test/java/io/spring/infrastructure/service/DefaultJwtServiceTest.java,Duplicate Assert,0,,,,,No test method repeats an equivalent assertion on the same relevant state.
+S04,DefaultJwtServiceTest,src/test/java/io/spring/infrastructure/service/DefaultJwtServiceTest.java,Magic Number Test,0,,,,,No qualifying unnamed numeric test value occurs in the test methods or their parameter annotations.
+S04,MyBatisUserRepositoryTest,src/test/java/io/spring/infrastructure/user/MyBatisUserRepositoryTest.java,Assertion Roulette,1,should_update_user_success,40,41,"    Assertions.assertTrue(optional.isPresent());
+    Assertions.assertEquals(optional.get().getEmail(), newEmail);",should_update_user_success contains multiple assertions without individual diagnostic messages.
+S04,MyBatisUserRepositoryTest,src/test/java/io/spring/infrastructure/user/MyBatisUserRepositoryTest.java,Conditional Test Logic,0,,,,,No qualifying control flow occurs in the declared test methods.
+S04,MyBatisUserRepositoryTest,src/test/java/io/spring/infrastructure/user/MyBatisUserRepositoryTest.java,Duplicate Assert,0,,,,,No test method repeats an equivalent assertion on the same relevant state.
+S04,MyBatisUserRepositoryTest,src/test/java/io/spring/infrastructure/user/MyBatisUserRepositoryTest.java,Magic Number Test,0,,,,,No qualifying unnamed numeric test value occurs in the test methods or their parameter annotations.

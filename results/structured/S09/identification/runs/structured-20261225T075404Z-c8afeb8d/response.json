@@ -1,0 +1,242 @@
+{
+  "results": [
+    {
+      "project_id": "S09",
+      "test_class": "SbEcomApplicationTests",
+      "source_path": "sb-ecom/src/test/java/com/ecommerce/project/SbEcomApplicationTests.java",
+      "predictions": {
+        "Assertion Roulette": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No test method has two assertions without individual diagnostic messages."
+        },
+        "Conditional Test Logic": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No qualifying control flow occurs in the declared test methods."
+        },
+        "Duplicate Assert": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No test method repeats an equivalent assertion on the same relevant state."
+        },
+        "Magic Number Test": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No qualifying unnamed numeric test value occurs in the test methods or their parameter annotations."
+        }
+      },
+      "limitations": "Only supplied source and test parameter annotations were reviewed; helper implementations were excluded."
+    },
+    {
+      "project_id": "S09",
+      "test_class": "CartServiceImplTest",
+      "source_path": "sb-ecom/src/test/java/com/ecommerce/project/service/CartServiceImplTest.java",
+      "predictions": {
+        "Assertion Roulette": {
+          "label": 1,
+          "evidence": [
+            {
+              "test_method": "addToCart_ShouldUpdateQuantity_WhenProductExists",
+              "line_start": 163,
+              "line_end": 164,
+              "code_excerpt": "\t\tassertNotNull(res);\n\t\tassertEquals(4, cartItem.getQuantity());"
+            }
+          ],
+          "reason": "addToCart_ShouldUpdateQuantity_WhenProductExists contains multiple assertions without individual diagnostic messages."
+        },
+        "Conditional Test Logic": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No qualifying control flow occurs in the declared test methods."
+        },
+        "Duplicate Assert": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No test method repeats an equivalent assertion on the same relevant state."
+        },
+        "Magic Number Test": {
+          "label": 1,
+          "evidence": [
+            {
+              "test_method": "addToCart_ShouldAddNewItem_WhenProductNotInCart",
+              "line_start": 133,
+              "line_end": 133,
+              "code_excerpt": "        when(cartItemRepo.findByCartCartIdAndProductProductId(101L, 1L))"
+            }
+          ],
+          "reason": "addToCart_ShouldAddNewItem_WhenProductNotInCart uses an unnamed numeric test value directly."
+        }
+      },
+      "limitations": "Only supplied source and test parameter annotations were reviewed; helper implementations were excluded."
+    },
+    {
+      "project_id": "S09",
+      "test_class": "CategoryServiceImplTest",
+      "source_path": "sb-ecom/src/test/java/com/ecommerce/project/service/CategoryServiceImplTest.java",
+      "predictions": {
+        "Assertion Roulette": {
+          "label": 1,
+          "evidence": [
+            {
+              "test_method": "testGetAllcategories_ReturnsListOfCategories",
+              "line_start": 68,
+              "line_end": 69,
+              "code_excerpt": "\t\tassertNotNull(result);\n\t\tassertEquals(2, result.size());"
+            }
+          ],
+          "reason": "testGetAllcategories_ReturnsListOfCategories contains multiple assertions without individual diagnostic messages."
+        },
+        "Conditional Test Logic": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No qualifying control flow occurs in the declared test methods."
+        },
+        "Duplicate Assert": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No test method repeats an equivalent assertion on the same relevant state."
+        },
+        "Magic Number Test": {
+          "label": 1,
+          "evidence": [
+            {
+              "test_method": "testGetAllcategories_ReturnsListOfCategories",
+              "line_start": 69,
+              "line_end": 69,
+              "code_excerpt": "\t\tassertEquals(2, result.size());"
+            }
+          ],
+          "reason": "testGetAllcategories_ReturnsListOfCategories uses an unnamed numeric test value directly."
+        }
+      },
+      "limitations": "Only supplied source and test parameter annotations were reviewed; helper implementations were excluded."
+    },
+    {
+      "project_id": "S09",
+      "test_class": "OrderServiceImplTest",
+      "source_path": "sb-ecom/src/test/java/com/ecommerce/project/service/OrderServiceImplTest.java",
+      "predictions": {
+        "Assertion Roulette": {
+          "label": 1,
+          "evidence": [
+            {
+              "test_method": "placeOrder_ShouldSuccess",
+              "line_start": 140,
+              "line_end": 141,
+              "code_excerpt": "        assertNotNull(result);\n        assertEquals(\"ORD-test-uuid\", result.getOrderId());"
+            }
+          ],
+          "reason": "placeOrder_ShouldSuccess contains multiple assertions without individual diagnostic messages."
+        },
+        "Conditional Test Logic": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No qualifying control flow occurs in the declared test methods."
+        },
+        "Duplicate Assert": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No test method repeats an equivalent assertion on the same relevant state."
+        },
+        "Magic Number Test": {
+          "label": 1,
+          "evidence": [
+            {
+              "test_method": "placeOrder_ShouldFail_WhenInsufficientStock",
+              "line_start": 179,
+              "line_end": 179,
+              "code_excerpt": "        cartItem.setQuantity(5);  // Cart has 5"
+            }
+          ],
+          "reason": "placeOrder_ShouldFail_WhenInsufficientStock uses an unnamed numeric test value directly."
+        }
+      },
+      "limitations": "Only supplied source and test parameter annotations were reviewed; helper implementations were excluded."
+    },
+    {
+      "project_id": "S09",
+      "test_class": "ProductServiceImplTest",
+      "source_path": "sb-ecom/src/test/java/com/ecommerce/project/service/ProductServiceImplTest.java",
+      "predictions": {
+        "Assertion Roulette": {
+          "label": 1,
+          "evidence": [
+            {
+              "test_method": "getAllProducts_ShouldReturnList",
+              "line_start": 98,
+              "line_end": 99,
+              "code_excerpt": "\t\tassertNotNull(result);\n\t\tassertEquals(2, result.size());"
+            }
+          ],
+          "reason": "getAllProducts_ShouldReturnList contains multiple assertions without individual diagnostic messages."
+        },
+        "Conditional Test Logic": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No qualifying control flow occurs in the declared test methods."
+        },
+        "Duplicate Assert": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No test method repeats an equivalent assertion on the same relevant state."
+        },
+        "Magic Number Test": {
+          "label": 1,
+          "evidence": [
+            {
+              "test_method": "getAllProducts_ShouldReturnList",
+              "line_start": 99,
+              "line_end": 99,
+              "code_excerpt": "\t\tassertEquals(2, result.size());"
+            }
+          ],
+          "reason": "getAllProducts_ShouldReturnList uses an unnamed numeric test value directly."
+        }
+      },
+      "limitations": "Only supplied source and test parameter annotations were reviewed; helper implementations were excluded."
+    },
+    {
+      "project_id": "S09",
+      "test_class": "UserServiceImplTest",
+      "source_path": "sb-ecom/src/test/java/com/ecommerce/project/service/UserServiceImplTest.java",
+      "predictions": {
+        "Assertion Roulette": {
+          "label": 1,
+          "evidence": [
+            {
+              "test_method": "registerUser_ShouldSuccess",
+              "line_start": 104,
+              "line_end": 105,
+              "code_excerpt": "\t\tassertNotNull(res);\n\t\tassertEquals(\"U0003\", res.getUserId());"
+            }
+          ],
+          "reason": "registerUser_ShouldSuccess contains multiple assertions without individual diagnostic messages."
+        },
+        "Conditional Test Logic": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No qualifying control flow occurs in the declared test methods."
+        },
+        "Duplicate Assert": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No test method repeats an equivalent assertion on the same relevant state."
+        },
+        "Magic Number Test": {
+          "label": 1,
+          "evidence": [
+            {
+              "test_method": "registerUser_ShouldSuccess",
+              "line_start": 87,
+              "line_end": 87,
+              "code_excerpt": "\t\tsavedUser.setId(3L);"
+            }
+          ],
+          "reason": "registerUser_ShouldSuccess uses an unnamed numeric test value directly."
+        }
+      },
+      "limitations": "Only supplied source and test parameter annotations were reviewed; helper implementations were excluded."
+    }
+  ]
+}

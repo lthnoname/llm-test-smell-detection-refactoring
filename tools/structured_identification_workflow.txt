@@ -1,0 +1,48 @@
+Use the following structured source-review procedure for each target class.
+Keep the review notes internal. Return only the requested labels, evidence,
+brief reasons and limitations in the final JSON.
+
+Stage 1 — Identify the analysis scope
+- Locate the target class and its declared test methods.
+- Separate test bodies from setup, teardown, constructors and helpers.
+- Note relevant constants and test-parameter annotations as context.
+- Keep each method and each class separate.
+
+Stage 2 — Locate candidate evidence
+- Assertion Roulette — Locate actual assertions and response validations
+  within each test method. Distinguish them from request construction and
+  Mockito verification. Check whether individual diagnostic messages exist.
+- Conditional Test Logic — Locate if, switch, loops and ternary expressions
+  within the test method, including executable lambdas declared inside it.
+- Duplicate Assert — Locate assertions that may check equivalent conditions
+  on the same object or response. Identify intervening state changes.
+- Magic Number Test — Locate numeric literals in test bodies and test-parameter
+  annotations. Identify the role of each candidate in its immediate context.
+
+Stage 3 — Check each candidate against the definition
+- Assertion Roulette requires at least two assertions without individual
+  diagnostic messages in the same test method.
+- Conditional Test Logic requires qualifying control flow in the test itself.
+  Exclude logic confined to helpers or production code.
+- Duplicate Assert requires redundant verification of the same condition
+  in the same relevant state. Exclude different properties, responses and
+  checks separated by a meaningful state change.
+- Magic Number Test requires a qualifying unnamed numeric literal. Exclude
+  conventional 0 and 1, indices, standard HTTP statuses, numbers in strings
+  or comments, and technical Mockito verification counts or timeouts.
+
+Stage 4 — Verify evidence and decide
+- For each smell, assign 1 if at least one declared test method satisfies
+  its definition. Otherwise assign 0.
+- For a positive label, select one concise source excerpt that supports the
+  decision. Include the actual method and original line range.
+- For a negative label, return an empty evidence array and a brief reason.
+- Check that the excerpt and line numbers belong to this target class.
+- If the available source is incomplete, describe the limitation without
+  inventing code or behavior.
+
+Stage 5 — Return the class-level result
+- Include exactly the four required smell predictions for the class.
+- Preserve the supplied class identity and source path.
+- Return the project results in input order using the supplied JSON schema.
+- Do not output intermediate inventories or reasoning transcripts.

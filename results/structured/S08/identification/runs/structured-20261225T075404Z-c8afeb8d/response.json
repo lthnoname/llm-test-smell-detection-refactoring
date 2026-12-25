@@ -1,0 +1,228 @@
+{
+  "results": [
+    {
+      "project_id": "S08",
+      "test_class": "AuthControllerIT",
+      "source_path": "src/test/java/com/victor/portfolio/restapi/auth/AuthControllerIT.java",
+      "predictions": {
+        "Assertion Roulette": {
+          "label": 1,
+          "evidence": [
+            {
+              "test_method": "login_withValidAdminCredentials_returnsJwtToken",
+              "line_start": 33,
+              "line_end": 34,
+              "code_excerpt": "                .andExpect(status().isOk())\n                .andExpect(jsonPath(\"$.code\").value(0))"
+            }
+          ],
+          "reason": "login_withValidAdminCredentials_returnsJwtToken contains multiple assertions without individual diagnostic messages."
+        },
+        "Conditional Test Logic": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No qualifying control flow occurs in the declared test methods."
+        },
+        "Duplicate Assert": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No test method repeats an equivalent assertion on the same relevant state."
+        },
+        "Magic Number Test": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No qualifying unnamed numeric test value occurs in the test methods or their parameter annotations."
+        }
+      },
+      "limitations": "Only supplied source and test parameter annotations were reviewed; helper implementations were excluded."
+    },
+    {
+      "project_id": "S08",
+      "test_class": "ProductPaginationIT",
+      "source_path": "src/test/java/com/victor/portfolio/restapi/product/ProductPaginationIT.java",
+      "predictions": {
+        "Assertion Roulette": {
+          "label": 1,
+          "evidence": [
+            {
+              "test_method": "listProducts_shouldReturnPagedResponse",
+              "line_start": 27,
+              "line_end": 28,
+              "code_excerpt": "                .andExpect(status().isOk())\n                .andExpect(content().contentTypeCompatibleWith(MediaType.APPLICATION_JSON))"
+            }
+          ],
+          "reason": "listProducts_shouldReturnPagedResponse contains multiple assertions without individual diagnostic messages."
+        },
+        "Conditional Test Logic": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No qualifying control flow occurs in the declared test methods."
+        },
+        "Duplicate Assert": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No test method repeats an equivalent assertion on the same relevant state."
+        },
+        "Magic Number Test": {
+          "label": 1,
+          "evidence": [
+            {
+              "test_method": "listProducts_shouldReturnPagedResponse",
+              "line_start": 31,
+              "line_end": 31,
+              "code_excerpt": "                .andExpect(jsonPath(\"$.data.size\").value(2))"
+            }
+          ],
+          "reason": "listProducts_shouldReturnPagedResponse uses an unnamed numeric test value directly."
+        }
+      },
+      "limitations": "Only supplied source and test parameter annotations were reviewed; helper implementations were excluded."
+    },
+    {
+      "project_id": "S08",
+      "test_class": "ProductReadIT",
+      "source_path": "src/test/java/com/victor/portfolio/restapi/product/ProductReadIT.java",
+      "predictions": {
+        "Assertion Roulette": {
+          "label": 1,
+          "evidence": [
+            {
+              "test_method": "listCategories_withoutToken_isPublic_andReturnsSeededData",
+              "line_start": 25,
+              "line_end": 26,
+              "code_excerpt": "                .andExpect(status().isOk())\n                .andExpect(jsonPath(\"$.code\").value(0))"
+            }
+          ],
+          "reason": "listCategories_withoutToken_isPublic_andReturnsSeededData contains multiple assertions without individual diagnostic messages."
+        },
+        "Conditional Test Logic": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No qualifying control flow occurs in the declared test methods."
+        },
+        "Duplicate Assert": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No test method repeats an equivalent assertion on the same relevant state."
+        },
+        "Magic Number Test": {
+          "label": 1,
+          "evidence": [
+            {
+              "test_method": "listCategories_withoutToken_isPublic_andReturnsSeededData",
+              "line_start": 29,
+              "line_end": 29,
+              "code_excerpt": "                .andExpect(jsonPath(\"$.data.length()\", greaterThanOrEqualTo(3)))"
+            }
+          ],
+          "reason": "listCategories_withoutToken_isPublic_andReturnsSeededData uses an unnamed numeric test value directly."
+        }
+      },
+      "limitations": "Only supplied source and test parameter annotations were reviewed; helper implementations were excluded."
+    },
+    {
+      "project_id": "S08",
+      "test_class": "ProductSecurityIT",
+      "source_path": "src/test/java/com/victor/portfolio/restapi/product/ProductSecurityIT.java",
+      "predictions": {
+        "Assertion Roulette": {
+          "label": 1,
+          "evidence": [
+            {
+              "test_method": "createProduct_withAdminToken_reachesController_andReturnsValidationError",
+              "line_start": 45,
+              "line_end": 46,
+              "code_excerpt": "                .andExpect(status().isBadRequest())\n                .andExpect(jsonPath(\"$.code\").value(1))"
+            }
+          ],
+          "reason": "createProduct_withAdminToken_reachesController_andReturnsValidationError contains multiple assertions without individual diagnostic messages."
+        },
+        "Conditional Test Logic": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No qualifying control flow occurs in the declared test methods."
+        },
+        "Duplicate Assert": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No test method repeats an equivalent assertion on the same relevant state."
+        },
+        "Magic Number Test": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No qualifying unnamed numeric test value occurs in the test methods or their parameter annotations."
+        }
+      },
+      "limitations": "Only supplied source and test parameter annotations were reviewed; helper implementations were excluded."
+    },
+    {
+      "project_id": "S08",
+      "test_class": "ProductValidationIT",
+      "source_path": "src/test/java/com/victor/portfolio/restapi/product/ProductValidationIT.java",
+      "predictions": {
+        "Assertion Roulette": {
+          "label": 1,
+          "evidence": [
+            {
+              "test_method": "createProduct_shouldReturn400_whenPayloadIsInvalid",
+              "line_start": 41,
+              "line_end": 42,
+              "code_excerpt": "                .andExpect(status().isBadRequest())\n                .andExpect(content().contentTypeCompatibleWith(MediaType.APPLICATION_JSON));"
+            }
+          ],
+          "reason": "createProduct_shouldReturn400_whenPayloadIsInvalid contains multiple assertions without individual diagnostic messages."
+        },
+        "Conditional Test Logic": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No qualifying control flow occurs in the declared test methods."
+        },
+        "Duplicate Assert": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No test method repeats an equivalent assertion on the same relevant state."
+        },
+        "Magic Number Test": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No qualifying unnamed numeric test value occurs in the test methods or their parameter annotations."
+        }
+      },
+      "limitations": "Only supplied source and test parameter annotations were reviewed; helper implementations were excluded."
+    },
+    {
+      "project_id": "S08",
+      "test_class": "ProductWriteIT",
+      "source_path": "src/test/java/com/victor/portfolio/restapi/product/ProductWriteIT.java",
+      "predictions": {
+        "Assertion Roulette": {
+          "label": 1,
+          "evidence": [
+            {
+              "test_method": "createProduct_withAdminToken_andNonExistingCategory_returns404",
+              "line_start": 62,
+              "line_end": 63,
+              "code_excerpt": "                .andExpect(status().isNotFound())\n                .andExpect(jsonPath(\"$.code\").value(1))"
+            }
+          ],
+          "reason": "createProduct_withAdminToken_andNonExistingCategory_returns404 contains multiple assertions without individual diagnostic messages."
+        },
+        "Conditional Test Logic": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No qualifying control flow occurs in the declared test methods."
+        },
+        "Duplicate Assert": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No test method repeats an equivalent assertion on the same relevant state."
+        },
+        "Magic Number Test": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No qualifying unnamed numeric test value occurs in the test methods or their parameter annotations."
+        }
+      },
+      "limitations": "Only supplied source and test parameter annotations were reviewed; helper implementations were excluded."
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "status": "prepared_not_run",
+  "project_id": "S03",
+  "strategy": "structured",
+  "task": "identification",
+  "batch_size": 11,
+  "expected_predictions": 44,
+  "source_commit": "9437cd251a80701952e3e460d5528c2d0573e16b",
+  "workflow_version": "source-review-v1",
+  "workflow_sha256": "e905dda2a4417d81f9bf98a1d31631b14afa94ab7a06a8efe6656c36f9e9e80b",
+  "zero_shot_prompt_sha256": "eafa45296d3d6fe8cce0468ddd6b83ac4a6a7c5ae8df8e27501b2b87151d8398",
+  "prompt_sha256": "bc95ae262e1abc8e1f54ffdd4c799a576502171030c5400dc88bc5c433626873",
+  "prepared_at_utc": "2026-12-25T07:41:49.335348+00:00",
+  "model": null,
+  "generation_settings": null
+}

@@ -1,0 +1,844 @@
+{
+  "results": [
+    {
+      "project_id": "S02",
+      "test_class": "AccountServiceApplicationTests",
+      "source_path": "account-service/src/test/java/com/piggymetrics/account/AccountServiceApplicationTests.java",
+      "predictions": {
+        "Assertion Roulette": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No test method has two assertions without individual diagnostic messages."
+        },
+        "Conditional Test Logic": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No qualifying control flow occurs in the declared test methods."
+        },
+        "Duplicate Assert": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No test method repeats an equivalent assertion on the same relevant state."
+        },
+        "Magic Number Test": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No qualifying unnamed numeric test value occurs in the test methods or their parameter annotations."
+        }
+      },
+      "limitations": "Only supplied source and test parameter annotations were reviewed; helper implementations were excluded."
+    },
+    {
+      "project_id": "S02",
+      "test_class": "StatisticsServiceClientFallbackTest",
+      "source_path": "account-service/src/test/java/com/piggymetrics/account/client/StatisticsServiceClientFallbackTest.java",
+      "predictions": {
+        "Assertion Roulette": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No test method has two assertions without individual diagnostic messages."
+        },
+        "Conditional Test Logic": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No qualifying control flow occurs in the declared test methods."
+        },
+        "Duplicate Assert": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No test method repeats an equivalent assertion on the same relevant state."
+        },
+        "Magic Number Test": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No qualifying unnamed numeric test value occurs in the test methods or their parameter annotations."
+        }
+      },
+      "limitations": "Only supplied source and test parameter annotations were reviewed; helper implementations were excluded."
+    },
+    {
+      "project_id": "S02",
+      "test_class": "AccountControllerTest",
+      "source_path": "account-service/src/test/java/com/piggymetrics/account/controller/AccountControllerTest.java",
+      "predictions": {
+        "Assertion Roulette": {
+          "label": 1,
+          "evidence": [
+            {
+              "test_method": "shouldGetAccountByName",
+              "line_start": 57,
+              "line_end": 58,
+              "code_excerpt": "\t\t\t\t.andExpect(jsonPath(\"$.name\").value(account.getName()))\n\t\t\t\t.andExpect(status().isOk());"
+            }
+          ],
+          "reason": "shouldGetAccountByName contains multiple assertions without individual diagnostic messages."
+        },
+        "Conditional Test Logic": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No qualifying control flow occurs in the declared test methods."
+        },
+        "Duplicate Assert": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No test method repeats an equivalent assertion on the same relevant state."
+        },
+        "Magic Number Test": {
+          "label": 1,
+          "evidence": [
+            {
+              "test_method": "shouldSaveCurrentAccount",
+              "line_start": 78,
+              "line_end": 78,
+              "code_excerpt": "\t\tsaving.setAmount(new BigDecimal(1500));"
+            }
+          ],
+          "reason": "shouldSaveCurrentAccount uses an unnamed numeric test value directly."
+        }
+      },
+      "limitations": "Only supplied source and test parameter annotations were reviewed; helper implementations were excluded."
+    },
+    {
+      "project_id": "S02",
+      "test_class": "AccountRepositoryTest",
+      "source_path": "account-service/src/test/java/com/piggymetrics/account/repository/AccountRepositoryTest.java",
+      "predictions": {
+        "Assertion Roulette": {
+          "label": 1,
+          "evidence": [
+            {
+              "test_method": "shouldFindAccountByName",
+              "line_start": 34,
+              "line_end": 35,
+              "code_excerpt": "\t\tassertEquals(stub.getLastSeen(), found.getLastSeen());\n\t\tassertEquals(stub.getNote(), found.getNote());"
+            }
+          ],
+          "reason": "shouldFindAccountByName contains multiple assertions without individual diagnostic messages."
+        },
+        "Conditional Test Logic": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No qualifying control flow occurs in the declared test methods."
+        },
+        "Duplicate Assert": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No test method repeats an equivalent assertion on the same relevant state."
+        },
+        "Magic Number Test": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No qualifying unnamed numeric test value occurs in the test methods or their parameter annotations."
+        }
+      },
+      "limitations": "Only supplied source and test parameter annotations were reviewed; helper implementations were excluded."
+    },
+    {
+      "project_id": "S02",
+      "test_class": "AccountServiceTest",
+      "source_path": "account-service/src/test/java/com/piggymetrics/account/service/AccountServiceTest.java",
+      "predictions": {
+        "Assertion Roulette": {
+          "label": 1,
+          "evidence": [
+            {
+              "test_method": "shouldCreateAccountWithGivenUser",
+              "line_start": 64,
+              "line_end": 65,
+              "code_excerpt": "\t\tassertEquals(user.getUsername(), account.getName());\n\t\tassertEquals(0, account.getSaving().getAmount().intValue());"
+            }
+          ],
+          "reason": "shouldCreateAccountWithGivenUser contains multiple assertions without individual diagnostic messages."
+        },
+        "Conditional Test Logic": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No qualifying control flow occurs in the declared test methods."
+        },
+        "Duplicate Assert": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No test method repeats an equivalent assertion on the same relevant state."
+        },
+        "Magic Number Test": {
+          "label": 1,
+          "evidence": [
+            {
+              "test_method": "shouldSaveChangesWhenUpdatedAccountGiven",
+              "line_start": 81,
+              "line_end": 81,
+              "code_excerpt": "\t\tgrocery.setAmount(new BigDecimal(10));"
+            }
+          ],
+          "reason": "shouldSaveChangesWhenUpdatedAccountGiven uses an unnamed numeric test value directly."
+        }
+      },
+      "limitations": "Only supplied source and test parameter annotations were reviewed; helper implementations were excluded."
+    },
+    {
+      "project_id": "S02",
+      "test_class": "AuthServiceApplicationTests",
+      "source_path": "auth-service/src/test/java/com/piggymetrics/auth/AuthServiceApplicationTests.java",
+      "predictions": {
+        "Assertion Roulette": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No test method has two assertions without individual diagnostic messages."
+        },
+        "Conditional Test Logic": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No qualifying control flow occurs in the declared test methods."
+        },
+        "Duplicate Assert": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No test method repeats an equivalent assertion on the same relevant state."
+        },
+        "Magic Number Test": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No qualifying unnamed numeric test value occurs in the test methods or their parameter annotations."
+        }
+      },
+      "limitations": "Only supplied source and test parameter annotations were reviewed; helper implementations were excluded."
+    },
+    {
+      "project_id": "S02",
+      "test_class": "UserControllerTest",
+      "source_path": "auth-service/src/test/java/com/piggymetrics/auth/controller/UserControllerTest.java",
+      "predictions": {
+        "Assertion Roulette": {
+          "label": 1,
+          "evidence": [
+            {
+              "test_method": "shouldReturnCurrentUser",
+              "line_start": 71,
+              "line_end": 72,
+              "code_excerpt": "\t\t\t\t.andExpect(jsonPath(\"$.name\").value(\"test\"))\n\t\t\t\t.andExpect(status().isOk());"
+            }
+          ],
+          "reason": "shouldReturnCurrentUser contains multiple assertions without individual diagnostic messages."
+        },
+        "Conditional Test Logic": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No qualifying control flow occurs in the declared test methods."
+        },
+        "Duplicate Assert": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No test method repeats an equivalent assertion on the same relevant state."
+        },
+        "Magic Number Test": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No qualifying unnamed numeric test value occurs in the test methods or their parameter annotations."
+        }
+      },
+      "limitations": "Only supplied source and test parameter annotations were reviewed; helper implementations were excluded."
+    },
+    {
+      "project_id": "S02",
+      "test_class": "UserRepositoryTest",
+      "source_path": "auth-service/src/test/java/com/piggymetrics/auth/repository/UserRepositoryTest.java",
+      "predictions": {
+        "Assertion Roulette": {
+          "label": 1,
+          "evidence": [
+            {
+              "test_method": "shouldSaveAndFindUserByName",
+              "line_start": 34,
+              "line_end": 35,
+              "code_excerpt": "\t\tassertTrue(found.isPresent());\n\t\tassertEquals(user.getUsername(), found.get().getUsername());"
+            }
+          ],
+          "reason": "shouldSaveAndFindUserByName contains multiple assertions without individual diagnostic messages."
+        },
+        "Conditional Test Logic": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No qualifying control flow occurs in the declared test methods."
+        },
+        "Duplicate Assert": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No test method repeats an equivalent assertion on the same relevant state."
+        },
+        "Magic Number Test": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No qualifying unnamed numeric test value occurs in the test methods or their parameter annotations."
+        }
+      },
+      "limitations": "Only supplied source and test parameter annotations were reviewed; helper implementations were excluded."
+    },
+    {
+      "project_id": "S02",
+      "test_class": "UserServiceTest",
+      "source_path": "auth-service/src/test/java/com/piggymetrics/auth/service/UserServiceTest.java",
+      "predictions": {
+        "Assertion Roulette": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No test method has two assertions without individual diagnostic messages."
+        },
+        "Conditional Test Logic": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No qualifying control flow occurs in the declared test methods."
+        },
+        "Duplicate Assert": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No test method repeats an equivalent assertion on the same relevant state."
+        },
+        "Magic Number Test": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No qualifying unnamed numeric test value occurs in the test methods or their parameter annotations."
+        }
+      },
+      "limitations": "Only supplied source and test parameter annotations were reviewed; helper implementations were excluded."
+    },
+    {
+      "project_id": "S02",
+      "test_class": "MongoUserDetailsServiceTest",
+      "source_path": "auth-service/src/test/java/com/piggymetrics/auth/service/security/MongoUserDetailsServiceTest.java",
+      "predictions": {
+        "Assertion Roulette": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No test method has two assertions without individual diagnostic messages."
+        },
+        "Conditional Test Logic": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No qualifying control flow occurs in the declared test methods."
+        },
+        "Duplicate Assert": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No test method repeats an equivalent assertion on the same relevant state."
+        },
+        "Magic Number Test": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No qualifying unnamed numeric test value occurs in the test methods or their parameter annotations."
+        }
+      },
+      "limitations": "Only supplied source and test parameter annotations were reviewed; helper implementations were excluded."
+    },
+    {
+      "project_id": "S02",
+      "test_class": "GatewayApplicationTests",
+      "source_path": "gateway/src/test/java/com/piggymetrics/gateway/GatewayApplicationTests.java",
+      "predictions": {
+        "Assertion Roulette": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No test method has two assertions without individual diagnostic messages."
+        },
+        "Conditional Test Logic": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No qualifying control flow occurs in the declared test methods."
+        },
+        "Duplicate Assert": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No test method repeats an equivalent assertion on the same relevant state."
+        },
+        "Magic Number Test": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No qualifying unnamed numeric test value occurs in the test methods or their parameter annotations."
+        }
+      },
+      "limitations": "Only supplied source and test parameter annotations were reviewed; helper implementations were excluded."
+    },
+    {
+      "project_id": "S02",
+      "test_class": "MonitoringApplicationTests",
+      "source_path": "monitoring/src/test/java/com/piggymetrics/monitoring/MonitoringApplicationTests.java",
+      "predictions": {
+        "Assertion Roulette": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No test method has two assertions without individual diagnostic messages."
+        },
+        "Conditional Test Logic": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No qualifying control flow occurs in the declared test methods."
+        },
+        "Duplicate Assert": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No test method repeats an equivalent assertion on the same relevant state."
+        },
+        "Magic Number Test": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No qualifying unnamed numeric test value occurs in the test methods or their parameter annotations."
+        }
+      },
+      "limitations": "Only supplied source and test parameter annotations were reviewed; helper implementations were excluded."
+    },
+    {
+      "project_id": "S02",
+      "test_class": "NotificationServiceApplicationTests",
+      "source_path": "notification-service/src/test/java/com/piggymetrics/notification/NotificationServiceApplicationTests.java",
+      "predictions": {
+        "Assertion Roulette": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No test method has two assertions without individual diagnostic messages."
+        },
+        "Conditional Test Logic": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No qualifying control flow occurs in the declared test methods."
+        },
+        "Duplicate Assert": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No test method repeats an equivalent assertion on the same relevant state."
+        },
+        "Magic Number Test": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No qualifying unnamed numeric test value occurs in the test methods or their parameter annotations."
+        }
+      },
+      "limitations": "Only supplied source and test parameter annotations were reviewed; helper implementations were excluded."
+    },
+    {
+      "project_id": "S02",
+      "test_class": "RecipientControllerTest",
+      "source_path": "notification-service/src/test/java/com/piggymetrics/notification/controller/RecipientControllerTest.java",
+      "predictions": {
+        "Assertion Roulette": {
+          "label": 1,
+          "evidence": [
+            {
+              "test_method": "shouldGetCurrentRecipientSettings",
+              "line_start": 66,
+              "line_end": 67,
+              "code_excerpt": "\t\t\t\t.andExpect(jsonPath(\"$.accountName\").value(recipient.getAccountName()))\n\t\t\t\t.andExpect(status().isOk());"
+            }
+          ],
+          "reason": "shouldGetCurrentRecipientSettings contains multiple assertions without individual diagnostic messages."
+        },
+        "Conditional Test Logic": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No qualifying control flow occurs in the declared test methods."
+        },
+        "Duplicate Assert": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No test method repeats an equivalent assertion on the same relevant state."
+        },
+        "Magic Number Test": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No qualifying unnamed numeric test value occurs in the test methods or their parameter annotations."
+        }
+      },
+      "limitations": "Only supplied source and test parameter annotations were reviewed; helper implementations were excluded."
+    },
+    {
+      "project_id": "S02",
+      "test_class": "RecipientRepositoryTest",
+      "source_path": "notification-service/src/test/java/com/piggymetrics/notification/repository/RecipientRepositoryTest.java",
+      "predictions": {
+        "Assertion Roulette": {
+          "label": 1,
+          "evidence": [
+            {
+              "test_method": "shouldFindByAccountName",
+              "line_start": 53,
+              "line_end": 54,
+              "code_excerpt": "\t\tassertEquals(recipient.getAccountName(), found.getAccountName());\n\t\tassertEquals(recipient.getEmail(), found.getEmail());"
+            }
+          ],
+          "reason": "shouldFindByAccountName contains multiple assertions without individual diagnostic messages."
+        },
+        "Conditional Test Logic": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No qualifying control flow occurs in the declared test methods."
+        },
+        "Duplicate Assert": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No test method repeats an equivalent assertion on the same relevant state."
+        },
+        "Magic Number Test": {
+          "label": 1,
+          "evidence": [
+            {
+              "test_method": "shouldFindReadyForRemindWhenFrequencyIsWeeklyAndLastNotifiedWas8DaysAgo",
+              "line_start": 77,
+              "line_end": 77,
+              "code_excerpt": "\t\tremind.setLastNotified(DateUtils.addDays(new Date(), -8));"
+            }
+          ],
+          "reason": "shouldFindReadyForRemindWhenFrequencyIsWeeklyAndLastNotifiedWas8DaysAgo uses an unnamed numeric test value directly."
+        }
+      },
+      "limitations": "Only supplied source and test parameter annotations were reviewed; helper implementations were excluded."
+    },
+    {
+      "project_id": "S02",
+      "test_class": "EmailServiceImplTest",
+      "source_path": "notification-service/src/test/java/com/piggymetrics/notification/service/EmailServiceImplTest.java",
+      "predictions": {
+        "Assertion Roulette": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No test method has two assertions without individual diagnostic messages."
+        },
+        "Conditional Test Logic": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No qualifying control flow occurs in the declared test methods."
+        },
+        "Duplicate Assert": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No test method repeats an equivalent assertion on the same relevant state."
+        },
+        "Magic Number Test": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No qualifying unnamed numeric test value occurs in the test methods or their parameter annotations."
+        }
+      },
+      "limitations": "Only supplied source and test parameter annotations were reviewed; helper implementations were excluded."
+    },
+    {
+      "project_id": "S02",
+      "test_class": "NotificationServiceImplTest",
+      "source_path": "notification-service/src/test/java/com/piggymetrics/notification/service/NotificationServiceImplTest.java",
+      "predictions": {
+        "Assertion Roulette": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No test method has two assertions without individual diagnostic messages."
+        },
+        "Conditional Test Logic": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No qualifying control flow occurs in the declared test methods."
+        },
+        "Duplicate Assert": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No test method repeats an equivalent assertion on the same relevant state."
+        },
+        "Magic Number Test": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No qualifying unnamed numeric test value occurs in the test methods or their parameter annotations."
+        }
+      },
+      "limitations": "Only supplied source and test parameter annotations were reviewed; helper implementations were excluded."
+    },
+    {
+      "project_id": "S02",
+      "test_class": "RecipientServiceImplTest",
+      "source_path": "notification-service/src/test/java/com/piggymetrics/notification/service/RecipientServiceImplTest.java",
+      "predictions": {
+        "Assertion Roulette": {
+          "label": 1,
+          "evidence": [
+            {
+              "test_method": "shouldSaveRecipient",
+              "line_start": 76,
+              "line_end": 77,
+              "code_excerpt": "\t\tassertNotNull(saved.getScheduledNotifications().get(NotificationType.REMIND).getLastNotified());\n\t\tassertEquals(\"test\", saved.getAccountName());"
+            }
+          ],
+          "reason": "shouldSaveRecipient contains multiple assertions without individual diagnostic messages."
+        },
+        "Conditional Test Logic": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No qualifying control flow occurs in the declared test methods."
+        },
+        "Duplicate Assert": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No test method repeats an equivalent assertion on the same relevant state."
+        },
+        "Magic Number Test": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No qualifying unnamed numeric test value occurs in the test methods or their parameter annotations."
+        }
+      },
+      "limitations": "Only supplied source and test parameter annotations were reviewed; helper implementations were excluded."
+    },
+    {
+      "project_id": "S02",
+      "test_class": "StatisticsServiceApplicationTests",
+      "source_path": "statistics-service/src/test/java/com/piggymetrics/statistics/StatisticsServiceApplicationTests.java",
+      "predictions": {
+        "Assertion Roulette": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No test method has two assertions without individual diagnostic messages."
+        },
+        "Conditional Test Logic": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No qualifying control flow occurs in the declared test methods."
+        },
+        "Duplicate Assert": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No test method repeats an equivalent assertion on the same relevant state."
+        },
+        "Magic Number Test": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No qualifying unnamed numeric test value occurs in the test methods or their parameter annotations."
+        }
+      },
+      "limitations": "Only supplied source and test parameter annotations were reviewed; helper implementations were excluded."
+    },
+    {
+      "project_id": "S02",
+      "test_class": "ExchangeRatesClientTest",
+      "source_path": "statistics-service/src/test/java/com/piggymetrics/statistics/client/ExchangeRatesClientTest.java",
+      "predictions": {
+        "Assertion Roulette": {
+          "label": 1,
+          "evidence": [
+            {
+              "test_method": "shouldRetrieveExchangeRates",
+              "line_start": 28,
+              "line_end": 29,
+              "code_excerpt": "\t\tassertEquals(container.getDate(), LocalDate.now());\n\t\tassertEquals(container.getBase(), Currency.getBase());"
+            }
+          ],
+          "reason": "shouldRetrieveExchangeRates contains multiple assertions without individual diagnostic messages."
+        },
+        "Conditional Test Logic": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No qualifying control flow occurs in the declared test methods."
+        },
+        "Duplicate Assert": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No test method repeats an equivalent assertion on the same relevant state."
+        },
+        "Magic Number Test": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No qualifying unnamed numeric test value occurs in the test methods or their parameter annotations."
+        }
+      },
+      "limitations": "Only supplied source and test parameter annotations were reviewed; helper implementations were excluded."
+    },
+    {
+      "project_id": "S02",
+      "test_class": "StatisticsControllerTest",
+      "source_path": "statistics-service/src/test/java/com/piggymetrics/statistics/controller/StatisticsControllerTest.java",
+      "predictions": {
+        "Assertion Roulette": {
+          "label": 1,
+          "evidence": [
+            {
+              "test_method": "shouldGetStatisticsByAccountName",
+              "line_start": 69,
+              "line_end": 70,
+              "code_excerpt": "\t\t\t\t.andExpect(jsonPath(\"$[0].id.account\").value(dataPoint.getId().getAccount()))\n\t\t\t\t.andExpect(status().isOk());"
+            }
+          ],
+          "reason": "shouldGetStatisticsByAccountName contains multiple assertions without individual diagnostic messages."
+        },
+        "Conditional Test Logic": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No qualifying control flow occurs in the declared test methods."
+        },
+        "Duplicate Assert": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No test method repeats an equivalent assertion on the same relevant state."
+        },
+        "Magic Number Test": {
+          "label": 1,
+          "evidence": [
+            {
+              "test_method": "shouldSaveAccountStatistics",
+              "line_start": 91,
+              "line_end": 91,
+              "code_excerpt": "\t\tsaving.setAmount(new BigDecimal(1500));"
+            }
+          ],
+          "reason": "shouldSaveAccountStatistics uses an unnamed numeric test value directly."
+        }
+      },
+      "limitations": "Only supplied source and test parameter annotations were reviewed; helper implementations were excluded."
+    },
+    {
+      "project_id": "S02",
+      "test_class": "DataPointRepositoryTest",
+      "source_path": "statistics-service/src/test/java/com/piggymetrics/statistics/repository/DataPointRepositoryTest.java",
+      "predictions": {
+        "Assertion Roulette": {
+          "label": 1,
+          "evidence": [
+            {
+              "test_method": "shouldSaveDataPoint",
+              "line_start": 51,
+              "line_end": 52,
+              "code_excerpt": "\t\tassertEquals(1, points.size());\n\t\tassertEquals(pointId.getDate(), points.get(0).getId().getDate());"
+            }
+          ],
+          "reason": "shouldSaveDataPoint contains multiple assertions without individual diagnostic messages."
+        },
+        "Conditional Test Logic": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No qualifying control flow occurs in the declared test methods."
+        },
+        "Duplicate Assert": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No test method repeats an equivalent assertion on the same relevant state."
+        },
+        "Magic Number Test": {
+          "label": 1,
+          "evidence": [
+            {
+              "test_method": "shouldSaveDataPoint",
+              "line_start": 31,
+              "line_end": 31,
+              "code_excerpt": "\t\tItemMetric salary = new ItemMetric(\"salary\", new BigDecimal(20_000));"
+            }
+          ],
+          "reason": "shouldSaveDataPoint uses an unnamed numeric test value directly."
+        }
+      },
+      "limitations": "Only supplied source and test parameter annotations were reviewed; helper implementations were excluded."
+    },
+    {
+      "project_id": "S02",
+      "test_class": "ExchangeRatesServiceImplTest",
+      "source_path": "statistics-service/src/test/java/com/piggymetrics/statistics/service/ExchangeRatesServiceImplTest.java",
+      "predictions": {
+        "Assertion Roulette": {
+          "label": 1,
+          "evidence": [
+            {
+              "test_method": "shouldReturnCurrentRatesWhenContainerIsEmptySoFar",
+              "line_start": 47,
+              "line_end": 48,
+              "code_excerpt": "\t\tassertEquals(container.getRates().get(Currency.EUR.name()), result.get(Currency.EUR));\n\t\tassertEquals(container.getRates().get(Currency.RUB.name()), result.get(Currency.RUB));"
+            }
+          ],
+          "reason": "shouldReturnCurrentRatesWhenContainerIsEmptySoFar contains multiple assertions without individual diagnostic messages."
+        },
+        "Conditional Test Logic": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No qualifying control flow occurs in the declared test methods."
+        },
+        "Duplicate Assert": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No test method repeats an equivalent assertion on the same relevant state."
+        },
+        "Magic Number Test": {
+          "label": 1,
+          "evidence": [
+            {
+              "test_method": "shouldConvertCurrency",
+              "line_start": 83,
+              "line_end": 83,
+              "code_excerpt": "\t\tfinal BigDecimal amount = new BigDecimal(100);"
+            }
+          ],
+          "reason": "shouldConvertCurrency uses an unnamed numeric test value directly."
+        }
+      },
+      "limitations": "Only supplied source and test parameter annotations were reviewed; helper implementations were excluded."
+    },
+    {
+      "project_id": "S02",
+      "test_class": "StatisticsServiceImplTest",
+      "source_path": "statistics-service/src/test/java/com/piggymetrics/statistics/service/StatisticsServiceImplTest.java",
+      "predictions": {
+        "Assertion Roulette": {
+          "label": 1,
+          "evidence": [
+            {
+              "test_method": "shouldSaveDataPoint",
+              "line_start": 140,
+              "line_end": 141,
+              "code_excerpt": "\t\tassertEquals(dataPoint.getId().getAccount(), \"test\");\n\t\tassertEquals(dataPoint.getId().getDate(), Date.from(LocalDate.now().atStartOfDay().atZone(ZoneId.systemDefault()).toInstant()));"
+            }
+          ],
+          "reason": "shouldSaveDataPoint contains multiple assertions without individual diagnostic messages."
+        },
+        "Conditional Test Logic": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No qualifying control flow occurs in the declared test methods."
+        },
+        "Duplicate Assert": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No test method repeats an equivalent assertion on the same relevant state."
+        },
+        "Magic Number Test": {
+          "label": 1,
+          "evidence": [
+            {
+              "test_method": "shouldSaveDataPoint",
+              "line_start": 80,
+              "line_end": 80,
+              "code_excerpt": "\t\tsalary.setAmount(new BigDecimal(9100));"
+            }
+          ],
+          "reason": "shouldSaveDataPoint uses an unnamed numeric test value directly."
+        }
+      },
+      "limitations": "Only supplied source and test parameter annotations were reviewed; helper implementations were excluded."
+    },
+    {
+      "project_id": "S02",
+      "test_class": "TurbineStreamServiceApplicationTests",
+      "source_path": "turbine-stream-service/src/test/java/com/piggymetrics/turbine/TurbineStreamServiceApplicationTests.java",
+      "predictions": {
+        "Assertion Roulette": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No test method has two assertions without individual diagnostic messages."
+        },
+        "Conditional Test Logic": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No qualifying control flow occurs in the declared test methods."
+        },
+        "Duplicate Assert": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No test method repeats an equivalent assertion on the same relevant state."
+        },
+        "Magic Number Test": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No qualifying unnamed numeric test value occurs in the test methods or their parameter annotations."
+        }
+      },
+      "limitations": "Only supplied source and test parameter annotations were reviewed; helper implementations were excluded."
+    }
+  ]
+}

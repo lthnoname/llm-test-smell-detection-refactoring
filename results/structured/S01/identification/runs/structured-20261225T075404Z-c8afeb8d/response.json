@@ -1,0 +1,1047 @@
+{
+  "results": [
+    {
+      "project_id": "S01",
+      "test_class": "DatabasePoolConfigurationTests",
+      "source_path": "backend/src/test/java/com/se113/movie_ticket_ms/DatabasePoolConfigurationTests.java",
+      "predictions": {
+        "Assertion Roulette": {
+          "label": 1,
+          "evidence": [
+            {
+              "test_method": "documentedDeploymentVariablesOverridePoolSettingsWithoutOpeningConnections",
+              "line_start": 21,
+              "line_end": 22,
+              "code_excerpt": "        assertEquals(4, config.getMaximumPoolSize());\n        assertEquals(0, config.getMinimumIdle());"
+            }
+          ],
+          "reason": "documentedDeploymentVariablesOverridePoolSettingsWithoutOpeningConnections contains multiple assertions without individual diagnostic messages."
+        },
+        "Conditional Test Logic": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No qualifying control flow occurs in the declared test methods."
+        },
+        "Duplicate Assert": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No test method repeats an equivalent assertion on the same relevant state."
+        },
+        "Magic Number Test": {
+          "label": 1,
+          "evidence": [
+            {
+              "test_method": "documentedDeploymentVariablesOverridePoolSettingsWithoutOpeningConnections",
+              "line_start": 21,
+              "line_end": 21,
+              "code_excerpt": "        assertEquals(4, config.getMaximumPoolSize());"
+            }
+          ],
+          "reason": "documentedDeploymentVariablesOverridePoolSettingsWithoutOpeningConnections uses an unnamed numeric test value directly."
+        }
+      },
+      "limitations": "Only supplied source and test parameter annotations were reviewed; helper implementations were excluded."
+    },
+    {
+      "project_id": "S01",
+      "test_class": "DemoApplicationTests",
+      "source_path": "backend/src/test/java/com/se113/movie_ticket_ms/DemoApplicationTests.java",
+      "predictions": {
+        "Assertion Roulette": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No test method has two assertions without individual diagnostic messages."
+        },
+        "Conditional Test Logic": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No qualifying control flow occurs in the declared test methods."
+        },
+        "Duplicate Assert": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No test method repeats an equivalent assertion on the same relevant state."
+        },
+        "Magic Number Test": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No qualifying unnamed numeric test value occurs in the test methods or their parameter annotations."
+        }
+      },
+      "limitations": "Only supplied source and test parameter annotations were reviewed; helper implementations were excluded."
+    },
+    {
+      "project_id": "S01",
+      "test_class": "AdminBookingsTests",
+      "source_path": "backend/src/test/java/com/se113/movie_ticket_ms/modules/booking/AdminBookingsTests.java",
+      "predictions": {
+        "Assertion Roulette": {
+          "label": 1,
+          "evidence": [
+            {
+              "test_method": "listIncludesOldUnconfirmedBookingsWithOriginalMoneyAndAllPages",
+              "line_start": 33,
+              "line_end": 34,
+              "code_excerpt": "        assertEquals(80, result.total());\n        assertEquals(\"CANCELLED\", result.items().getFirst().status());"
+            }
+          ],
+          "reason": "listIncludesOldUnconfirmedBookingsWithOriginalMoneyAndAllPages contains multiple assertions without individual diagnostic messages."
+        },
+        "Conditional Test Logic": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No qualifying control flow occurs in the declared test methods."
+        },
+        "Duplicate Assert": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No test method repeats an equivalent assertion on the same relevant state."
+        },
+        "Magic Number Test": {
+          "label": 1,
+          "evidence": [
+            {
+              "test_method": "listIncludesOldUnconfirmedBookingsWithOriginalMoneyAndAllPages",
+              "line_start": 25,
+              "line_end": 25,
+              "code_excerpt": "        when(bookings.list(25, 25)).thenReturn(List.of(new AdminBookingRepository.Recent(booking, customer, showtime,"
+            }
+          ],
+          "reason": "listIncludesOldUnconfirmedBookingsWithOriginalMoneyAndAllPages uses an unnamed numeric test value directly."
+        }
+      },
+      "limitations": "Only supplied source and test parameter annotations were reviewed; helper implementations were excluded."
+    },
+    {
+      "project_id": "S01",
+      "test_class": "AdminDashboardSecurityTests",
+      "source_path": "backend/src/test/java/com/se113/movie_ticket_ms/modules/booking/AdminDashboardSecurityTests.java",
+      "predictions": {
+        "Assertion Roulette": {
+          "label": 1,
+          "evidence": [
+            {
+              "test_method": "adminReadsUncachedOverviewWithDefaultPeriod",
+              "line_start": 40,
+              "line_end": 41,
+              "code_excerpt": "        mvc.perform(get(\"/api/v1/admin/dashboard\")).andExpect(status().isOk())\n            .andExpect(header().string(\"Cache-Control\", \"no-store\"));"
+            }
+          ],
+          "reason": "adminReadsUncachedOverviewWithDefaultPeriod contains multiple assertions without individual diagnostic messages."
+        },
+        "Conditional Test Logic": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No qualifying control flow occurs in the declared test methods."
+        },
+        "Duplicate Assert": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No test method repeats an equivalent assertion on the same relevant state."
+        },
+        "Magic Number Test": {
+          "label": 1,
+          "evidence": [
+            {
+              "test_method": "adminReadsUncachedOverviewWithDefaultPeriod",
+              "line_start": 42,
+              "line_end": 42,
+              "code_excerpt": "        verify(dashboard).overview(30);"
+            }
+          ],
+          "reason": "adminReadsUncachedOverviewWithDefaultPeriod uses an unnamed numeric test value directly."
+        }
+      },
+      "limitations": "Only supplied source and test parameter annotations were reviewed; helper implementations were excluded."
+    },
+    {
+      "project_id": "S01",
+      "test_class": "AdminDashboardTests",
+      "source_path": "backend/src/test/java/com/se113/movie_ticket_ms/modules/booking/AdminDashboardTests.java",
+      "predictions": {
+        "Assertion Roulette": {
+          "label": 1,
+          "evidence": [
+            {
+              "test_method": "emptyDatabaseReturnsEmptyOverviewAndVietnamCalendarBoundaries",
+              "line_start": 39,
+              "line_end": 40,
+              "code_excerpt": "        assertEquals(LocalDate.parse(\"2026-10-26\"), result.from());\n        assertEquals(LocalDate.parse(\"2026-11-01\"), result.through());"
+            }
+          ],
+          "reason": "emptyDatabaseReturnsEmptyOverviewAndVietnamCalendarBoundaries contains multiple assertions without individual diagnostic messages."
+        },
+        "Conditional Test Logic": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No qualifying control flow occurs in the declared test methods."
+        },
+        "Duplicate Assert": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No test method repeats an equivalent assertion on the same relevant state."
+        },
+        "Magic Number Test": {
+          "label": 1,
+          "evidence": [
+            {
+              "test_method": "emptyDatabaseReturnsEmptyOverviewAndVietnamCalendarBoundaries",
+              "line_start": 38,
+              "line_end": 38,
+              "code_excerpt": "        var result = dashboard.overview(7);"
+            }
+          ],
+          "reason": "emptyDatabaseReturnsEmptyOverviewAndVietnamCalendarBoundaries uses an unnamed numeric test value directly."
+        }
+      },
+      "limitations": "Only supplied source and test parameter annotations were reviewed; helper implementations were excluded."
+    },
+    {
+      "project_id": "S01",
+      "test_class": "BookingSettingsTests",
+      "source_path": "backend/src/test/java/com/se113/movie_ticket_ms/modules/booking/BookingSettingsTests.java",
+      "predictions": {
+        "Assertion Roulette": {
+          "label": 1,
+          "evidence": [
+            {
+              "test_method": "positiveInt32HasNoBusinessCeiling",
+              "line_start": 10,
+              "line_end": 11,
+              "code_excerpt": "        assertDoesNotThrow(() -> new BookingSettings.Values(51, 61, 181, Integer.MAX_VALUE));\n        assertThrows(IllegalArgumentException.class, () -> new BookingSettings.Values(0, 10, 15, 180));"
+            }
+          ],
+          "reason": "positiveInt32HasNoBusinessCeiling contains multiple assertions without individual diagnostic messages."
+        },
+        "Conditional Test Logic": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No qualifying control flow occurs in the declared test methods."
+        },
+        "Duplicate Assert": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No test method repeats an equivalent assertion on the same relevant state."
+        },
+        "Magic Number Test": {
+          "label": 1,
+          "evidence": [
+            {
+              "test_method": "positiveInt32HasNoBusinessCeiling",
+              "line_start": 10,
+              "line_end": 10,
+              "code_excerpt": "        assertDoesNotThrow(() -> new BookingSettings.Values(51, 61, 181, Integer.MAX_VALUE));"
+            }
+          ],
+          "reason": "positiveInt32HasNoBusinessCeiling uses an unnamed numeric test value directly."
+        }
+      },
+      "limitations": "Only supplied source and test parameter annotations were reviewed; helper implementations were excluded."
+    },
+    {
+      "project_id": "S01",
+      "test_class": "G11ArchiveLookupTests",
+      "source_path": "backend/src/test/java/com/se113/movie_ticket_ms/modules/booking/G11ArchiveLookupTests.java",
+      "predictions": {
+        "Assertion Roulette": {
+          "label": 1,
+          "evidence": [
+            {
+              "test_method": "adminOnlyLookupAndIdempotentRetrievalRequestOnVerifiedPackage",
+              "line_start": 41,
+              "line_end": 41,
+              "code_excerpt": "            .andExpect(jsonPath(\"$.state\").value(\"VERIFIED\")).andExpect(jsonPath(\"$.objectUri\").doesNotExist());"
+            }
+          ],
+          "reason": "adminOnlyLookupAndIdempotentRetrievalRequestOnVerifiedPackage contains multiple assertions without individual diagnostic messages."
+        },
+        "Conditional Test Logic": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No qualifying control flow occurs in the declared test methods."
+        },
+        "Duplicate Assert": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No test method repeats an equivalent assertion on the same relevant state."
+        },
+        "Magic Number Test": {
+          "label": 1,
+          "evidence": [
+            {
+              "test_method": "adminOnlyLookupAndIdempotentRetrievalRequestOnVerifiedPackage",
+              "line_start": 50,
+              "line_end": 50,
+              "code_excerpt": "        assertEquals(Duration.ofHours(24), Duration.between(Instant.parse(data.path(\"requestedAt\").asText()),"
+            }
+          ],
+          "reason": "adminOnlyLookupAndIdempotentRetrievalRequestOnVerifiedPackage uses an unnamed numeric test value directly."
+        }
+      },
+      "limitations": "Only supplied source and test parameter annotations were reviewed; helper implementations were excluded."
+    },
+    {
+      "project_id": "S01",
+      "test_class": "ReportWorkbookTests",
+      "source_path": "backend/src/test/java/com/se113/movie_ticket_ms/modules/booking/application/ReportWorkbookTests.java",
+      "predictions": {
+        "Assertion Roulette": {
+          "label": 1,
+          "evidence": [
+            {
+              "test_method": "workbookPreservesVersionAmountsAndFormulaLikeReferencesAsText",
+              "line_start": 37,
+              "line_end": 38,
+              "code_excerpt": "            assertEquals(id.toString(), summary.getRow(0).getCell(1).getStringCellValue());\n            assertEquals(cutoff.toString(), summary.getRow(2).getCell(1).getStringCellValue());"
+            }
+          ],
+          "reason": "workbookPreservesVersionAmountsAndFormulaLikeReferencesAsText contains multiple assertions without individual diagnostic messages."
+        },
+        "Conditional Test Logic": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No qualifying control flow occurs in the declared test methods."
+        },
+        "Duplicate Assert": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No test method repeats an equivalent assertion on the same relevant state."
+        },
+        "Magic Number Test": {
+          "label": 1,
+          "evidence": [
+            {
+              "test_method": "workbookPreservesVersionAmountsAndFormulaLikeReferencesAsText",
+              "line_start": 28,
+              "line_end": 28,
+              "code_excerpt": "        var report = new ProfitReports.Profit(cinema, YearMonth.of(2026, 11), Map.of(\"I\", new BigDecimal(\"-300.25\")),"
+            }
+          ],
+          "reason": "workbookPreservesVersionAmountsAndFormulaLikeReferencesAsText uses an unnamed numeric test value directly."
+        }
+      },
+      "limitations": "Only supplied source and test parameter annotations were reviewed; helper implementations were excluded."
+    },
+    {
+      "project_id": "S01",
+      "test_class": "AdminMoviePostersSecurityTests",
+      "source_path": "backend/src/test/java/com/se113/movie_ticket_ms/modules/catalog/AdminMoviePostersSecurityTests.java",
+      "predictions": {
+        "Assertion Roulette": {
+          "label": 1,
+          "evidence": [
+            {
+              "test_method": "adminReceivesTheUploadedPublicUrlWithoutCaching",
+              "line_start": 49,
+              "line_end": 49,
+              "code_excerpt": "            .andExpect(header().string(\"Cache-Control\", \"no-store\")).andExpect(jsonPath(\"$.posterUrl\").value(\"https://project.example/poster.png\"));"
+            }
+          ],
+          "reason": "adminReceivesTheUploadedPublicUrlWithoutCaching contains multiple assertions without individual diagnostic messages."
+        },
+        "Conditional Test Logic": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No qualifying control flow occurs in the declared test methods."
+        },
+        "Duplicate Assert": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No test method repeats an equivalent assertion on the same relevant state."
+        },
+        "Magic Number Test": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No qualifying unnamed numeric test value occurs in the test methods or their parameter annotations."
+        }
+      },
+      "limitations": "Only supplied source and test parameter annotations were reviewed; helper implementations were excluded."
+    },
+    {
+      "project_id": "S01",
+      "test_class": "AdminMoviesTests",
+      "source_path": "backend/src/test/java/com/se113/movie_ticket_ms/modules/catalog/AdminMoviesTests.java",
+      "predictions": {
+        "Assertion Roulette": {
+          "label": 1,
+          "evidence": [
+            {
+              "test_method": "missingGenresOrInvalidSlugDoesNotWrite",
+              "line_start": 42,
+              "line_end": 43,
+              "code_excerpt": "        assertThrows(AdminMovies.InvalidMovie.class, () -> movies.create(input(\"movie\", \"120\", \"https://example.test/poster.jpg\", List.of())));\n        assertThrows(AdminMovies.InvalidMovie.class, () -> movies.create(input(\"Bad Slug\", \"120\", \"https://example.test/poster.jpg\", List.of(\"Drama\"))));"
+            }
+          ],
+          "reason": "missingGenresOrInvalidSlugDoesNotWrite contains multiple assertions without individual diagnostic messages."
+        },
+        "Conditional Test Logic": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No qualifying control flow occurs in the declared test methods."
+        },
+        "Duplicate Assert": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No test method repeats an equivalent assertion on the same relevant state."
+        },
+        "Magic Number Test": {
+          "label": 1,
+          "evidence": [
+            {
+              "test_method": "createsMovieUsingNormalizedFieldsAndOneLinkPerGenre",
+              "line_start": 24,
+              "line_end": 24,
+              "code_excerpt": "        var stored = new AdminMovies.Movie(id, \"Movie\", \"movie\", \"Description\", 120, \"T13\", \"https://cinema.example.test/poster.jpg\", null, \"ACTIVE\", Instant.EPOCH, List.of(\"Drama\"));"
+            }
+          ],
+          "reason": "createsMovieUsingNormalizedFieldsAndOneLinkPerGenre uses an unnamed numeric test value directly."
+        }
+      },
+      "limitations": "Only supplied source and test parameter annotations were reviewed; helper implementations were excluded."
+    },
+    {
+      "project_id": "S01",
+      "test_class": "MoviePostersTests",
+      "source_path": "backend/src/test/java/com/se113/movie_ticket_ms/modules/catalog/MoviePostersTests.java",
+      "predictions": {
+        "Assertion Roulette": {
+          "label": 1,
+          "evidence": [
+            {
+              "test_method": "rejectsEmptyOversizedSvgAndSpoofedImageContentWithoutUploading",
+              "line_start": 28,
+              "line_end": 29,
+              "code_excerpt": "            assertThrows(MoviePosters.InvalidPoster.class, () -> posters.upload(image, \"image/png\"));\n        assertThrows(MoviePosters.InvalidPoster.class, () -> posters.upload(png, \"image/jpeg\"));"
+            }
+          ],
+          "reason": "rejectsEmptyOversizedSvgAndSpoofedImageContentWithoutUploading contains multiple assertions without individual diagnostic messages."
+        },
+        "Conditional Test Logic": {
+          "label": 1,
+          "evidence": [
+            {
+              "test_method": "rejectsEmptyOversizedSvgAndSpoofedImageContentWithoutUploading",
+              "line_start": 27,
+              "line_end": 28,
+              "code_excerpt": "        for (byte[] image : new byte[][] {null, {}, new byte[MoviePosters.MAX_BYTES + 1], \"<svg onload='alert(1)'/>\".getBytes(StandardCharsets.UTF_8)})\n            assertThrows(MoviePosters.InvalidPoster.class, () -> posters.upload(image, \"image/png\"));"
+            }
+          ],
+          "reason": "rejectsEmptyOversizedSvgAndSpoofedImageContentWithoutUploading contains qualifying conditional or loop control flow."
+        },
+        "Duplicate Assert": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No test method repeats an equivalent assertion on the same relevant state."
+        },
+        "Magic Number Test": {
+          "label": 1,
+          "evidence": [
+            {
+              "test_method": "supportsJpegAndWebpBySignatureWithoutTrustingTheFilename",
+              "line_start": 21,
+              "line_end": 21,
+              "code_excerpt": "        posters.upload(new byte[] {(byte) 255, (byte) 216, (byte) 255, 0}, \"image/jpeg\");"
+            }
+          ],
+          "reason": "supportsJpegAndWebpBySignatureWithoutTrustingTheFilename uses an unnamed numeric test value directly."
+        }
+      },
+      "limitations": "Only supplied source and test parameter annotations were reviewed; helper implementations were excluded."
+    },
+    {
+      "project_id": "S01",
+      "test_class": "SupabasePosterStorageTests",
+      "source_path": "backend/src/test/java/com/se113/movie_ticket_ms/modules/catalog/SupabasePosterStorageTests.java",
+      "predictions": {
+        "Assertion Roulette": {
+          "label": 1,
+          "evidence": [
+            {
+              "test_method": "secretKeyStaysInApiKeyHeaderAndUploadReturnsStablePublicUrl",
+              "line_start": 45,
+              "line_end": 45,
+              "code_excerpt": "        assertEquals(\"sb_secret_test\", apiKey.get()); assertNull(auth.get());"
+            }
+          ],
+          "reason": "secretKeyStaysInApiKeyHeaderAndUploadReturnsStablePublicUrl contains multiple assertions without individual diagnostic messages."
+        },
+        "Conditional Test Logic": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No qualifying control flow occurs in the declared test methods."
+        },
+        "Duplicate Assert": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No test method repeats an equivalent assertion on the same relevant state."
+        },
+        "Magic Number Test": {
+          "label": 1,
+          "evidence": [
+            {
+              "test_method": "secretKeyStaysInApiKeyHeaderAndUploadReturnsStablePublicUrl",
+              "line_start": 43,
+              "line_end": 43,
+              "code_excerpt": "        byte[] image = {1, 2, 3};"
+            }
+          ],
+          "reason": "secretKeyStaysInApiKeyHeaderAndUploadReturnsStablePublicUrl uses an unnamed numeric test value directly."
+        }
+      },
+      "limitations": "Only supplied source and test parameter annotations were reviewed; helper implementations were excluded."
+    },
+    {
+      "project_id": "S01",
+      "test_class": "AdminAccountStatusTests",
+      "source_path": "backend/src/test/java/com/se113/movie_ticket_ms/modules/identity/AdminAccountStatusTests.java",
+      "predictions": {
+        "Assertion Roulette": {
+          "label": 1,
+          "evidence": [
+            {
+              "test_method": "suspenseBlocksPasswordGoogleAndCurrentSession",
+              "line_start": 68,
+              "line_end": 69,
+              "code_excerpt": "        assertEquals(\"ACCOUNT_SUSPENDED\", assertThrows(IdentityException.class, () -> identity.authenticate(suspended.email(), \"Password123\")).code());\n        assertEquals(\"ACCOUNT_UNAVAILABLE\", assertThrows(IdentityException.class, () -> identity.google(\"google-subject\", suspended.email(), \"Customer\", true, null)).code());"
+            }
+          ],
+          "reason": "suspenseBlocksPasswordGoogleAndCurrentSession contains multiple assertions without individual diagnostic messages."
+        },
+        "Conditional Test Logic": {
+          "label": 1,
+          "evidence": [
+            {
+              "test_method": "cannotBypassRegistrationVerification",
+              "line_start": 49,
+              "line_end": 50,
+              "code_excerpt": "        for (String status : List.of(\"ACTIVE\", \"SUSPENSE\"))\n            assertEquals(\"EMAIL_NOT_VERIFIED\", assertThrows(IdentityException.class, () -> service.update(actor, target, status)).code());"
+            }
+          ],
+          "reason": "cannotBypassRegistrationVerification contains qualifying conditional or loop control flow."
+        },
+        "Duplicate Assert": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No test method repeats an equivalent assertion on the same relevant state."
+        },
+        "Magic Number Test": {
+          "label": 1,
+          "evidence": [
+            {
+              "test_method": "userListUsesBoundedPagesAndNormalizedServerSearch",
+              "line_start": 75,
+              "line_end": 75,
+              "code_excerpt": "        when(accounts.list(\"customer\", 25, 25)).thenReturn(List.of());"
+            }
+          ],
+          "reason": "userListUsesBoundedPagesAndNormalizedServerSearch uses an unnamed numeric test value directly."
+        }
+      },
+      "limitations": "Only supplied source and test parameter annotations were reviewed; helper implementations were excluded."
+    },
+    {
+      "project_id": "S01",
+      "test_class": "EmailChangesTests",
+      "source_path": "backend/src/test/java/com/se113/movie_ticket_ms/modules/identity/EmailChangesTests.java",
+      "predictions": {
+        "Assertion Roulette": {
+          "label": 1,
+          "evidence": [
+            {
+              "test_method": "roleChecksAlsoProtectConfirmAndResend",
+              "line_start": 57,
+              "line_end": 58,
+              "code_excerpt": "        assertEquals(403, assertThrows(IdentityException.class, () -> service.confirm(actor, UUID.randomUUID(), challenge, \"123456\")).status());\n        assertEquals(403, assertThrows(IdentityException.class, () -> service.resend(actor, UUID.randomUUID(), challenge)).status());"
+            }
+          ],
+          "reason": "roleChecksAlsoProtectConfirmAndResend contains multiple assertions without individual diagnostic messages."
+        },
+        "Conditional Test Logic": {
+          "label": 1,
+          "evidence": [
+            {
+              "test_method": "confirmationUsesStrictServerExpiry",
+              "line_start": 34,
+              "line_end": 34,
+              "code_excerpt": "        if (second < 600) {"
+            }
+          ],
+          "reason": "confirmationUsesStrictServerExpiry contains qualifying conditional or loop control flow."
+        },
+        "Duplicate Assert": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No test method repeats an equivalent assertion on the same relevant state."
+        },
+        "Magic Number Test": {
+          "label": 1,
+          "evidence": [
+            {
+              "test_method": "confirmationUsesStrictServerExpiry",
+              "line_start": 31,
+              "line_end": 31,
+              "code_excerpt": "    @ParameterizedTest @ValueSource(longs = {599, 600, 601})"
+            }
+          ],
+          "reason": "confirmationUsesStrictServerExpiry uses an unnamed numeric test value directly."
+        }
+      },
+      "limitations": "Only supplied source and test parameter annotations were reviewed; helper implementations were excluded."
+    },
+    {
+      "project_id": "S01",
+      "test_class": "GoogleReturnNavigationTests",
+      "source_path": "backend/src/test/java/com/se113/movie_ticket_ms/modules/identity/GoogleReturnNavigationTests.java",
+      "predictions": {
+        "Assertion Roulette": {
+          "label": 1,
+          "evidence": [
+            {
+              "test_method": "customerAccountCanRetainQuery",
+              "line_start": 11,
+              "line_end": 12,
+              "code_excerpt": "        assertEquals(\"/account\", GoogleAuthorizationRequests.safeReturnTo(\"/account\"));\n        assertEquals(\"/account?from=login\", GoogleAuthorizationRequests.safeReturnTo(\"/account?from=login\"));"
+            }
+          ],
+          "reason": "customerAccountCanRetainQuery contains multiple assertions without individual diagnostic messages."
+        },
+        "Conditional Test Logic": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No qualifying control flow occurs in the declared test methods."
+        },
+        "Duplicate Assert": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No test method repeats an equivalent assertion on the same relevant state."
+        },
+        "Magic Number Test": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No qualifying unnamed numeric test value occurs in the test methods or their parameter annotations."
+        }
+      },
+      "limitations": "Only supplied source and test parameter annotations were reviewed; helper implementations were excluded."
+    },
+    {
+      "project_id": "S01",
+      "test_class": "IdentityGoogleRoleTests",
+      "source_path": "backend/src/test/java/com/se113/movie_ticket_ms/modules/identity/IdentityGoogleRoleTests.java",
+      "predictions": {
+        "Assertion Roulette": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No test method has two assertions without individual diagnostic messages."
+        },
+        "Conditional Test Logic": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No qualifying control flow occurs in the declared test methods."
+        },
+        "Duplicate Assert": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No test method repeats an equivalent assertion on the same relevant state."
+        },
+        "Magic Number Test": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No qualifying unnamed numeric test value occurs in the test methods or their parameter annotations."
+        }
+      },
+      "limitations": "Only supplied source and test parameter annotations were reviewed; helper implementations were excluded."
+    },
+    {
+      "project_id": "S01",
+      "test_class": "IdentityIntegrationTests",
+      "source_path": "backend/src/test/java/com/se113/movie_ticket_ms/modules/identity/IdentityIntegrationTests.java",
+      "predictions": {
+        "Assertion Roulette": {
+          "label": 1,
+          "evidence": [
+            {
+              "test_method": "adminMovieCreationPersistsGenresAndRejectsDuplicateOrInvalidRequests",
+              "line_start": 198,
+              "line_end": 198,
+              "code_excerpt": "                .andExpect(jsonPath(\"$.status\").value(\"ACTIVE\")).andExpect(jsonPath(\"$.durationMinutes\").value(125))"
+            }
+          ],
+          "reason": "adminMovieCreationPersistsGenresAndRejectsDuplicateOrInvalidRequests contains multiple assertions without individual diagnostic messages."
+        },
+        "Conditional Test Logic": {
+          "label": 1,
+          "evidence": [
+            {
+              "test_method": "codeFailuresCommitAndLockOutAndExpiredCodesDoNotActivate",
+              "line_start": 352,
+              "line_end": 352,
+              "code_excerpt": "        String wrong = \"000000\".equals(sentCode) ? \"111111\" : \"000000\";"
+            }
+          ],
+          "reason": "codeFailuresCommitAndLockOutAndExpiredCodesDoNotActivate contains qualifying conditional or loop control flow."
+        },
+        "Duplicate Assert": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No test method repeats an equivalent assertion on the same relevant state."
+        },
+        "Magic Number Test": {
+          "label": 1,
+          "evidence": [
+            {
+              "test_method": "adminMovieCreationPersistsGenresAndRejectsDuplicateOrInvalidRequests",
+              "line_start": 185,
+              "line_end": 185,
+              "code_excerpt": "        var payload = Map.of(\"title\", \"Test movie\", \"slug\", slug, \"description\", \"A new film.\", \"durationMinutes\", 125,"
+            }
+          ],
+          "reason": "adminMovieCreationPersistsGenresAndRejectsDuplicateOrInvalidRequests uses an unnamed numeric test value directly."
+        }
+      },
+      "limitations": "Only supplied source and test parameter annotations were reviewed; helper implementations were excluded."
+    },
+    {
+      "project_id": "S01",
+      "test_class": "IdentityPasswordResetTests",
+      "source_path": "backend/src/test/java/com/se113/movie_ticket_ms/modules/identity/IdentityPasswordResetTests.java",
+      "predictions": {
+        "Assertion Roulette": {
+          "label": 1,
+          "evidence": [
+            {
+              "test_method": "missingAccountReportsNotFoundWithoutIssuingReset",
+              "line_start": 38,
+              "line_end": 39,
+              "code_excerpt": "        assertEquals(404, error.status());\n        assertEquals(\"ACCOUNT_NOT_FOUND\", error.code());"
+            }
+          ],
+          "reason": "missingAccountReportsNotFoundWithoutIssuingReset contains multiple assertions without individual diagnostic messages."
+        },
+        "Conditional Test Logic": {
+          "label": 1,
+          "evidence": [
+            {
+              "test_method": "customerResetUsesStrictThirtyMinuteExpiry",
+              "line_start": 118,
+              "line_end": 118,
+              "code_excerpt": "        if (elapsedSeconds < 1800) {"
+            }
+          ],
+          "reason": "customerResetUsesStrictThirtyMinuteExpiry contains qualifying conditional or loop control flow."
+        },
+        "Duplicate Assert": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No test method repeats an equivalent assertion on the same relevant state."
+        },
+        "Magic Number Test": {
+          "label": 1,
+          "evidence": [
+            {
+              "test_method": "validResetChangesOnlyPasswordForTheSameVerifiedAccount",
+              "line_start": 103,
+              "line_end": 103,
+              "code_excerpt": "        prepareReset(account, EMAIL, Instant.EPOCH.plusSeconds(1800), false);"
+            }
+          ],
+          "reason": "validResetChangesOnlyPasswordForTheSameVerifiedAccount uses an unnamed numeric test value directly."
+        }
+      },
+      "limitations": "Only supplied source and test parameter annotations were reviewed; helper implementations were excluded."
+    },
+    {
+      "project_id": "S01",
+      "test_class": "IdentityProfileTests",
+      "source_path": "backend/src/test/java/com/se113/movie_ticket_ms/modules/identity/IdentityProfileTests.java",
+      "predictions": {
+        "Assertion Roulette": {
+          "label": 1,
+          "evidence": [
+            {
+              "test_method": "updatesOnlyTheAuthenticatedAccountAndNormalizesFields",
+              "line_start": 27,
+              "line_end": 28,
+              "code_excerpt": "        assertEquals(id, updated.id());\n        assertEquals(role, updated.role());"
+            }
+          ],
+          "reason": "updatesOnlyTheAuthenticatedAccountAndNormalizesFields contains multiple assertions without individual diagnostic messages."
+        },
+        "Conditional Test Logic": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No qualifying control flow occurs in the declared test methods."
+        },
+        "Duplicate Assert": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No test method repeats an equivalent assertion on the same relevant state."
+        },
+        "Magic Number Test": {
+          "label": 1,
+          "evidence": [
+            {
+              "test_method": "invalidNameOrPhoneDoesNotWrite",
+              "line_start": 39,
+              "line_end": 39,
+              "code_excerpt": "        assertThrows(IdentityException.class, () -> identity.updateProfile(id, \"x\".repeat(151), \"\"));"
+            }
+          ],
+          "reason": "invalidNameOrPhoneDoesNotWrite uses an unnamed numeric test value directly."
+        }
+      },
+      "limitations": "Only supplied source and test parameter annotations were reviewed; helper implementations were excluded."
+    },
+    {
+      "project_id": "S01",
+      "test_class": "IdentityVerificationRoleTests",
+      "source_path": "backend/src/test/java/com/se113/movie_ticket_ms/modules/identity/IdentityVerificationRoleTests.java",
+      "predictions": {
+        "Assertion Roulette": {
+          "label": 1,
+          "evidence": [
+            {
+              "test_method": "provisionedRolesCannotRedeemOrResendRegistrationChallenges",
+              "line_start": 33,
+              "line_end": 34,
+              "code_excerpt": "        assertEquals(\"INVALID_VERIFICATION_CODE\", assertThrows(IdentityException.class, () -> identity.verify(challengeId, \"123456\")).code());\n        assertEquals(\"INVALID_VERIFICATION_CODE\", assertThrows(IdentityException.class, () -> identity.resend(challengeId)).code());"
+            }
+          ],
+          "reason": "provisionedRolesCannotRedeemOrResendRegistrationChallenges contains multiple assertions without individual diagnostic messages."
+        },
+        "Conditional Test Logic": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No qualifying control flow occurs in the declared test methods."
+        },
+        "Duplicate Assert": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No test method repeats an equivalent assertion on the same relevant state."
+        },
+        "Magic Number Test": {
+          "label": 1,
+          "evidence": [
+            {
+              "test_method": "provisionedRolesCannotRedeemOrResendRegistrationChallenges",
+              "line_start": 28,
+              "line_end": 28,
+              "code_excerpt": "        var challenge = new IdentityRepository.Challenge(challengeId, id, account.email(), \"hash\", Instant.EPOCH.plusSeconds(600), Instant.EPOCH.minusSeconds(60), 0, false);"
+            }
+          ],
+          "reason": "provisionedRolesCannotRedeemOrResendRegistrationChallenges uses an unnamed numeric test value directly."
+        }
+      },
+      "limitations": "Only supplied source and test parameter annotations were reviewed; helper implementations were excluded."
+    },
+    {
+      "project_id": "S01",
+      "test_class": "ResendIdentityMailTests",
+      "source_path": "backend/src/test/java/com/se113/movie_ticket_ms/modules/identity/ResendIdentityMailTests.java",
+      "predictions": {
+        "Assertion Roulette": {
+          "label": 1,
+          "evidence": [
+            {
+              "test_method": "verificationUsesServerCredentialsAndPreservesLeadingZeroes",
+              "line_start": 59,
+              "line_end": 60,
+              "code_excerpt": "        assertEquals(1, requests.get());\n        assertEquals(\"Bearer test-key\", authorization.get());"
+            }
+          ],
+          "reason": "verificationUsesServerCredentialsAndPreservesLeadingZeroes contains multiple assertions without individual diagnostic messages."
+        },
+        "Conditional Test Logic": {
+          "label": 1,
+          "evidence": [
+            {
+              "test_method": "missingCredentialsOrSenderDoesNotContactProvider",
+              "line_start": 124,
+              "line_end": 124,
+              "code_excerpt": "        for (var config : new String[][] {{\"\", \"cinema@example.test\"}, {\"test-key\", \"\"}}) {"
+            }
+          ],
+          "reason": "missingCredentialsOrSenderDoesNotContactProvider contains qualifying conditional or loop control flow."
+        },
+        "Duplicate Assert": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No test method repeats an equivalent assertion on the same relevant state."
+        },
+        "Magic Number Test": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No qualifying unnamed numeric test value occurs in the test methods or their parameter annotations."
+        }
+      },
+      "limitations": "Only supplied source and test parameter annotations were reviewed; helper implementations were excluded."
+    },
+    {
+      "project_id": "S01",
+      "test_class": "PaymentProvidersTests",
+      "source_path": "backend/src/test/java/com/se113/movie_ticket_ms/modules/payment/PaymentProvidersTests.java",
+      "predictions": {
+        "Assertion Roulette": {
+          "label": 1,
+          "evidence": [
+            {
+              "test_method": "sepayCodePreservesFullUuidInExactly25UppercaseBase36Characters",
+              "line_start": 18,
+              "line_end": 18,
+              "code_excerpt": "            assertTrue(code.matches(\"MT[0-9A-Z]{25}\"));assertEquals(27,code.length());assertTrue(codes.add(code));"
+            }
+          ],
+          "reason": "sepayCodePreservesFullUuidInExactly25UppercaseBase36Characters contains multiple assertions without individual diagnostic messages."
+        },
+        "Conditional Test Logic": {
+          "label": 1,
+          "evidence": [
+            {
+              "test_method": "sepayCodePreservesFullUuidInExactly25UppercaseBase36Characters",
+              "line_start": 13,
+              "line_end": 13,
+              "code_excerpt": "        for(int n=0;n<100;n++)ids.add(java.util.UUID.randomUUID());"
+            }
+          ],
+          "reason": "sepayCodePreservesFullUuidInExactly25UppercaseBase36Characters contains qualifying conditional or loop control flow."
+        },
+        "Duplicate Assert": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No test method repeats an equivalent assertion on the same relevant state."
+        },
+        "Magic Number Test": {
+          "label": 1,
+          "evidence": [
+            {
+              "test_method": "sepayCodePreservesFullUuidInExactly25UppercaseBase36Characters",
+              "line_start": 12,
+              "line_end": 12,
+              "code_excerpt": "        var ids=new java.util.ArrayList<java.util.UUID>(java.util.List.of(new java.util.UUID(0,0),new java.util.UUID(-1,-1)));"
+            }
+          ],
+          "reason": "sepayCodePreservesFullUuidInExactly25UppercaseBase36Characters uses an unnamed numeric test value directly."
+        }
+      },
+      "limitations": "Only supplied source and test parameter annotations were reviewed; helper implementations were excluded."
+    },
+    {
+      "project_id": "S01",
+      "test_class": "MyTicketsTests",
+      "source_path": "backend/src/test/java/com/se113/movie_ticket_ms/modules/tickets/MyTicketsTests.java",
+      "predictions": {
+        "Assertion Roulette": {
+          "label": 1,
+          "evidence": [
+            {
+              "test_method": "partialCheckInStaysUsableAndClosingBoundaryIsInclusive",
+              "line_start": 43,
+              "line_end": 44,
+              "code_excerpt": "        assertEquals(\"PARTIALLY_USED\", ticket.status());\n        assertEquals(2, ticket.remainingAdmissions());"
+            }
+          ],
+          "reason": "partialCheckInStaysUsableAndClosingBoundaryIsInclusive contains multiple assertions without individual diagnostic messages."
+        },
+        "Conditional Test Logic": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No qualifying control flow occurs in the declared test methods."
+        },
+        "Duplicate Assert": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No test method repeats an equivalent assertion on the same relevant state."
+        },
+        "Magic Number Test": {
+          "label": 1,
+          "evidence": [
+            {
+              "test_method": "partialCheckInStaysUsableAndClosingBoundaryIsInclusive",
+              "line_start": 40,
+              "line_end": 40,
+              "code_excerpt": "        stored(3);"
+            }
+          ],
+          "reason": "partialCheckInStaysUsableAndClosingBoundaryIsInclusive uses an unnamed numeric test value directly."
+        }
+      },
+      "limitations": "Only supplied source and test parameter annotations were reviewed; helper implementations were excluded."
+    },
+    {
+      "project_id": "S01",
+      "test_class": "TicketQrTokensTests",
+      "source_path": "backend/src/test/java/com/se113/movie_ticket_ms/modules/tickets/TicketQrTokensTests.java",
+      "predictions": {
+        "Assertion Roulette": {
+          "label": 1,
+          "evidence": [
+            {
+              "test_method": "recoversOriginalTokenAndRejectsMissingKeyTamperingAndHashMismatch",
+              "line_start": 26,
+              "line_end": 27,
+              "code_excerpt": "        assertEquals(\"test-ticket-secret\", qr.recover(packed, \"v1\", hash));\n        assertNull(qr.recover(packed, \"v2\", hash));"
+            }
+          ],
+          "reason": "recoversOriginalTokenAndRejectsMissingKeyTamperingAndHashMismatch contains multiple assertions without individual diagnostic messages."
+        },
+        "Conditional Test Logic": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No qualifying control flow occurs in the declared test methods."
+        },
+        "Duplicate Assert": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No test method repeats an equivalent assertion on the same relevant state."
+        },
+        "Magic Number Test": {
+          "label": 1,
+          "evidence": [
+            {
+              "test_method": "recoversOriginalTokenAndRejectsMissingKeyTamperingAndHashMismatch",
+              "line_start": 17,
+              "line_end": 17,
+              "code_excerpt": "        byte[] key = new byte[32], iv = new byte[12];"
+            }
+          ],
+          "reason": "recoversOriginalTokenAndRejectsMissingKeyTamperingAndHashMismatch uses an unnamed numeric test value directly."
+        }
+      },
+      "limitations": "Only supplied source and test parameter annotations were reviewed; helper implementations were excluded."
+    },
+    {
+      "project_id": "S01",
+      "test_class": "RecoveryReadOnlyTests",
+      "source_path": "backend/src/test/java/com/se113/movie_ticket_ms/shared/api/RecoveryReadOnlyTests.java",
+      "predictions": {
+        "Assertion Roulette": {
+          "label": 1,
+          "evidence": [
+            {
+              "test_method": "blocksRecoveryChangesBeforeHandlers",
+              "line_start": 29,
+              "line_end": 30,
+              "code_excerpt": "        assertNull(chain.getRequest());\n        assertEquals(503, response.getStatus());"
+            }
+          ],
+          "reason": "blocksRecoveryChangesBeforeHandlers contains multiple assertions without individual diagnostic messages."
+        },
+        "Conditional Test Logic": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No qualifying control flow occurs in the declared test methods."
+        },
+        "Duplicate Assert": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No test method repeats an equivalent assertion on the same relevant state."
+        },
+        "Magic Number Test": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No qualifying unnamed numeric test value occurs in the test methods or their parameter annotations."
+        }
+      },
+      "limitations": "Only supplied source and test parameter annotations were reviewed; helper implementations were excluded."
+    }
+  ]
+}

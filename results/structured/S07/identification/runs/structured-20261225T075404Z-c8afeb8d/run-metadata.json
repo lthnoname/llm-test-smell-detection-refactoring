@@ -1,0 +1,30 @@
+{
+  "project_id": "S07",
+  "strategy": "structured",
+  "task": "identification",
+  "run_id": "structured-20261225T075404Z-c8afeb8d",
+  "execution_mode": "single_master_prompt",
+  "status": "complete",
+  "actual_test_classes": 13,
+  "expected_test_classes": 13,
+  "actual_predictions": 52,
+  "expected_predictions": 52,
+  "source_commit": "476026ae8bc519b197bc70d55f936b3c6449972d",
+  "input_prompt_path": "results/structured/S07/identification/prompt.txt",
+  "input_prompt_sha256": "ed61ca7d5e8f49c663843b8148c8e709e886f4810cb99e29874a9ccecbcc9e97",
+  "workflow_version": "source-review-v1",
+  "workflow_sha256": "e905dda2a4417d81f9bf98a1d31631b14afa94ab7a06a8efe6656c36f9e9e80b",
+  "model": null,
+  "generation_settings": null,
+  "completed_at_utc": "2026-12-25T07:54:05.542369+00:00",
+  "execution_notes": "Source review assisted by local syntax parsing and validation. Number of underlying model API calls is not exposed.",
+  "validation": {
+    "schema": true,
+    "class_identity_and_order": true,
+    "four_smells_and_binary_labels": true,
+    "evidence_presence_ranges_excerpts": true,
+    "csv_matches_json": true,
+    "prompt_hash_matches_preparation": true,
+    "manifest_identities_commits_and_source_hashes": true
+  }
+}

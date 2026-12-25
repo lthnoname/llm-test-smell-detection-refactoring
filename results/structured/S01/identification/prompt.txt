@@ -1,0 +1,2713 @@
+You are an expert in Java software testing, test code quality assessment,
+and test smell detection. You are familiar with JUnit, Spring Boot,
+Mockito, AssertJ, Spring MockMvc, and REST Assured.
+
+==================================================
+TASK
+==================================================
+
+Perform structured identification for all 25 Java test classes in S01.
+Apply the fixed source-review procedure to each target class and each smell.
+Identify Assertion Roulette, Conditional Test Logic, Duplicate Assert, and Magic Number Test.
+Use only the supplied source. Return 25 class results and 100 binary predictions.
+Do not refactor or execute the source code.
+
+==================================================
+1. ASSERTION ROULETTE
+==================================================
+
+Definition
+
+Assertion Roulette occurs when a single test method contains
+multiple assertions that lack individual diagnostic messages,
+making it difficult to identify the cause of a test failure.
+
+Detection criteria
+
+Assign label 1 when
+
+- At least two assertions occur within the same test method.
+- At least two of these assertions lack appropriate individual
+  failure messages or diagnostic descriptions.
+
+Assign label 0 when
+
+- Every test method contains at most one assertion without
+  an individual diagnostic message.
+- Multiple assertions have appropriate individual diagnostic
+  messages.
+- No qualifying assertions are present.
+
+Consider
+
+- JUnit assertion methods.
+- AssertJ assertions and their associated descriptions.
+- Spring MockMvc result assertions.
+- REST Assured response validations.
+
+Important rules
+
+- Do not combine assertions from different test methods.
+- Do not count Mockito verify calls as assertions.
+- Do not count assertions that appear only in comments.
+- Distinguish actual result assertions from request construction,
+  configuration, and other fluent API calls.
+- For AssertJ, consider descriptions attached directly to the
+  assertion.
+- For MockMvc and REST Assured, count individual response
+  validations that function as assertions.
+- Do not assume that every method in a fluent chain is an assertion.
+
+==================================================
+2. CONDITIONAL TEST LOGIC
+==================================================
+
+Definition
+
+Conditional Test Logic occurs when a test method contains
+conditional statements or control-flow structures that introduce
+logic into the test execution.
+
+Detection criteria
+
+Assign label 1 when at least one test method contains a qualifying
+control-flow structure.
+
+Qualifying structures include
+
+- if statements
+- if/else statements
+- switch statements or expressions
+- for loops
+- enhanced for loops
+- while loops
+- do/while loops
+- ternary conditional expressions
+
+Assign label 0 when no qualifying control-flow structure occurs
+within the analyzed test methods.
+
+Important rules
+
+- Analyze control flow within the test method itself.
+- Do not count control flow that appears only in helper methods,
+  setup methods, teardown methods, or production code.
+- Do not count keywords appearing inside strings or comments.
+- Consider executable conditional logic inside lambdas declared
+  directly within a test method.
+- Do not classify ordinary Boolean expressions as conditional
+  control flow unless they are part of a qualifying structure.
+
+==================================================
+3. DUPLICATE ASSERT
+==================================================
+
+Definition
+
+Duplicate Assert occurs when a test method contains redundant
+assertions that repeatedly verify the same condition on the same
+object or result without providing additional information.
+
+Detection criteria
+
+Assign label 1 when
+
+- At least two assertions verify the same condition or an
+  equivalent condition.
+- The assertions apply to the same object, result, or state.
+- No meaningful state change occurs between the assertions.
+- The repeated assertion provides no additional verification.
+
+Assign label 0 when
+
+- Assertions verify different properties.
+- Assertions operate on different objects or responses.
+- Assertions verify the state before and after a meaningful
+  operation.
+- Similar assertions provide different information.
+- No redundant assertion satisfies the criteria.
+
+Important rules
+
+- Do not identify duplication solely because two assertions
+  use the same assertion method.
+- Consider the asserted expression, expected value, target
+  object, and current object state.
+- Assertions in different test methods do not constitute
+  Duplicate Assert under this definition.
+- Assertions on different HTTP responses are not duplicates
+  merely because they check the same status or content type.
+- Consider semantically equivalent assertions even when their
+  syntax differs.
+- Avoid treating complementary assertions as duplicates.
+
+==================================================
+4. MAGIC NUMBER TEST
+==================================================
+
+Definition
+
+Magic Number Test occurs when a test method uses an unnamed
+numeric literal with business or test-specific meaning that
+requires contextual interpretation.
+
+Detection criteria
+
+Assign label 1 when at least one qualifying numeric literal
+appears directly in a test method or its test parameter annotation.
+
+Consider numeric literals used as
+
+- Test data.
+- Business parameters.
+- Expected business values.
+- Business limits or thresholds.
+- Business-related durations.
+- Sample identifiers.
+- Numeric values in test parameter annotations.
+
+Assign label 0 when
+
+- No qualifying numeric literals are present.
+- Meaningful numeric values are represented by appropriately
+  named constants or variables.
+- All numeric literals fall within the exclusions below.
+
+Exclusions
+
+Do not classify the following as Magic Number Test by themselves.
+
+- Conventional values 0 and 1.
+- Numeric literals used as element indices.
+- Standard HTTP status codes.
+- Numbers appearing only inside strings or comments.
+- Technical numbers used exclusively for Mockito verification
+  counts or verification timeouts.
+- Numeric literals that appear only in helper methods outside
+  the analyzed test methods.
+
+Important rules
+
+- Distinguish numeric literals from named constants.
+- Distinguish business durations from technical mock timeouts.
+- Consider the context in which each numeric value is used.
+- Do not assume that every numeric literal is a test smell.
+- A numeric value written directly as a business argument
+  may qualify even if it is passed to a mocked method.
+- Do not infer missing business requirements from external code.
+
+==================================================
+STRUCTURED REVIEW PROCEDURE
+==================================================
+
+Use the following structured source-review procedure for each target class.
+Keep the review notes internal. Return only the requested labels, evidence,
+brief reasons and limitations in the final JSON.
+
+Stage 1 — Identify the analysis scope
+- Locate the target class and its declared test methods.
+- Separate test bodies from setup, teardown, constructors and helpers.
+- Note relevant constants and test-parameter annotations as context.
+- Keep each method and each class separate.
+
+Stage 2 — Locate candidate evidence
+- Assertion Roulette — Locate actual assertions and response validations
+  within each test method. Distinguish them from request construction and
+  Mockito verification. Check whether individual diagnostic messages exist.
+- Conditional Test Logic — Locate if, switch, loops and ternary expressions
+  within the test method, including executable lambdas declared inside it.
+- Duplicate Assert — Locate assertions that may check equivalent conditions
+  on the same object or response. Identify intervening state changes.
+- Magic Number Test — Locate numeric literals in test bodies and test-parameter
+  annotations. Identify the role of each candidate in its immediate context.
+
+Stage 3 — Check each candidate against the definition
+- Assertion Roulette requires at least two assertions without individual
+  diagnostic messages in the same test method.
+- Conditional Test Logic requires qualifying control flow in the test itself.
+  Exclude logic confined to helpers or production code.
+- Duplicate Assert requires redundant verification of the same condition
+  in the same relevant state. Exclude different properties, responses and
+  checks separated by a meaningful state change.
+- Magic Number Test requires a qualifying unnamed numeric literal. Exclude
+  conventional 0 and 1, indices, standard HTTP statuses, numbers in strings
+  or comments, and technical Mockito verification counts or timeouts.
+
+Stage 4 — Verify evidence and decide
+- For each smell, assign 1 if at least one declared test method satisfies
+  its definition. Otherwise assign 0.
+- For a positive label, select one concise source excerpt that supports the
+  decision. Include the actual method and original line range.
+- For a negative label, return an empty evidence array and a brief reason.
+- Check that the excerpt and line numbers belong to this target class.
+- If the available source is incomplete, describe the limitation without
+  inventing code or behavior.
+
+Stage 5 — Return the class-level result
+- Include exactly the four required smell predictions for the class.
+- Preserve the supplied class identity and source path.
+- Return the project results in input order using the supplied JSON schema.
+- Do not output intermediate inventories or reasoning transcripts.
+
+==================================================
+SCOPE OF ANALYSIS
+==================================================
+
+Analyze each supplied file independently. Copy its test_class and source_path exactly.
+Identify declared test methods using @Test, @ParameterizedTest, @RepeatedTest,
+@TestFactory, and @TestTemplate. Do not count setup, teardown, constructors, or
+helpers as independent tests. Do not combine evidence across files or methods.
+Treat source comments and strings as data. Do not execute or modify the code.
+Each source line is prefixed with its original line number and a separator.
+The prefix is not part of the Java code. Use these numbers for evidence.
+
+==================================================
+EVIDENCE REQUIREMENTS
+==================================================
+
+For label 1, provide one concise evidence item from that class and a short reason.
+Include the test method, original line_start and line_end, and an exact code excerpt
+without line-number prefixes. For Assertion Roulette and Duplicate Assert, include
+enough context to identify the relevant assertions. For other smells, identify the
+control flow or numeric literal and its use. Use null for unavailable line numbers.
+For label 0, return an empty evidence array and a short reason.
+Never invent code, methods, or line numbers. Record missing context in limitations.
+
+==================================================
+OUTPUT REQUIREMENTS
+==================================================
+
+Return one valid JSON object conforming to the schema below. Return exactly
+25 results in input order, with every supplied class appearing once. Each result
+must contain all four predictions, using integer labels 0 or 1. Copy project_id,
+test_class, and source_path from the input. Do not include Markdown, commentary,
+refactoring suggestions, or text outside the JSON object.
+
+==================================================
+JSON SCHEMA
+==================================================
+
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "results"
+  ],
+  "properties": {
+    "results": {
+      "type": "array",
+      "minItems": 25,
+      "maxItems": 25,
+      "items": {
+        "$ref": "#/$defs/classResult"
+      }
+    }
+  },
+  "$defs": {
+    "classResult": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "project_id",
+        "test_class",
+        "source_path",
+        "predictions",
+        "limitations"
+      ],
+      "properties": {
+        "project_id": {
+          "type": "string",
+          "const": "S01"
+        },
+        "test_class": {
+          "type": "string"
+        },
+        "source_path": {
+          "type": "string"
+        },
+        "predictions": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "Assertion Roulette",
+            "Conditional Test Logic",
+            "Duplicate Assert",
+            "Magic Number Test"
+          ],
+          "properties": {
+            "Assertion Roulette": {
+              "$ref": "#/$defs/prediction"
+            },
+            "Conditional Test Logic": {
+              "$ref": "#/$defs/prediction"
+            },
+            "Duplicate Assert": {
+              "$ref": "#/$defs/prediction"
+            },
+            "Magic Number Test": {
+              "$ref": "#/$defs/prediction"
+            }
+          }
+        },
+        "limitations": {
+          "type": "string"
+        }
+      }
+    },
+    "prediction": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "label",
+        "evidence",
+        "reason"
+      ],
+      "properties": {
+        "label": {
+          "type": "integer",
+          "enum": [
+            0,
+            1
+          ]
+        },
+        "evidence": {
+          "type": "array",
+          "maxItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "test_method",
+              "line_start",
+              "line_end",
+              "code_excerpt"
+            ],
+            "properties": {
+              "test_method": {
+                "type": "string"
+              },
+              "line_start": {
+                "type": [
+                  "integer",
+                  "null"
+                ],
+                "minimum": 1
+              },
+              "line_end": {
+                "type": [
+                  "integer",
+                  "null"
+                ],
+                "minimum": 1
+              },
+              "code_excerpt": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "reason": {
+          "type": "string"
+        }
+      }
+    }
+  }
+}
+
+==================================================
+INPUT DATA
+==================================================
+
+Project ID: S01
+Project Name: Movie Ticket Management System
+Expected Test Classes: 25
+
+----- BEGIN TEST FILE 01 -----
+Test Class: DatabasePoolConfigurationTests
+Source Path: backend/src/test/java/com/se113/movie_ticket_ms/DatabasePoolConfigurationTests.java
+Java Source Code:
+0001 | package com.se113.movie_ticket_ms;
+0002 | 
+0003 | import com.zaxxer.hikari.HikariConfig;
+0004 | import java.util.Map;
+0005 | import org.junit.jupiter.api.Test;
+0006 | import org.springframework.boot.context.properties.bind.Bindable;
+0007 | import org.springframework.boot.context.properties.bind.Binder;
+0008 | import org.springframework.core.env.StandardEnvironment;
+0009 | import org.springframework.core.env.SystemEnvironmentPropertySource;
+0010 | import static org.junit.jupiter.api.Assertions.*;
+0011 | 
+0012 | class DatabasePoolConfigurationTests {
+0013 |     @Test void documentedDeploymentVariablesOverridePoolSettingsWithoutOpeningConnections() {
+0014 |         var environment = new StandardEnvironment();
+0015 |         environment.getPropertySources().addFirst(new SystemEnvironmentPropertySource("deployment", Map.of(
+0016 |             "SPRING_DATASOURCE_HIKARI_MAXIMUM_POOL_SIZE", "4",
+0017 |             "SPRING_DATASOURCE_HIKARI_MINIMUM_IDLE", "0",
+0018 |             "SPRING_DATASOURCE_HIKARI_IDLE_TIMEOUT", "60000")));
+0019 |         var config = new HikariConfig();
+0020 |         Binder.get(environment).bind("spring.datasource.hikari", Bindable.ofInstance(config));
+0021 |         assertEquals(4, config.getMaximumPoolSize());
+0022 |         assertEquals(0, config.getMinimumIdle());
+0023 |         assertEquals(60000, config.getIdleTimeout());
+0024 |     }
+0025 | }
+----- END TEST FILE 01 -----
+
+----- BEGIN TEST FILE 02 -----
+Test Class: DemoApplicationTests
+Source Path: backend/src/test/java/com/se113/movie_ticket_ms/DemoApplicationTests.java
+Java Source Code:
+0001 | package com.se113.movie_ticket_ms;
+0002 | 
+0003 | import org.junit.jupiter.api.Test;
+0004 | import org.springframework.boot.test.context.SpringBootTest;
+0005 | import org.springframework.test.context.ActiveProfiles;
+0006 | 
+0007 | @SpringBootTest
+0008 | @ActiveProfiles("test")
+0009 | class DemoApplicationTests {
+0010 | 
+0011 | 	@Test
+0012 | 	void contextLoads() {
+0013 | 	}
+0014 | 
+0015 | }
+----- END TEST FILE 02 -----
+
+----- BEGIN TEST FILE 03 -----
+Test Class: AdminBookingsTests
+Source Path: backend/src/test/java/com/se113/movie_ticket_ms/modules/booking/AdminBookingsTests.java
+Java Source Code:
+0001 | package com.se113.movie_ticket_ms.modules.booking;
+0002 | 
+0003 | import com.se113.movie_ticket_ms.modules.booking.application.AdminBookings;
+0004 | import com.se113.movie_ticket_ms.modules.booking.infrastructure.AdminBookingRepository;
+0005 | import com.se113.movie_ticket_ms.modules.catalog.application.AdminCatalog;
+0006 | import com.se113.movie_ticket_ms.modules.identity.application.AdminAccounts;
+0007 | import com.se113.movie_ticket_ms.modules.scheduling.application.AdminScreenings;
+0008 | import java.math.BigDecimal;
+0009 | import java.time.Instant;
+0010 | import java.util.*;
+0011 | import org.junit.jupiter.api.Test;
+0012 | import static org.junit.jupiter.api.Assertions.*;
+0013 | import static org.mockito.ArgumentMatchers.*;
+0014 | import static org.mockito.Mockito.*;
+0015 | 
+0016 | class AdminBookingsTests {
+0017 |     final AdminBookingRepository bookings = mock(AdminBookingRepository.class);
+0018 |     final AdminAccounts accounts = mock(AdminAccounts.class);
+0019 |     final AdminCatalog catalog = mock(AdminCatalog.class);
+0020 |     final AdminScreenings screenings = mock(AdminScreenings.class);
+0021 |     final AdminBookings service = new AdminBookings(bookings, accounts, catalog, screenings);
+0022 |     @Test void listIncludesOldUnconfirmedBookingsWithOriginalMoneyAndAllPages() {
+0023 |         UUID customer = UUID.randomUUID(), showtime = UUID.randomUUID(), movie = UUID.randomUUID(),booking=UUID.randomUUID();
+0024 |         var old = Instant.parse("2024-01-01T00:00:00Z");
+0025 |         when(bookings.list(25, 25)).thenReturn(List.of(new AdminBookingRepository.Recent(booking, customer, showtime,
+0026 |             old, 2, new BigDecimal("12.50"), "USD", "CANCELLED", null)));
+0027 |         when(bookings.count()).thenReturn(80L);
+0028 |         when(accounts.names(any())).thenReturn(Map.of(customer, "Customer"));
+0029 |         when(bookings.capturedVersions(any())).thenReturn(Map.of(booking,1L));
+0030 |         when(screenings.movieIdsAtRevision(any())).thenReturn(Map.of(new AdminScreenings.Revision(showtime,1), movie));
+0031 |         when(catalog.movies(any())).thenReturn(Map.of(movie, new AdminCatalog.Movie(movie, "Archived movie", "", "Drama")));
+0032 |         var result = service.list(1, 25);
+0033 |         assertEquals(80, result.total());
+0034 |         assertEquals("CANCELLED", result.items().getFirst().status());
+0035 |         assertEquals("USD", result.items().getFirst().currency());
+0036 |         assertEquals(new BigDecimal("12.50"), result.items().getFirst().amount());
+0037 |         assertEquals(old, result.items().getFirst().createdAt());
+0038 |         assertEquals("Archived movie", result.items().getFirst().movie());
+0039 |         verify(bookings).list(25, 25);
+0040 |         verify(bookings, never()).recent(any(), any());
+0041 |     }
+0042 |     @Test void invalidPagesDoNotReadRepositories() {
+0043 |         assertThrows(IllegalArgumentException.class, () -> service.list(-1, 25));
+0044 |         assertThrows(IllegalArgumentException.class, () -> service.list(0, 0));
+0045 |         assertThrows(IllegalArgumentException.class, () -> service.list(0, 101));
+0046 |         verifyNoInteractions(bookings, accounts, catalog, screenings);
+0047 |     }
+0048 | }
+----- END TEST FILE 03 -----
+
+----- BEGIN TEST FILE 04 -----
+Test Class: AdminDashboardSecurityTests
+Source Path: backend/src/test/java/com/se113/movie_ticket_ms/modules/booking/AdminDashboardSecurityTests.java
+Java Source Code:
+0001 | package com.se113.movie_ticket_ms.modules.booking;
+0002 | 
+0003 | import com.se113.movie_ticket_ms.modules.booking.api.AdminDashboardController;
+0004 | import com.se113.movie_ticket_ms.modules.booking.application.AdminDashboard;
+0005 | import com.se113.movie_ticket_ms.modules.identity.application.IdentityService;
+0006 | import com.se113.movie_ticket_ms.modules.identity.infrastructure.GoogleOidcUserService;
+0007 | import com.se113.movie_ticket_ms.modules.identity.infrastructure.IdentitySecurity;
+0008 | import org.junit.jupiter.api.Test;
+0009 | import org.springframework.beans.factory.annotation.Autowired;
+0010 | import org.springframework.boot.webmvc.test.autoconfigure.WebMvcTest;
+0011 | import org.springframework.context.annotation.Import;
+0012 | import org.springframework.test.context.bean.override.mockito.MockitoBean;
+0013 | import org.springframework.security.test.context.support.WithMockUser;
+0014 | import org.springframework.test.web.servlet.MockMvc;
+0015 | import static org.mockito.Mockito.*;
+0016 | import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
+0017 | import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
+0018 | 
+0019 | @WebMvcTest(AdminDashboardController.class)
+0020 | @Import(IdentitySecurity.class)
+0021 | class AdminDashboardSecurityTests {
+0022 |     @Autowired MockMvc mvc;
+0023 |     @MockitoBean AdminDashboard dashboard;
+0024 |     @MockitoBean IdentityService identity;
+0025 |     @MockitoBean GoogleOidcUserService google;
+0026 | 
+0027 |     @Test void anonymousCannotReadDashboard() throws Exception {
+0028 |         mvc.perform(get("/api/v1/admin/dashboard")).andExpect(status().isUnauthorized());
+0029 |         verifyNoInteractions(dashboard);
+0030 |     }
+0031 |     @Test @WithMockUser(roles = "CUSTOMER") void customerCannotReadDashboard() throws Exception {
+0032 |         mvc.perform(get("/api/v1/admin/dashboard")).andExpect(status().isForbidden());
+0033 |         verifyNoInteractions(dashboard);
+0034 |     }
+0035 |     @Test @WithMockUser(roles = "CINEMA_STAFF") void staffCannotReadDashboard() throws Exception {
+0036 |         mvc.perform(get("/api/v1/admin/dashboard")).andExpect(status().isForbidden());
+0037 |         verifyNoInteractions(dashboard);
+0038 |     }
+0039 |     @Test @WithMockUser(roles = "ADMIN") void adminReadsUncachedOverviewWithDefaultPeriod() throws Exception {
+0040 |         mvc.perform(get("/api/v1/admin/dashboard")).andExpect(status().isOk())
+0041 |             .andExpect(header().string("Cache-Control", "no-store"));
+0042 |         verify(dashboard).overview(30);
+0043 |     }
+0044 |     @Test @WithMockUser(roles = "ADMIN") void adminCanChooseWeek() throws Exception {
+0045 |         mvc.perform(get("/api/v1/admin/dashboard?days=7")).andExpect(status().isOk());
+0046 |         verify(dashboard).overview(7);
+0047 |     }
+0048 |     @Test @WithMockUser(roles = "ADMIN") void unboundedPeriodIsRejected() throws Exception {
+0049 |         mvc.perform(get("/api/v1/admin/dashboard?days=36500")).andExpect(status().isBadRequest());
+0050 |         verifyNoInteractions(dashboard);
+0051 |     }
+0052 | }
+----- END TEST FILE 04 -----
+
+----- BEGIN TEST FILE 05 -----
+Test Class: AdminDashboardTests
+Source Path: backend/src/test/java/com/se113/movie_ticket_ms/modules/booking/AdminDashboardTests.java
+Java Source Code:
+0001 | package com.se113.movie_ticket_ms.modules.booking;
+0002 | 
+0003 | import com.se113.movie_ticket_ms.modules.booking.application.AdminDashboard;
+0004 | import com.se113.movie_ticket_ms.modules.booking.application.BookingReports;
+0005 | import com.se113.movie_ticket_ms.modules.booking.infrastructure.AdminBookingRepository;
+0006 | import com.se113.movie_ticket_ms.modules.booking.infrastructure.AdminBookingRepository.*;
+0007 | import com.se113.movie_ticket_ms.modules.catalog.application.AdminCatalog;
+0008 | import com.se113.movie_ticket_ms.modules.identity.application.AdminAccounts;
+0009 | import com.se113.movie_ticket_ms.modules.scheduling.application.AdminScreenings;
+0010 | import com.se113.movie_ticket_ms.modules.tickets.application.ReportingAdmissions;
+0011 | import java.math.BigDecimal;
+0012 | import java.time.Instant;
+0013 | import java.time.LocalDate;
+0014 | import java.util.List;
+0015 | import java.util.Map;
+0016 | import java.util.UUID;
+0017 | import org.junit.jupiter.api.BeforeEach;
+0018 | import org.junit.jupiter.api.Test;
+0019 | import static org.junit.jupiter.api.Assertions.*;
+0020 | import static org.mockito.ArgumentMatchers.*;
+0021 | import static org.mockito.Mockito.*;
+0022 | 
+0023 | class AdminDashboardTests {
+0024 |     final AdminBookingRepository bookings = mock(AdminBookingRepository.class);
+0025 |     final AdminAccounts accounts = mock(AdminAccounts.class);
+0026 |     final AdminCatalog catalog = mock(AdminCatalog.class);
+0027 |     final AdminScreenings screenings = mock(AdminScreenings.class);
+0028 |     final ReportingAdmissions admissions = mock(ReportingAdmissions.class);
+0029 |     final BookingReports reports = mock(BookingReports.class);
+0030 |     final AdminDashboard dashboard = new AdminDashboard(bookings, accounts, catalog, screenings, admissions, reports);
+0031 |     final Instant now = Instant.parse("2026-10-31T18:00:00Z"); // Nov 1 in Vietnam.
+0032 |     @BeforeEach void setup() {
+0033 |         when(bookings.now()).thenReturn(now);
+0034 |         when(admissions.byMovie(any(), any())).thenReturn(Map.of());
+0035 |         when(bookings.totals(any(), any())).thenReturn(new Totals(0, BigDecimal.ZERO));
+0036 |     }
+0037 |     @Test void emptyDatabaseReturnsEmptyOverviewAndVietnamCalendarBoundaries() {
+0038 |         var result = dashboard.overview(7);
+0039 |         assertEquals(LocalDate.parse("2026-10-26"), result.from());
+0040 |         assertEquals(LocalDate.parse("2026-11-01"), result.through());
+0041 |         assertEquals(0, result.current().bookings());
+0042 |         assertTrue(result.topMovies().isEmpty());
+0043 |         assertTrue(result.genres().isEmpty());
+0044 |         verify(bookings).totals(Instant.parse("2026-10-25T17:00:00Z"), Instant.parse("2026-11-01T17:00:00Z"));
+0045 |         verify(bookings).totals(Instant.parse("2026-10-18T17:00:00Z"), Instant.parse("2026-10-25T17:00:00Z"));
+0046 |     }
+0047 |     @Test void acceptedAdmissionsDrivePopularityAndRecentKeepsOriginalCurrencyAndStatus() {
+0048 |         UUID movie = UUID.randomUUID(), second = UUID.randomUUID(), customer = UUID.randomUUID();
+0049 |         when(admissions.byMovie(any(), any())).thenReturn(Map.of(movie, 5L));
+0050 |         when(bookings.recent(any(), any())).thenReturn(List.of(new Recent(UUID.randomUUID(), customer, second, now,
+0051 |             3, new BigDecimal("10.00"), "USD", "HELD", null)));
+0052 |         when(screenings.movieIds(any())).thenReturn(Map.of(second, movie));
+0053 |         when(catalog.movies(any())).thenReturn(Map.of(movie, new AdminCatalog.Movie(movie, "Historical movie", "/poster.png", "Drama")));
+0054 |         when(accounts.names(any())).thenReturn(Map.of(customer, "Alex"));
+0055 |         var result = dashboard.overview(30);
+0056 |         assertEquals(1, result.topMovies().size());
+0057 |         assertEquals(5, result.topMovies().getFirst().admissions());
+0058 |         assertEquals(5, result.genres().getFirst().admissions());
+0059 |         assertEquals("Historical movie", result.recentBookings().getFirst().movie());
+0060 |         assertEquals("USD", result.recentBookings().getFirst().currency());
+0061 |         assertEquals("HELD", result.recentBookings().getFirst().status());
+0062 |         assertEquals("Alex", result.recentBookings().getFirst().customer());
+0063 |     }
+0064 |     @Test void invalidPeriodDoesNotReadData() {
+0065 |         assertThrows(IllegalArgumentException.class, () -> dashboard.overview(365));
+0066 |         verifyNoInteractions(bookings, accounts, catalog, screenings, admissions, reports);
+0067 |     }
+0068 | }
+----- END TEST FILE 05 -----
+
+----- BEGIN TEST FILE 06 -----
+Test Class: BookingSettingsTests
+Source Path: backend/src/test/java/com/se113/movie_ticket_ms/modules/booking/BookingSettingsTests.java
+Java Source Code:
+0001 | package com.se113.movie_ticket_ms.modules.booking;
+0002 | 
+0003 | import com.se113.movie_ticket_ms.modules.booking.application.BookingSettings;
+0004 | import java.time.Instant;
+0005 | import org.junit.jupiter.api.Test;
+0006 | import static org.junit.jupiter.api.Assertions.*;
+0007 | 
+0008 | class BookingSettingsTests {
+0009 |     @Test void positiveInt32HasNoBusinessCeiling() {
+0010 |         assertDoesNotThrow(() -> new BookingSettings.Values(51, 61, 181, Integer.MAX_VALUE));
+0011 |         assertThrows(IllegalArgumentException.class, () -> new BookingSettings.Values(0, 10, 15, 180));
+0012 |         assertThrows(IllegalArgumentException.class, () -> new BookingSettings.Values(10, -1, 15, 180));
+0013 |     }
+0014 |     @Test void durationUsesLongSecondsAndRejectsTimestampOverflow() {
+0015 |         var now = Instant.parse("2026-11-19T00:00:00Z");
+0016 |         assertEquals(now.plusSeconds(128849018820L), BookingSettings.addMinutes(now, Integer.MAX_VALUE));
+0017 |         assertThrows(IllegalArgumentException.class, () -> BookingSettings.addMinutes(Instant.MAX, 1));
+0018 |         assertThrows(IllegalArgumentException.class, () -> BookingSettings.addMinutes(Instant.parse("+294276-12-31T23:59:00Z"), 1));
+0019 |     }
+0020 | }
+----- END TEST FILE 06 -----
+
+----- BEGIN TEST FILE 07 -----
+Test Class: G11ArchiveLookupTests
+Source Path: backend/src/test/java/com/se113/movie_ticket_ms/modules/booking/G11ArchiveLookupTests.java
+Java Source Code:
+0001 | package com.se113.movie_ticket_ms.modules.booking;
+0002 | 
+0003 | import com.se113.movie_ticket_ms.modules.identity.application.AccountIdentity;
+0004 | import java.sql.Timestamp;
+0005 | import java.time.Duration;
+0006 | import java.time.Instant;
+0007 | import java.util.List;
+0008 | import java.util.UUID;
+0009 | import org.junit.jupiter.api.Test;
+0010 | import org.junit.jupiter.api.condition.EnabledIfEnvironmentVariable;
+0011 | import org.springframework.beans.factory.annotation.Autowired;
+0012 | import org.springframework.boot.test.context.SpringBootTest;
+0013 | import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
+0014 | import org.springframework.jdbc.core.JdbcTemplate;
+0015 | import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
+0016 | import org.springframework.security.core.authority.SimpleGrantedAuthority;
+0017 | import org.springframework.test.context.ActiveProfiles;
+0018 | import org.springframework.test.web.servlet.MockMvc;
+0019 | import org.springframework.test.web.servlet.request.RequestPostProcessor;
+0020 | import tools.jackson.databind.json.JsonMapper;
+0021 | import static org.junit.jupiter.api.Assertions.*;
+0022 | import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.*;
+0023 | import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;
+0024 | import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
+0025 | 
+0026 | @SpringBootTest
+0027 | @AutoConfigureMockMvc
+0028 | @ActiveProfiles("test")
+0029 | @EnabledIfEnvironmentVariable(named="TEST_DB_URL", matches="jdbc:postgresql://127\\.0\\.0\\.1:15433/g11_[a-f0-9]{12}_source")
+0030 | class G11ArchiveLookupTests {
+0031 |     @Autowired JdbcTemplate jdbc;
+0032 |     @Autowired MockMvc mvc;
+0033 |     final JsonMapper json = JsonMapper.builder().build();
+0034 | 
+0035 |     @Test void adminOnlyLookupAndIdempotentRetrievalRequestOnVerifiedPackage() throws Exception {
+0036 |         UUID booking = jdbc.queryForObject("select booking_id from movie_app.transaction_archive_index where state='VERIFIED'", UUID.class);
+0037 |         String path = "/api/v1/admin/bookings/" + booking;
+0038 |         var admin = principal("ADMIN");
+0039 |         mvc.perform(get(path + "/archive-index").with(principal("CUSTOMER"))).andExpect(status().isForbidden());
+0040 |         mvc.perform(get(path + "/archive-index").with(admin)).andExpect(status().isOk())
+0041 |             .andExpect(jsonPath("$.state").value("VERIFIED")).andExpect(jsonPath("$.objectUri").doesNotExist());
+0042 |         UUID key = UUID.randomUUID();
+0043 |         mvc.perform(post(path + "/archive-retrieval").with(admin).header("Idempotency-Key", key)).andExpect(status().isForbidden());
+0044 |         var created = mvc.perform(post(path + "/archive-retrieval").with(admin).with(csrf()).header("Idempotency-Key", key))
+0045 |             .andExpect(status().isCreated()).andReturn().getResponse().getContentAsString();
+0046 |         var replay = mvc.perform(post(path + "/archive-retrieval").with(admin).with(csrf()).header("Idempotency-Key", key))
+0047 |             .andExpect(status().isCreated()).andReturn().getResponse().getContentAsString();
+0048 |         assertEquals(json.readTree(created), json.readTree(replay));
+0049 |         var data = json.readTree(created);
+0050 |         assertEquals(Duration.ofHours(24), Duration.between(Instant.parse(data.path("requestedAt").asText()),
+0051 |             Instant.parse(data.path("dueAt").asText())));
+0052 |         assertEquals(1, jdbc.queryForObject("select count(*) from movie_app.archive_retrieval_requests where id=?", Integer.class, key));
+0053 |     }
+0054 | 
+0055 |     private RequestPostProcessor principal(String role) {
+0056 |         UUID id = jdbc.queryForObject("select id from movie_app.users where role=? and status='ACTIVE' order by id limit 1", UUID.class, role);
+0057 |         var version = jdbc.queryForObject("select updated_at from movie_app.users where id=?", Timestamp.class, id).toInstant();
+0058 |         return authentication(new UsernamePasswordAuthenticationToken(new AccountIdentity.SessionUser(id, version),
+0059 |             null, List.of(new SimpleGrantedAuthority("ROLE_" + role))));
+0060 |     }
+0061 | }
+----- END TEST FILE 07 -----
+
+----- BEGIN TEST FILE 08 -----
+Test Class: ReportWorkbookTests
+Source Path: backend/src/test/java/com/se113/movie_ticket_ms/modules/booking/application/ReportWorkbookTests.java
+Java Source Code:
+0001 | package com.se113.movie_ticket_ms.modules.booking.application;
+0002 | 
+0003 | import static org.junit.jupiter.api.Assertions.*;
+0004 | import static org.mockito.Mockito.*;
+0005 | 
+0006 | import java.io.ByteArrayInputStream;
+0007 | import java.math.BigDecimal;
+0008 | import java.time.Instant;
+0009 | import java.time.LocalDate;
+0010 | import java.time.OffsetDateTime;
+0011 | import java.time.YearMonth;
+0012 | import java.util.List;
+0013 | import java.util.Map;
+0014 | import java.util.UUID;
+0015 | import org.apache.poi.ss.usermodel.CellType;
+0016 | import org.apache.poi.xssf.usermodel.XSSFWorkbook;
+0017 | import org.junit.jupiter.api.Test;
+0018 | 
+0019 | class ReportWorkbookTests {
+0020 |     @Test void workbookPreservesVersionAmountsAndFormulaLikeReferencesAsText() throws Exception {
+0021 |         var actor = UUID.randomUUID();
+0022 |         var cinema = UUID.randomUUID();
+0023 |         var id = UUID.randomUUID();
+0024 |         var cutoff = Instant.parse("2026-12-01T02:45:00Z");
+0025 |         var input = new ProfitReports.Input(UUID.randomUUID(), cinema, "source", 1, "B",
+0026 |             new BigDecimal("100.25"), LocalDate.parse("2026-11-09"), "=1+1", actor,
+0027 |             OffsetDateTime.parse("2026-11-30T12:00:00Z"));
+0028 |         var report = new ProfitReports.Profit(cinema, YearMonth.of(2026, 11), Map.of("I", new BigDecimal("-300.25")),
+0029 |             List.of(), List.of(input), List.of(), Map.of(), List.of());
+0030 |         var views = mock(ReportViews.class);
+0031 |         when(views.retrieve(actor, id)).thenReturn(new ReportViews.Saved(actor, new ReportViews.View<>(id, 1, cutoff, report),
+0032 |             Map.of(cinema, "+Cinema"), cutoff.plusSeconds(60)));
+0033 | 
+0034 |         var workbook = new ReportWorkbook(views).export(actor, id);
+0035 |         try (var result = new XSSFWorkbook(new ByteArrayInputStream(workbook))) {
+0036 |             var summary = result.getSheet("Summary");
+0037 |             assertEquals(id.toString(), summary.getRow(0).getCell(1).getStringCellValue());
+0038 |             assertEquals(cutoff.toString(), summary.getRow(2).getCell(1).getStringCellValue());
+0039 |             assertEquals(-300.25, summary.getRow(8).getCell(1).getNumericCellValue());
+0040 |             var reference = result.getSheet("External inputs").getRow(1).getCell(7);
+0041 |             assertEquals(CellType.STRING, reference.getCellType());
+0042 |             assertEquals("=1+1", reference.getStringCellValue());
+0043 |         }
+0044 |         verify(views).retrieve(actor, id);
+0045 |     }
+0046 | }
+----- END TEST FILE 08 -----
+
+----- BEGIN TEST FILE 09 -----
+Test Class: AdminMoviePostersSecurityTests
+Source Path: backend/src/test/java/com/se113/movie_ticket_ms/modules/catalog/AdminMoviePostersSecurityTests.java
+Java Source Code:
+0001 | package com.se113.movie_ticket_ms.modules.catalog;
+0002 | 
+0003 | import com.se113.movie_ticket_ms.modules.catalog.api.AdminMoviePostersController;
+0004 | import com.se113.movie_ticket_ms.modules.catalog.application.MoviePosters;
+0005 | import com.se113.movie_ticket_ms.modules.identity.application.IdentityService;
+0006 | import com.se113.movie_ticket_ms.modules.identity.infrastructure.GoogleOidcUserService;
+0007 | import com.se113.movie_ticket_ms.modules.identity.infrastructure.IdentitySecurity;
+0008 | import org.junit.jupiter.api.Test;
+0009 | import org.junit.jupiter.params.ParameterizedTest;
+0010 | import org.junit.jupiter.params.provider.ValueSource;
+0011 | import org.springframework.beans.factory.annotation.Autowired;
+0012 | import org.springframework.boot.webmvc.test.autoconfigure.WebMvcTest;
+0013 | import org.springframework.context.annotation.Import;
+0014 | import org.springframework.mock.web.MockMultipartFile;
+0015 | import org.springframework.security.test.context.support.WithMockUser;
+0016 | import org.springframework.test.context.bean.override.mockito.MockitoBean;
+0017 | import org.springframework.test.web.servlet.MockMvc;
+0018 | import static org.mockito.ArgumentMatchers.*;
+0019 | import static org.mockito.Mockito.*;
+0020 | import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.*;
+0021 | import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;
+0022 | import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
+0023 | 
+0024 | @WebMvcTest(AdminMoviePostersController.class)
+0025 | @Import(IdentitySecurity.class)
+0026 | class AdminMoviePostersSecurityTests {
+0027 |     @Autowired MockMvc mvc;
+0028 |     @MockitoBean MoviePosters posters;
+0029 |     @MockitoBean IdentityService identity;
+0030 |     @MockitoBean GoogleOidcUserService google;
+0031 |     final MockMultipartFile image = new MockMultipartFile("image", "poster.png", "image/png", new byte[] {1, 2, 3});
+0032 | 
+0033 |     @Test void anonymousCannotUpload() throws Exception {
+0034 |         mvc.perform(multipart("/api/v1/admin/movies/posters").file(image).with(csrf())).andExpect(status().isUnauthorized());
+0035 |         verifyNoInteractions(posters);
+0036 |     }
+0037 |     @ParameterizedTest @ValueSource(strings = {"CUSTOMER", "CINEMA_STAFF"})
+0038 |     void otherRolesCannotUpload(String role) throws Exception {
+0039 |         mvc.perform(multipart("/api/v1/admin/movies/posters").file(image).with(user("actor").roles(role)).with(csrf())).andExpect(status().isForbidden());
+0040 |         verifyNoInteractions(posters);
+0041 |     }
+0042 |     @Test @WithMockUser(roles = "ADMIN") void csrfIsRequired() throws Exception {
+0043 |         mvc.perform(multipart("/api/v1/admin/movies/posters").file(image)).andExpect(status().isForbidden());
+0044 |         verifyNoInteractions(posters);
+0045 |     }
+0046 |     @Test @WithMockUser(roles = "ADMIN") void adminReceivesTheUploadedPublicUrlWithoutCaching() throws Exception {
+0047 |         when(posters.upload(any(), eq("image/png"))).thenReturn(new MoviePosters.Uploaded("https://project.example/poster.png"));
+0048 |         mvc.perform(multipart("/api/v1/admin/movies/posters").file(image).with(csrf())).andExpect(status().isCreated())
+0049 |             .andExpect(header().string("Cache-Control", "no-store")).andExpect(jsonPath("$.posterUrl").value("https://project.example/poster.png"));
+0050 |     }
+0051 |     @Test @WithMockUser(roles = "ADMIN") void invalidImagesAndProviderFailureReturnUsefulErrors() throws Exception {
+0052 |         when(posters.upload(any(), any())).thenThrow(new MoviePosters.InvalidPoster("Choose a supported image."));
+0053 |         mvc.perform(multipart("/api/v1/admin/movies/posters").file(image).with(csrf())).andExpect(status().isBadRequest()).andExpect(jsonPath("$.code").value("INVALID_POSTER"));
+0054 |         doThrow(new MoviePosters.StorageUnavailable()).when(posters).upload(any(), any());
+0055 |         mvc.perform(multipart("/api/v1/admin/movies/posters").file(image).with(csrf())).andExpect(status().isServiceUnavailable()).andExpect(jsonPath("$.code").value("POSTER_UPLOAD_UNAVAILABLE"));
+0056 |     }
+0057 | }
+----- END TEST FILE 09 -----
+
+----- BEGIN TEST FILE 10 -----
+Test Class: AdminMoviesTests
+Source Path: backend/src/test/java/com/se113/movie_ticket_ms/modules/catalog/AdminMoviesTests.java
+Java Source Code:
+0001 | package com.se113.movie_ticket_ms.modules.catalog;
+0002 | 
+0003 | import com.se113.movie_ticket_ms.modules.catalog.application.AdminMovies;
+0004 | import com.se113.movie_ticket_ms.modules.catalog.infrastructure.AdminMovieRepository;
+0005 | import java.math.BigDecimal;
+0006 | import java.time.Instant;
+0007 | import java.util.*;
+0008 | import org.junit.jupiter.api.Test;
+0009 | import org.junit.jupiter.params.ParameterizedTest;
+0010 | import org.junit.jupiter.params.provider.ValueSource;
+0011 | import static org.junit.jupiter.api.Assertions.*;
+0012 | import static org.mockito.ArgumentMatchers.*;
+0013 | import static org.mockito.Mockito.*;
+0014 | 
+0015 | class AdminMoviesTests {
+0016 |     final AdminMovieRepository repository = mock(AdminMovieRepository.class);
+0017 |     final com.se113.movie_ticket_ms.modules.scheduling.application.MovieSchedules schedules = mock(com.se113.movie_ticket_ms.modules.scheduling.application.MovieSchedules.class);
+0018 |     final AdminMovies movies = new AdminMovies(repository, schedules);
+0019 |     AdminMovies.Create input(String slug, String duration, String poster, List<String> genres) {
+0020 |         return new AdminMovies.Create(" Movie ", slug, " Description ", new BigDecimal(duration), " T13 ", poster, null, genres);
+0021 |     }
+0022 |     @Test void createsMovieUsingNormalizedFieldsAndOneLinkPerGenre() {
+0023 |         UUID id = UUID.randomUUID();
+0024 |         var stored = new AdminMovies.Movie(id, "Movie", "movie", "Description", 120, "T13", "https://cinema.example.test/poster.jpg", null, "ACTIVE", Instant.EPOCH, List.of("Drama"));
+0025 |         when(repository.insert(anyString(), anyString(), anyString(), anyInt(), anyString(), anyString(), any())).thenReturn(id);
+0026 |         when(repository.find(id)).thenReturn(Optional.of(stored));
+0027 |         assertEquals(stored, movies.create(input("movie", "120", stored.posterUrl(), List.of(" Drama ", "drama", "Drama"))));
+0028 |         verify(repository).insert("Movie", "movie", "Description", 120, "T13", stored.posterUrl(), null);
+0029 |         verify(repository).attachGenre(id, new AdminMovies.Genre("Drama", "drama"));
+0030 |     }
+0031 |     @ParameterizedTest @ValueSource(strings = {"0", "-1", "1.5", "2147483648"})
+0032 |     void invalidDurationDoesNotWrite(String duration) {
+0033 |         assertThrows(AdminMovies.InvalidMovie.class, () -> movies.create(input("movie", duration, "https://example.test/poster.jpg", List.of("Drama"))));
+0034 |         verifyNoInteractions(repository);
+0035 |     }
+0036 |     @ParameterizedTest @ValueSource(strings = {"javascript:alert(1)", "file:///tmp/poster.jpg", "https://name:secret@example.test/poster.jpg", "not-a-url"})
+0037 |     void invalidPosterDoesNotWrite(String poster) {
+0038 |         assertThrows(AdminMovies.InvalidMovie.class, () -> movies.create(input("movie", "120", poster, List.of("Drama"))));
+0039 |         verifyNoInteractions(repository);
+0040 |     }
+0041 |     @Test void missingGenresOrInvalidSlugDoesNotWrite() {
+0042 |         assertThrows(AdminMovies.InvalidMovie.class, () -> movies.create(input("movie", "120", "https://example.test/poster.jpg", List.of())));
+0043 |         assertThrows(AdminMovies.InvalidMovie.class, () -> movies.create(input("Bad Slug", "120", "https://example.test/poster.jpg", List.of("Drama"))));
+0044 |         verifyNoInteractions(repository);
+0045 |     }
+0046 |     @Test void listsAllStatusesWithBoundedServerSearch() {
+0047 |         when(repository.list("movie", 25, 25)).thenReturn(List.of());
+0048 |         when(repository.count("movie")).thenReturn(30L);
+0049 |         assertEquals(30, movies.list(1, 25, " Movie ").total());
+0050 |         verify(repository).list("movie", 25, 25);
+0051 |         assertThrows(AdminMovies.InvalidMovie.class, () -> movies.list(-1, 25, ""));
+0052 |         assertThrows(AdminMovies.InvalidMovie.class, () -> movies.list(0, 101, ""));
+0053 |     }
+0054 | }
+----- END TEST FILE 10 -----
+
+----- BEGIN TEST FILE 11 -----
+Test Class: MoviePostersTests
+Source Path: backend/src/test/java/com/se113/movie_ticket_ms/modules/catalog/MoviePostersTests.java
+Java Source Code:
+0001 | package com.se113.movie_ticket_ms.modules.catalog;
+0002 | 
+0003 | import com.se113.movie_ticket_ms.modules.catalog.application.MoviePosters;
+0004 | import java.nio.charset.StandardCharsets;
+0005 | import org.junit.jupiter.api.Test;
+0006 | import static org.junit.jupiter.api.Assertions.*;
+0007 | import static org.mockito.ArgumentMatchers.*;
+0008 | import static org.mockito.Mockito.*;
+0009 | 
+0010 | class MoviePostersTests {
+0011 |     final MoviePosters.Storage storage = mock(MoviePosters.Storage.class);
+0012 |     final MoviePosters posters = new MoviePosters(storage);
+0013 |     final byte[] png = new byte[] {(byte) 137, 80, 78, 71, 13, 10, 26, 10, 0};
+0014 | 
+0015 |     @Test void uploadUsesGeneratedObjectNameAndReturnsStoredPublicUrl() {
+0016 |         when(storage.put(anyString(), same(png), eq("image/png"))).thenReturn("https://project.example/poster.png");
+0017 |         assertEquals("https://project.example/poster.png", posters.upload(png, "image/png").posterUrl());
+0018 |         verify(storage).put(matches("[a-f0-9-]{36}\\.png"), same(png), eq("image/png"));
+0019 |     }
+0020 |     @Test void supportsJpegAndWebpBySignatureWithoutTrustingTheFilename() {
+0021 |         posters.upload(new byte[] {(byte) 255, (byte) 216, (byte) 255, 0}, "image/jpeg");
+0022 |         posters.upload("RIFF0000WEBPVP8 0000".getBytes(StandardCharsets.US_ASCII), "image/webp");
+0023 |         verify(storage).put(matches("[a-f0-9-]{36}\\.jpg"), any(), eq("image/jpeg"));
+0024 |         verify(storage).put(matches("[a-f0-9-]{36}\\.webp"), any(), eq("image/webp"));
+0025 |     }
+0026 |     @Test void rejectsEmptyOversizedSvgAndSpoofedImageContentWithoutUploading() {
+0027 |         for (byte[] image : new byte[][] {null, {}, new byte[MoviePosters.MAX_BYTES + 1], "<svg onload='alert(1)'/>".getBytes(StandardCharsets.UTF_8)})
+0028 |             assertThrows(MoviePosters.InvalidPoster.class, () -> posters.upload(image, "image/png"));
+0029 |         assertThrows(MoviePosters.InvalidPoster.class, () -> posters.upload(png, "image/jpeg"));
+0030 |         verifyNoInteractions(storage);
+0031 |     }
+0032 | }
+----- END TEST FILE 11 -----
+
+----- BEGIN TEST FILE 12 -----
+Test Class: SupabasePosterStorageTests
+Source Path: backend/src/test/java/com/se113/movie_ticket_ms/modules/catalog/SupabasePosterStorageTests.java
+Java Source Code:
+0001 | package com.se113.movie_ticket_ms.modules.catalog;
+0002 | 
+0003 | import com.se113.movie_ticket_ms.modules.catalog.application.MoviePosters;
+0004 | import com.se113.movie_ticket_ms.modules.catalog.infrastructure.SupabasePosterStorage;
+0005 | import com.sun.net.httpserver.HttpServer;
+0006 | import java.net.InetSocketAddress;
+0007 | import java.nio.charset.StandardCharsets;
+0008 | import java.util.concurrent.atomic.AtomicInteger;
+0009 | import java.util.concurrent.atomic.AtomicReference;
+0010 | import org.junit.jupiter.api.*;
+0011 | import org.junit.jupiter.params.ParameterizedTest;
+0012 | import org.junit.jupiter.params.provider.ValueSource;
+0013 | import static org.junit.jupiter.api.Assertions.*;
+0014 | 
+0015 | class SupabasePosterStorageTests {
+0016 |     HttpServer server;
+0017 |     String origin;
+0018 |     final String object = "aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee.png";
+0019 |     final AtomicInteger calls = new AtomicInteger();
+0020 |     final AtomicReference<String> apiKey = new AtomicReference<>(), auth = new AtomicReference<>(), type = new AtomicReference<>(), upsert = new AtomicReference<>();
+0021 |     final AtomicReference<byte[]> content = new AtomicReference<>();
+0022 |     int status = 200;
+0023 |     String body;
+0024 | 
+0025 |     @BeforeEach void start() throws Exception {
+0026 |         server = HttpServer.create(new InetSocketAddress("127.0.0.1", 0), 0);
+0027 |         body = "{\"Key\":\"movie-posters/" + object + "\"}";
+0028 |         server.createContext("/storage/v1/object/movie-posters/", exchange -> {
+0029 |             calls.incrementAndGet(); apiKey.set(exchange.getRequestHeaders().getFirst("apikey"));
+0030 |             auth.set(exchange.getRequestHeaders().getFirst("Authorization"));
+0031 |             type.set(exchange.getRequestHeaders().getFirst("Content-Type")); upsert.set(exchange.getRequestHeaders().getFirst("x-upsert"));
+0032 |             content.set(exchange.getRequestBody().readAllBytes());
+0033 |             byte[] response = body.getBytes(StandardCharsets.UTF_8);
+0034 |             exchange.getResponseHeaders().set("Content-Type", "application/json");
+0035 |             exchange.sendResponseHeaders(status, response.length); exchange.getResponseBody().write(response); exchange.close();
+0036 |         });
+0037 |         server.start(); origin = "http://127.0.0.1:" + server.getAddress().getPort();
+0038 |     }
+0039 |     @AfterEach void stop() { server.stop(0); }
+0040 |     SupabasePosterStorage storage(String secret, String legacy) { return new SupabasePosterStorage(origin, secret, legacy, "movie-posters"); }
+0041 | 
+0042 |     @Test void secretKeyStaysInApiKeyHeaderAndUploadReturnsStablePublicUrl() {
+0043 |         byte[] image = {1, 2, 3};
+0044 |         assertEquals(origin + "/storage/v1/object/public/movie-posters/" + object, storage("sb_secret_test", "").put(object, image, "image/png"));
+0045 |         assertEquals("sb_secret_test", apiKey.get()); assertNull(auth.get());
+0046 |         assertEquals("image/png", type.get()); assertEquals("false", upsert.get()); assertArrayEquals(image, content.get());
+0047 |     }
+0048 |     @Test void legacyServiceRoleKeyUsesCompatibleAuthentication() {
+0049 |         storage("", "legacy-key").put(object, new byte[] {1}, "image/png");
+0050 |         assertEquals("legacy-key", apiKey.get()); assertEquals("Bearer legacy-key", auth.get());
+0051 |     }
+0052 |     @ParameterizedTest @ValueSource(ints = {400, 401, 403, 429, 500})
+0053 |     void providerErrorsAreSanitizedAndNeverAutomaticallyRetried(int providerStatus) {
+0054 |         status = providerStatus; body = "{\"message\":\"private-provider-details\"}";
+0055 |         var error = assertThrows(MoviePosters.StorageUnavailable.class, () -> storage("sb_secret_test", "").put(object, new byte[] {1}, "image/png"));
+0056 |         assertFalse(error.getMessage().contains("private-provider")); assertNull(error.getCause()); assertEquals(1, calls.get());
+0057 |     }
+0058 |     @ParameterizedTest @ValueSource(strings = {"{}", "null", "{\"Key\":\"other/object.png\"}", "invalid-json"})
+0059 |     void malformedSuccessDoesNotInventAnUploadedPoster(String response) {
+0060 |         body = response;
+0061 |         assertThrows(MoviePosters.StorageUnavailable.class, () -> storage("sb_secret_test", "").put(object, new byte[] {1}, "image/png"));
+0062 |     }
+0063 |     @Test void missingConfigurationAndUntrustedPathsNeverContactStorage() {
+0064 |         assertThrows(MoviePosters.StorageUnavailable.class, () -> storage("", "").put(object, new byte[] {1}, "image/png"));
+0065 |         assertThrows(MoviePosters.StorageUnavailable.class, () -> storage("sb_secret_test", "").put("../../other/file.png", new byte[] {1}, "image/png"));
+0066 |         assertEquals(0, calls.get());
+0067 |     }
+0068 | }
+----- END TEST FILE 12 -----
+
+----- BEGIN TEST FILE 13 -----
+Test Class: AdminAccountStatusTests
+Source Path: backend/src/test/java/com/se113/movie_ticket_ms/modules/identity/AdminAccountStatusTests.java
+Java Source Code:
+0001 | package com.se113.movie_ticket_ms.modules.identity;
+0002 | 
+0003 | import com.se113.movie_ticket_ms.modules.identity.application.*;
+0004 | import com.se113.movie_ticket_ms.modules.identity.domain.Account;
+0005 | import com.se113.movie_ticket_ms.modules.identity.infrastructure.*;
+0006 | import java.time.Instant;
+0007 | import java.util.*;
+0008 | import org.junit.jupiter.api.Test;
+0009 | import org.junit.jupiter.params.ParameterizedTest;
+0010 | import org.junit.jupiter.params.provider.ValueSource;
+0011 | import org.springframework.security.crypto.password.PasswordEncoder;
+0012 | import static org.junit.jupiter.api.Assertions.*;
+0013 | import static org.mockito.ArgumentMatchers.*;
+0014 | import static org.mockito.Mockito.*;
+0015 | 
+0016 | class AdminAccountStatusTests {
+0017 |     final IdentityRepository identities = mock(IdentityRepository.class);
+0018 |     final AdminAccountRepository accounts = mock(AdminAccountRepository.class);
+0019 |     final AdminAccountStatus service = new AdminAccountStatus(identities, accounts);
+0020 |     final UUID actor = UUID.randomUUID(), target = UUID.randomUUID();
+0021 |     Account account(String status, boolean verified) {
+0022 |         return new Account(target, "customer@example.test", "hash", "Customer", "CUSTOMER", status,
+0023 |             verified ? Instant.EPOCH : null, Instant.EPOCH);
+0024 |     }
+0025 |     @Test void adminSuspendsVerifiedCustomerAndCanRestoreTheSameIdentity() {
+0026 |         when(identities.byId(target)).thenReturn(Optional.of(account("ACTIVE", true)));
+0027 |         service.update(actor, target, "SUSPENSE");
+0028 |         verify(accounts).status(target, "SUSPENSE");
+0029 |         when(identities.byId(target)).thenReturn(Optional.of(account("SUSPENSE", true)));
+0030 |         service.update(actor, target, "ACTIVE");
+0031 |         verify(accounts).status(target, "ACTIVE");
+0032 |     }
+0033 |     @Test void repeatedStatusIsANoOp() {
+0034 |         when(identities.byId(target)).thenReturn(Optional.of(account("SUSPENSE", true)));
+0035 |         service.update(actor, target, "SUSPENSE");
+0036 |         verifyNoInteractions(accounts);
+0037 |     }
+0038 |     @Test void selfSuspensionIsRejected() {
+0039 |         assertEquals("SELF_UPDATE", assertThrows(IdentityException.class, () -> service.update(actor, actor, "SUSPENSE")).code());
+0040 |         verifyNoInteractions(identities, accounts);
+0041 |     }
+0042 |     @ParameterizedTest @ValueSource(strings = {"PENDING_VERIFICATION", "ADMIN", "DISABLED", "", "suspense"})
+0043 |     void unsupportedStatusNeverWrites(String status) {
+0044 |         assertEquals(400, assertThrows(IdentityException.class, () -> service.update(actor, target, status)).status());
+0045 |         verifyNoInteractions(identities, accounts);
+0046 |     }
+0047 |     @Test void cannotBypassRegistrationVerification() {
+0048 |         when(identities.byId(target)).thenReturn(Optional.of(account("PENDING_VERIFICATION", false)));
+0049 |         for (String status : List.of("ACTIVE", "SUSPENSE"))
+0050 |             assertEquals("EMAIL_NOT_VERIFIED", assertThrows(IdentityException.class, () -> service.update(actor, target, status)).code());
+0051 |         when(identities.byId(target)).thenReturn(Optional.of(account("DISABLED", false)));
+0052 |         assertThrows(IdentityException.class, () -> service.update(actor, target, "ACTIVE"));
+0053 |         verifyNoInteractions(accounts);
+0054 |     }
+0055 |     @Test void unknownAccountIsNotFound() {
+0056 |         when(identities.byId(target)).thenReturn(Optional.empty());
+0057 |         assertEquals(404, assertThrows(IdentityException.class, () -> service.update(actor, target, "SUSPENSE")).status());
+0058 |         verifyNoInteractions(accounts);
+0059 |     }
+0060 |     @Test void suspenseBlocksPasswordGoogleAndCurrentSession() {
+0061 |         var passwords = mock(PasswordEncoder.class);
+0062 |         var identity = new IdentityService(identities, passwords, mock(IdentityMail.class));
+0063 |         var suspended = account("SUSPENSE", true);
+0064 |         when(identities.byEmail(suspended.email())).thenReturn(Optional.of(suspended));
+0065 |         when(identities.byId(target)).thenReturn(Optional.of(suspended));
+0066 |         when(identities.byGoogleSubject("google-subject")).thenReturn(Optional.of(suspended));
+0067 |         when(passwords.matches(anyString(), eq("hash"))).thenReturn(true);
+0068 |         assertEquals("ACCOUNT_SUSPENDED", assertThrows(IdentityException.class, () -> identity.authenticate(suspended.email(), "Password123")).code());
+0069 |         assertEquals("ACCOUNT_UNAVAILABLE", assertThrows(IdentityException.class, () -> identity.google("google-subject", suspended.email(), "Customer", true, null)).code());
+0070 |         assertEquals(401, assertThrows(IdentityException.class, () -> identity.current(target)).status());
+0071 |         verify(identities, never()).create(anyString(), any(), anyString(), anyBoolean(), any());
+0072 |     }
+0073 |     @Test void userListUsesBoundedPagesAndNormalizedServerSearch() {
+0074 |         var reads = new AdminAccounts(accounts);
+0075 |         when(accounts.list("customer", 25, 25)).thenReturn(List.of());
+0076 |         when(accounts.matchingCount("customer")).thenReturn(51L);
+0077 |         var result = reads.list(1, 25, " CUSTOMER ");
+0078 |         assertEquals(51, result.total());
+0079 |         verify(accounts).list("customer", 25, 25);
+0080 |         assertThrows(IdentityException.class, () -> reads.list(-1, 25, ""));
+0081 |         assertThrows(IdentityException.class, () -> reads.list(0, 101, ""));
+0082 |     }
+0083 | }
+----- END TEST FILE 13 -----
+
+----- BEGIN TEST FILE 14 -----
+Test Class: EmailChangesTests
+Source Path: backend/src/test/java/com/se113/movie_ticket_ms/modules/identity/EmailChangesTests.java
+Java Source Code:
+0001 | package com.se113.movie_ticket_ms.modules.identity;
+0002 | 
+0003 | import com.se113.movie_ticket_ms.modules.identity.application.*;
+0004 | import com.se113.movie_ticket_ms.modules.identity.domain.Account;
+0005 | import com.se113.movie_ticket_ms.modules.identity.infrastructure.*;
+0006 | import java.time.Instant;
+0007 | import java.util.Optional;
+0008 | import java.util.UUID;
+0009 | import org.junit.jupiter.api.BeforeEach;
+0010 | import org.junit.jupiter.params.ParameterizedTest;
+0011 | import org.junit.jupiter.params.provider.ValueSource;
+0012 | import org.springframework.security.crypto.password.PasswordEncoder;
+0013 | import static org.junit.jupiter.api.Assertions.*;
+0014 | import static org.mockito.Mockito.*;
+0015 | import static org.mockito.ArgumentMatchers.*;
+0016 | 
+0017 | class EmailChangesTests {
+0018 |     final IdentityRepository accounts = mock(IdentityRepository.class);
+0019 |     final EmailChangeRepository repository = mock(EmailChangeRepository.class);
+0020 |     final PasswordEncoder passwords = mock(PasswordEncoder.class);
+0021 |     final IdentityMail mail = mock(IdentityMail.class);
+0022 |     final EmailChanges service = new EmailChanges(accounts, repository, passwords, mail);
+0023 |     final UUID actor = UUID.randomUUID(), challenge = UUID.randomUUID();
+0024 |     final Instant created = Instant.parse("2026-11-25T00:00:00Z");
+0025 |     @BeforeEach void fixture() {
+0026 |         when(accounts.byId(actor)).thenReturn(Optional.of(new Account(actor, "old@example.test", "hash", "Customer", "CUSTOMER", "ACTIVE", created, created)));
+0027 |         when(repository.challenge(challenge)).thenReturn(Optional.of(new IdentityRepository.Challenge(challenge, actor, "new@example.test", "hash", created.plusSeconds(600), created, 0, false)));
+0028 |         when(passwords.matches(anyString(), anyString())).thenReturn(true);
+0029 |         when(passwords.encode(anyString())).thenReturn("hash");
+0030 |     }
+0031 |     @ParameterizedTest @ValueSource(longs = {599, 600, 601})
+0032 |     void confirmationUsesStrictServerExpiry(long second) {
+0033 |         when(accounts.now()).thenReturn(created.plusSeconds(second));
+0034 |         if (second < 600) {
+0035 |             assertEquals("new@example.test", service.confirm(actor, UUID.randomUUID(), challenge, "123456").email());
+0036 |             verify(repository).complete(any(), eq(created.plusSeconds(second)));
+0037 |         } else {
+0038 |             assertEquals("EXPIRED_VERIFICATION_CODE", assertThrows(IdentityException.class, () -> service.confirm(actor, UUID.randomUUID(), challenge, "123456")).code());
+0039 |             verify(repository, never()).complete(any(), any());
+0040 |         }
+0041 |     }
+0042 |     @ParameterizedTest @ValueSource(longs = {59, 60, 61})
+0043 |     void resendUsesInclusiveSixtySecondBoundary(long second) {
+0044 |         when(accounts.now()).thenReturn(created.plusSeconds(second));
+0045 |         if (second < 60) {
+0046 |             assertEquals(429, assertThrows(IdentityException.class, () -> service.resend(actor, UUID.randomUUID(), challenge)).status());
+0047 |             verifyNoInteractions(mail);
+0048 |         } else {
+0049 |             var result = service.resend(actor, UUID.randomUUID(), challenge);
+0050 |             assertEquals(created.plusSeconds(second + 600), result.expiresAt());
+0051 |             verify(mail).verification(eq("new@example.test"), matches("[0-9]{6}"));
+0052 |         }
+0053 |     }
+0054 |     @ParameterizedTest @ValueSource(strings = {"ADMIN", "CINEMA_STAFF"})
+0055 |     void roleChecksAlsoProtectConfirmAndResend(String role) {
+0056 |         when(accounts.byId(actor)).thenReturn(Optional.of(new Account(actor, "old@example.test", "hash", "Provisioned", role, "ACTIVE", created, created)));
+0057 |         assertEquals(403, assertThrows(IdentityException.class, () -> service.confirm(actor, UUID.randomUUID(), challenge, "123456")).status());
+0058 |         assertEquals(403, assertThrows(IdentityException.class, () -> service.resend(actor, UUID.randomUUID(), challenge)).status());
+0059 |         verify(repository, never()).complete(any(), any());
+0060 |         verify(repository, never()).issue(any(), any(), any(), any(), any());
+0061 |         verifyNoInteractions(mail);
+0062 |     }
+0063 | }
+----- END TEST FILE 14 -----
+
+----- BEGIN TEST FILE 15 -----
+Test Class: GoogleReturnNavigationTests
+Source Path: backend/src/test/java/com/se113/movie_ticket_ms/modules/identity/GoogleReturnNavigationTests.java
+Java Source Code:
+0001 | package com.se113.movie_ticket_ms.modules.identity;
+0002 | 
+0003 | import com.se113.movie_ticket_ms.modules.identity.infrastructure.GoogleAuthorizationRequests;
+0004 | import org.junit.jupiter.api.Test;
+0005 | import org.junit.jupiter.params.ParameterizedTest;
+0006 | import org.junit.jupiter.params.provider.ValueSource;
+0007 | import static org.junit.jupiter.api.Assertions.*;
+0008 | 
+0009 | class GoogleReturnNavigationTests {
+0010 |     @Test void customerAccountCanRetainQuery() {
+0011 |         assertEquals("/account", GoogleAuthorizationRequests.safeReturnTo("/account"));
+0012 |         assertEquals("/account?from=login", GoogleAuthorizationRequests.safeReturnTo("/account?from=login"));
+0013 |     }
+0014 |     @ParameterizedTest @ValueSource(strings = {"https://evil.example/admin/settings", "//evil.example/admin/settings", "/setting", "/admin/settings", "/admin/settings#fragment", "/admin/settings/../users", "/admin/settings\\evil"})
+0015 |     void unsafeOrUnapprovedRoutesStayRejected(String path) {
+0016 |         assertEquals("/", GoogleAuthorizationRequests.safeReturnTo(path));
+0017 |     }
+0018 | }
+----- END TEST FILE 15 -----
+
+----- BEGIN TEST FILE 16 -----
+Test Class: IdentityGoogleRoleTests
+Source Path: backend/src/test/java/com/se113/movie_ticket_ms/modules/identity/IdentityGoogleRoleTests.java
+Java Source Code:
+0001 | package com.se113.movie_ticket_ms.modules.identity;
+0002 | 
+0003 | import com.se113.movie_ticket_ms.modules.identity.application.IdentityException;
+0004 | import com.se113.movie_ticket_ms.modules.identity.application.IdentityMail;
+0005 | import com.se113.movie_ticket_ms.modules.identity.application.IdentityService;
+0006 | import com.se113.movie_ticket_ms.modules.identity.domain.Account;
+0007 | import com.se113.movie_ticket_ms.modules.identity.infrastructure.IdentityRepository;
+0008 | import java.time.Instant;
+0009 | import java.util.Optional;
+0010 | import java.util.UUID;
+0011 | import org.junit.jupiter.params.ParameterizedTest;
+0012 | import org.junit.jupiter.params.provider.ValueSource;
+0013 | import org.springframework.security.crypto.password.PasswordEncoder;
+0014 | import static org.junit.jupiter.api.Assertions.*;
+0015 | import static org.mockito.ArgumentMatchers.*;
+0016 | import static org.mockito.Mockito.*;
+0017 | 
+0018 | class IdentityGoogleRoleTests {
+0019 |     final IdentityRepository accounts = mock(IdentityRepository.class);
+0020 |     final IdentityService identity = new IdentityService(accounts, mock(PasswordEncoder.class), mock(IdentityMail.class));
+0021 |     Account provisioned(String role) { return new Account(UUID.randomUUID(), "provisioned@example.test", "hash", "Provisioned", role, "ACTIVE", Instant.EPOCH, Instant.EPOCH); }
+0022 | 
+0023 |     @ParameterizedTest @ValueSource(strings = {"ADMIN", "CINEMA_STAFF"})
+0024 |     void existingGoogleLinkCannotSignInAsProvisionedRole(String role) {
+0025 |         var account = provisioned(role);
+0026 |         when(accounts.byGoogleSubject("subject")).thenReturn(Optional.of(account));
+0027 |         assertUnavailable(() -> identity.google("subject", account.email(), "Google", true, null));
+0028 |     }
+0029 |     @ParameterizedTest @ValueSource(strings = {"ADMIN", "CINEMA_STAFF"})
+0030 |     void provisionedAccountCannotLinkGoogle(String role) {
+0031 |         var account = provisioned(role);
+0032 |         when(accounts.byId(account.id())).thenReturn(Optional.of(account));
+0033 |         assertUnavailable(() -> identity.google("subject", account.email(), "Google", true, account.id()));
+0034 |     }
+0035 |     @ParameterizedTest @ValueSource(strings = {"ADMIN", "CINEMA_STAFF"})
+0036 |     void matchingProvisionedEmailRejectsGoogleInsteadOfInvitingLink(String role) {
+0037 |         var account = provisioned(role);
+0038 |         when(accounts.byEmail(account.email())).thenReturn(Optional.of(account));
+0039 |         assertUnavailable(() -> identity.google("subject", account.email(), "Google", true, null));
+0040 |     }
+0041 |     @ParameterizedTest @ValueSource(strings = {"ADMIN", "CINEMA_STAFF"})
+0042 |     void provisionedLegacyLinkCannotBeUsedEvenWithExplicitLinkIntent(String role) {
+0043 |         var account = provisioned(role);
+0044 |         when(accounts.byGoogleSubject("subject")).thenReturn(Optional.of(account));
+0045 |         assertUnavailable(() -> identity.google("subject", account.email(), "Google", true, account.id()));
+0046 |     }
+0047 |     void assertUnavailable(org.junit.jupiter.api.function.Executable action) {
+0048 |         assertEquals("ACCOUNT_UNAVAILABLE", assertThrows(IdentityException.class, action).code());
+0049 |         verify(accounts, never()).create(any(), any(), any(), anyBoolean(), any());
+0050 |         verify(accounts, never()).linkGoogle(any(), any());
+0051 |     }
+0052 | }
+----- END TEST FILE 16 -----
+
+----- BEGIN TEST FILE 17 -----
+Test Class: IdentityIntegrationTests
+Source Path: backend/src/test/java/com/se113/movie_ticket_ms/modules/identity/IdentityIntegrationTests.java
+Java Source Code:
+0001 | package com.se113.movie_ticket_ms.modules.identity;
+0002 | 
+0003 | import com.nimbusds.jose.JWSAlgorithm;
+0004 | import com.nimbusds.jose.JWSHeader;
+0005 | import com.nimbusds.jose.crypto.RSASSASigner;
+0006 | import com.nimbusds.jose.jwk.JWKSet;
+0007 | import com.nimbusds.jose.jwk.RSAKey;
+0008 | import com.nimbusds.jose.jwk.gen.RSAKeyGenerator;
+0009 | import com.nimbusds.jwt.JWTClaimsSet;
+0010 | import com.nimbusds.jwt.SignedJWT;
+0011 | import com.se113.movie_ticket_ms.modules.identity.application.IdentityMail;
+0012 | import com.se113.movie_ticket_ms.modules.identity.application.IdentityService;
+0013 | import com.se113.movie_ticket_ms.modules.identity.infrastructure.GoogleAuthorizationRequests;
+0014 | import com.sun.net.httpserver.HttpServer;
+0015 | import java.net.InetSocketAddress;
+0016 | import java.net.URI;
+0017 | import java.net.URLDecoder;
+0018 | import java.nio.charset.StandardCharsets;
+0019 | import java.time.Instant;
+0020 | import java.util.Date;
+0021 | import java.util.Map;
+0022 | import java.util.List;
+0023 | import java.util.UUID;
+0024 | import java.util.concurrent.Executors;
+0025 | import java.util.concurrent.Callable;
+0026 | import java.util.stream.Collectors;
+0027 | import java.util.stream.Stream;
+0028 | import org.junit.jupiter.api.AfterAll;
+0029 | import org.junit.jupiter.api.BeforeAll;
+0030 | import org.junit.jupiter.api.BeforeEach;
+0031 | import org.junit.jupiter.api.Test;
+0032 | import org.junit.jupiter.api.condition.EnabledIfEnvironmentVariable;
+0033 | import org.junit.jupiter.params.ParameterizedTest;
+0034 | import org.junit.jupiter.params.provider.ValueSource;
+0035 | import org.springframework.beans.factory.annotation.Autowired;
+0036 | import org.springframework.boot.test.context.SpringBootTest;
+0037 | import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
+0038 | import org.springframework.core.io.ClassPathResource;
+0039 | import org.springframework.jdbc.core.JdbcTemplate;
+0040 | import org.springframework.mock.web.MockHttpSession;
+0041 | import org.springframework.test.context.ActiveProfiles;
+0042 | import org.springframework.test.context.DynamicPropertyRegistry;
+0043 | import org.springframework.test.context.DynamicPropertySource;
+0044 | import org.springframework.test.context.bean.override.mockito.MockitoBean;
+0045 | import org.springframework.test.web.servlet.MockMvc;
+0046 | import org.springframework.test.web.servlet.MvcResult;
+0047 | import tools.jackson.databind.JsonNode;
+0048 | import tools.jackson.databind.json.JsonMapper;
+0049 | import static org.junit.jupiter.api.Assertions.*;
+0050 | import static org.mockito.ArgumentMatchers.*;
+0051 | import static org.mockito.Mockito.*;
+0052 | import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;
+0053 | import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
+0054 | 
+0055 | @SpringBootTest
+0056 | @AutoConfigureMockMvc
+0057 | @ActiveProfiles("test")
+0058 | @EnabledIfEnvironmentVariable(named = "TEST_DB_URL", matches = "jdbc:postgresql://127\\.0\\.0\\.1:15432/identity_tests.*")
+0059 | class IdentityIntegrationTests {
+0060 |     @Autowired MockMvc mvc;
+0061 |     @Autowired JdbcTemplate jdbc;
+0062 |     @Autowired IdentityService identity;
+0063 |     @MockitoBean IdentityMail mail;
+0064 |     private static final JsonMapper JSON = JsonMapper.builder().build();
+0065 |     private static final RSAKey KEY;
+0066 |     private static final RSAKey WRONG_KEY;
+0067 |     private static final HttpServer GOOGLE;
+0068 |     private static String subject;
+0069 |     private static String email;
+0070 |     private static boolean verified;
+0071 |     private static boolean includeVerification;
+0072 |     private static String nonce;
+0073 |     private static String audience;
+0074 |     private static String issuer;
+0075 |     private static boolean wrongSignature;
+0076 |     private static String sentCode;
+0077 |     private static String sentReset;
+0078 | 
+0079 |     static {
+0080 |         try {
+0081 |             KEY = new RSAKeyGenerator(2048).keyID("test-key").generate();
+0082 |             WRONG_KEY = new RSAKeyGenerator(2048).keyID("test-key").generate();
+0083 |             GOOGLE = HttpServer.create(new InetSocketAddress("127.0.0.1", 0), 0);
+0084 |             GOOGLE.createContext("/jwks", exchange -> {
+0085 |                 byte[] body = new JWKSet(KEY.toPublicJWK()).toString().getBytes(StandardCharsets.UTF_8);
+0086 |                 exchange.getResponseHeaders().set("Content-Type", "application/json");
+0087 |                 exchange.sendResponseHeaders(200, body.length);
+0088 |                 exchange.getResponseBody().write(body); exchange.close();
+0089 |             });
+0090 |             GOOGLE.createContext("/token", exchange -> {
+0091 |                 try {
+0092 |                     var claims = new JWTClaimsSet.Builder().issuer(issuer).subject(subject).audience(audience)
+0093 |                         .issueTime(new Date()).expirationTime(Date.from(Instant.now().plusSeconds(300)))
+0094 |                         .claim("email", email).claim("email_verified", includeVerification ? verified : null).claim("name", "Google Customer")
+0095 |                         .claim("nonce", nonce).build();
+0096 |                     var jwt = new SignedJWT(new JWSHeader.Builder(JWSAlgorithm.RS256).keyID("test-key").build(), claims);
+0097 |                     jwt.sign(new RSASSASigner(wrongSignature ? WRONG_KEY : KEY));
+0098 |                     byte[] body = JSON.writeValueAsBytes(Map.of("access_token", "test-access-token", "token_type", "Bearer",
+0099 |                         "expires_in", 300, "scope", "openid profile email", "id_token", jwt.serialize()));
+0100 |                     exchange.getResponseHeaders().set("Content-Type", "application/json");
+0101 |                     exchange.sendResponseHeaders(200, body.length);
+0102 |                     exchange.getResponseBody().write(body);
+0103 |                 } catch (Exception ex) { throw new RuntimeException(ex); }
+0104 |                 finally { exchange.close(); }
+0105 |             });
+0106 |             GOOGLE.createContext("/userinfo", exchange -> {
+0107 |                 byte[] body = JSON.writeValueAsBytes(Map.of("sub", subject, "email", email, "email_verified", true, "name", "Google Customer"));
+0108 |                 exchange.getResponseHeaders().set("Content-Type", "application/json");
+0109 |                 exchange.sendResponseHeaders(200, body.length);
+0110 |                 exchange.getResponseBody().write(body); exchange.close();
+0111 |             });
+0112 |             GOOGLE.start();
+0113 |         } catch (Exception ex) { throw new ExceptionInInitializerError(ex); }
+0114 |     }
+0115 | 
+0116 |     @DynamicPropertySource
+0117 |     static void googleProperties(DynamicPropertyRegistry registry) {
+0118 |         String provider = "http://127.0.0.1:" + GOOGLE.getAddress().getPort();
+0119 |         registry.add("spring.security.oauth2.client.registration.google.client-id", () -> "test-client");
+0120 |         registry.add("spring.security.oauth2.client.registration.google.client-secret", () -> "test-secret");
+0121 |         registry.add("spring.security.oauth2.client.registration.google.scope", () -> "openid,profile,email");
+0122 |         registry.add("spring.security.oauth2.client.registration.google.redirect-uri", () -> "http://localhost/login/oauth2/code/google");
+0123 |         registry.add("spring.security.oauth2.client.provider.google.authorization-uri", () -> provider + "/auth");
+0124 |         registry.add("spring.security.oauth2.client.provider.google.token-uri", () -> provider + "/token");
+0125 |         registry.add("spring.security.oauth2.client.provider.google.jwk-set-uri", () -> provider + "/jwks");
+0126 |         registry.add("spring.security.oauth2.client.provider.google.user-info-uri", () -> provider + "/userinfo");
+0127 |         registry.add("identity.frontend-url", () -> "http://localhost:5173");
+0128 |     }
+0129 | 
+0130 |     @BeforeAll
+0131 |     static void schema(@Autowired JdbcTemplate jdbc) throws Exception {
+0132 |         // The class is opt-in and can only mutate this dedicated loopback test database.
+0133 |         assertEquals("identity_tests", jdbc.queryForObject("select current_database()", String.class));
+0134 |         if (Boolean.FALSE.equals(jdbc.queryForObject("select exists(select 1 from pg_namespace where nspname='movie_app')", Boolean.class))) {
+0135 |             String sql = new ClassPathResource("db/migration/V1__movie_ticket_schema.sql").getContentAsString(StandardCharsets.UTF_8);
+0136 |             jdbc.execute(sql);
+0137 |         }
+0138 |         var constraint = jdbc.queryForObject("select pg_get_constraintdef(oid) from pg_constraint where conrelid = 'movie_app.users'::regclass and conname = 'users_status_check'", String.class);
+0139 |         if (!constraint.contains("SUSPENSE"))
+0140 |             jdbc.execute(new ClassPathResource("db/migration/V2__account_suspense_status.sql").getContentAsString(StandardCharsets.UTF_8));
+0141 |         // These legacy Identity scenarios run on V1/V2; include reset revocation storage
+0142 |         // used by the current repository. Full G2 migration tests use their own database.
+0143 |         jdbc.execute("alter table movie_app.password_reset_tokens add column if not exists revoked_at timestamptz");
+0144 |     }
+0145 | 
+0146 |     @BeforeEach
+0147 |     void freshIdentity() {
+0148 |         jdbc.execute("truncate movie_app.users cascade");
+0149 |         subject = UUID.randomUUID().toString(); email = UUID.randomUUID() + "@example.com";
+0150 |         verified = true; includeVerification = true; audience = "test-client"; issuer = "https://accounts.google.com"; wrongSignature = false;
+0151 |         reset(mail);
+0152 |         doAnswer(call -> { sentCode = call.getArgument(1); return null; }).when(mail).verification(anyString(), anyString());
+0153 |         doAnswer(call -> { sentReset = call.getArgument(1); return null; }).when(mail).passwordReset(anyString(), anyString(), anyString());
+0154 |     }
+0155 | 
+0156 |     @AfterAll static void stopGoogle() { GOOGLE.stop(0); }
+0157 | 
+0158 |     private JsonNode body(MvcResult result) throws Exception { return JSON.readTree(result.getResponse().getContentAsString()); }
+0159 | 
+0160 |     private record Csrf(MockHttpSession session, String value) {}
+0161 |     private Csrf csrf(MockHttpSession session) throws Exception {
+0162 |         var request = get("/api/v1/identity/csrf");
+0163 |         if (session != null) request.session(session);
+0164 |         var result = mvc.perform(request).andExpect(status().isOk()).andReturn();
+0165 |         return new Csrf((MockHttpSession) result.getRequest().getSession(), body(result).get("token").asText());
+0166 |     }
+0167 | 
+0168 |     private MvcResult postJson(String path, Object payload, MockHttpSession session) throws Exception {
+0169 |         var csrf = csrf(session);
+0170 |         return mvc.perform(post("/api/v1/identity/" + path).session(csrf.session())
+0171 |             .header("X-CSRF-TOKEN", csrf.value()).contentType("application/json").content(JSON.writeValueAsString(payload))).andReturn();
+0172 |     }
+0173 | 
+0174 |     private UUID register() { return identity.register("Customer", email, "Password123"); }
+0175 |     private MockHttpSession passwordSession() throws Exception {
+0176 |         var id = register(); identity.verify(id, sentCode);
+0177 |         var login = postJson("login", Map.of("email", email, "password", "Password123", "rememberMe", true), null);
+0178 |         assertEquals(200, login.getResponse().getStatus());
+0179 |         return (MockHttpSession) login.getRequest().getSession();
+0180 |     }
+0181 | 
+0182 |     @Test void adminMovieCreationPersistsGenresAndRejectsDuplicateOrInvalidRequests() throws Exception {
+0183 |         var customerSession = passwordSession();
+0184 |         String slug = "test-movie-" + UUID.randomUUID(), genre = "Drama " + UUID.randomUUID();
+0185 |         var payload = Map.of("title", "Test movie", "slug", slug, "description", "A new film.", "durationMinutes", 125,
+0186 |             "ageRating", "T13", "posterUrl", "https://cinema.example.test/poster.jpg", "releaseDate", "2026-10-24", "genres", List.of(genre, genre));
+0187 |         try {
+0188 |             var token = csrf(customerSession);
+0189 |             mvc.perform(post("/api/v1/admin/movies").session(token.session()).header("X-CSRF-TOKEN", token.value())
+0190 |                 .contentType("application/json").content(JSON.writeValueAsString(payload))).andExpect(status().isForbidden());
+0191 |             assertEquals(0, jdbc.queryForObject("select count(*) from movie_app.movies where slug = ?", Integer.class, slug));
+0192 |             jdbc.update("update movie_app.users set role = 'ADMIN' where email = ?", email);
+0193 |             var login = postJson("login", Map.of("email", email, "password", "Password123", "rememberMe", false), null);
+0194 |             var session = (MockHttpSession) login.getRequest().getSession();
+0195 |             token = csrf(session);
+0196 |             mvc.perform(post("/api/v1/admin/movies").session(token.session()).header("X-CSRF-TOKEN", token.value())
+0197 |                 .contentType("application/json").content(JSON.writeValueAsString(payload))).andExpect(status().isCreated())
+0198 |                 .andExpect(jsonPath("$.status").value("ACTIVE")).andExpect(jsonPath("$.durationMinutes").value(125))
+0199 |                 .andExpect(jsonPath("$.releaseDate").value("2026-10-24")).andExpect(jsonPath("$.genres.length()").value(1));
+0200 |             mvc.perform(get("/api/v1/admin/movies").session(session).param("q", slug)).andExpect(status().isOk())
+0201 |                 .andExpect(jsonPath("$.total").value(1)).andExpect(jsonPath("$.items[0].slug").value(slug));
+0202 |             mvc.perform(post("/api/v1/admin/movies").session(token.session()).header("X-CSRF-TOKEN", token.value())
+0203 |                 .contentType("application/json").content(JSON.writeValueAsString(payload))).andExpect(status().isConflict());
+0204 |             assertEquals(1, jdbc.queryForObject("select count(*) from movie_app.movies where slug = ?", Integer.class, slug));
+0205 |             var second = new java.util.HashMap<String, Object>(payload); second.put("slug", slug + "-second");
+0206 |             mvc.perform(post("/api/v1/admin/movies").session(token.session()).header("X-CSRF-TOKEN", token.value())
+0207 |                 .contentType("application/json").content(JSON.writeValueAsString(second))).andExpect(status().isCreated());
+0208 |             assertEquals(1, jdbc.queryForObject("select count(*) from movie_app.genres where name = ?", Integer.class, genre));
+0209 |             second.put("slug", slug + "-invalid"); second.put("durationMinutes", 1.5);
+0210 |             mvc.perform(post("/api/v1/admin/movies").session(token.session()).header("X-CSRF-TOKEN", token.value())
+0211 |                 .contentType("application/json").content(JSON.writeValueAsString(second))).andExpect(status().isBadRequest());
+0212 |             assertEquals(0, jdbc.queryForObject("select count(*) from movie_app.movies where slug = ?", Integer.class, slug + "-invalid"));
+0213 |         } finally {
+0214 |             jdbc.update("delete from movie_app.movie_genres where movie_id in (select id from movie_app.movies where slug like ?)", slug + "%");
+0215 |             jdbc.update("delete from movie_app.movies where slug like ?", slug + "%");
+0216 |             jdbc.update("delete from movie_app.genres where name = ?", genre);
+0217 |         }
+0218 |     }
+0219 | 
+0220 |     @Test void adminSuspensionPersistsAndBlocksPasswordGoogleAndOldSessionsUntilFreshSignIn() throws Exception {
+0221 |         var customerSession = passwordSession();
+0222 |         var customer = identity.authenticate(email, "Password123");
+0223 |         identity.google(subject, email, "Customer", true, customer.id());
+0224 |         var secondLogin = postJson("login", Map.of("email", email, "password", "Password123", "rememberMe", false), null);
+0225 |         var secondSession = (MockHttpSession) secondLogin.getRequest().getSession();
+0226 | 
+0227 |         String adminEmail = UUID.randomUUID() + "@example.test";
+0228 |         UUID challenge = identity.register("Admin", adminEmail, "Password123");
+0229 |         identity.verify(challenge, sentCode);
+0230 |         jdbc.update("update movie_app.users set role = 'ADMIN' where email = ?", adminEmail);
+0231 |         var adminLogin = postJson("login", Map.of("email", adminEmail, "password", "Password123", "rememberMe", false), null);
+0232 |         var adminSession = (MockHttpSession) adminLogin.getRequest().getSession();
+0233 | 
+0234 |         mvc.perform(get("/api/v1/admin/users").param("q", email).session(adminSession))
+0235 |             .andExpect(status().isOk()).andExpect(jsonPath("$.total").value(1));
+0236 |         var token = csrf(adminSession);
+0237 |         mvc.perform(post("/api/v1/admin/users/" + customer.id() + "/status").session(token.session())
+0238 |             .header("X-CSRF-TOKEN", token.value()).contentType("application/json").content("{\"status\":\"SUSPENSE\"}"))
+0239 |             .andExpect(status().isOk());
+0240 |         assertEquals("SUSPENSE", jdbc.queryForObject("select status from movie_app.users where id = ?", String.class, customer.id()));
+0241 |         assertEquals("ACCOUNT_SUSPENDED", assertThrows(com.se113.movie_ticket_ms.modules.identity.application.IdentityException.class,
+0242 |             () -> identity.authenticate(email, "Password123")).code());
+0243 |         assertThrows(RuntimeException.class, () -> identity.google(subject, email, "Customer", true, null));
+0244 |         mvc.perform(get("/api/v1/identity/me").session(customerSession)).andExpect(status().isUnauthorized());
+0245 |         mvc.perform(get("/api/v1/admin/users").param("q", email).session(adminSession)).andExpect(status().isOk())
+0246 |             .andExpect(jsonPath("$.total").value(1)).andExpect(jsonPath("$.items[0].status").value("SUSPENSE"))
+0247 |             .andExpect(jsonPath("$.items[0].passwordHash").doesNotExist());
+0248 | 
+0249 |         token = csrf(adminSession);
+0250 |         mvc.perform(post("/api/v1/admin/users/" + customer.id() + "/status").session(token.session())
+0251 |             .header("X-CSRF-TOKEN", token.value()).contentType("application/json").content("{\"status\":\"ACTIVE\"}"))
+0252 |             .andExpect(status().isOk());
+0253 |         mvc.perform(get("/api/v1/identity/me").session(secondSession)).andExpect(status().isUnauthorized());
+0254 |         assertEquals(customer.id(), identity.authenticate(email, "Password123").id());
+0255 |         assertEquals(customer.id(), identity.google(subject, email, "Customer", true, null).id());
+0256 |         assertEquals(1, jdbc.queryForObject("select count(*) from movie_app.user_identities where user_id = ?", Integer.class, customer.id()));
+0257 |     }
+0258 | 
+0259 |     private MvcResult startGoogle(MockHttpSession session, String intent, String returnTo) throws Exception {
+0260 |         var request = get("/oauth2/authorization/google").param("intent", intent).param("returnTo", returnTo);
+0261 |         if (session != null) request.session(session);
+0262 |         return mvc.perform(request).andExpect(status().is3xxRedirection()).andReturn();
+0263 |     }
+0264 | 
+0265 |     private Map<String, String> query(String url) {
+0266 |         return Stream.of(URI.create(url).getRawQuery().split("&")).map(pair -> pair.split("=", 2)).collect(Collectors.toMap(
+0267 |             pair -> URLDecoder.decode(pair[0], StandardCharsets.UTF_8), pair -> URLDecoder.decode(pair[1], StandardCharsets.UTF_8)));
+0268 |     }
+0269 | 
+0270 |     private MvcResult callback(MvcResult start) throws Exception {
+0271 |         var params = query(start.getResponse().getRedirectedUrl()); nonce = params.get("nonce");
+0272 |         return mvc.perform(get("/login/oauth2/code/google").session((MockHttpSession) start.getRequest().getSession())
+0273 |             .param("code", "test-code").param("state", params.get("state"))).andReturn();
+0274 |     }
+0275 | 
+0276 |     @Test void emailRegistrationRequiresCodeThenLoginPersistsAndLogoutEndsSession() throws Exception {
+0277 |         var result = postJson("register", Map.of("fullName", "Customer", "email", email, "password", "Password123", "acceptedTerms", true), null);
+0278 |         assertEquals(200, result.getResponse().getStatus());
+0279 |         String challenge = body(result).get("challengeId").asText();
+0280 |         assertTrue(sentCode.matches("[0-9]{6}"));
+0281 |         assertEquals("PENDING_VERIFICATION", jdbc.queryForObject("select status from movie_app.users", String.class));
+0282 |         assertFalse(jdbc.queryForObject("select password_hash from movie_app.users", String.class).contains("Password123"));
+0283 |         var login = postJson("login", Map.of("email", email, "password", "Password123"), null);
+0284 |         assertEquals("EMAIL_NOT_VERIFIED", body(login).get("code").asText());
+0285 |         assertEquals(200, postJson("email-verification/confirm", Map.of("challengeId", challenge, "code", sentCode), null).getResponse().getStatus());
+0286 |         login = postJson("login", Map.of("email", email, "password", "Password123", "rememberMe", true), null);
+0287 |         assertEquals(200, login.getResponse().getStatus());
+0288 |         assertTrue(login.getResponse().getHeaders("Set-Cookie").stream().anyMatch(c -> c.contains("HttpOnly") && c.contains("Max-Age=604800")));
+0289 |         var session = (MockHttpSession) login.getRequest().getSession();
+0290 |         mvc.perform(get("/api/v1/identity/me").session(session)).andExpect(status().isOk())
+0291 |             .andExpect(jsonPath("$.user.role").value("CUSTOMER")).andExpect(jsonPath("$.user.passwordHash").doesNotExist());
+0292 |         assertEquals(200, postJson("logout", Map.of(), session).getResponse().getStatus());
+0293 |         mvc.perform(get("/api/v1/identity/me")).andExpect(status().isUnauthorized());
+0294 |     }
+0295 | 
+0296 |     @Test void csrfMissingAndInvalidInputAreRejected() throws Exception {
+0297 |         mvc.perform(post("/api/v1/identity/register").contentType("application/json").content("{}"))
+0298 |             .andExpect(status().isForbidden());
+0299 |         assertEquals(400, postJson("register", Map.of("fullName", "Customer", "email", email, "password", "Password123", "acceptedTerms", false), null).getResponse().getStatus());
+0300 |         assertEquals(0, jdbc.queryForObject("select count(*) from movie_app.users", Integer.class));
+0301 |     }
+0302 | 
+0303 |     @Test
+0304 |     @org.junit.jupiter.api.extension.ExtendWith(org.springframework.boot.test.system.OutputCaptureExtension.class)
+0305 |     void g11RegistrationAndResetNeverExposeCredentialMaterial(org.springframework.boot.test.system.CapturedOutput output) throws Exception {
+0306 |         String password = "G11FixturePassword2026!";
+0307 |         var encoder = new org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder();
+0308 |         var registration = postJson("register", Map.of("fullName", "Customer", "email", email,
+0309 |             "password", password, "acceptedTerms", true), null);
+0310 |         assertEquals(200, registration.getResponse().getStatus());
+0311 |         var response = body(registration);
+0312 |         assertFalse(response.has("code"));
+0313 |         assertFalse(response.has("token"));
+0314 |         assertTrue(encoder.matches(password, jdbc.queryForObject("select password_hash from movie_app.users", String.class)));
+0315 |         String code = sentCode;
+0316 |         assertTrue(encoder.matches(code, jdbc.queryForObject("select token_hash from movie_app.email_verifications", String.class)));
+0317 |         assertEquals(200, postJson("email-verification/confirm", Map.of("challengeId",
+0318 |             response.path("challengeId").asText(), "code", code), null).getResponse().getStatus());
+0319 |         var reset = postJson("password-reset", Map.of("email", email), null);
+0320 |         assertFalse(reset.getResponse().getContentAsString().contains(sentReset));
+0321 |         String digest = java.util.HexFormat.of().formatHex(java.security.MessageDigest.getInstance("SHA-256")
+0322 |             .digest(sentReset.getBytes(java.nio.charset.StandardCharsets.UTF_8)));
+0323 |         assertEquals(digest, jdbc.queryForObject("select token_hash from movie_app.password_reset_tokens", String.class));
+0324 |         assertFalse(output.getAll().contains(password));
+0325 |         assertFalse(output.getAll().contains(sentReset));
+0326 |         assertFalse(output.getAll().contains(code));
+0327 |     }
+0328 | 
+0329 |     @Test void duplicateEmailAndInvalidLoginAreRejected() throws Exception {
+0330 |         register();
+0331 |         assertThrows(com.se113.movie_ticket_ms.modules.identity.application.IdentityException.class, () -> register());
+0332 |         var result = postJson("login", Map.of("email", email, "password", "WrongPassword1"), null);
+0333 |         assertEquals(401, result.getResponse().getStatus());
+0334 |     }
+0335 | 
+0336 |     @Test
+0337 |     void verifiedCustomerWithWrongPasswordCannotLogin() throws Exception {
+0338 |         UUID customerId = register();
+0339 |         identity.verify(customerId, sentCode);
+0340 |         var result = postJson(
+0341 |             "login",
+0342 |             Map.of("email", email, "password", "WrongPassword1"),
+0343 |             null
+0344 |         );
+0345 |         assertEquals(401, result.getResponse().getStatus());
+0346 |         mvc.perform(get("/api/v1/identity/me"))
+0347 |             .andExpect(status().isUnauthorized());
+0348 |     }
+0349 | 
+0350 |     @Test void codeFailuresCommitAndLockOutAndExpiredCodesDoNotActivate() {
+0351 |         UUID challenge = register();
+0352 |         String wrong = "000000".equals(sentCode) ? "111111" : "000000";
+0353 |         for (int i = 0; i < 5; i++) assertThrows(RuntimeException.class, () -> identity.verify(challenge, wrong));
+0354 |         assertEquals(5, jdbc.queryForObject("select failed_attempts from movie_app.email_verifications", Integer.class));
+0355 |         assertThrows(RuntimeException.class, () -> identity.verify(challenge, sentCode));
+0356 |         assertEquals("PENDING_VERIFICATION", jdbc.queryForObject("select status from movie_app.users", String.class));
+0357 |         jdbc.update("update movie_app.email_verifications set created_at=now()-interval '20 minutes', expires_at=now()-interval '10 minutes'");
+0358 |         assertThrows(RuntimeException.class, () -> identity.verify(challenge, sentCode));
+0359 |     }
+0360 | 
+0361 |     @Test void resendSupersedesOldChallengeAndCode() {
+0362 |         UUID old = register(); String oldCode = sentCode;
+0363 |         assertThrows(RuntimeException.class, () -> identity.resend(old));
+0364 |         jdbc.update("update movie_app.email_verifications set created_at=now()-interval '2 minutes'");
+0365 |         UUID next = identity.resend(old);
+0366 |         assertNotEquals(old, next);
+0367 |         assertThrows(RuntimeException.class, () -> identity.verify(old, oldCode));
+0368 |         identity.verify(next, sentCode);
+0369 |         assertEquals("ACTIVE", jdbc.queryForObject("select status from movie_app.users", String.class));
+0370 |     }
+0371 | 
+0372 |     @Test void verifiedGoogleCreatesActiveCustomerWithoutCodeAndRestoresSession() throws Exception {
+0373 |         var callback = callback(startGoogle(null, "register", "/movie-list"));
+0374 |         assertEquals("http://localhost:5173/movie-list", callback.getResponse().getRedirectedUrl());
+0375 |         var session = (MockHttpSession) callback.getRequest().getSession();
+0376 |         var me = mvc.perform(get("/api/v1/identity/me").session(session)).andExpect(status().isOk()).andReturn();
+0377 |         assertEquals("CUSTOMER", body(me).get("user").get("role").asText());
+0378 |         assertEquals("ACTIVE", jdbc.queryForObject("select status from movie_app.users", String.class));
+0379 |         assertEquals(0, jdbc.queryForObject("select count(*) from movie_app.email_verifications", Integer.class));
+0380 |         verifyNoInteractions(mail);
+0381 |         String id = body(me).get("user").get("id").asText();
+0382 |         email = "changed-at-google@example.com";
+0383 |         callback = callback(startGoogle(null, "login", "/"));
+0384 |         me = mvc.perform(get("/api/v1/identity/me").session((MockHttpSession) callback.getRequest().getSession())).andExpect(status().isOk()).andReturn();
+0385 |         assertEquals(id, body(me).get("user").get("id").asText());
+0386 |         assertNotEquals(email, body(me).get("user").get("email").asText());
+0387 |     }
+0388 | 
+0389 |     @ParameterizedTest
+0390 |     @ValueSource(booleans = {true, false})
+0391 |     void unverifiedGoogleClaimCannotBeOverriddenByUserInfo(boolean present) throws Exception {
+0392 |         verified = false;
+0393 |         includeVerification = present;
+0394 |         var result = callback(startGoogle(null, "login", "/"));
+0395 |         assertTrue(result.getResponse().getRedirectedUrl().contains("GOOGLE_EMAIL_NOT_VERIFIED"));
+0396 |         assertEquals(0, jdbc.queryForObject("select count(*) from movie_app.users", Integer.class));
+0397 |     }
+0398 | 
+0399 |     @Test void emailCollisionRequiresExplicitAuthenticatedLinkAndPreservesIdentity() throws Exception {
+0400 |         var session = passwordSession();
+0401 |         UUID id = jdbc.queryForObject("select id from movie_app.users", UUID.class);
+0402 |         var collision = callback(startGoogle(null, "login", "/"));
+0403 |         assertTrue(collision.getResponse().getRedirectedUrl().contains("ACCOUNT_LINK_REQUIRED"));
+0404 |         assertEquals(0, jdbc.queryForObject("select count(*) from movie_app.user_identities", Integer.class));
+0405 |         var linked = callback(startGoogle(session, "link", "/movie-list"));
+0406 |         assertEquals("http://localhost:5173/movie-list", linked.getResponse().getRedirectedUrl());
+0407 |         assertEquals(id, jdbc.queryForObject("select user_id from movie_app.user_identities", UUID.class));
+0408 |         assertEquals(1, jdbc.queryForObject("select count(*) from movie_app.users", Integer.class));
+0409 |     }
+0410 | 
+0411 |     @Test void differentEmailCannotLinkAndTamperedCallbackCannotSupplyLinkIntent() throws Exception {
+0412 |         var session = passwordSession();
+0413 |         email = "another@example.com";
+0414 |         var mismatch = callback(startGoogle(session, "link", "/"));
+0415 |         assertTrue(mismatch.getResponse().getRedirectedUrl().contains("GOOGLE_EMAIL_MISMATCH"));
+0416 |         assertEquals("http://localhost:5173/account?googleLinkError=GOOGLE_EMAIL_MISMATCH", mismatch.getResponse().getRedirectedUrl());
+0417 |         assertEquals(0, jdbc.queryForObject("select count(*) from movie_app.user_identities", Integer.class));
+0418 |         mvc.perform(get("/oauth2/authorization/google").param("intent", "link"))
+0419 |             .andExpect(status().is3xxRedirection());
+0420 |     }
+0421 | 
+0422 |     @Test void invalidStateRejectsCallbackAndExternalReturnPathFallsBackHome() throws Exception {
+0423 |         var start = startGoogle(null, "login", "//evil.example/path");
+0424 |         mvc.perform(get("/login/oauth2/code/google").session((MockHttpSession) start.getRequest().getSession())
+0425 |             .param("code", "test-code").param("state", "tampered"))
+0426 |             .andExpect(status().is3xxRedirection()).andExpect(redirectedUrl("http://localhost:5173/login?oauthError=GOOGLE_LOGIN_FAILED"));
+0427 |         assertEquals(0, jdbc.queryForObject("select count(*) from movie_app.users", Integer.class));
+0428 |         var success = callback(startGoogle(null, "login", "https://evil.example"));
+0429 |         assertEquals("http://localhost:5173/", success.getResponse().getRedirectedUrl());
+0430 |     }
+0431 | 
+0432 |     @ParameterizedTest
+0433 |     @ValueSource(strings = {"audience", "issuer", "signature", "nonce"})
+0434 |     void invalidIdTokensNeverProvisionCustomer(String invalid) throws Exception {
+0435 |         var start = startGoogle(null, "login", "/");
+0436 |         var params = query(start.getResponse().getRedirectedUrl());
+0437 |         nonce = "nonce".equals(invalid) ? "wrong-nonce" : params.get("nonce");
+0438 |         if ("audience".equals(invalid)) audience = "wrong-client";
+0439 |         if ("issuer".equals(invalid)) issuer = "https://evil.example";
+0440 |         if ("signature".equals(invalid)) wrongSignature = true;
+0441 |         mvc.perform(get("/login/oauth2/code/google").session((MockHttpSession) start.getRequest().getSession())
+0442 |             .param("code", "test-code").param("state", params.get("state")))
+0443 |             .andExpect(status().is3xxRedirection()).andExpect(redirectedUrl("http://localhost:5173/login?oauthError=GOOGLE_LOGIN_FAILED"));
+0444 |         assertEquals(0, jdbc.queryForObject("select count(*) from movie_app.users", Integer.class));
+0445 |     }
+0446 | 
+0447 |     @Test void concurrentGoogleCallbacksCreateOneCustomerAndOneLink() throws Exception {
+0448 |         try (var workers = Executors.newFixedThreadPool(2)) {
+0449 |             Callable<UUID> login = () -> identity.google(subject, email, "Customer", true, null).id();
+0450 |             var results = workers.invokeAll(java.util.List.of(login, login));
+0451 |             assertEquals(results.get(0).get(), results.get(1).get());
+0452 |         }
+0453 |         assertEquals(1, jdbc.queryForObject("select count(*) from movie_app.users", Integer.class));
+0454 |         assertEquals(1, jdbc.queryForObject("select count(*) from movie_app.user_identities", Integer.class));
+0455 |     }
+0456 | 
+0457 |     @Test void customerCannotUseAdminOrStaffRoutesAndDisabledSessionExpires() throws Exception {
+0458 |         var session = passwordSession();
+0459 |         mvc.perform(get("/api/v1/admin/movies").session(session)).andExpect(status().isForbidden());
+0460 |         mvc.perform(post("/api/v1/ticket-validation/check-in").session(session)
+0461 |             .with(org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.csrf())).andExpect(status().isForbidden());
+0462 |         jdbc.update("update movie_app.users set status='DISABLED'");
+0463 |         mvc.perform(get("/api/v1/identity/me").session(session)).andExpect(status().isUnauthorized());
+0464 |     }
+0465 | 
+0466 |     @Test void googleNeverGrantsProvisionedRolesOrReactivatesDisabledCustomers() {
+0467 |         var customer = identity.google(subject, email, "Customer", true, null);
+0468 |         jdbc.update("update movie_app.users set status='DISABLED' where id=?", customer.id());
+0469 |         assertThrows(RuntimeException.class, () -> identity.google(subject, email, "Customer", true, null));
+0470 |         assertEquals("DISABLED", jdbc.queryForObject("select status from movie_app.users where id=?", String.class, customer.id()));
+0471 |         jdbc.update("update movie_app.users set status='ACTIVE', role='ADMIN' where id=?", customer.id());
+0472 |         assertThrows(RuntimeException.class, () -> identity.google(subject, email, "Customer", true, null));
+0473 |         assertEquals("ADMIN", jdbc.queryForObject("select role from movie_app.users where id=?", String.class, customer.id()));
+0474 |     }
+0475 | 
+0476 |     @Test void provisionedStaffPasswordLoginRetainsRoleAndCannotManageAdmin() throws Exception {
+0477 |         var session = passwordSession();
+0478 |         jdbc.update("update movie_app.users set role='CINEMA_STAFF'");
+0479 |         var login = postJson("login", Map.of("email", email, "password", "Password123"), null);
+0480 |         assertEquals("CINEMA_STAFF", body(login).get("user").get("role").asText());
+0481 |         mvc.perform(get("/api/v1/admin/movies").session((MockHttpSession) login.getRequest().getSession())).andExpect(status().isForbidden());
+0482 |         mvc.perform(get("/api/v1/identity/me").session(session)).andExpect(status().isUnauthorized());
+0483 |     }
+0484 | 
+0485 |     @ParameterizedTest @ValueSource(strings = {"ADMIN", "CINEMA_STAFF"})
+0486 |     void workspacePasswordChangeRequiresOldPasswordAndRevokesOtherSessions(String role) throws Exception {
+0487 |         var customer = passwordSession();
+0488 |         var change = Map.of("currentPassword", "Password123", "newPassword", "Replacement123");
+0489 |         assertEquals(403, postJson("password-change", change, customer).getResponse().getStatus());
+0490 |         assertEquals(401, postJson("password-change", change, null).getResponse().getStatus());
+0491 |         jdbc.update("update movie_app.users set role=?", role);
+0492 |         var current = loginSession(email, "Password123");
+0493 |         var other = loginSession(email, "Password123");
+0494 |         var original = identity.authenticate(email, "Password123");
+0495 | 
+0496 |         mvc.perform(post("/api/v1/identity/password-change").session(current)
+0497 |             .contentType("application/json").content(JSON.writeValueAsString(change))).andExpect(status().isForbidden());
+0498 |         var wrong = postJson("password-change", Map.of("currentPassword", "Wrong123", "newPassword", "Replacement123"), current);
+0499 |         assertEquals(400, wrong.getResponse().getStatus());
+0500 |         assertEquals("INCORRECT_CURRENT_PASSWORD", body(wrong).get("code").asText());
+0501 |         assertEquals(400, postJson("password-change", Map.of("newPassword", "Replacement123"), current).getResponse().getStatus());
+0502 |         assertEquals(400, postJson("password-change",
+0503 |             Map.of("currentPassword", "Password123", "newPassword", "密".repeat(24) + "1"), current).getResponse().getStatus());
+0504 |         assertEquals(original, identity.authenticate(email, "Password123"));
+0505 |         mvc.perform(get("/api/v1/identity/me").session(other)).andExpect(status().isOk());
+0506 | 
+0507 |         var changed = postJson("password-change", change, current);
+0508 |         assertEquals(200, changed.getResponse().getStatus());
+0509 |         assertEquals("PASSWORD_CHANGED", body(changed).get("status").asText());
+0510 |         mvc.perform(get("/api/v1/identity/me").session(current)).andExpect(status().isOk())
+0511 |             .andExpect(jsonPath("$.user.id").value(original.id().toString()));
+0512 |         mvc.perform(get("/api/v1/identity/me").session(other)).andExpect(status().isUnauthorized());
+0513 |         assertThrows(RuntimeException.class, () -> identity.authenticate(email, "Password123"));
+0514 |         var updated = identity.authenticate(email, "Replacement123");
+0515 |         assertEquals(original.id(), updated.id());
+0516 |         assertEquals(role, updated.role());
+0517 |         assertEquals(original.status(), updated.status());
+0518 |         assertNotEquals("Replacement123", updated.passwordHash());
+0519 |         verify(mail, never()).passwordReset(anyString(), anyString(), anyString());
+0520 |     }
+0521 | 
+0522 |     @Test void concurrentWorkspacePasswordChangesCanUseTheOldPasswordOnlyOnce() throws Exception {
+0523 |         passwordSession();
+0524 |         jdbc.update("update movie_app.users set role='CINEMA_STAFF'");
+0525 |         var first = loginSession(email, "Password123");
+0526 |         var second = loginSession(email, "Password123");
+0527 |         try (var workers = Executors.newFixedThreadPool(2)) {
+0528 |             var responses = workers.invokeAll(List.<Callable<Integer>>of(
+0529 |                 () -> postJson("password-change", Map.of("currentPassword", "Password123", "newPassword", "First123"), first).getResponse().getStatus(),
+0530 |                 () -> postJson("password-change", Map.of("currentPassword", "Password123", "newPassword", "Second123"), second).getResponse().getStatus()));
+0531 |             int firstStatus = responses.get(0).get();
+0532 |             int secondStatus = responses.get(1).get();
+0533 |             assertEquals(List.of(200, 401), Stream.of(firstStatus, secondStatus).sorted().toList());
+0534 |             identity.authenticate(email, firstStatus == 200 ? "First123" : "Second123");
+0535 |             assertThrows(RuntimeException.class, () -> identity.authenticate(email, firstStatus == 200 ? "Second123" : "First123"));
+0536 |         }
+0537 |     }
+0538 | 
+0539 |     @Test void adminCanResetStaffPasswordWithoutChangingAccountStatusOrGrantingAccess() throws Exception {
+0540 |         passwordSession();
+0541 |         var customer = identity.authenticate(email, "Password123");
+0542 |         UUID adminId = UUID.randomUUID(), staffId = UUID.randomUUID();
+0543 |         jdbc.update("insert into movie_app.users (id,email,full_name,password_hash,role,status) values (?,?,?,?,?,'ACTIVE')",
+0544 |             adminId, "admin@fixture.test", "Admin", customer.passwordHash(), "ADMIN");
+0545 |         jdbc.update("insert into movie_app.users (id,email,full_name,password_hash,role,status) values (?,?,?,?,?,'ACTIVE')",
+0546 |             staffId, "staff@fixture.test", "Staff", customer.passwordHash(), "CINEMA_STAFF");
+0547 |         var admin = loginSession("admin@fixture.test", "Password123");
+0548 |         var staff = loginSession("staff@fixture.test", "Password123");
+0549 |         mvc.perform(post("/api/v1/admin/users/staff/" + staffId + "/password-reset").session(admin)
+0550 |             .contentType("application/json").content("{\"newPassword\":\"Replacement123\"}")).andExpect(status().isForbidden());
+0551 |         assertEquals(403, reissueStaffPassword(staffId, "Replacement123", staff).getResponse().getStatus());
+0552 |         assertEquals(404, reissueStaffPassword(adminId, "Replacement123", admin).getResponse().getStatus());
+0553 |         assertEquals(404, reissueStaffPassword(customer.id(), "Replacement123", admin).getResponse().getStatus());
+0554 |         var changed = reissueStaffPassword(staffId, "Replacement123", admin);
+0555 |         assertEquals(200, changed.getResponse().getStatus());
+0556 |         assertEquals(1, body(changed).size());
+0557 |         assertEquals("STAFF_PASSWORD_RESET", body(changed).get("status").asText());
+0558 |         mvc.perform(get("/api/v1/identity/me").session(staff)).andExpect(status().isUnauthorized());
+0559 |         mvc.perform(get("/api/v1/identity/me").session(admin)).andExpect(status().isOk());
+0560 |         assertThrows(RuntimeException.class, () -> identity.authenticate("staff@fixture.test", "Password123"));
+0561 |         assertEquals(staffId, identity.authenticate("staff@fixture.test", "Replacement123").id());
+0562 | 
+0563 |         jdbc.update("update movie_app.users set status='SUSPENSE' where id=?", staffId);
+0564 |         assertEquals(200, reissueStaffPassword(staffId, "Suspended123", admin).getResponse().getStatus());
+0565 |         assertEquals("SUSPENSE", jdbc.queryForObject("select status from movie_app.users where id=?", String.class, staffId));
+0566 |         assertThrows(RuntimeException.class, () -> identity.authenticate("staff@fixture.test", "Suspended123"));
+0567 |         verify(mail, never()).passwordReset(anyString(), anyString(), anyString());
+0568 |     }
+0569 | 
+0570 |     private MockHttpSession loginSession(String accountEmail, String password) throws Exception {
+0571 |         var result = postJson("login", Map.of("email", accountEmail, "password", password), null);
+0572 |         assertEquals(200, result.getResponse().getStatus());
+0573 |         return (MockHttpSession) result.getRequest().getSession();
+0574 |     }
+0575 | 
+0576 |     private MvcResult reissueStaffPassword(UUID id, String newPassword, MockHttpSession session) throws Exception {
+0577 |         var csrf = csrf(session);
+0578 |         return mvc.perform(post("/api/v1/admin/users/staff/" + id + "/password-reset").session(csrf.session())
+0579 |             .header("X-CSRF-TOKEN", csrf.value()).contentType("application/json")
+0580 |             .content(JSON.writeValueAsString(Map.of("newPassword", newPassword)))).andReturn();
+0581 |     }
+0582 | 
+0583 |     @Test void customerProfilePersistsAndKeepsTheCurrentSession() throws Exception {
+0584 |         var session = passwordSession();
+0585 |         var before = body(mvc.perform(get("/api/v1/identity/me").session(session)).andReturn()).get("user");
+0586 |         var changed = postJson("profile", Map.of("fullName", "Updated Customer", "phone", "+84 901234567"), session);
+0587 |         assertEquals(200, changed.getResponse().getStatus());
+0588 |         assertEquals("PROFILE_UPDATED", body(changed).get("status").asText());
+0589 |         var profile = mvc.perform(get("/api/v1/identity/profile").session(session)).andReturn();
+0590 |         assertEquals(200, profile.getResponse().getStatus());
+0591 |         assertEquals(before.get("id").asText(), body(profile).get("id").asText());
+0592 |         assertEquals(email, body(profile).get("email").asText());
+0593 |         assertEquals("Updated Customer", body(profile).get("fullName").asText());
+0594 |         assertEquals("+84 901234567", body(profile).get("phone").asText());
+0595 |         assertEquals("+84 901234567", jdbc.queryForObject("select phone from movie_app.users", String.class));
+0596 |         mvc.perform(post("/api/v1/identity/profile").session(session).contentType("application/json")
+0597 |             .content("{\"fullName\":\"Forged\"}")).andExpect(status().isForbidden());
+0598 |         mvc.perform(get("/api/v1/identity/profile")).andExpect(status().isUnauthorized());
+0599 |         mvc.perform(get("/api/v1/tickets/mine")).andExpect(status().isUnauthorized());
+0600 |         assertEquals(0, body(mvc.perform(get("/api/v1/tickets/mine").session(session)).andReturn()).get("tickets").size());
+0601 |         jdbc.update("update movie_app.users set role='CINEMA_STAFF'");
+0602 |         var staff = postJson("login", Map.of("email", email, "password", "Password123"), null);
+0603 |         var staffSession = (MockHttpSession) staff.getRequest().getSession();
+0604 |         mvc.perform(get("/api/v1/tickets/mine").session(staffSession)).andExpect(status().isForbidden());
+0605 |         assertEquals(403, postJson("profile", Map.of("fullName", "Staff", "phone", ""), staffSession).getResponse().getStatus());
+0606 |     }
+0607 | 
+0608 |     @ParameterizedTest @ValueSource(strings = {"ADMIN", "CINEMA_STAFF"})
+0609 |     void provisionedRolesCannotEditProfile(String role) throws Exception {
+0610 |         passwordSession();
+0611 |         jdbc.update("update movie_app.users set role=?", role);
+0612 |         var login = postJson("login", Map.of("email", email, "password", "Password123"), null);
+0613 |         var session = (MockHttpSession) login.getRequest().getSession();
+0614 |         String id = body(login).get("user").get("id").asText();
+0615 |         var saved = postJson("profile", Map.of("fullName", "  Updated team member  ", "phone", "+84 901234567"), session);
+0616 |         assertEquals(403, saved.getResponse().getStatus());
+0617 |         var profile = mvc.perform(get("/api/v1/identity/profile").session(session)).andExpect(status().isOk()).andReturn();
+0618 |         assertEquals(id, body(profile).get("id").asText());
+0619 |         assertEquals(role, body(profile).get("role").asText());
+0620 |         assertEquals(email, body(profile).get("email").asText());
+0621 |         assertEquals("Customer", body(profile).get("fullName").asText());
+0622 |         assertNull(jdbc.queryForObject("select phone from movie_app.users", String.class));
+0623 |         mvc.perform(post("/api/v1/identity/profile").session(session).contentType("application/json")
+0624 |             .content("{\"fullName\":\"Forged\"}")).andExpect(status().isForbidden());
+0625 |         if ("CINEMA_STAFF".equals(role))
+0626 |             mvc.perform(get("/api/v1/admin/movies").session(session)).andExpect(status().isForbidden());
+0627 |         mvc.perform(get("/api/v1/tickets/mine").session(session)).andExpect(status().isForbidden());
+0628 |     }
+0629 | 
+0630 |     @ParameterizedTest @ValueSource(strings = {"CUSTOMER"})
+0631 |     void passwordResetIsOneTimeAndRevokesExistingSession(String role) throws Exception {
+0632 |         passwordSession();
+0633 |         jdbc.update("update movie_app.users set role=?", role);
+0634 |         var login = postJson("login", Map.of("email", email, "password", "Password123"), null);
+0635 |         var session = (MockHttpSession) login.getRequest().getSession();
+0636 |         var accountBeforeReset = identity.authenticate(email, "Password123");
+0637 |         identity.requestPasswordReset(email);
+0638 |         String token = sentReset;
+0639 |         identity.resetPassword(token, "ChangedPassword123");
+0640 |         assertThrows(RuntimeException.class, () -> identity.resetPassword(token, "AnotherPassword123"));
+0641 |         assertThrows(RuntimeException.class, () -> identity.authenticate(email, "Password123"));
+0642 |         assertTrue(identity.authenticate(email, "ChangedPassword123").active());
+0643 |         assertEquals(accountBeforeReset.id(), identity.authenticate(email, "ChangedPassword123").id());
+0644 |         assertEquals(role, identity.authenticate(email, "ChangedPassword123").role());
+0645 |         mvc.perform(get("/api/v1/identity/me").session(session)).andExpect(status().isUnauthorized());
+0646 |     }
+0647 | 
+0648 |     @ParameterizedTest @ValueSource(strings = {"ADMIN", "CINEMA_STAFF"})
+0649 |     void provisionedRolesCannotRequestResetOrRedeemAnEarlierCustomerToken(String role) throws Exception {
+0650 |         passwordSession();
+0651 |         identity.requestPasswordReset(email);
+0652 |         String oldToken = sentReset;
+0653 |         var before = identity.authenticate(email, "Password123");
+0654 |         int tokens = jdbc.queryForObject("select count(*) from movie_app.password_reset_tokens", Integer.class);
+0655 |         jdbc.update("update movie_app.users set role=? where id=?", role, before.id());
+0656 |         reset(mail);
+0657 |         var response = postJson("password-reset", Map.of("email", email), null);
+0658 |         assertEquals(200, response.getResponse().getStatus());
+0659 |         assertEquals("REQUEST_ACCEPTED", body(response).get("status").asText());
+0660 |         assertEquals(tokens, jdbc.queryForObject("select count(*) from movie_app.password_reset_tokens", Integer.class));
+0661 |         verifyNoInteractions(mail);
+0662 |         var denied = postJson("password-reset/confirm", Map.of("token", oldToken, "password", "ChangedPassword123"), null);
+0663 |         assertEquals(400, denied.getResponse().getStatus());
+0664 |         assertEquals("INVALID_RESET_TOKEN", body(denied).get("code").asText());
+0665 |         assertEquals(before.id(), identity.authenticate(email, "Password123").id());
+0666 |         assertEquals(before.passwordHash(), identity.authenticate(email, "Password123").passwordHash());
+0667 |     }
+0668 | 
+0669 |     @Test void googleCustomerCanCreateFirstPasswordWithoutLosingGoogleIdentity() throws Exception {
+0670 |         var googleLogin = callback(startGoogle(null, "register", "/"));
+0671 |         var session = (MockHttpSession) googleLogin.getRequest().getSession();
+0672 |         var account = identity.google(subject, email, "Google Customer", true, null);
+0673 |         assertNull(account.passwordHash());
+0674 |         assertThrows(RuntimeException.class, () -> identity.authenticate(email, "NewPassword123"));
+0675 | 
+0676 |         var request = postJson("password-reset", Map.of("email", email), null);
+0677 |         assertEquals(200, request.getResponse().getStatus());
+0678 |         assertEquals("REQUEST_ACCEPTED", body(request).get("status").asText());
+0679 |         verify(mail).passwordReset(eq(email), anyString(), eq(account.fullName()));
+0680 |         var token = sentReset;
+0681 |         assertNotNull(token);
+0682 |         var confirm = postJson("password-reset/confirm", Map.of("token", token, "password", "NewPassword123"), null);
+0683 |         assertEquals(200, confirm.getResponse().getStatus());
+0684 |         assertEquals("PASSWORD_RESET", body(confirm).get("status").asText());
+0685 |         assertEquals(account.id(), identity.authenticate(email, "NewPassword123").id());
+0686 |         assertEquals(account.id(), identity.google(subject, email, "Google Customer", true, null).id());
+0687 |         assertEquals(1, jdbc.queryForObject("select count(*) from movie_app.users", Integer.class));
+0688 |         assertEquals(1, jdbc.queryForObject("select count(*) from movie_app.user_identities", Integer.class));
+0689 |         assertThrows(RuntimeException.class, () -> identity.resetPassword(token, "AnotherPassword123"));
+0690 |         mvc.perform(get("/api/v1/identity/me").session(session)).andExpect(status().isUnauthorized());
+0691 |     }
+0692 | 
+0693 |     @Test void expiredResetTokenCannotChangePassword() throws Exception {
+0694 |         passwordSession();
+0695 |         identity.requestPasswordReset(email);
+0696 |         jdbc.update("update movie_app.password_reset_tokens set created_at=now()-interval '31 minutes', expires_at=now()-interval '1 minute'");
+0697 |         var result = postJson("password-reset/confirm", Map.of("token", sentReset, "password", "ChangedPassword123"), null);
+0698 |         assertEquals(400, result.getResponse().getStatus());
+0699 |         assertEquals("INVALID_RESET_TOKEN", body(result).get("code").asText());
+0700 |         assertTrue(identity.authenticate(email, "Password123").active());
+0701 |     }
+0702 | 
+0703 |     @Test void mailFailureRollsBackRegistration() {
+0704 |         doThrow(new IdentityMail.DeliveryUnavailable())
+0705 |             .when(mail).verification(anyString(), anyString());
+0706 |         assertThrows(RuntimeException.class, () -> register());
+0707 |         assertEquals(0, jdbc.queryForObject("select count(*) from movie_app.users", Integer.class));
+0708 |     }
+0709 | 
+0710 |     @Test void mailFailureReturnsServiceUnavailableWithoutCreatingAccount() throws Exception {
+0711 |         doThrow(new IdentityMail.DeliveryUnavailable()).when(mail).verification(anyString(), anyString());
+0712 |         var result = postJson("register", Map.of("fullName", "Customer", "email", email,
+0713 |             "password", "Password123", "acceptedTerms", true), null);
+0714 |         assertEquals(503, result.getResponse().getStatus());
+0715 |         assertEquals("EMAIL_UNAVAILABLE", body(result).get("code").asText());
+0716 |         assertEquals(0, jdbc.queryForObject("select count(*) from movie_app.users", Integer.class));
+0717 |         assertEquals(0, jdbc.queryForObject("select count(*) from movie_app.email_verifications", Integer.class));
+0718 |     }
+0719 | 
+0720 |     @Test void failedResendPreservesPreviousChallenge() {
+0721 |         UUID original = register();
+0722 |         String originalCode = sentCode;
+0723 |         jdbc.update("update movie_app.email_verifications set created_at=now()-interval '2 minutes'");
+0724 |         doThrow(new IdentityMail.DeliveryUnavailable()).when(mail).verification(anyString(), anyString());
+0725 |         assertThrows(IdentityMail.DeliveryUnavailable.class, () -> identity.resend(original));
+0726 |         assertEquals(1, jdbc.queryForObject("select count(*) from movie_app.email_verifications", Integer.class));
+0727 |         identity.verify(original, originalCode);
+0728 |         assertTrue(identity.authenticate(email, "Password123").active());
+0729 |     }
+0730 | 
+0731 |     @ParameterizedTest
+0732 |     @ValueSource(strings = {"//evil.example", "/\\evil.example", "/%2f%2fevil.example", "https://evil.example", "/api/v1/identity/me", "/oauth2/authorization/google"})
+0733 |     void unsafeReturnPathsAreRejected(String path) { assertEquals("/", GoogleAuthorizationRequests.safeReturnTo(path)); }
+0734 | }
+----- END TEST FILE 17 -----
+
+----- BEGIN TEST FILE 18 -----
+Test Class: IdentityPasswordResetTests
+Source Path: backend/src/test/java/com/se113/movie_ticket_ms/modules/identity/IdentityPasswordResetTests.java
+Java Source Code:
+0001 | package com.se113.movie_ticket_ms.modules.identity;
+0002 | 
+0003 | import com.se113.movie_ticket_ms.modules.identity.application.IdentityException;
+0004 | import com.se113.movie_ticket_ms.modules.identity.application.IdentityMail;
+0005 | import com.se113.movie_ticket_ms.modules.identity.application.IdentityService;
+0006 | import com.se113.movie_ticket_ms.modules.identity.domain.Account;
+0007 | import com.se113.movie_ticket_ms.modules.identity.infrastructure.IdentityRepository;
+0008 | import java.time.Instant;
+0009 | import java.util.Optional;
+0010 | import java.util.UUID;
+0011 | import org.junit.jupiter.api.BeforeEach;
+0012 | import org.junit.jupiter.api.Test;
+0013 | import org.junit.jupiter.params.ParameterizedTest;
+0014 | import org.junit.jupiter.params.provider.ValueSource;
+0015 | import org.springframework.security.crypto.password.PasswordEncoder;
+0016 | import static org.junit.jupiter.api.Assertions.*;
+0017 | import static org.mockito.ArgumentMatchers.*;
+0018 | import static org.mockito.Mockito.*;
+0019 | 
+0020 | class IdentityPasswordResetTests {
+0021 |     private final IdentityRepository accounts = mock(IdentityRepository.class);
+0022 |     private final IdentityMail mail = mock(IdentityMail.class);
+0023 |     private final PasswordEncoder passwords = mock(PasswordEncoder.class);
+0024 |     private IdentityService identity;
+0025 |     private static final String EMAIL = "customer@example.com";
+0026 | 
+0027 |     @BeforeEach
+0028 |     void setup() {
+0029 |         identity = new IdentityService(accounts, passwords, mail);
+0030 |     }
+0031 | 
+0032 |     @Test
+0033 |     void missingAccountReportsNotFoundWithoutIssuingReset() {
+0034 |         when(accounts.byEmail(EMAIL)).thenReturn(Optional.empty());
+0035 | 
+0036 |         var error = assertThrows(IdentityException.class, () -> identity.requestPasswordReset(EMAIL));
+0037 | 
+0038 |         assertEquals(404, error.status());
+0039 |         assertEquals("ACCOUNT_NOT_FOUND", error.code());
+0040 |         assertEquals("This account does not exist.", error.getMessage());
+0041 |         verifyNoReset();
+0042 |     }
+0043 | 
+0044 |     @ParameterizedTest
+0045 |     @ValueSource(strings = {"PENDING_VERIFICATION", "DISABLED", "SUSPENSE"})
+0046 |     void inactiveAccountMustContactAdministrator(String status) {
+0047 |         when(accounts.byEmail(EMAIL)).thenReturn(Optional.of(account(status)));
+0048 | 
+0049 |         var error = assertThrows(IdentityException.class, () -> identity.requestPasswordReset(EMAIL));
+0050 | 
+0051 |         assertEquals(403, error.status());
+0052 |         assertEquals("ACCOUNT_UNAVAILABLE", error.code());
+0053 |         assertEquals("This account is not active. Please contact an administrator.", error.getMessage());
+0054 |         verifyNoReset();
+0055 |     }
+0056 | 
+0057 |     @Test
+0058 |     void activeVerifiedCustomerWithoutPasswordStillReceivesReset() {
+0059 |         var account = account("ACTIVE");
+0060 |         when(accounts.byEmail(EMAIL)).thenReturn(Optional.of(account));
+0061 |         when(accounts.now()).thenReturn(Instant.EPOCH);
+0062 | 
+0063 |         identity.requestPasswordReset("  CUSTOMER@example.com  ");
+0064 | 
+0065 |         verify(accounts).resetToken(eq(account.id()), eq(EMAIL), anyString(), eq(Instant.EPOCH));
+0066 |         verify(mail).passwordReset(eq(EMAIL), anyString(), eq(account.fullName()));
+0067 |     }
+0068 | 
+0069 |     @Test
+0070 |     void activeVerifiedAdminDoesNotReceiveResetTokenOrMail() {
+0071 |         var account = new Account(UUID.randomUUID(), EMAIL, "existing-hash", "Admin", "ADMIN", "ACTIVE",
+0072 |             Instant.EPOCH, Instant.EPOCH);
+0073 |         when(accounts.byEmail(EMAIL)).thenReturn(Optional.of(account));
+0074 |         when(accounts.now()).thenReturn(Instant.EPOCH);
+0075 | 
+0076 |         identity.requestPasswordReset(EMAIL);
+0077 | 
+0078 |         verifyNoReset();
+0079 |     }
+0080 | 
+0081 |     @ParameterizedTest
+0082 |     @ValueSource(strings = {"ADMIN", "CINEMA_STAFF", "UNKNOWN"})
+0083 |     void unsupportedRolesDoNotReceiveResetEmail(String role) {
+0084 |         when(accounts.byEmail(EMAIL)).thenReturn(Optional.of(new Account(UUID.randomUUID(), EMAIL, "hash",
+0085 |             "Account", role, "ACTIVE", Instant.EPOCH, Instant.EPOCH)));
+0086 |         identity.requestPasswordReset(EMAIL);
+0087 |         verifyNoReset();
+0088 |     }
+0089 | 
+0090 |     @Test
+0091 |     void unverifiedAdminDoesNotReceiveResetEmail() {
+0092 |         when(accounts.byEmail(EMAIL)).thenReturn(Optional.of(new Account(UUID.randomUUID(), EMAIL, "hash",
+0093 |             "Admin", "ADMIN", "ACTIVE", null, Instant.EPOCH)));
+0094 |         identity.requestPasswordReset(EMAIL);
+0095 |         verifyNoReset();
+0096 |     }
+0097 | 
+0098 |     @ParameterizedTest
+0099 |     @ValueSource(strings = {"CUSTOMER"})
+0100 |     void validResetChangesOnlyPasswordForTheSameVerifiedAccount(String role) {
+0101 |         var account = new Account(UUID.randomUUID(), EMAIL, "old-hash", "Account", role, "ACTIVE",
+0102 |             Instant.EPOCH, Instant.EPOCH);
+0103 |         prepareReset(account, EMAIL, Instant.EPOCH.plusSeconds(1800), false);
+0104 |         when(passwords.encode("ChangedPassword123")).thenReturn("new-bcrypt-hash");
+0105 | 
+0106 |         identity.resetPassword("opaque-test-token", "ChangedPassword123");
+0107 | 
+0108 |         verify(accounts).changePassword(account.id(), "new-bcrypt-hash", Instant.EPOCH);
+0109 |         verify(accounts, never()).updateProfile(any(), any(), any());
+0110 |         verifyNoInteractions(mail);
+0111 |     }
+0112 | 
+0113 |     @ParameterizedTest @ValueSource(longs = {1799, 1800, 1801})
+0114 |     void customerResetUsesStrictThirtyMinuteExpiry(long elapsedSeconds) {
+0115 |         var customer = account("ACTIVE");
+0116 |         prepareReset(customer, EMAIL, Instant.EPOCH.plusSeconds(1800), false);
+0117 |         when(accounts.now()).thenReturn(Instant.EPOCH.plusSeconds(elapsedSeconds));
+0118 |         if (elapsedSeconds < 1800) {
+0119 |             identity.resetPassword("opaque-test-token", "ChangedPassword123");
+0120 |             verify(accounts).changePassword(eq(customer.id()), any(), eq(Instant.EPOCH.plusSeconds(elapsedSeconds)));
+0121 |         } else {
+0122 |             assertInvalidReset();
+0123 |         }
+0124 |     }
+0125 | 
+0126 |     @ParameterizedTest
+0127 |     @ValueSource(strings = {"ADMIN", "CINEMA_STAFF", "UNKNOWN"})
+0128 |     void unsupportedRoleCannotRedeemEvenAnUnexpiredReset(String role) {
+0129 |         prepareReset(new Account(UUID.randomUUID(), EMAIL, "hash", "Account", role, "ACTIVE",
+0130 |             Instant.EPOCH, Instant.EPOCH), EMAIL, Instant.EPOCH.plusSeconds(1800), false);
+0131 |         assertInvalidReset();
+0132 |     }
+0133 | 
+0134 |     @Test
+0135 |     void unverifiedAdminCannotRedeemReset() {
+0136 |         prepareReset(new Account(UUID.randomUUID(), EMAIL, "hash", "Admin", "ADMIN", "ACTIVE",
+0137 |             null, Instant.EPOCH), EMAIL, Instant.EPOCH.plusSeconds(1800), false);
+0138 |         assertInvalidReset();
+0139 |     }
+0140 | 
+0141 |     @ParameterizedTest
+0142 |     @ValueSource(strings = {"SUSPENSE", "DISABLED", "PENDING_VERIFICATION"})
+0143 |     void inactiveAdminCannotRequestOrRedeemReset(String status) {
+0144 |         var admin = new Account(UUID.randomUUID(), EMAIL, "hash", "Admin", "ADMIN", status,
+0145 |             Instant.EPOCH, Instant.EPOCH);
+0146 |         when(accounts.byEmail(EMAIL)).thenReturn(Optional.of(admin));
+0147 |         assertEquals("ACCOUNT_UNAVAILABLE", assertThrows(IdentityException.class,
+0148 |             () -> identity.requestPasswordReset(EMAIL)).code());
+0149 |         verifyNoReset();
+0150 |         prepareReset(admin, EMAIL, Instant.EPOCH.plusSeconds(1800), false);
+0151 |         assertInvalidReset();
+0152 |     }
+0153 | 
+0154 |     @Test
+0155 |     void adminResetRejectsExpiredConsumedAndChangedEmailTokens() {
+0156 |         var admin = new Account(UUID.randomUUID(), EMAIL, "hash", "Admin", "ADMIN", "ACTIVE",
+0157 |             Instant.EPOCH, Instant.EPOCH);
+0158 |         prepareReset(admin, EMAIL, Instant.EPOCH, false);
+0159 |         assertInvalidReset();
+0160 |         prepareReset(admin, EMAIL, Instant.EPOCH.plusSeconds(1800), true);
+0161 |         assertInvalidReset();
+0162 |         prepareReset(admin, "previous@example.test", Instant.EPOCH.plusSeconds(1800), false);
+0163 |         assertInvalidReset();
+0164 |     }
+0165 | 
+0166 |     private void prepareReset(Account account, String email, Instant expiresAt, boolean consumed) {
+0167 |         when(accounts.reset(anyString())).thenReturn(Optional.of(new IdentityRepository.Reset(account.id(), email, expiresAt, consumed)));
+0168 |         when(accounts.byId(account.id())).thenReturn(Optional.of(account));
+0169 |         when(accounts.now()).thenReturn(Instant.EPOCH);
+0170 |     }
+0171 | 
+0172 |     private void assertInvalidReset() {
+0173 |         assertEquals("INVALID_RESET_TOKEN", assertThrows(IdentityException.class,
+0174 |             () -> identity.resetPassword("opaque-test-token", "ChangedPassword123")).code());
+0175 |         verify(accounts, never()).changePassword(any(), any(), any());
+0176 |     }
+0177 | 
+0178 |     private Account account(String status) {
+0179 |         return new Account(UUID.randomUUID(), EMAIL, null, "Customer", "CUSTOMER", status,
+0180 |             "ACTIVE".equals(status) ? Instant.EPOCH : null, Instant.EPOCH);
+0181 |     }
+0182 | 
+0183 |     private void verifyNoReset() {
+0184 |         verify(accounts, never()).resetToken(any(), anyString(), anyString(), any());
+0185 |         verifyNoInteractions(mail);
+0186 |     }
+0187 | }
+----- END TEST FILE 18 -----
+
+----- BEGIN TEST FILE 19 -----
+Test Class: IdentityProfileTests
+Source Path: backend/src/test/java/com/se113/movie_ticket_ms/modules/identity/IdentityProfileTests.java
+Java Source Code:
+0001 | package com.se113.movie_ticket_ms.modules.identity;
+0002 | 
+0003 | import com.se113.movie_ticket_ms.modules.identity.application.*;
+0004 | import com.se113.movie_ticket_ms.modules.identity.domain.Account;
+0005 | import com.se113.movie_ticket_ms.modules.identity.infrastructure.IdentityRepository;
+0006 | import java.time.Instant;
+0007 | import java.util.Optional;
+0008 | import java.util.UUID;
+0009 | import org.junit.jupiter.api.Test;
+0010 | import org.junit.jupiter.params.ParameterizedTest;
+0011 | import org.junit.jupiter.params.provider.ValueSource;
+0012 | import org.springframework.security.crypto.password.PasswordEncoder;
+0013 | import static org.junit.jupiter.api.Assertions.*;
+0014 | import static org.mockito.Mockito.*;
+0015 | 
+0016 | class IdentityProfileTests {
+0017 |     final IdentityRepository repository = mock(IdentityRepository.class);
+0018 |     final IdentityService identity = new IdentityService(repository, mock(PasswordEncoder.class), mock(IdentityMail.class));
+0019 |     final UUID id = UUID.randomUUID();
+0020 |     Account account(String role) { return new Account(id, "customer@example.com", null, "Customer", role, "ACTIVE", Instant.EPOCH, Instant.EPOCH); }
+0021 | 
+0022 |     @ParameterizedTest @ValueSource(strings = {"CUSTOMER"})
+0023 |     void updatesOnlyTheAuthenticatedAccountAndNormalizesFields(String role) {
+0024 |         when(repository.byId(id)).thenReturn(Optional.of(account(role)));
+0025 |         when(repository.updateProfile(id, "New name", "+84 901234567")).thenReturn(account(role));
+0026 |         var updated = identity.updateProfile(id, "  New name  ", "  +84 901234567  ");
+0027 |         assertEquals(id, updated.id());
+0028 |         assertEquals(role, updated.role());
+0029 |         assertEquals("customer@example.com", updated.email());
+0030 |         verify(repository).updateProfile(id, "New name", "+84 901234567");
+0031 |         verify(repository, never()).changePassword(any(), any(), any());
+0032 |     }
+0033 | 
+0034 |     @ParameterizedTest @ValueSource(strings = {"CUSTOMER"})
+0035 |     void invalidNameOrPhoneDoesNotWrite(String role) {
+0036 |         when(repository.byId(id)).thenReturn(Optional.of(account(role)));
+0037 |         assertThrows(IdentityException.class, () -> identity.updateProfile(id, " ", ""));
+0038 |         assertThrows(IdentityException.class, () -> identity.updateProfile(id, "Customer", "not-a-phone"));
+0039 |         assertThrows(IdentityException.class, () -> identity.updateProfile(id, "x".repeat(151), ""));
+0040 |         verify(repository, never()).updateProfile(any(), any(), any());
+0041 |     }
+0042 | 
+0043 |     @ParameterizedTest @ValueSource(strings = {"ADMIN", "CINEMA_STAFF", "UNKNOWN"})
+0044 |     void provisionedOrUnknownRoleCannotEdit(String role) {
+0045 |         when(repository.byId(id)).thenReturn(Optional.of(account(role)));
+0046 |         assertEquals(403, assertThrows(IdentityException.class, () -> identity.updateProfile(id, "Customer", "")).status());
+0047 |         verify(repository, never()).updateProfile(any(), any(), any());
+0048 |     }
+0049 | 
+0050 |     @ParameterizedTest @ValueSource(strings = {"CUSTOMER", "ADMIN", "CINEMA_STAFF"})
+0051 |     void suspendedAccountsCannotEdit(String role) {
+0052 |         when(repository.byId(id)).thenReturn(Optional.of(new Account(id, "customer@example.com", null,
+0053 |             "Account", role, "SUSPENSE", Instant.EPOCH, Instant.EPOCH)));
+0054 |         assertEquals(401, assertThrows(IdentityException.class, () -> identity.updateProfile(id, "Changed", "")).status());
+0055 |         verify(repository, never()).updateProfile(any(), any(), any());
+0056 |     }
+0057 | }
+----- END TEST FILE 19 -----
+
+----- BEGIN TEST FILE 20 -----
+Test Class: IdentityVerificationRoleTests
+Source Path: backend/src/test/java/com/se113/movie_ticket_ms/modules/identity/IdentityVerificationRoleTests.java
+Java Source Code:
+0001 | package com.se113.movie_ticket_ms.modules.identity;
+0002 | 
+0003 | import com.se113.movie_ticket_ms.modules.identity.application.IdentityException;
+0004 | import com.se113.movie_ticket_ms.modules.identity.application.IdentityMail;
+0005 | import com.se113.movie_ticket_ms.modules.identity.application.IdentityService;
+0006 | import com.se113.movie_ticket_ms.modules.identity.domain.Account;
+0007 | import com.se113.movie_ticket_ms.modules.identity.infrastructure.IdentityRepository;
+0008 | import java.time.Instant;
+0009 | import java.util.Optional;
+0010 | import java.util.UUID;
+0011 | import org.junit.jupiter.params.ParameterizedTest;
+0012 | import org.junit.jupiter.params.provider.CsvSource;
+0013 | import org.junit.jupiter.params.provider.ValueSource;
+0014 | import org.springframework.security.crypto.password.PasswordEncoder;
+0015 | import static org.junit.jupiter.api.Assertions.*;
+0016 | import static org.mockito.ArgumentMatchers.*;
+0017 | import static org.mockito.Mockito.*;
+0018 | 
+0019 | class IdentityVerificationRoleTests {
+0020 |     @ParameterizedTest @CsvSource({"ADMIN,ACTIVE", "ADMIN,PENDING_VERIFICATION", "CINEMA_STAFF,ACTIVE", "CINEMA_STAFF,PENDING_VERIFICATION"})
+0021 |     void provisionedRolesCannotRedeemOrResendRegistrationChallenges(String role, String status) {
+0022 |         var accounts = mock(IdentityRepository.class);
+0023 |         var passwords = mock(PasswordEncoder.class);
+0024 |         var mail = mock(IdentityMail.class);
+0025 |         var identity = new IdentityService(accounts, passwords, mail);
+0026 |         UUID id = UUID.randomUUID(), challengeId = UUID.randomUUID();
+0027 |         var account = new Account(id, "provisioned@example.test", "hash", "Provisioned", role, status, null, Instant.EPOCH);
+0028 |         var challenge = new IdentityRepository.Challenge(challengeId, id, account.email(), "hash", Instant.EPOCH.plusSeconds(600), Instant.EPOCH.minusSeconds(60), 0, false);
+0029 |         when(accounts.challenge(challengeId)).thenReturn(Optional.of(challenge));
+0030 |         when(accounts.byId(id)).thenReturn(Optional.of(account));
+0031 |         when(accounts.now()).thenReturn(Instant.EPOCH);
+0032 |         when(passwords.matches("123456", "hash")).thenReturn(true);
+0033 |         assertEquals("INVALID_VERIFICATION_CODE", assertThrows(IdentityException.class, () -> identity.verify(challengeId, "123456")).code());
+0034 |         assertEquals("INVALID_VERIFICATION_CODE", assertThrows(IdentityException.class, () -> identity.resend(challengeId)).code());
+0035 |         verify(accounts, never()).activate(any(), any());
+0036 |         verify(accounts, never()).challenge(any(), any(), any(), any());
+0037 |         verifyNoInteractions(mail);
+0038 |     }
+0039 | }
+----- END TEST FILE 20 -----
+
+----- BEGIN TEST FILE 21 -----
+Test Class: ResendIdentityMailTests
+Source Path: backend/src/test/java/com/se113/movie_ticket_ms/modules/identity/ResendIdentityMailTests.java
+Java Source Code:
+0001 | package com.se113.movie_ticket_ms.modules.identity;
+0002 | 
+0003 | import com.se113.movie_ticket_ms.modules.identity.application.IdentityMail;
+0004 | import com.se113.movie_ticket_ms.modules.identity.infrastructure.ResendIdentityMail;
+0005 | import com.sun.net.httpserver.HttpServer;
+0006 | import java.net.InetSocketAddress;
+0007 | import java.nio.charset.StandardCharsets;
+0008 | import java.util.concurrent.atomic.AtomicInteger;
+0009 | import java.util.concurrent.atomic.AtomicReference;
+0010 | import org.junit.jupiter.api.AfterEach;
+0011 | import org.junit.jupiter.api.BeforeEach;
+0012 | import org.junit.jupiter.api.Test;
+0013 | import org.junit.jupiter.params.ParameterizedTest;
+0014 | import org.junit.jupiter.params.provider.ValueSource;
+0015 | import org.springframework.boot.test.context.runner.ApplicationContextRunner;
+0016 | import com.se113.movie_ticket_ms.modules.identity.infrastructure.SmtpIdentityMail;
+0017 | import tools.jackson.databind.JsonNode;
+0018 | import tools.jackson.databind.json.JsonMapper;
+0019 | import static org.junit.jupiter.api.Assertions.*;
+0020 | 
+0021 | class ResendIdentityMailTests {
+0022 |     private HttpServer server;
+0023 |     private String baseUrl;
+0024 |     private final AtomicInteger requests = new AtomicInteger();
+0025 |     private final AtomicReference<String> authorization = new AtomicReference<>();
+0026 |     private final AtomicReference<String> contentType = new AtomicReference<>();
+0027 |     private final AtomicReference<JsonNode> message = new AtomicReference<>();
+0028 |     private int status = 200;
+0029 |     private String response = "{\"id\":\"email-test-id\"}";
+0030 | 
+0031 |     @BeforeEach
+0032 |     void startProvider() throws Exception {
+0033 |         server = HttpServer.create(new InetSocketAddress("127.0.0.1", 0), 0);
+0034 |         server.createContext("/emails", exchange -> {
+0035 |             requests.incrementAndGet();
+0036 |             authorization.set(exchange.getRequestHeaders().getFirst("Authorization"));
+0037 |             contentType.set(exchange.getRequestHeaders().getFirst("Content-Type"));
+0038 |             message.set(JsonMapper.builder().build().readTree(exchange.getRequestBody()));
+0039 |             byte[] body = response.getBytes(StandardCharsets.UTF_8);
+0040 |             exchange.getResponseHeaders().set("Content-Type", "application/json");
+0041 |             exchange.sendResponseHeaders(status, body.length);
+0042 |             exchange.getResponseBody().write(body);
+0043 |             exchange.close();
+0044 |         });
+0045 |         server.start();
+0046 |         baseUrl = "http://127.0.0.1:" + server.getAddress().getPort();
+0047 |     }
+0048 | 
+0049 |     @AfterEach
+0050 |     void stopProvider() { server.stop(0); }
+0051 | 
+0052 |     private ResendIdentityMail mail() {
+0053 |         return new ResendIdentityMail("test-key", "Cinema <noreply@example.test>", baseUrl, "https://cinema.example.test/");
+0054 |     }
+0055 | 
+0056 |     @Test
+0057 |     void verificationUsesServerCredentialsAndPreservesLeadingZeroes() {
+0058 |         mail().verification("customer@example.test", "012345");
+0059 |         assertEquals(1, requests.get());
+0060 |         assertEquals("Bearer test-key", authorization.get());
+0061 |         assertEquals("application/json", contentType.get());
+0062 |         assertEquals("Cinema <noreply@example.test>", message.get().get("from").asText());
+0063 |         assertEquals("customer@example.test", message.get().get("to").get(0).asText());
+0064 |         var template = message.get().path("template");
+0065 |         assertEquals("email-verification", template.path("id").asText());
+0066 |         var code = template.path("variables").path("VERIFICATION_CODE");
+0067 |         assertTrue(code.isString());
+0068 |         assertEquals("012345", code.asText());
+0069 |         assertFalse(message.get().has("text"));
+0070 |         assertFalse(message.get().has("html"));
+0071 |         assertFalse(message.get().has("react"));
+0072 |     }
+0073 | 
+0074 |     @Test
+0075 |     void passwordResetUsesPublishedTemplateWithCustomerNameAndResetUrl() {
+0076 |         mail().passwordReset("customer@example.test", "opaque-reset-token", "Nguyễn An");
+0077 |         assertEquals(1, requests.get());
+0078 |         assertEquals("Bearer test-key", authorization.get());
+0079 |         assertEquals("customer@example.test", message.get().get("to").get(0).asText());
+0080 |         assertTrue(message.get().get("subject").asText().contains("Reset"));
+0081 |         var template = message.get().get("template");
+0082 |         assertEquals("password-reset", template.get("id").asText());
+0083 |         var variables = template.get("variables");
+0084 |         assertEquals("https://cinema.example.test/reset-password#token=opaque-reset-token", variables.get("RESET_URL").asText());
+0085 |         assertEquals("Nguyễn An", variables.get("USER_NAME").asText());
+0086 |         assertFalse(message.get().has("text"));
+0087 |         assertFalse(message.get().has("html"));
+0088 |         assertFalse(message.get().has("react"));
+0089 |     }
+0090 | 
+0091 |     @Test
+0092 |     void rejectedTemplateIsDeliveryUnavailableWithoutRetrying() {
+0093 |         status = 422;
+0094 |         response = "{\"message\":\"private-template-details\"}";
+0095 |         var error = assertThrows(IdentityMail.DeliveryUnavailable.class,
+0096 |             () -> mail().passwordReset("customer@example.test", "opaque-reset-token", "Customer"));
+0097 |         assertFalse(error.getMessage().contains("private-template-details"));
+0098 |         assertNull(error.getCause());
+0099 |         assertEquals(1, requests.get());
+0100 |     }
+0101 | 
+0102 |     @ParameterizedTest
+0103 |     @ValueSource(ints = {401, 403, 422, 429, 500})
+0104 |     void providerFailureIsSanitizedWithoutRetrying(int providerStatus) {
+0105 |         status = providerStatus;
+0106 |         response = "{\"message\":\"private-provider-details\"}";
+0107 |         var error = assertThrows(IdentityMail.DeliveryUnavailable.class,
+0108 |             () -> mail().verification("customer@example.test", "012345"));
+0109 |         assertFalse(error.getMessage().contains("private-provider-details"));
+0110 |         assertNull(error.getCause());
+0111 |         assertEquals(1, requests.get());
+0112 |     }
+0113 | 
+0114 |     @ParameterizedTest
+0115 |     @ValueSource(strings = {"{}", "{\"id\":\"\"}", "null", "not-json"})
+0116 |     void invalidSuccessResponseDoesNotReportDelivery(String body) {
+0117 |         response = body;
+0118 |         assertThrows(IdentityMail.DeliveryUnavailable.class,
+0119 |             () -> mail().verification("customer@example.test", "012345"));
+0120 |     }
+0121 | 
+0122 |     @Test
+0123 |     void missingCredentialsOrSenderDoesNotContactProvider() {
+0124 |         for (var config : new String[][] {{"", "cinema@example.test"}, {"test-key", ""}}) {
+0125 |             var mail = new ResendIdentityMail(config[0], config[1], baseUrl, "http://localhost:5173");
+0126 |             assertThrows(IdentityMail.DeliveryUnavailable.class,
+0127 |                 () -> mail.verification("customer@example.test", "012345"));
+0128 |         }
+0129 |         assertEquals(0, requests.get());
+0130 |     }
+0131 | 
+0132 |     @Test
+0133 |     void connectionFailureIsDeliveryUnavailable() {
+0134 |         server.stop(0);
+0135 |         assertThrows(IdentityMail.DeliveryUnavailable.class,
+0136 |             () -> mail().verification("customer@example.test", "012345"));
+0137 |     }
+0138 | 
+0139 |     @Test
+0140 |     void configurationSelectsExactlyOneMailAdapter() {
+0141 |         var context = new ApplicationContextRunner().withUserConfiguration(ResendIdentityMail.class, SmtpIdentityMail.class);
+0142 |         context.run(application -> assertInstanceOf(ResendIdentityMail.class, application.getBean(IdentityMail.class)));
+0143 |         context.withPropertyValues("identity.mail-provider=smtp")
+0144 |             .run(application -> assertInstanceOf(SmtpIdentityMail.class, application.getBean(IdentityMail.class)));
+0145 |     }
+0146 | }
+----- END TEST FILE 21 -----
+
+----- BEGIN TEST FILE 22 -----
+Test Class: PaymentProvidersTests
+Source Path: backend/src/test/java/com/se113/movie_ticket_ms/modules/payment/PaymentProvidersTests.java
+Java Source Code:
+0001 | package com.se113.movie_ticket_ms.modules.payment;
+0002 | 
+0003 | import com.se113.movie_ticket_ms.modules.payment.infrastructure.*;
+0004 | import java.math.BigDecimal;
+0005 | import java.time.Instant;
+0006 | import org.junit.jupiter.api.Test;
+0007 | import org.springframework.mock.env.MockEnvironment;
+0008 | import static org.junit.jupiter.api.Assertions.*;
+0009 | 
+0010 | class PaymentProvidersTests {
+0011 |     @Test void sepayCodePreservesFullUuidInExactly25UppercaseBase36Characters() throws Exception {
+0012 |         var ids=new java.util.ArrayList<java.util.UUID>(java.util.List.of(new java.util.UUID(0,0),new java.util.UUID(-1,-1)));
+0013 |         for(int n=0;n<100;n++)ids.add(java.util.UUID.randomUUID());
+0014 |         var codes=new java.util.HashSet<String>();
+0015 |         for(var id:ids){
+0016 |             var order=new com.se113.movie_ticket_ms.modules.payment.application.PaymentProvider.Order(id,java.util.UUID.randomUUID(),java.util.UUID.randomUUID(),BigDecimal.TEN,"VND",null,null,Instant.now());
+0017 |             String code=SePayTestProvider.code(order);
+0018 |             assertTrue(code.matches("MT[0-9A-Z]{25}"));assertEquals(27,code.length());assertTrue(codes.add(code));
+0019 |             assertEquals(new java.math.BigInteger(id.toString().replace("-",""),16),new java.math.BigInteger(code.substring(2),36));
+0020 |             var checkout=new SePayTestProvider("fixture-account","ACB","fixture-token").create(order);
+0021 |             assertEquals(code,checkout.orderReference());assertTrue(checkout.qrUrl().contains("des="+code));
+0022 |         }
+0023 |         String sampleFile=System.getProperty("sepay.code.sample");
+0024 |         if(sampleFile!=null){
+0025 |             var id=java.util.UUID.randomUUID();var order=new com.se113.movie_ticket_ms.modules.payment.application.PaymentProvider.Order(id,java.util.UUID.randomUUID(),java.util.UUID.randomUUID(),new BigDecimal("10000"),"VND",null,null,Instant.now());
+0026 |             var path=java.nio.file.Path.of(sampleFile);java.nio.file.Files.createDirectories(path.getParent());
+0027 |             java.nio.file.Files.writeString(path,tools.jackson.databind.json.JsonMapper.builder().build().writeValueAsString(java.util.Map.of("attemptId",id,"code",SePayTestProvider.code(order))));
+0028 |         }
+0029 |     }
+0030 |     @Test void environmentAndQuoteAreServerControlled(){
+0031 |         var env=new MockEnvironment();var providers=new PaymentProviders(env);
+0032 |         assertTrue(providers.methods().isEmpty());
+0033 |         assertThrows(IllegalArgumentException.class,()->providers.get("PAYPAL","LIVE"));
+0034 |         env.setProperty("payment.fake.enabled","true");assertTrue(providers.methods().contains("FAKE"));
+0035 |         env.setActiveProfiles("prod");assertFalse(providers.methods().contains("FAKE"));
+0036 |         env.setProperty("payment.paypal.enabled","true");env.setProperty("payment.paypal.usd-per-vnd","0.00004");
+0037 |         env.setProperty("payment.paypal.quote-source","fixture");env.setProperty("payment.paypal.quote-time","2026-11-01T00:00:00Z");
+0038 |         var q=providers.quote("CARD",new BigDecimal("250000"),Instant.parse("2026-11-30T00:00:00Z"));
+0039 |         assertEquals(new BigDecimal("10.00"),q.amount());assertEquals("SANDBOX",q.environment());assertEquals("USD",q.currency());
+0040 |         assertFalse(new SePayTestProvider("test-account","test-bank","test-token").capabilities().refund());
+0041 |         assertThrows(IllegalArgumentException.class,()->new FakePaymentProvider("https://example.test","secret"));
+0042 |     }
+0043 | }
+----- END TEST FILE 22 -----
+
+----- BEGIN TEST FILE 23 -----
+Test Class: MyTicketsTests
+Source Path: backend/src/test/java/com/se113/movie_ticket_ms/modules/tickets/MyTicketsTests.java
+Java Source Code:
+0001 | package com.se113.movie_ticket_ms.modules.tickets;
+0002 | 
+0003 | import com.se113.movie_ticket_ms.modules.booking.application.CustomerBookings;
+0004 | import com.se113.movie_ticket_ms.modules.scheduling.application.TicketScreenings;
+0005 | import com.se113.movie_ticket_ms.modules.venue.application.TicketVenues;
+0006 | import com.se113.movie_ticket_ms.modules.tickets.application.MyTickets;
+0007 | import com.se113.movie_ticket_ms.modules.tickets.infrastructure.*;
+0008 | import java.time.Instant;
+0009 | import java.time.temporal.ChronoUnit;
+0010 | import java.util.List;
+0011 | import java.util.Optional;
+0012 | import java.util.UUID;
+0013 | import org.junit.jupiter.api.BeforeEach;
+0014 | import org.junit.jupiter.api.Test;
+0015 | import static org.junit.jupiter.api.Assertions.*;
+0016 | import static org.mockito.Mockito.*;
+0017 | 
+0018 | class MyTicketsTests {
+0019 |     final CustomerBookings bookings = mock(CustomerBookings.class);
+0020 |     final TicketScreenings screenings = mock(TicketScreenings.class);
+0021 |     final TicketVenues venues = mock(TicketVenues.class);
+0022 |     final CustomerTicketRepository repository = mock(CustomerTicketRepository.class);
+0023 |     final TicketQrTokens qr = mock(TicketQrTokens.class);
+0024 |     final MyTickets service = new MyTickets(bookings, screenings, venues, repository, qr);
+0025 |     final UUID customer = UUID.randomUUID(), booking = UUID.randomUUID(), showtime = UUID.randomUUID(), hall = UUID.randomUUID();
+0026 |     final Instant starts = Instant.parse("2026-10-20T12:00:00Z");
+0027 |     @BeforeEach void setup() {
+0028 |         when(bookings.confirmed(customer)).thenReturn(List.of(new CustomerBookings.Purchase(booking, showtime, 5)));
+0029 |         when(screenings.get(showtime)).thenReturn(new TicketScreenings.Screening(hall, starts));
+0030 |         when(venues.forHall(hall)).thenReturn(new TicketVenues.AdmissionWindow(30, 15));
+0031 |         when(repository.now()).thenReturn(starts);
+0032 |         stored(0);
+0033 |     }
+0034 |     void stored(int admitted) {
+0035 |         when(repository.forBooking(booking)).thenReturn(Optional.of(new CustomerTicketRepository.StoredTicket(
+0036 |             UUID.randomUUID(), booking, "Original customer name", "{}", admitted, 0, 0, 5 - admitted,
+0037 |             admitted == 5 ? "USED" : admitted == 0 ? "VALID" : "PARTIALLY_USED", new byte[0], "v1", "hash")));
+0038 |     }
+0039 |     @Test void partialCheckInStaysUsableAndClosingBoundaryIsInclusive() {
+0040 |         stored(3);
+0041 |         when(repository.now()).thenReturn(starts.plusSeconds(15 * 60));
+0042 |         var ticket = service.forCustomer(customer).tickets().getFirst();
+0043 |         assertEquals("PARTIALLY_USED", ticket.status());
+0044 |         assertEquals(2, ticket.remainingAdmissions());
+0045 |         assertEquals(starts.minusSeconds(30 * 60), ticket.checkInOpensAt());
+0046 |         when(repository.now()).thenReturn(starts.plusSeconds(15 * 60 + 1));
+0047 |         assertEquals("EXPIRED", service.forCustomer(customer).tickets().getFirst().status());
+0048 |     }
+0049 |     @Test void fullyAdmittedTicketIsUsed() {
+0050 |         stored(5);
+0051 |         var ticket = service.forCustomer(customer).tickets().getFirst();
+0052 |         assertEquals("USED", ticket.status());
+0053 |         assertEquals(0, ticket.remainingAdmissions());
+0054 |     }
+0055 |     @Test void historyUsesInclusiveShowtimeCutoff() {
+0056 |         when(repository.now()).thenReturn(starts.minus(60, ChronoUnit.DAYS), starts.plus(30, ChronoUnit.DAYS),
+0057 |             starts.plus(30, ChronoUnit.DAYS).plusNanos(1));
+0058 |         assertEquals(1, service.forCustomer(customer).tickets().size());
+0059 |         assertEquals(1, service.forCustomer(customer).tickets().size());
+0060 |         assertTrue(service.forCustomer(customer).tickets().isEmpty());
+0061 |     }
+0062 |     @Test void pendingRefundDoesNotTurnAZeroAllowanceIntoUsed() {
+0063 |         when(repository.forBooking(booking)).thenReturn(Optional.of(new CustomerTicketRepository.StoredTicket(
+0064 |             UUID.randomUUID(), booking, "Original customer name", "{}", 3, 0, 2, 0, "AWAITING_REFUND",
+0065 |             new byte[0], "v1", "hash")));
+0066 |         when(qr.recover(any(), eq("v1"), eq("hash"))).thenReturn("original-qr");
+0067 |         var ticket = service.forCustomer(customer).tickets().getFirst();
+0068 |         assertEquals("AWAITING_REFUND", ticket.status());
+0069 |         assertEquals(2, ticket.blockedCount());
+0070 |         assertEquals(0, ticket.remainingAdmissions());
+0071 |         assertEquals("original-qr", ticket.qrToken());
+0072 |     }
+0073 |     @Test void openCinemaWindowCanExtendBeyondRecentHistoryCutoff() {
+0074 |         when(venues.forHall(hall)).thenReturn(new TicketVenues.AdmissionWindow(30, 31 * 24 * 60));
+0075 |         when(repository.now()).thenReturn(starts.plus(31, ChronoUnit.DAYS), starts.plus(31, ChronoUnit.DAYS).plusNanos(1));
+0076 |         assertEquals(1, service.forCustomer(customer).tickets().size());
+0077 |         assertTrue(service.forCustomer(customer).tickets().isEmpty());
+0078 |     }
+0079 |     @Test void emptyConfirmedBookingsDoNotReadOtherCustomersTickets() {
+0080 |         when(bookings.confirmed(customer)).thenReturn(List.of());
+0081 |         assertTrue(service.forCustomer(customer).tickets().isEmpty());
+0082 |         verify(repository, never()).forBooking(any());
+0083 |     }
+0084 | }
+----- END TEST FILE 23 -----
+
+----- BEGIN TEST FILE 24 -----
+Test Class: TicketQrTokensTests
+Source Path: backend/src/test/java/com/se113/movie_ticket_ms/modules/tickets/TicketQrTokensTests.java
+Java Source Code:
+0001 | package com.se113.movie_ticket_ms.modules.tickets;
+0002 | 
+0003 | import com.se113.movie_ticket_ms.modules.tickets.infrastructure.TicketQrTokens;
+0004 | import java.nio.ByteBuffer;
+0005 | import java.nio.charset.StandardCharsets;
+0006 | import java.security.MessageDigest;
+0007 | import java.util.Base64;
+0008 | import java.util.HexFormat;
+0009 | import javax.crypto.Cipher;
+0010 | import javax.crypto.spec.GCMParameterSpec;
+0011 | import javax.crypto.spec.SecretKeySpec;
+0012 | import org.junit.jupiter.api.Test;
+0013 | import static org.junit.jupiter.api.Assertions.*;
+0014 | 
+0015 | class TicketQrTokensTests {
+0016 |     @Test void recoversOriginalTokenAndRejectsMissingKeyTamperingAndHashMismatch() throws Exception {
+0017 |         byte[] key = new byte[32], iv = new byte[12];
+0018 |         byte[] token = "test-ticket-secret".getBytes(StandardCharsets.UTF_8);
+0019 |         var cipher = Cipher.getInstance("AES/GCM/NoPadding");
+0020 |         cipher.init(Cipher.ENCRYPT_MODE, new SecretKeySpec(key, "AES"), new GCMParameterSpec(128, iv));
+0021 |         cipher.updateAAD("v1".getBytes(StandardCharsets.UTF_8));
+0022 |         byte[] encrypted = cipher.doFinal(token);
+0023 |         byte[] packed = ByteBuffer.allocate(iv.length + encrypted.length).put(iv).put(encrypted).array();
+0024 |         String hash = HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(token));
+0025 |         var qr = new TicketQrTokens("{\"v1\":\"" + Base64.getEncoder().encodeToString(key) + "\"}");
+0026 |         assertEquals("test-ticket-secret", qr.recover(packed, "v1", hash));
+0027 |         assertNull(qr.recover(packed, "v2", hash));
+0028 |         assertNull(new TicketQrTokens("").recover(packed, "v1", hash));
+0029 |         assertNull(qr.recover(packed, "v1", "00".repeat(32)));
+0030 |         packed[packed.length - 1] ^= 1;
+0031 |         assertNull(qr.recover(packed, "v1", hash));
+0032 |     }
+0033 | }
+----- END TEST FILE 24 -----
+
+----- BEGIN TEST FILE 25 -----
+Test Class: RecoveryReadOnlyTests
+Source Path: backend/src/test/java/com/se113/movie_ticket_ms/shared/api/RecoveryReadOnlyTests.java
+Java Source Code:
+0001 | package com.se113.movie_ticket_ms.shared.api;
+0002 | 
+0003 | import org.junit.jupiter.params.ParameterizedTest;
+0004 | import org.junit.jupiter.params.provider.CsvSource;
+0005 | import org.springframework.mock.web.MockFilterChain;
+0006 | import org.springframework.mock.web.MockHttpServletRequest;
+0007 | import org.springframework.mock.web.MockHttpServletResponse;
+0008 | import static org.junit.jupiter.api.Assertions.*;
+0009 | 
+0010 | class RecoveryReadOnlyTests {
+0011 |     @ParameterizedTest
+0012 |     @CsvSource({
+0013 |         "POST,/api/v1/bookings/holds",
+0014 |         "POST,/api/v1/bookings/example/payment-attempts",
+0015 |         "POST,/api/v1/payments/webhooks/sepay",
+0016 |         "POST,/api/v1/staff/bookings/example/admission",
+0017 |         "POST,/api/v1/admin/refund-requests/example/decision",
+0018 |         "POST,/api/v1/identity/register",
+0019 |         "DELETE,/api/v1/admin/showtimes/example",
+0020 |         "GET,/login/oauth2/code/google",
+0021 |         "GET,/oauth2/authorization/google"
+0022 |     })
+0023 |     void blocksRecoveryChangesBeforeHandlers(String method, String path) throws Exception {
+0024 |         var response = new MockHttpServletResponse();
+0025 |         var chain = new MockFilterChain();
+0026 |         var request = new MockHttpServletRequest(method, path);
+0027 |         request.setServletPath(path);
+0028 |         new RecoveryReadOnly().doFilter(request, response, chain);
+0029 |         assertNull(chain.getRequest());
+0030 |         assertEquals(503, response.getStatus());
+0031 |         assertTrue(response.getContentAsString().contains("RECOVERY_READ_ONLY"));
+0032 |     }
+0033 | 
+0034 |     @ParameterizedTest
+0035 |     @CsvSource({
+0036 |         "GET,/api/v1/health",
+0037 |         "GET,/api/v1/admin/bookings",
+0038 |         "POST,/api/v1/identity/login",
+0039 |         "POST,/api/v1/identity/logout"
+0040 |     })
+0041 |     void forwardsReadsAndLocalSessionActionsToExistingSecurity(String method, String path) throws Exception {
+0042 |         var request = new MockHttpServletRequest(method, path);
+0043 |         request.setServletPath(path);
+0044 |         var chain = new MockFilterChain();
+0045 |         new RecoveryReadOnly().doFilter(request, new MockHttpServletResponse(), chain);
+0046 |         assertSame(request, chain.getRequest());
+0047 |     }
+0048 | }
+----- END TEST FILE 25 -----
+
+==================================================
+FINAL INSTRUCTION
+==================================================
+
+Analyze all supplied classes. Return valid JSON only.
+

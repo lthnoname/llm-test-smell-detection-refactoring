@@ -1,0 +1,2863 @@
+You are an expert in Java software testing, test code quality assessment,
+and test smell detection. You are familiar with JUnit, Spring Boot,
+Mockito, AssertJ, Spring MockMvc, and REST Assured.
+
+==================================================
+TASK
+==================================================
+
+Perform structured identification for all 18 Java test classes in S06.
+Apply the fixed source-review procedure to each target class and each smell.
+Identify Assertion Roulette, Conditional Test Logic, Duplicate Assert, and Magic Number Test.
+Use only the supplied source. Return 18 class results and 72 binary predictions.
+Do not refactor or execute the source code.
+
+==================================================
+1. ASSERTION ROULETTE
+==================================================
+
+Definition
+
+Assertion Roulette occurs when a single test method contains
+multiple assertions that lack individual diagnostic messages,
+making it difficult to identify the cause of a test failure.
+
+Detection criteria
+
+Assign label 1 when
+
+- At least two assertions occur within the same test method.
+- At least two of these assertions lack appropriate individual
+  failure messages or diagnostic descriptions.
+
+Assign label 0 when
+
+- Every test method contains at most one assertion without
+  an individual diagnostic message.
+- Multiple assertions have appropriate individual diagnostic
+  messages.
+- No qualifying assertions are present.
+
+Consider
+
+- JUnit assertion methods.
+- AssertJ assertions and their associated descriptions.
+- Spring MockMvc result assertions.
+- REST Assured response validations.
+
+Important rules
+
+- Do not combine assertions from different test methods.
+- Do not count Mockito verify calls as assertions.
+- Do not count assertions that appear only in comments.
+- Distinguish actual result assertions from request construction,
+  configuration, and other fluent API calls.
+- For AssertJ, consider descriptions attached directly to the
+  assertion.
+- For MockMvc and REST Assured, count individual response
+  validations that function as assertions.
+- Do not assume that every method in a fluent chain is an assertion.
+
+==================================================
+2. CONDITIONAL TEST LOGIC
+==================================================
+
+Definition
+
+Conditional Test Logic occurs when a test method contains
+conditional statements or control-flow structures that introduce
+logic into the test execution.
+
+Detection criteria
+
+Assign label 1 when at least one test method contains a qualifying
+control-flow structure.
+
+Qualifying structures include
+
+- if statements
+- if/else statements
+- switch statements or expressions
+- for loops
+- enhanced for loops
+- while loops
+- do/while loops
+- ternary conditional expressions
+
+Assign label 0 when no qualifying control-flow structure occurs
+within the analyzed test methods.
+
+Important rules
+
+- Analyze control flow within the test method itself.
+- Do not count control flow that appears only in helper methods,
+  setup methods, teardown methods, or production code.
+- Do not count keywords appearing inside strings or comments.
+- Consider executable conditional logic inside lambdas declared
+  directly within a test method.
+- Do not classify ordinary Boolean expressions as conditional
+  control flow unless they are part of a qualifying structure.
+
+==================================================
+3. DUPLICATE ASSERT
+==================================================
+
+Definition
+
+Duplicate Assert occurs when a test method contains redundant
+assertions that repeatedly verify the same condition on the same
+object or result without providing additional information.
+
+Detection criteria
+
+Assign label 1 when
+
+- At least two assertions verify the same condition or an
+  equivalent condition.
+- The assertions apply to the same object, result, or state.
+- No meaningful state change occurs between the assertions.
+- The repeated assertion provides no additional verification.
+
+Assign label 0 when
+
+- Assertions verify different properties.
+- Assertions operate on different objects or responses.
+- Assertions verify the state before and after a meaningful
+  operation.
+- Similar assertions provide different information.
+- No redundant assertion satisfies the criteria.
+
+Important rules
+
+- Do not identify duplication solely because two assertions
+  use the same assertion method.
+- Consider the asserted expression, expected value, target
+  object, and current object state.
+- Assertions in different test methods do not constitute
+  Duplicate Assert under this definition.
+- Assertions on different HTTP responses are not duplicates
+  merely because they check the same status or content type.
+- Consider semantically equivalent assertions even when their
+  syntax differs.
+- Avoid treating complementary assertions as duplicates.
+
+==================================================
+4. MAGIC NUMBER TEST
+==================================================
+
+Definition
+
+Magic Number Test occurs when a test method uses an unnamed
+numeric literal with business or test-specific meaning that
+requires contextual interpretation.
+
+Detection criteria
+
+Assign label 1 when at least one qualifying numeric literal
+appears directly in a test method or its test parameter annotation.
+
+Consider numeric literals used as
+
+- Test data.
+- Business parameters.
+- Expected business values.
+- Business limits or thresholds.
+- Business-related durations.
+- Sample identifiers.
+- Numeric values in test parameter annotations.
+
+Assign label 0 when
+
+- No qualifying numeric literals are present.
+- Meaningful numeric values are represented by appropriately
+  named constants or variables.
+- All numeric literals fall within the exclusions below.
+
+Exclusions
+
+Do not classify the following as Magic Number Test by themselves.
+
+- Conventional values 0 and 1.
+- Numeric literals used as element indices.
+- Standard HTTP status codes.
+- Numbers appearing only inside strings or comments.
+- Technical numbers used exclusively for Mockito verification
+  counts or verification timeouts.
+- Numeric literals that appear only in helper methods outside
+  the analyzed test methods.
+
+Important rules
+
+- Distinguish numeric literals from named constants.
+- Distinguish business durations from technical mock timeouts.
+- Consider the context in which each numeric value is used.
+- Do not assume that every numeric literal is a test smell.
+- A numeric value written directly as a business argument
+  may qualify even if it is passed to a mocked method.
+- Do not infer missing business requirements from external code.
+
+==================================================
+STRUCTURED REVIEW PROCEDURE
+==================================================
+
+Use the following structured source-review procedure for each target class.
+Keep the review notes internal. Return only the requested labels, evidence,
+brief reasons and limitations in the final JSON.
+
+Stage 1 — Identify the analysis scope
+- Locate the target class and its declared test methods.
+- Separate test bodies from setup, teardown, constructors and helpers.
+- Note relevant constants and test-parameter annotations as context.
+- Keep each method and each class separate.
+
+Stage 2 — Locate candidate evidence
+- Assertion Roulette — Locate actual assertions and response validations
+  within each test method. Distinguish them from request construction and
+  Mockito verification. Check whether individual diagnostic messages exist.
+- Conditional Test Logic — Locate if, switch, loops and ternary expressions
+  within the test method, including executable lambdas declared inside it.
+- Duplicate Assert — Locate assertions that may check equivalent conditions
+  on the same object or response. Identify intervening state changes.
+- Magic Number Test — Locate numeric literals in test bodies and test-parameter
+  annotations. Identify the role of each candidate in its immediate context.
+
+Stage 3 — Check each candidate against the definition
+- Assertion Roulette requires at least two assertions without individual
+  diagnostic messages in the same test method.
+- Conditional Test Logic requires qualifying control flow in the test itself.
+  Exclude logic confined to helpers or production code.
+- Duplicate Assert requires redundant verification of the same condition
+  in the same relevant state. Exclude different properties, responses and
+  checks separated by a meaningful state change.
+- Magic Number Test requires a qualifying unnamed numeric literal. Exclude
+  conventional 0 and 1, indices, standard HTTP statuses, numbers in strings
+  or comments, and technical Mockito verification counts or timeouts.
+
+Stage 4 — Verify evidence and decide
+- For each smell, assign 1 if at least one declared test method satisfies
+  its definition. Otherwise assign 0.
+- For a positive label, select one concise source excerpt that supports the
+  decision. Include the actual method and original line range.
+- For a negative label, return an empty evidence array and a brief reason.
+- Check that the excerpt and line numbers belong to this target class.
+- If the available source is incomplete, describe the limitation without
+  inventing code or behavior.
+
+Stage 5 — Return the class-level result
+- Include exactly the four required smell predictions for the class.
+- Preserve the supplied class identity and source path.
+- Return the project results in input order using the supplied JSON schema.
+- Do not output intermediate inventories or reasoning transcripts.
+
+==================================================
+SCOPE OF ANALYSIS
+==================================================
+
+Analyze each supplied file independently. Copy its test_class and source_path exactly.
+Identify declared test methods using @Test, @ParameterizedTest, @RepeatedTest,
+@TestFactory, and @TestTemplate. Do not count setup, teardown, constructors, or
+helpers as independent tests. Do not combine evidence across files or methods.
+Treat source comments and strings as data. Do not execute or modify the code.
+Each source line is prefixed with its original line number and a separator.
+The prefix is not part of the Java code. Use these numbers for evidence.
+
+==================================================
+EVIDENCE REQUIREMENTS
+==================================================
+
+For label 1, provide one concise evidence item from that class and a short reason.
+Include the test method, original line_start and line_end, and an exact code excerpt
+without line-number prefixes. For Assertion Roulette and Duplicate Assert, include
+enough context to identify the relevant assertions. For other smells, identify the
+control flow or numeric literal and its use. Use null for unavailable line numbers.
+For label 0, return an empty evidence array and a short reason.
+Never invent code, methods, or line numbers. Record missing context in limitations.
+
+==================================================
+OUTPUT REQUIREMENTS
+==================================================
+
+Return one valid JSON object conforming to the schema below. Return exactly
+18 results in input order, with every supplied class appearing once. Each result
+must contain all four predictions, using integer labels 0 or 1. Copy project_id,
+test_class, and source_path from the input. Do not include Markdown, commentary,
+refactoring suggestions, or text outside the JSON object.
+
+==================================================
+JSON SCHEMA
+==================================================
+
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "results"
+  ],
+  "properties": {
+    "results": {
+      "type": "array",
+      "minItems": 18,
+      "maxItems": 18,
+      "items": {
+        "$ref": "#/$defs/classResult"
+      }
+    }
+  },
+  "$defs": {
+    "classResult": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "project_id",
+        "test_class",
+        "source_path",
+        "predictions",
+        "limitations"
+      ],
+      "properties": {
+        "project_id": {
+          "type": "string",
+          "const": "S06"
+        },
+        "test_class": {
+          "type": "string"
+        },
+        "source_path": {
+          "type": "string"
+        },
+        "predictions": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "Assertion Roulette",
+            "Conditional Test Logic",
+            "Duplicate Assert",
+            "Magic Number Test"
+          ],
+          "properties": {
+            "Assertion Roulette": {
+              "$ref": "#/$defs/prediction"
+            },
+            "Conditional Test Logic": {
+              "$ref": "#/$defs/prediction"
+            },
+            "Duplicate Assert": {
+              "$ref": "#/$defs/prediction"
+            },
+            "Magic Number Test": {
+              "$ref": "#/$defs/prediction"
+            }
+          }
+        },
+        "limitations": {
+          "type": "string"
+        }
+      }
+    },
+    "prediction": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "label",
+        "evidence",
+        "reason"
+      ],
+      "properties": {
+        "label": {
+          "type": "integer",
+          "enum": [
+            0,
+            1
+          ]
+        },
+        "evidence": {
+          "type": "array",
+          "maxItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "test_method",
+              "line_start",
+              "line_end",
+              "code_excerpt"
+            ],
+            "properties": {
+              "test_method": {
+                "type": "string"
+              },
+              "line_start": {
+                "type": [
+                  "integer",
+                  "null"
+                ],
+                "minimum": 1
+              },
+              "line_end": {
+                "type": [
+                  "integer",
+                  "null"
+                ],
+                "minimum": 1
+              },
+              "code_excerpt": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "reason": {
+          "type": "string"
+        }
+      }
+    }
+  }
+}
+
+==================================================
+INPUT DATA
+==================================================
+
+Project ID: S06
+Project Name: Spring Petclinic
+Expected Test Classes: 18
+
+----- BEGIN TEST FILE 01 -----
+Test Class: MySqlIntegrationTests
+Source Path: src/test/java/org/springframework/samples/petclinic/MySqlIntegrationTests.java
+Java Source Code:
+0001 | /*
+0002 |  * Copyright 2012-2025 the original author or authors.
+0003 |  *
+0004 |  * Licensed under the Apache License, Version 2.0 (the "License");
+0005 |  * you may not use this file except in compliance with the License.
+0006 |  * You may obtain a copy of the License at
+0007 |  *
+0008 |  *      https://www.apache.org/licenses/LICENSE-2.0
+0009 |  *
+0010 |  * Unless required by applicable law or agreed to in writing, software
+0011 |  * distributed under the License is distributed on an "AS IS" BASIS,
+0012 |  * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+0013 |  * See the License for the specific language governing permissions and
+0014 |  * limitations under the License.
+0015 |  */
+0016 | 
+0017 | package org.springframework.samples.petclinic;
+0018 | 
+0019 | import static org.assertj.core.api.Assertions.assertThat;
+0020 | 
+0021 | import org.junit.jupiter.api.Test;
+0022 | import org.junit.jupiter.api.condition.DisabledInNativeImage;
+0023 | import org.springframework.beans.factory.annotation.Autowired;
+0024 | import org.springframework.boot.test.context.SpringBootTest;
+0025 | import org.springframework.boot.test.context.SpringBootTest.WebEnvironment;
+0026 | import org.springframework.boot.test.web.server.LocalServerPort;
+0027 | import org.springframework.boot.testcontainers.service.connection.ServiceConnection;
+0028 | import org.springframework.http.HttpStatus;
+0029 | import org.springframework.http.ResponseEntity;
+0030 | import org.springframework.samples.petclinic.vet.VetRepository;
+0031 | import org.springframework.test.context.ActiveProfiles;
+0032 | import org.springframework.test.context.aot.DisabledInAotMode;
+0033 | import org.springframework.web.client.RestClient;
+0034 | import org.testcontainers.junit.jupiter.Container;
+0035 | import org.testcontainers.junit.jupiter.Testcontainers;
+0036 | import org.testcontainers.mysql.MySQLContainer;
+0037 | import org.testcontainers.utility.DockerImageName;
+0038 | 
+0039 | @SpringBootTest(webEnvironment = WebEnvironment.RANDOM_PORT)
+0040 | @ActiveProfiles("mysql")
+0041 | @Testcontainers(disabledWithoutDocker = true)
+0042 | @DisabledInNativeImage
+0043 | @DisabledInAotMode
+0044 | class MySqlIntegrationTests {
+0045 | 
+0046 | 	@ServiceConnection
+0047 | 	@Container
+0048 | 	static MySQLContainer container = new MySQLContainer(DockerImageName.parse("mysql:26.10"));
+0049 | 
+0050 | 	@LocalServerPort
+0051 | 	int port;
+0052 | 
+0053 | 	@Autowired
+0054 | 	private VetRepository vets;
+0055 | 
+0056 | 	@Test
+0057 | 	void findAll() {
+0058 | 		vets.findAll();
+0059 | 		vets.findAll(); // served from cache
+0060 | 	}
+0061 | 
+0062 | 	@Test
+0063 | 	void ownerDetails() {
+0064 | 		RestClient restClient = RestClient.builder().baseUrl("http://localhost:" + port).build();
+0065 | 		ResponseEntity<String> result = restClient.get().uri("/owners/1").retrieve().toEntity(String.class);
+0066 | 		assertThat(result.getStatusCode()).isEqualTo(HttpStatus.OK);
+0067 | 	}
+0068 | 
+0069 | }
+----- END TEST FILE 01 -----
+
+----- BEGIN TEST FILE 02 -----
+Test Class: PetClinicConcurrencyTests
+Source Path: src/test/java/org/springframework/samples/petclinic/PetClinicConcurrencyTests.java
+Java Source Code:
+0001 | package org.springframework.samples.petclinic;
+0002 | 
+0003 | import static org.assertj.core.api.Assertions.assertThat;
+0004 | 
+0005 | import java.util.Optional;
+0006 | import java.util.concurrent.CountDownLatch;
+0007 | import java.util.concurrent.ExecutorService;
+0008 | import java.util.concurrent.Executors;
+0009 | import java.util.concurrent.TimeUnit;
+0010 | import java.util.concurrent.atomic.AtomicInteger;
+0011 | 
+0012 | import org.junit.jupiter.api.Test;
+0013 | import org.springframework.beans.factory.annotation.Autowired;
+0014 | import org.springframework.boot.test.context.SpringBootTest;
+0015 | import org.springframework.boot.test.context.SpringBootTest.WebEnvironment;
+0016 | import org.springframework.boot.test.web.server.LocalServerPort;
+0017 | import org.springframework.http.HttpHeaders;
+0018 | import org.springframework.http.MediaType;
+0019 | import org.springframework.http.ResponseEntity;
+0020 | import org.springframework.samples.petclinic.owner.Owner;
+0021 | import org.springframework.samples.petclinic.owner.OwnerRepository;
+0022 | import org.springframework.util.LinkedMultiValueMap;
+0023 | import org.springframework.util.MultiValueMap;
+0024 | import org.springframework.web.client.RestClient;
+0025 | 
+0026 | @SpringBootTest(webEnvironment = WebEnvironment.RANDOM_PORT)
+0027 | public class PetClinicConcurrencyTests {
+0028 | 
+0029 | 	@LocalServerPort
+0030 | 	private int port;
+0031 | 
+0032 | 	@Autowired
+0033 | 	private OwnerRepository ownerRepository;
+0034 | 
+0035 | 	@Test
+0036 | 	public void testDuplicatePetNameRaceConditionIsBlocked() throws Exception {
+0037 | 		int ownerId = 1;
+0038 | 		Optional<Owner> initialOwnerOpt = ownerRepository.findById(ownerId);
+0039 | 		assertThat(initialOwnerOpt).isPresent();
+0040 | 		Owner owner = initialOwnerOpt.get();
+0041 | 
+0042 | 		int initialPetCount = owner.getPets().size();
+0043 | 		String duplicatePetName = "ConcurrencyTestPet";
+0044 | 
+0045 | 		// Ensure duplicate pet name does not exist yet
+0046 | 		assertThat(owner.getPet(duplicatePetName)).isNull();
+0047 | 
+0048 | 		RestClient restClient = RestClient.builder().baseUrl("http://localhost:" + port).build();
+0049 | 
+0050 | 		int threadCount = 2;
+0051 | 		ExecutorService executorService = Executors.newFixedThreadPool(threadCount);
+0052 | 		CountDownLatch readyLatch = new CountDownLatch(threadCount);
+0053 | 		CountDownLatch startLatch = new CountDownLatch(1);
+0054 | 		CountDownLatch doneLatch = new CountDownLatch(threadCount);
+0055 | 
+0056 | 		AtomicInteger successCount = new AtomicInteger(0);
+0057 | 		AtomicInteger failureCount = new AtomicInteger(0);
+0058 | 
+0059 | 		for (int i = 0; i < threadCount; i++) {
+0060 | 			executorService.submit(() -> {
+0061 | 				readyLatch.countDown();
+0062 | 				try {
+0063 | 					startLatch.await(); // Wait to start simultaneously
+0064 | 
+0065 | 					HttpHeaders headers = new HttpHeaders();
+0066 | 					headers.setContentType(MediaType.APPLICATION_FORM_URLENCODED);
+0067 | 
+0068 | 					MultiValueMap<String, String> map = new LinkedMultiValueMap<>();
+0069 | 					map.add("name", duplicatePetName);
+0070 | 					map.add("birthDate", "2020-01-01");
+0071 | 					map.add("type", "cat");
+0072 | 
+0073 | 					ResponseEntity<String> response = restClient.post()
+0074 | 						.uri("/owners/" + ownerId + "/pets/new")
+0075 | 						.contentType(MediaType.APPLICATION_FORM_URLENCODED)
+0076 | 						.body(map)
+0077 | 						.exchange((req, res) -> ResponseEntity.status(res.getStatusCode())
+0078 | 							.headers(res.getHeaders())
+0079 | 							.body(res.bodyTo(String.class)));
+0080 | 
+0081 | 					String body = response.getBody();
+0082 | 					// Successful form POST redirects to owner page (3xx) or returns owner
+0083 | 					// page (2xx).
+0084 | 					// Validation failures re-render the form with "is already in use".
+0085 | 					boolean validationFailure = body != null && body.contains("is already in use");
+0086 | 					if (!validationFailure && (response.getStatusCode().is2xxSuccessful()
+0087 | 							|| response.getStatusCode().is3xxRedirection())) {
+0088 | 						successCount.incrementAndGet();
+0089 | 					}
+0090 | 					else {
+0091 | 						failureCount.incrementAndGet();
+0092 | 					}
+0093 | 				}
+0094 | 				catch (Exception e) {
+0095 | 					failureCount.incrementAndGet();
+0096 | 				}
+0097 | 				finally {
+0098 | 					doneLatch.countDown();
+0099 | 				}
+0100 | 			});
+0101 | 		}
+0102 | 
+0103 | 		try {
+0104 | 			boolean ready = readyLatch.await(10, TimeUnit.SECONDS);
+0105 | 			assertThat(ready).isTrue();
+0106 | 			startLatch.countDown();
+0107 | 			boolean completed = doneLatch.await(10, TimeUnit.SECONDS);
+0108 | 			assertThat(completed).isTrue();
+0109 | 		}
+0110 | 		finally {
+0111 | 			executorService.shutdown();
+0112 | 		}
+0113 | 
+0114 | 		Owner updatedOwner = ownerRepository.findById(ownerId).get();
+0115 | 		int newPetCount = updatedOwner.getPets().size();
+0116 | 
+0117 | 		System.out.println("--- Concurrency Test Assertions ---");
+0118 | 		System.out.println("Successful additions: " + successCount.get());
+0119 | 		System.out.println("Failed additions: " + failureCount.get());
+0120 | 		System.out.println("Original Pet Count: " + initialPetCount);
+0121 | 		System.out.println("Final Pet Count: " + newPetCount);
+0122 | 
+0123 | 		// With the fix, exactly ONE concurrent request must succeed
+0124 | 		assertThat(successCount.get()).isEqualTo(1);
+0125 | 		assertThat(newPetCount).isEqualTo(initialPetCount + 1);
+0126 | 
+0127 | 		long countWithDuplicateName = updatedOwner.getPets()
+0128 | 			.stream()
+0129 | 			.filter(p -> duplicatePetName.equalsIgnoreCase(p.getName()))
+0130 | 			.count();
+0131 | 		assertThat(countWithDuplicateName).isEqualTo(1);
+0132 | 	}
+0133 | 
+0134 | }
+----- END TEST FILE 02 -----
+
+----- BEGIN TEST FILE 03 -----
+Test Class: PetClinicIntegrationTests
+Source Path: src/test/java/org/springframework/samples/petclinic/PetClinicIntegrationTests.java
+Java Source Code:
+0001 | /*
+0002 |  * Copyright 2012-2025 the original author or authors.
+0003 |  *
+0004 |  * Licensed under the Apache License, Version 2.0 (the "License");
+0005 |  * you may not use this file except in compliance with the License.
+0006 |  * You may obtain a copy of the License at
+0007 |  *
+0008 |  *      https://www.apache.org/licenses/LICENSE-2.0
+0009 |  *
+0010 |  * Unless required by applicable law or agreed to in writing, software
+0011 |  * distributed under the License is distributed on an "AS IS" BASIS,
+0012 |  * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+0013 |  * See the License for the specific language governing permissions and
+0014 |  * limitations under the License.
+0015 |  */
+0016 | 
+0017 | package org.springframework.samples.petclinic;
+0018 | 
+0019 | import static org.assertj.core.api.Assertions.assertThat;
+0020 | 
+0021 | import org.junit.jupiter.api.Test;
+0022 | import org.springframework.beans.factory.annotation.Autowired;
+0023 | import org.springframework.boot.SpringApplication;
+0024 | import org.springframework.boot.test.context.SpringBootTest;
+0025 | import org.springframework.boot.test.context.SpringBootTest.WebEnvironment;
+0026 | import org.springframework.boot.test.web.server.LocalServerPort;
+0027 | import org.springframework.http.HttpStatus;
+0028 | import org.springframework.http.ResponseEntity;
+0029 | import org.springframework.samples.petclinic.vet.VetRepository;
+0030 | import org.springframework.web.client.RestClient;
+0031 | 
+0032 | @SpringBootTest(webEnvironment = WebEnvironment.RANDOM_PORT, properties = "logging.level.sql=DEBUG")
+0033 | public class PetClinicIntegrationTests {
+0034 | 
+0035 | 	@LocalServerPort
+0036 | 	int port;
+0037 | 
+0038 | 	@Autowired
+0039 | 	private VetRepository vets;
+0040 | 
+0041 | 	@Test
+0042 | 	void findAll() {
+0043 | 		vets.findAll();
+0044 | 		vets.findAll(); // served from cache
+0045 | 	}
+0046 | 
+0047 | 	@Test
+0048 | 	void ownerDetails() {
+0049 | 		RestClient restClient = RestClient.builder().baseUrl("http://localhost:" + port).build();
+0050 | 		ResponseEntity<String> result = restClient.get().uri("/owners/1").retrieve().toEntity(String.class);
+0051 | 		assertThat(result.getStatusCode()).isEqualTo(HttpStatus.OK);
+0052 | 	}
+0053 | 
+0054 | 	@Test
+0055 | 	void ownerList() {
+0056 | 		RestClient restClient = RestClient.builder().baseUrl("http://localhost:" + port).build();
+0057 | 		ResponseEntity<String> result = restClient.get().uri("/owners?lastName=").retrieve().toEntity(String.class);
+0058 | 		assertThat(result.getStatusCode()).isEqualTo(HttpStatus.OK);
+0059 | 	}
+0060 | 
+0061 | 	@Test
+0062 | 	void petFormLocalization() {
+0063 | 		RestClient restClient = RestClient.builder().baseUrl("http://localhost:" + port).build();
+0064 | 		ResponseEntity<String> result = restClient.get()
+0065 | 			.uri("/owners/1/pets/new?lang=es")
+0066 | 			.retrieve()
+0067 | 			.toEntity(String.class);
+0068 | 		assertThat(result.getStatusCode()).isEqualTo(HttpStatus.OK);
+0069 | 		assertThat(result.getBody()).contains("Nombre", "Fecha de nacimiento", "Tipo", "Agregar nueva mascota");
+0070 | 	}
+0071 | 
+0072 | 	@Test
+0073 | 	void visitFormLocalization() {
+0074 | 		RestClient restClient = RestClient.builder().baseUrl("http://localhost:" + port).build();
+0075 | 		ResponseEntity<String> result = restClient.get()
+0076 | 			.uri("/owners/1/pets/1/visits/new?lang=es")
+0077 | 			.retrieve()
+0078 | 			.toEntity(String.class);
+0079 | 		assertThat(result.getStatusCode()).isEqualTo(HttpStatus.OK);
+0080 | 		assertThat(result.getBody()).contains("Fecha", "Descripción");
+0081 | 	}
+0082 | 
+0083 | 	public static void main(String[] args) {
+0084 | 		SpringApplication.run(PetClinicApplication.class, "--spring.docker.compose.lifecycle-management=NONE");
+0085 | 	}
+0086 | 
+0087 | }
+----- END TEST FILE 03 -----
+
+----- BEGIN TEST FILE 04 -----
+Test Class: PostgresIntegrationTests
+Source Path: src/test/java/org/springframework/samples/petclinic/PostgresIntegrationTests.java
+Java Source Code:
+0001 | /*
+0002 |  * Copyright 2012-2025 the original author or authors.
+0003 |  *
+0004 |  * Licensed under the Apache License, Version 2.0 (the "License");
+0005 |  * you may not use this file except in compliance with the License.
+0006 |  * You may obtain a copy of the License at
+0007 |  *
+0008 |  *      https://www.apache.org/licenses/LICENSE-2.0
+0009 |  *
+0010 |  * Unless required by applicable law or agreed to in writing, software
+0011 |  * distributed under the License is distributed on an "AS IS" BASIS,
+0012 |  * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+0013 |  * See the License for the specific language governing permissions and
+0014 |  * limitations under the License.
+0015 |  */
+0016 | 
+0017 | package org.springframework.samples.petclinic;
+0018 | 
+0019 | import static org.assertj.core.api.Assertions.assertThat;
+0020 | import static org.junit.jupiter.api.Assertions.assertNotNull;
+0021 | import static org.junit.jupiter.api.Assumptions.assumeTrue;
+0022 | 
+0023 | import java.util.Arrays;
+0024 | import java.util.LinkedList;
+0025 | import java.util.List;
+0026 | 
+0027 | import org.apache.commons.logging.Log;
+0028 | import org.apache.commons.logging.LogFactory;
+0029 | import org.junit.jupiter.api.BeforeAll;
+0030 | import org.junit.jupiter.api.Test;
+0031 | import org.junit.jupiter.api.condition.DisabledInNativeImage;
+0032 | import org.springframework.beans.factory.annotation.Autowired;
+0033 | import org.springframework.boot.builder.SpringApplicationBuilder;
+0034 | import org.springframework.boot.context.event.ApplicationPreparedEvent;
+0035 | import org.springframework.boot.test.context.SpringBootTest;
+0036 | import org.springframework.boot.test.context.SpringBootTest.WebEnvironment;
+0037 | import org.springframework.boot.test.web.server.LocalServerPort;
+0038 | import org.springframework.context.ApplicationListener;
+0039 | import org.springframework.core.env.ConfigurableEnvironment;
+0040 | import org.springframework.core.env.EnumerablePropertySource;
+0041 | import org.springframework.core.env.PropertySource;
+0042 | import org.springframework.http.HttpStatus;
+0043 | import org.springframework.http.ResponseEntity;
+0044 | import org.springframework.samples.petclinic.vet.VetRepository;
+0045 | import org.springframework.test.context.ActiveProfiles;
+0046 | import org.springframework.web.client.RestClient;
+0047 | import org.testcontainers.DockerClientFactory;
+0048 | 
+0049 | @SpringBootTest(webEnvironment = WebEnvironment.RANDOM_PORT, properties = { "spring.docker.compose.skip.in-tests=false", //
+0050 | 		"spring.docker.compose.start.arguments=--force-recreate,--renew-anon-volumes,postgres" })
+0051 | @ActiveProfiles("postgres")
+0052 | @DisabledInNativeImage
+0053 | public class PostgresIntegrationTests {
+0054 | 
+0055 | 	@LocalServerPort
+0056 | 	int port;
+0057 | 
+0058 | 	@Autowired
+0059 | 	private VetRepository vets;
+0060 | 
+0061 | 	@BeforeAll
+0062 | 	static void available() {
+0063 | 		assumeTrue(DockerClientFactory.instance().isDockerAvailable(), "Docker not available");
+0064 | 	}
+0065 | 
+0066 | 	public static void main(String[] args) {
+0067 | 		new SpringApplicationBuilder(PetClinicApplication.class) //
+0068 | 			.profiles("postgres") //
+0069 | 			.properties( //
+0070 | 					"spring.docker.compose.start.arguments=postgres" //
+0071 | 			) //
+0072 | 			.listeners(new PropertiesLogger()) //
+0073 | 			.run(args);
+0074 | 	}
+0075 | 
+0076 | 	@Test
+0077 | 	void findAll() throws Exception {
+0078 | 		vets.findAll();
+0079 | 		vets.findAll(); // served from cache
+0080 | 	}
+0081 | 
+0082 | 	@Test
+0083 | 	void ownerDetails() {
+0084 | 		RestClient restClient = RestClient.builder().baseUrl("http://localhost:" + port).build();
+0085 | 		ResponseEntity<String> result = restClient.get().uri("/owners/1").retrieve().toEntity(String.class);
+0086 | 		assertThat(result.getStatusCode()).isEqualTo(HttpStatus.OK);
+0087 | 	}
+0088 | 
+0089 | 	static class PropertiesLogger implements ApplicationListener<ApplicationPreparedEvent> {
+0090 | 
+0091 | 		private static final Log log = LogFactory.getLog(PropertiesLogger.class);
+0092 | 
+0093 | 		private ConfigurableEnvironment environment;
+0094 | 
+0095 | 		private boolean isFirstRun = true;
+0096 | 
+0097 | 		@Override
+0098 | 		public void onApplicationEvent(ApplicationPreparedEvent event) {
+0099 | 			if (isFirstRun) {
+0100 | 				environment = event.getApplicationContext().getEnvironment();
+0101 | 				printProperties();
+0102 | 			}
+0103 | 			isFirstRun = false;
+0104 | 		}
+0105 | 
+0106 | 		public void printProperties() {
+0107 | 			for (EnumerablePropertySource<?> source : findPropertiesPropertySources()) {
+0108 | 				log.info("PropertySource: " + source.getName());
+0109 | 				String[] names = source.getPropertyNames();
+0110 | 				Arrays.sort(names);
+0111 | 				for (String name : names) {
+0112 | 					String resolved = environment.getProperty(name);
+0113 | 
+0114 | 					assertNotNull(resolved, "resolved environment property: " + name + " is null.");
+0115 | 
+0116 | 					Object sourceProperty = source.getProperty(name);
+0117 | 
+0118 | 					assertNotNull(sourceProperty, "source property was expecting an object but is null.");
+0119 | 
+0120 | 					assertNotNull(sourceProperty.toString(), "source property toString() returned null.");
+0121 | 
+0122 | 					String value = sourceProperty.toString();
+0123 | 					if (resolved.equals(value)) {
+0124 | 						log.info(name + "=" + resolved);
+0125 | 					}
+0126 | 					else {
+0127 | 						log.info(name + "=" + value + " OVERRIDDEN to " + resolved);
+0128 | 					}
+0129 | 				}
+0130 | 			}
+0131 | 		}
+0132 | 
+0133 | 		private List<EnumerablePropertySource<?>> findPropertiesPropertySources() {
+0134 | 			List<EnumerablePropertySource<?>> sources = new LinkedList<>();
+0135 | 			for (PropertySource<?> source : environment.getPropertySources()) {
+0136 | 				if (source instanceof EnumerablePropertySource enumerable) {
+0137 | 					sources.add(enumerable);
+0138 | 				}
+0139 | 			}
+0140 | 			return sources;
+0141 | 		}
+0142 | 
+0143 | 	}
+0144 | 
+0145 | }
+----- END TEST FILE 04 -----
+
+----- BEGIN TEST FILE 05 -----
+Test Class: ValidatorTests
+Source Path: src/test/java/org/springframework/samples/petclinic/model/ValidatorTests.java
+Java Source Code:
+0001 | /*
+0002 |  * Copyright 2012-2025 the original author or authors.
+0003 |  *
+0004 |  * Licensed under the Apache License, Version 2.0 (the "License");
+0005 |  * you may not use this file except in compliance with the License.
+0006 |  * You may obtain a copy of the License at
+0007 |  *
+0008 |  *      https://www.apache.org/licenses/LICENSE-2.0
+0009 |  *
+0010 |  * Unless required by applicable law or agreed to in writing, software
+0011 |  * distributed under the License is distributed on an "AS IS" BASIS,
+0012 |  * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+0013 |  * See the License for the specific language governing permissions and
+0014 |  * limitations under the License.
+0015 |  */
+0016 | 
+0017 | package org.springframework.samples.petclinic.model;
+0018 | 
+0019 | import static org.assertj.core.api.Assertions.assertThat;
+0020 | 
+0021 | import java.util.Locale;
+0022 | import java.util.Set;
+0023 | 
+0024 | import org.junit.jupiter.api.Test;
+0025 | import org.springframework.context.i18n.LocaleContextHolder;
+0026 | import org.springframework.validation.beanvalidation.LocalValidatorFactoryBean;
+0027 | 
+0028 | import jakarta.validation.ConstraintViolation;
+0029 | import jakarta.validation.Validator;
+0030 | 
+0031 | /**
+0032 |  * @author Michael Isvy Simple test to make sure that Bean Validation is working (useful
+0033 |  * when upgrading to a new version of Hibernate Validator/ Bean Validation)
+0034 |  */
+0035 | class ValidatorTests {
+0036 | 
+0037 | 	private Validator createValidator() {
+0038 | 		LocalValidatorFactoryBean localValidatorFactoryBean = new LocalValidatorFactoryBean();
+0039 | 		localValidatorFactoryBean.afterPropertiesSet();
+0040 | 		return localValidatorFactoryBean;
+0041 | 	}
+0042 | 
+0043 | 	private <T> ConstraintViolation<T> getOnlyViolation(Set<ConstraintViolation<T>> violations) {
+0044 | 		assertThat(violations).hasSize(1);
+0045 | 		return violations.iterator().next();
+0046 | 	}
+0047 | 
+0048 | 	@Test
+0049 | 	void shouldNotValidateWhenFirstNameEmpty() {
+0050 | 		LocaleContextHolder.setLocale(Locale.ENGLISH);
+0051 | 
+0052 | 		Person person = new Person();
+0053 | 		person.setFirstName("");
+0054 | 		person.setLastName("smith");
+0055 | 
+0056 | 		Validator validator = createValidator();
+0057 | 		Set<ConstraintViolation<Person>> constraintViolations = validator.validate(person);
+0058 | 
+0059 | 		ConstraintViolation<Person> violation = getOnlyViolation(constraintViolations);
+0060 | 		assertThat(violation.getPropertyPath()).hasToString("firstName");
+0061 | 		assertThat(violation.getMessage()).isEqualTo("must not be blank");
+0062 | 	}
+0063 | 
+0064 | 	@Test
+0065 | 	void shouldNotValidateWhenLastNameEmpty() {
+0066 | 		LocaleContextHolder.setLocale(Locale.ENGLISH);
+0067 | 
+0068 | 		Person person = new Person();
+0069 | 		person.setFirstName("George");
+0070 | 		person.setLastName("");
+0071 | 
+0072 | 		Validator validator = createValidator();
+0073 | 		Set<ConstraintViolation<Person>> constraintViolations = validator.validate(person);
+0074 | 
+0075 | 		ConstraintViolation<Person> violation = getOnlyViolation(constraintViolations);
+0076 | 		assertThat(violation.getPropertyPath()).hasToString("lastName");
+0077 | 		assertThat(violation.getMessage()).isEqualTo("must not be blank");
+0078 | 	}
+0079 | 
+0080 | }
+----- END TEST FILE 05 -----
+
+----- BEGIN TEST FILE 06 -----
+Test Class: OwnerControllerTests
+Source Path: src/test/java/org/springframework/samples/petclinic/owner/OwnerControllerTests.java
+Java Source Code:
+0001 | /*
+0002 |  * Copyright 2012-2025 the original author or authors.
+0003 |  *
+0004 |  * Licensed under the Apache License, Version 2.0 (the "License");
+0005 |  * you may not use this file except in compliance with the License.
+0006 |  * You may obtain a copy of the License at
+0007 |  *
+0008 |  *      https://www.apache.org/licenses/LICENSE-2.0
+0009 |  *
+0010 |  * Unless required by applicable law or agreed to in writing, software
+0011 |  * distributed under the License is distributed on an "AS IS" BASIS,
+0012 |  * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+0013 |  * See the License for the specific language governing permissions and
+0014 |  * limitations under the License.
+0015 |  */
+0016 | 
+0017 | package org.springframework.samples.petclinic.owner;
+0018 | 
+0019 | import org.junit.jupiter.api.BeforeEach;
+0020 | import org.junit.jupiter.api.Test;
+0021 | import org.junit.jupiter.api.condition.DisabledInNativeImage;
+0022 | import org.springframework.beans.factory.annotation.Autowired;
+0023 | import org.springframework.boot.webmvc.test.autoconfigure.WebMvcTest;
+0024 | import org.springframework.data.domain.Page;
+0025 | import org.springframework.data.domain.PageImpl;
+0026 | import org.springframework.data.domain.Pageable;
+0027 | import org.springframework.test.context.aot.DisabledInAotMode;
+0028 | import org.springframework.test.context.bean.override.mockito.MockitoBean;
+0029 | import org.springframework.test.web.servlet.MockMvc;
+0030 | import org.springframework.test.web.servlet.request.MockMvcRequestBuilders;
+0031 | import org.springframework.data.domain.PageRequest;
+0032 | import org.springframework.util.StringUtils;
+0033 | 
+0034 | import static org.assertj.core.api.Assertions.assertThat;
+0035 | 
+0036 | import java.time.LocalDate;
+0037 | import java.util.List;
+0038 | import java.util.Optional;
+0039 | 
+0040 | import static org.hamcrest.Matchers.empty;
+0041 | import static org.hamcrest.Matchers.greaterThan;
+0042 | import static org.hamcrest.Matchers.hasItem;
+0043 | import static org.hamcrest.Matchers.hasProperty;
+0044 | import static org.hamcrest.Matchers.hasSize;
+0045 | import static org.hamcrest.Matchers.is;
+0046 | import static org.hamcrest.Matchers.not;
+0047 | import static org.mockito.ArgumentMatchers.any;
+0048 | import static org.mockito.ArgumentMatchers.anyString;
+0049 | import static org.mockito.ArgumentMatchers.eq;
+0050 | import static org.mockito.BDDMockito.given;
+0051 | import static org.mockito.Mockito.times;
+0052 | import static org.mockito.Mockito.verify;
+0053 | import static org.mockito.Mockito.when;
+0054 | import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
+0055 | import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
+0056 | import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
+0057 | 
+0058 | /**
+0059 |  * Test class for {@link OwnerController}
+0060 |  *
+0061 |  * @author Colin But
+0062 |  * @author Wick Dynex
+0063 |  */
+0064 | @WebMvcTest(OwnerController.class)
+0065 | @DisabledInNativeImage
+0066 | @DisabledInAotMode
+0067 | class OwnerControllerTests {
+0068 | 
+0069 | 	private static final int TEST_OWNER_ID = 1;
+0070 | 
+0071 | 	@Autowired
+0072 | 	private MockMvc mockMvc;
+0073 | 
+0074 | 	@MockitoBean
+0075 | 	private OwnerRepository owners;
+0076 | 
+0077 | 	private Owner george() {
+0078 | 		Owner george = new Owner();
+0079 | 		george.setId(TEST_OWNER_ID);
+0080 | 		george.setFirstName("George");
+0081 | 		george.setLastName("Franklin");
+0082 | 		george.setAddress("110 W. Liberty St.");
+0083 | 		george.setCity("Madison");
+0084 | 		george.setTelephone("6085551023");
+0085 | 		Pet max = new Pet();
+0086 | 		PetType dog = new PetType();
+0087 | 		dog.setName("dog");
+0088 | 		max.setType(dog);
+0089 | 		max.setName("Max");
+0090 | 		max.setBirthDate(LocalDate.now());
+0091 | 		george.addPet(max);
+0092 | 		max.setId(1);
+0093 | 		return george;
+0094 | 	}
+0095 | 
+0096 | 	@BeforeEach
+0097 | 	void setup() {
+0098 | 
+0099 | 		Owner george = george();
+0100 | 		given(this.owners.findByLastNameStartingWith(eq("Franklin"), any(Pageable.class)))
+0101 | 			.willReturn(new PageImpl<>(List.of(george)));
+0102 | 
+0103 | 		given(this.owners.findById(TEST_OWNER_ID)).willReturn(Optional.of(george));
+0104 | 		Visit visit = new Visit();
+0105 | 		visit.setDate(LocalDate.now());
+0106 | 		george.getPet("Max").getVisits().add(visit);
+0107 | 
+0108 | 	}
+0109 | 
+0110 | 	@Test
+0111 | 	void initCreationForm() throws Exception {
+0112 | 		mockMvc.perform(get("/owners/new"))
+0113 | 			.andExpect(status().isOk())
+0114 | 			.andExpect(model().attributeExists("owner"))
+0115 | 			.andExpect(view().name("owners/createOrUpdateOwnerForm"));
+0116 | 	}
+0117 | 
+0118 | 	@Test
+0119 | 	void processCreationFormSuccess() throws Exception {
+0120 | 		mockMvc
+0121 | 			.perform(post("/owners/new").param("firstName", "Joe")
+0122 | 				.param("lastName", "Bloggs")
+0123 | 				.param("address", "123 Caramel Street")
+0124 | 				.param("city", "London")
+0125 | 				.param("telephone", "1316761638"))
+0126 | 			.andExpect(status().is3xxRedirection());
+0127 | 	}
+0128 | 
+0129 | 	@Test
+0130 | 	void processCreationFormHasErrors() throws Exception {
+0131 | 		mockMvc
+0132 | 			.perform(post("/owners/new").param("firstName", "Joe").param("lastName", "Bloggs").param("city", "London"))
+0133 | 			.andExpect(status().isOk())
+0134 | 			.andExpect(model().attributeHasErrors("owner"))
+0135 | 			.andExpect(model().attributeHasFieldErrors("owner", "address"))
+0136 | 			.andExpect(model().attributeHasFieldErrors("owner", "telephone"))
+0137 | 			.andExpect(view().name("owners/createOrUpdateOwnerForm"));
+0138 | 	}
+0139 | 
+0140 | 	@Test
+0141 | 	void processCreationFormRejectsCityLongerThanColumn() throws Exception {
+0142 | 		mockMvc
+0143 | 			.perform(post("/owners/new").param("firstName", "Joe")
+0144 | 				.param("lastName", "Bloggs")
+0145 | 				.param("address", "123 Caramel Street")
+0146 | 				.param("city", "C".repeat(81))
+0147 | 				.param("telephone", "1316761638"))
+0148 | 			.andExpect(status().isOk())
+0149 | 			.andExpect(model().attributeHasErrors("owner"))
+0150 | 			.andExpect(model().attributeHasFieldErrors("owner", "city"))
+0151 | 			.andExpect(model().attributeHasFieldErrorCode("owner", "city", "Size"))
+0152 | 			.andExpect(view().name("owners/createOrUpdateOwnerForm"));
+0153 | 	}
+0154 | 
+0155 | 	@Test
+0156 | 	void processCreationFormRejectsAddressLongerThanColumn() throws Exception {
+0157 | 		mockMvc
+0158 | 			.perform(post("/owners/new").param("firstName", "Joe")
+0159 | 				.param("lastName", "Bloggs")
+0160 | 				.param("address", "A".repeat(256))
+0161 | 				.param("city", "London")
+0162 | 				.param("telephone", "1316761638"))
+0163 | 			.andExpect(status().isOk())
+0164 | 			.andExpect(model().attributeHasErrors("owner"))
+0165 | 			.andExpect(model().attributeHasFieldErrors("owner", "address"))
+0166 | 			.andExpect(model().attributeHasFieldErrorCode("owner", "address", "Size"))
+0167 | 			.andExpect(view().name("owners/createOrUpdateOwnerForm"));
+0168 | 	}
+0169 | 
+0170 | 	@Test
+0171 | 	void initFindForm() throws Exception {
+0172 | 		mockMvc.perform(get("/owners/find"))
+0173 | 			.andExpect(status().isOk())
+0174 | 			.andExpect(model().attributeExists("owner"))
+0175 | 			.andExpect(view().name("owners/findOwners"));
+0176 | 	}
+0177 | 
+0178 | 	@Test
+0179 | 	void processFindFormSuccess() throws Exception {
+0180 | 		Page<Owner> tasks = new PageImpl<>(List.of(george(), new Owner()));
+0181 | 		when(this.owners.findByLastNameStartingWith(anyString(), any(Pageable.class))).thenReturn(tasks);
+0182 | 		mockMvc.perform(get("/owners?page=1")).andExpect(status().isOk()).andExpect(view().name("owners/ownersList"));
+0183 | 	}
+0184 | 
+0185 | 	@Test
+0186 | 	void paginationLinksPreserveLastName() throws Exception {
+0187 | 		Pageable page = PageRequest.of(1, 5);
+0188 | 
+0189 | 		given(this.owners.findByLastNameStartingWith("Franklin", page))
+0190 | 			.willReturn(new PageImpl<>(List.of(george()), page, 11));
+0191 | 
+0192 | 		String html = mockMvc.perform(get("/owners").param("page", "2").param("lastName", "Franklin"))
+0193 | 			.andExpect(status().isOk())
+0194 | 			.andReturn()
+0195 | 			.getResponse()
+0196 | 			.getContentAsString();
+0197 | 
+0198 | 		// Each destination has a numbered link and two navigation arrows.
+0199 | 		assertThat(StringUtils.countOccurrencesOf(html, "href=\"/owners?page=1&amp;lastName=Franklin\"")).isEqualTo(3);
+0200 | 
+0201 | 		assertThat(StringUtils.countOccurrencesOf(html, "href=\"/owners?page=3&amp;lastName=Franklin\"")).isEqualTo(3);
+0202 | 	}
+0203 | 
+0204 | 	@Test
+0205 | 	void processFindFormRedirectsOutOfBoundsPageToFirstPage() throws Exception {
+0206 | 		for (int page : List.of(0, 2)) {
+0207 | 			mockMvc.perform(get("/owners").param("page", Integer.toString(page)).param("lastName", "Franklin"))
+0208 | 				.andExpect(status().is3xxRedirection())
+0209 | 				.andExpect(redirectedUrl("/owners?page=1&lastName=Franklin"));
+0210 | 		}
+0211 | 	}
+0212 | 
+0213 | 	@Test
+0214 | 	void processFindFormByLastName() throws Exception {
+0215 | 		Page<Owner> tasks = new PageImpl<>(List.of(george()));
+0216 | 		when(this.owners.findByLastNameStartingWith(eq("Franklin"), any(Pageable.class))).thenReturn(tasks);
+0217 | 		mockMvc.perform(get("/owners?page=1").param("lastName", "Franklin"))
+0218 | 			.andExpect(status().is3xxRedirection())
+0219 | 			.andExpect(view().name("redirect:/owners/" + TEST_OWNER_ID));
+0220 | 	}
+0221 | 
+0222 | 	@Test
+0223 | 	void processFindFormIgnoresSurroundingWhitespace() throws Exception {
+0224 | 		Page<Owner> tasks = new PageImpl<>(List.of(george()));
+0225 | 		when(this.owners.findByLastNameStartingWith(eq("Franklin"), any(Pageable.class))).thenReturn(tasks);
+0226 | 
+0227 | 		for (String lastName : List.of(" Franklin", "Franklin ", " Franklin ")) {
+0228 | 			mockMvc.perform(get("/owners?page=1").param("lastName", lastName))
+0229 | 				.andExpect(status().is3xxRedirection())
+0230 | 				.andExpect(view().name("redirect:/owners/" + TEST_OWNER_ID));
+0231 | 		}
+0232 | 
+0233 | 		verify(this.owners, times(3)).findByLastNameStartingWith(eq("Franklin"), any(Pageable.class));
+0234 | 	}
+0235 | 
+0236 | 	@Test
+0237 | 	void processFindFormWithWhitespaceOnlyLastNameReturnsAllOwners() throws Exception {
+0238 | 		Page<Owner> tasks = new PageImpl<>(List.of(george(), new Owner()));
+0239 | 		when(this.owners.findByLastNameStartingWith(eq(""), any(Pageable.class))).thenReturn(tasks);
+0240 | 
+0241 | 		mockMvc.perform(get("/owners?page=1").param("lastName", "   "))
+0242 | 			.andExpect(status().isOk())
+0243 | 			.andExpect(view().name("owners/ownersList"));
+0244 | 
+0245 | 		verify(this.owners).findByLastNameStartingWith(eq(""), any(Pageable.class));
+0246 | 	}
+0247 | 
+0248 | 	@Test
+0249 | 	void processFindFormNoOwnersFound() throws Exception {
+0250 | 		Page<Owner> tasks = new PageImpl<>(List.of());
+0251 | 		when(this.owners.findByLastNameStartingWith(eq("Unknown Surname"), any(Pageable.class))).thenReturn(tasks);
+0252 | 		mockMvc.perform(get("/owners?page=1").param("lastName", "Unknown Surname"))
+0253 | 			.andExpect(status().isOk())
+0254 | 			.andExpect(model().attributeHasFieldErrors("owner", "lastName"))
+0255 | 			.andExpect(model().attributeHasFieldErrorCode("owner", "lastName", "notFound"))
+0256 | 			.andExpect(view().name("owners/findOwners"));
+0257 | 
+0258 | 	}
+0259 | 
+0260 | 	@Test
+0261 | 	void initUpdateOwnerForm() throws Exception {
+0262 | 		mockMvc.perform(get("/owners/{ownerId}/edit", TEST_OWNER_ID))
+0263 | 			.andExpect(status().isOk())
+0264 | 			.andExpect(model().attributeExists("owner"))
+0265 | 			.andExpect(model().attribute("owner", hasProperty("lastName", is("Franklin"))))
+0266 | 			.andExpect(model().attribute("owner", hasProperty("firstName", is("George"))))
+0267 | 			.andExpect(model().attribute("owner", hasProperty("address", is("110 W. Liberty St."))))
+0268 | 			.andExpect(model().attribute("owner", hasProperty("city", is("Madison"))))
+0269 | 			.andExpect(model().attribute("owner", hasProperty("telephone", is("6085551023"))))
+0270 | 			.andExpect(view().name("owners/createOrUpdateOwnerForm"));
+0271 | 	}
+0272 | 
+0273 | 	@Test
+0274 | 	void processUpdateOwnerFormSuccess() throws Exception {
+0275 | 		mockMvc
+0276 | 			.perform(post("/owners/{ownerId}/edit", TEST_OWNER_ID).param("firstName", "Joe")
+0277 | 				.param("lastName", "Bloggs")
+0278 | 				.param("address", "123 Caramel Street")
+0279 | 				.param("city", "London")
+0280 | 				.param("telephone", "1616291589"))
+0281 | 			.andExpect(status().is3xxRedirection())
+0282 | 			.andExpect(view().name("redirect:/owners/{ownerId}"));
+0283 | 	}
+0284 | 
+0285 | 	@Test
+0286 | 	void processUpdateOwnerFormUnchangedSuccess() throws Exception {
+0287 | 		mockMvc.perform(post("/owners/{ownerId}/edit", TEST_OWNER_ID))
+0288 | 			.andExpect(status().is3xxRedirection())
+0289 | 			.andExpect(view().name("redirect:/owners/{ownerId}"));
+0290 | 	}
+0291 | 
+0292 | 	@Test
+0293 | 	void processUpdateOwnerFormHasErrors() throws Exception {
+0294 | 		mockMvc
+0295 | 			.perform(post("/owners/{ownerId}/edit", TEST_OWNER_ID).param("firstName", "Joe")
+0296 | 				.param("lastName", "Bloggs")
+0297 | 				.param("address", "")
+0298 | 				.param("telephone", ""))
+0299 | 			.andExpect(status().isOk())
+0300 | 			.andExpect(model().attributeHasErrors("owner"))
+0301 | 			.andExpect(model().attributeHasFieldErrors("owner", "address"))
+0302 | 			.andExpect(model().attributeHasFieldErrors("owner", "telephone"))
+0303 | 			.andExpect(view().name("owners/createOrUpdateOwnerForm"));
+0304 | 	}
+0305 | 
+0306 | 	@Test
+0307 | 	void showOwner() throws Exception {
+0308 | 		mockMvc.perform(get("/owners/{ownerId}", TEST_OWNER_ID))
+0309 | 			.andExpect(status().isOk())
+0310 | 			.andExpect(model().attribute("owner", hasProperty("lastName", is("Franklin"))))
+0311 | 			.andExpect(model().attribute("owner", hasProperty("firstName", is("George"))))
+0312 | 			.andExpect(model().attribute("owner", hasProperty("address", is("110 W. Liberty St."))))
+0313 | 			.andExpect(model().attribute("owner", hasProperty("city", is("Madison"))))
+0314 | 			.andExpect(model().attribute("owner", hasProperty("telephone", is("6085551023"))))
+0315 | 			.andExpect(model().attribute("owner", hasProperty("pets", not(empty()))))
+0316 | 			.andExpect(model().attribute("owner",
+0317 | 					hasProperty("pets", hasItem(hasProperty("visits", hasSize(greaterThan(0)))))))
+0318 | 			.andExpect(view().name("owners/ownerDetails"));
+0319 | 	}
+0320 | 
+0321 | 	@Test
+0322 | 	void processUpdateOwnerFormWithIdMismatch() throws Exception {
+0323 | 		int pathOwnerId = 1;
+0324 | 
+0325 | 		Owner owner = new Owner();
+0326 | 		owner.setId(2);
+0327 | 		owner.setFirstName("John");
+0328 | 		owner.setLastName("Doe");
+0329 | 		owner.setAddress("Center Street");
+0330 | 		owner.setCity("New York");
+0331 | 		owner.setTelephone("0123456789");
+0332 | 
+0333 | 		when(owners.findById(pathOwnerId)).thenReturn(Optional.of(owner));
+0334 | 
+0335 | 		mockMvc.perform(MockMvcRequestBuilders.post("/owners/{ownerId}/edit", pathOwnerId).flashAttr("owner", owner))
+0336 | 			.andExpect(status().is3xxRedirection())
+0337 | 			.andExpect(redirectedUrl("/owners/" + pathOwnerId + "/edit"))
+0338 | 			.andExpect(flash().attributeExists("error"));
+0339 | 	}
+0340 | 
+0341 | }
+----- END TEST FILE 06 -----
+
+----- BEGIN TEST FILE 07 -----
+Test Class: OwnerTests
+Source Path: src/test/java/org/springframework/samples/petclinic/owner/OwnerTests.java
+Java Source Code:
+0001 | /*
+0002 |  * Copyright 2012-2025 the original author or authors.
+0003 |  *
+0004 |  * Licensed under the Apache License, Version 2.0 (the "License");
+0005 |  * you may not use this file except in compliance with the License.
+0006 |  * You may obtain a copy of the License at
+0007 |  *
+0008 |  *      https://www.apache.org/licenses/LICENSE-2.0
+0009 |  *
+0010 |  * Unless required by applicable law or agreed to in writing, software
+0011 |  * distributed under the License is distributed on an "AS IS" BASIS,
+0012 |  * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+0013 |  * See the License for the specific language governing permissions and
+0014 |  * limitations under the License.
+0015 |  */
+0016 | package org.springframework.samples.petclinic.owner;
+0017 | 
+0018 | import org.junit.jupiter.api.Test;
+0019 | 
+0020 | import static org.junit.jupiter.api.Assertions.assertEquals;
+0021 | import static org.junit.jupiter.api.Assertions.assertTrue;
+0022 | 
+0023 | class OwnerTests {
+0024 | 
+0025 | 	@Test
+0026 | 	void addPetAddsPersistedPet() {
+0027 | 		Owner owner = new Owner();
+0028 | 		Pet pet = new Pet();
+0029 | 		pet.setId(5);
+0030 | 		pet.setName("Buddy");
+0031 | 
+0032 | 		owner.addPet(pet);
+0033 | 
+0034 | 		assertTrue(owner.getPets().contains(pet));
+0035 | 		assertEquals(1, owner.getPets().size());
+0036 | 	}
+0037 | 
+0038 | 	@Test
+0039 | 	void addPetDoesNotAddDuplicatePet() {
+0040 | 		Owner owner = new Owner();
+0041 | 		Pet pet = new Pet();
+0042 | 		pet.setId(5);
+0043 | 		pet.setName("Buddy");
+0044 | 
+0045 | 		owner.addPet(pet);
+0046 | 		owner.addPet(pet);
+0047 | 
+0048 | 		assertEquals(1, owner.getPets().size());
+0049 | 	}
+0050 | 
+0051 | }
+----- END TEST FILE 07 -----
+
+----- BEGIN TEST FILE 08 -----
+Test Class: PetControllerTests
+Source Path: src/test/java/org/springframework/samples/petclinic/owner/PetControllerTests.java
+Java Source Code:
+0001 | /*
+0002 |  * Copyright 2012-2025 the original author or authors.
+0003 |  *
+0004 |  * Licensed under the Apache License, Version 2.0 (the "License");
+0005 |  * you may not use this file except in compliance with the License.
+0006 |  * You may obtain a copy of the License at
+0007 |  *
+0008 |  *      https://www.apache.org/licenses/LICENSE-2.0
+0009 |  *
+0010 |  * Unless required by applicable law or agreed to in writing, software
+0011 |  * distributed under the License is distributed on an "AS IS" BASIS,
+0012 |  * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+0013 |  * See the License for the specific language governing permissions and
+0014 |  * limitations under the License.
+0015 |  */
+0016 | 
+0017 | package org.springframework.samples.petclinic.owner;
+0018 | 
+0019 | import org.junit.jupiter.api.BeforeEach;
+0020 | import org.junit.jupiter.api.Nested;
+0021 | import org.junit.jupiter.api.Test;
+0022 | import org.junit.jupiter.api.condition.DisabledInNativeImage;
+0023 | import org.springframework.beans.factory.annotation.Autowired;
+0024 | import org.springframework.boot.webmvc.test.autoconfigure.WebMvcTest;
+0025 | import org.springframework.context.annotation.ComponentScan;
+0026 | import org.springframework.context.annotation.FilterType;
+0027 | import org.springframework.test.context.aot.DisabledInAotMode;
+0028 | import org.springframework.test.context.bean.override.mockito.MockitoBean;
+0029 | import org.springframework.test.web.servlet.MockMvc;
+0030 | 
+0031 | import java.time.LocalDate;
+0032 | import java.util.List;
+0033 | import java.util.Optional;
+0034 | 
+0035 | import org.springframework.dao.DataIntegrityViolationException;
+0036 | 
+0037 | import static org.mockito.ArgumentMatchers.any;
+0038 | import static org.mockito.BDDMockito.given;
+0039 | import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
+0040 | import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
+0041 | import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.model;
+0042 | import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
+0043 | import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.view;
+0044 | 
+0045 | /**
+0046 |  * Test class for the {@link PetController}
+0047 |  *
+0048 |  * @author Colin But
+0049 |  * @author Wick Dynex
+0050 |  */
+0051 | @WebMvcTest(value = PetController.class,
+0052 | 		includeFilters = @ComponentScan.Filter(value = PetTypeFormatter.class, type = FilterType.ASSIGNABLE_TYPE))
+0053 | @DisabledInNativeImage
+0054 | @DisabledInAotMode
+0055 | class PetControllerTests {
+0056 | 
+0057 | 	private static final int TEST_OWNER_ID = 1;
+0058 | 
+0059 | 	private static final int TEST_PET_ID = 1;
+0060 | 
+0061 | 	@Autowired
+0062 | 	private MockMvc mockMvc;
+0063 | 
+0064 | 	@MockitoBean
+0065 | 	private OwnerRepository owners;
+0066 | 
+0067 | 	@MockitoBean
+0068 | 	private PetTypeRepository types;
+0069 | 
+0070 | 	@BeforeEach
+0071 | 	void setup() {
+0072 | 		PetType cat = new PetType();
+0073 | 		cat.setId(3);
+0074 | 		cat.setName("hamster");
+0075 | 		given(this.types.findPetTypes()).willReturn(List.of(cat));
+0076 | 
+0077 | 		Owner owner = new Owner();
+0078 | 		Pet pet = new Pet();
+0079 | 		Pet dog = new Pet();
+0080 | 		owner.addPet(pet);
+0081 | 		owner.addPet(dog);
+0082 | 		pet.setId(TEST_PET_ID);
+0083 | 		dog.setId(TEST_PET_ID + 1);
+0084 | 		pet.setName("petty");
+0085 | 		dog.setName("doggy");
+0086 | 		given(this.owners.findById(TEST_OWNER_ID)).willReturn(Optional.of(owner));
+0087 | 	}
+0088 | 
+0089 | 	@Test
+0090 | 	void initCreationForm() throws Exception {
+0091 | 		mockMvc.perform(get("/owners/{ownerId}/pets/new", TEST_OWNER_ID))
+0092 | 			.andExpect(status().isOk())
+0093 | 			.andExpect(view().name("pets/createOrUpdatePetForm"))
+0094 | 			.andExpect(model().attributeExists("pet"));
+0095 | 	}
+0096 | 
+0097 | 	@Test
+0098 | 	void processCreationFormSuccess() throws Exception {
+0099 | 		mockMvc
+0100 | 			.perform(post("/owners/{ownerId}/pets/new", TEST_OWNER_ID).param("name", "Betty")
+0101 | 				.param("type", "hamster")
+0102 | 				.param("birthDate", "2015-02-12"))
+0103 | 			.andExpect(status().is3xxRedirection())
+0104 | 			.andExpect(view().name("redirect:/owners/{ownerId}"));
+0105 | 	}
+0106 | 
+0107 | 	@Nested
+0108 | 	class ProcessCreationFormHasErrors {
+0109 | 
+0110 | 		@Test
+0111 | 		void processCreationFormWithBlankName() throws Exception {
+0112 | 			mockMvc
+0113 | 				.perform(post("/owners/{ownerId}/pets/new", TEST_OWNER_ID).param("name", "\t \n")
+0114 | 					.param("birthDate", "2015-02-12"))
+0115 | 				.andExpect(model().attributeHasNoErrors("owner"))
+0116 | 				.andExpect(model().attributeHasErrors("pet"))
+0117 | 				.andExpect(model().attributeHasFieldErrors("pet", "name"))
+0118 | 				.andExpect(model().attributeHasFieldErrorCode("pet", "name", "required"))
+0119 | 				.andExpect(status().isOk())
+0120 | 				.andExpect(view().name("pets/createOrUpdatePetForm"));
+0121 | 		}
+0122 | 
+0123 | 		@Test
+0124 | 		void processCreationFormWithDuplicateName() throws Exception {
+0125 | 			mockMvc
+0126 | 				.perform(post("/owners/{ownerId}/pets/new", TEST_OWNER_ID).param("name", "petty")
+0127 | 					.param("birthDate", "2015-02-12"))
+0128 | 				.andExpect(model().attributeHasNoErrors("owner"))
+0129 | 				.andExpect(model().attributeHasErrors("pet"))
+0130 | 				.andExpect(model().attributeHasFieldErrors("pet", "name"))
+0131 | 				.andExpect(model().attributeHasFieldErrorCode("pet", "name", "duplicate"))
+0132 | 				.andExpect(status().isOk())
+0133 | 				.andExpect(view().name("pets/createOrUpdatePetForm"));
+0134 | 		}
+0135 | 
+0136 | 		@Test
+0137 | 		void processCreationFormWithMissingPetType() throws Exception {
+0138 | 			mockMvc
+0139 | 				.perform(post("/owners/{ownerId}/pets/new", TEST_OWNER_ID).param("name", "Betty")
+0140 | 					.param("birthDate", "2015-02-12"))
+0141 | 				.andExpect(model().attributeHasNoErrors("owner"))
+0142 | 				.andExpect(model().attributeHasErrors("pet"))
+0143 | 				.andExpect(model().attributeHasFieldErrors("pet", "type"))
+0144 | 				.andExpect(model().attributeHasFieldErrorCode("pet", "type", "required"))
+0145 | 				.andExpect(status().isOk())
+0146 | 				.andExpect(view().name("pets/createOrUpdatePetForm"));
+0147 | 		}
+0148 | 
+0149 | 		@Test
+0150 | 		void processCreationFormWithInvalidBirthDate() throws Exception {
+0151 | 			LocalDate currentDate = LocalDate.now();
+0152 | 			String futureBirthDate = currentDate.plusMonths(1).toString();
+0153 | 
+0154 | 			mockMvc
+0155 | 				.perform(post("/owners/{ownerId}/pets/new", TEST_OWNER_ID).param("name", "Betty")
+0156 | 					.param("birthDate", futureBirthDate))
+0157 | 				.andExpect(model().attributeHasNoErrors("owner"))
+0158 | 				.andExpect(model().attributeHasErrors("pet"))
+0159 | 				.andExpect(model().attributeHasFieldErrors("pet", "birthDate"))
+0160 | 				.andExpect(model().attributeHasFieldErrorCode("pet", "birthDate", "typeMismatch.birthDate"))
+0161 | 				.andExpect(status().isOk())
+0162 | 				.andExpect(view().name("pets/createOrUpdatePetForm"));
+0163 | 		}
+0164 | 
+0165 | 		@Test
+0166 | 		void processCreationFormWithDataIntegrityViolation() throws Exception {
+0167 | 			given(owners.saveAndFlush(any(Owner.class)))
+0168 | 				.willThrow(new DataIntegrityViolationException("Duplicate key: unique_owner_pet_name"));
+0169 | 			mockMvc
+0170 | 				.perform(post("/owners/{ownerId}/pets/new", TEST_OWNER_ID).param("name", "Betty")
+0171 | 					.param("type", "hamster")
+0172 | 					.param("birthDate", "2015-02-12"))
+0173 | 				.andExpect(model().attributeHasNoErrors("owner"))
+0174 | 				.andExpect(model().attributeHasErrors("pet"))
+0175 | 				.andExpect(model().attributeHasFieldErrors("pet", "name"))
+0176 | 				.andExpect(model().attributeHasFieldErrorCode("pet", "name", "duplicate"))
+0177 | 				.andExpect(status().isOk())
+0178 | 				.andExpect(view().name("pets/createOrUpdatePetForm"));
+0179 | 		}
+0180 | 
+0181 | 		@Test
+0182 | 		void initUpdateForm() throws Exception {
+0183 | 			mockMvc.perform(get("/owners/{ownerId}/pets/{petId}/edit", TEST_OWNER_ID, TEST_PET_ID))
+0184 | 				.andExpect(status().isOk())
+0185 | 				.andExpect(model().attributeExists("pet"))
+0186 | 				.andExpect(view().name("pets/createOrUpdatePetForm"));
+0187 | 		}
+0188 | 
+0189 | 	}
+0190 | 
+0191 | 	@Test
+0192 | 	void processUpdateFormSuccess() throws Exception {
+0193 | 		mockMvc
+0194 | 			.perform(post("/owners/{ownerId}/pets/{petId}/edit", TEST_OWNER_ID, TEST_PET_ID).param("name", "Betty")
+0195 | 				.param("type", "hamster")
+0196 | 				.param("birthDate", "2015-02-12"))
+0197 | 			.andExpect(status().is3xxRedirection())
+0198 | 			.andExpect(view().name("redirect:/owners/{ownerId}"));
+0199 | 	}
+0200 | 
+0201 | 	@Test
+0202 | 	void processUpdateFormWithSameName() throws Exception {
+0203 | 		mockMvc.perform(post("/owners/{ownerId}/pets/{petId}/edit", TEST_OWNER_ID, TEST_PET_ID).param("name", "petty") // same
+0204 | 																														// name
+0205 | 																														// as
+0206 | 																														// existing
+0207 | 																														// pet
+0208 | 			.param("type", "hamster")
+0209 | 			.param("birthDate", "2015-02-12"))
+0210 | 			.andExpect(status().is3xxRedirection())
+0211 | 			.andExpect(view().name("redirect:/owners/{ownerId}"));
+0212 | 	}
+0213 | 
+0214 | 	@Nested
+0215 | 	class ProcessUpdateFormHasErrors {
+0216 | 
+0217 | 		@Test
+0218 | 		void processUpdateFormWithDuplicateName() throws Exception {
+0219 | 			mockMvc
+0220 | 				.perform(post("/owners/{ownerId}/pets/{petId}/edit", TEST_OWNER_ID, TEST_PET_ID + 1)
+0221 | 					.param("name", "petty")
+0222 | 					.param("type", "hamster")
+0223 | 					.param("birthDate", "2015-02-12"))
+0224 | 				.andExpect(model().attributeHasNoErrors("owner"))
+0225 | 				.andExpect(model().attributeHasErrors("pet"))
+0226 | 				.andExpect(model().attributeHasFieldErrors("pet", "name"))
+0227 | 				.andExpect(model().attributeHasFieldErrorCode("pet", "name", "duplicate"))
+0228 | 				.andExpect(status().isOk())
+0229 | 				.andExpect(view().name("pets/createOrUpdatePetForm"));
+0230 | 		}
+0231 | 
+0232 | 		@Test
+0233 | 		void processUpdateFormWithInvalidBirthDate() throws Exception {
+0234 | 			mockMvc
+0235 | 				.perform(post("/owners/{ownerId}/pets/{petId}/edit", TEST_OWNER_ID, TEST_PET_ID).param("name", " ")
+0236 | 					.param("birthDate", "2015/02/12"))
+0237 | 				.andExpect(model().attributeHasNoErrors("owner"))
+0238 | 				.andExpect(model().attributeHasErrors("pet"))
+0239 | 				.andExpect(model().attributeHasFieldErrors("pet", "birthDate"))
+0240 | 				.andExpect(model().attributeHasFieldErrorCode("pet", "birthDate", "typeMismatch"))
+0241 | 				.andExpect(view().name("pets/createOrUpdatePetForm"));
+0242 | 		}
+0243 | 
+0244 | 		@Test
+0245 | 		void processUpdateFormWithBlankName() throws Exception {
+0246 | 			mockMvc
+0247 | 				.perform(post("/owners/{ownerId}/pets/{petId}/edit", TEST_OWNER_ID, TEST_PET_ID).param("name", "  ")
+0248 | 					.param("birthDate", "2015-02-12"))
+0249 | 				.andExpect(model().attributeHasNoErrors("owner"))
+0250 | 				.andExpect(model().attributeHasErrors("pet"))
+0251 | 				.andExpect(model().attributeHasFieldErrors("pet", "name"))
+0252 | 				.andExpect(model().attributeHasFieldErrorCode("pet", "name", "required"))
+0253 | 				.andExpect(view().name("pets/createOrUpdatePetForm"));
+0254 | 		}
+0255 | 
+0256 | 		@Test
+0257 | 		void processUpdateFormWithDataIntegrityViolation() throws Exception {
+0258 | 			given(owners.saveAndFlush(any(Owner.class)))
+0259 | 				.willThrow(new DataIntegrityViolationException("Duplicate key: unique_owner_pet_name"));
+0260 | 			mockMvc
+0261 | 				.perform(post("/owners/{ownerId}/pets/{petId}/edit", TEST_OWNER_ID, TEST_PET_ID).param("name", "Betty")
+0262 | 					.param("type", "hamster")
+0263 | 					.param("birthDate", "2015-02-12"))
+0264 | 				.andExpect(model().attributeHasNoErrors("owner"))
+0265 | 				.andExpect(model().attributeHasErrors("pet"))
+0266 | 				.andExpect(model().attributeHasFieldErrors("pet", "name"))
+0267 | 				.andExpect(model().attributeHasFieldErrorCode("pet", "name", "duplicate"))
+0268 | 				.andExpect(status().isOk())
+0269 | 				.andExpect(view().name("pets/createOrUpdatePetForm"));
+0270 | 		}
+0271 | 
+0272 | 	}
+0273 | 
+0274 | }
+----- END TEST FILE 08 -----
+
+----- BEGIN TEST FILE 09 -----
+Test Class: PetTypeFormatterTests
+Source Path: src/test/java/org/springframework/samples/petclinic/owner/PetTypeFormatterTests.java
+Java Source Code:
+0001 | /*
+0002 |  * Copyright 2012-2025 the original author or authors.
+0003 |  *
+0004 |  * Licensed under the Apache License, Version 2.0 (the "License");
+0005 |  * you may not use this file except in compliance with the License.
+0006 |  * You may obtain a copy of the License at
+0007 |  *
+0008 |  *      https://www.apache.org/licenses/LICENSE-2.0
+0009 |  *
+0010 |  * Unless required by applicable law or agreed to in writing, software
+0011 |  * distributed under the License is distributed on an "AS IS" BASIS,
+0012 |  * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+0013 |  * See the License for the specific language governing permissions and
+0014 |  * limitations under the License.
+0015 |  */
+0016 | 
+0017 | package org.springframework.samples.petclinic.owner;
+0018 | 
+0019 | import static org.assertj.core.api.Assertions.assertThat;
+0020 | import static org.mockito.BDDMockito.given;
+0021 | 
+0022 | import java.text.ParseException;
+0023 | import java.util.ArrayList;
+0024 | import java.util.Collection;
+0025 | import java.util.List;
+0026 | import java.util.Locale;
+0027 | 
+0028 | import org.junit.jupiter.api.Assertions;
+0029 | import org.junit.jupiter.api.BeforeEach;
+0030 | import org.junit.jupiter.api.Test;
+0031 | import org.junit.jupiter.api.condition.DisabledInNativeImage;
+0032 | import org.junit.jupiter.api.extension.ExtendWith;
+0033 | import org.mockito.Mock;
+0034 | import org.mockito.junit.jupiter.MockitoExtension;
+0035 | 
+0036 | /**
+0037 |  * Test class for {@link PetTypeFormatter}
+0038 |  *
+0039 |  * @author Colin But
+0040 |  */
+0041 | @ExtendWith(MockitoExtension.class)
+0042 | @DisabledInNativeImage
+0043 | class PetTypeFormatterTests {
+0044 | 
+0045 | 	@Mock
+0046 | 	private PetTypeRepository types;
+0047 | 
+0048 | 	private PetTypeFormatter petTypeFormatter;
+0049 | 
+0050 | 	@BeforeEach
+0051 | 	void setup() {
+0052 | 		this.petTypeFormatter = new PetTypeFormatter(types);
+0053 | 	}
+0054 | 
+0055 | 	@Test
+0056 | 	void testPrint() {
+0057 | 		PetType petType = new PetType();
+0058 | 		petType.setName("Hamster");
+0059 | 		String petTypeName = this.petTypeFormatter.print(petType, Locale.ENGLISH);
+0060 | 		assertThat(petTypeName).isEqualTo("Hamster");
+0061 | 	}
+0062 | 
+0063 | 	@Test
+0064 | 	void shouldParse() throws ParseException {
+0065 | 		given(types.findPetTypes()).willReturn(makePetTypes());
+0066 | 		PetType petType = petTypeFormatter.parse("Bird", Locale.ENGLISH);
+0067 | 		assertThat(petType.getName()).isEqualTo("Bird");
+0068 | 	}
+0069 | 
+0070 | 	@Test
+0071 | 	void shouldThrowParseException() {
+0072 | 		given(types.findPetTypes()).willReturn(makePetTypes());
+0073 | 		Assertions.assertThrows(ParseException.class, () -> {
+0074 | 			petTypeFormatter.parse("Fish", Locale.ENGLISH);
+0075 | 		});
+0076 | 	}
+0077 | 
+0078 | 	/**
+0079 | 	 * Helper method to produce some sample pet types just for test purpose
+0080 | 	 * @return {@link Collection} of {@link PetType}
+0081 | 	 */
+0082 | 	private List<PetType> makePetTypes() {
+0083 | 		List<PetType> petTypes = new ArrayList<>();
+0084 | 		petTypes.add(new PetType() {
+0085 | 			{
+0086 | 				setName("Dog");
+0087 | 			}
+0088 | 		});
+0089 | 		petTypes.add(new PetType() {
+0090 | 			{
+0091 | 				setName("Bird");
+0092 | 			}
+0093 | 		});
+0094 | 		return petTypes;
+0095 | 	}
+0096 | 
+0097 | }
+----- END TEST FILE 09 -----
+
+----- BEGIN TEST FILE 10 -----
+Test Class: PetValidatorTests
+Source Path: src/test/java/org/springframework/samples/petclinic/owner/PetValidatorTests.java
+Java Source Code:
+0001 | /*
+0002 |  * Copyright 2012-2024 the original author or authors.
+0003 |  *
+0004 |  * Licensed under the Apache License, Version 2.0 (the "License");
+0005 |  * you may not use this file except in compliance with the License.
+0006 |  * You may obtain a copy of the License at
+0007 |  *
+0008 |  *      https://www.apache.org/licenses/LICENSE-2.0
+0009 |  *
+0010 |  * Unless required by applicable law or agreed to in writing, software
+0011 |  * distributed under the License is distributed on an "AS IS" BASIS,
+0012 |  * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+0013 |  * See the License for the specific language governing permissions and
+0014 |  * limitations under the License.
+0015 |  */
+0016 | 
+0017 | package org.springframework.samples.petclinic.owner;
+0018 | 
+0019 | import org.junit.jupiter.api.BeforeEach;
+0020 | import org.junit.jupiter.api.Nested;
+0021 | import org.junit.jupiter.api.Test;
+0022 | import org.junit.jupiter.api.condition.DisabledInNativeImage;
+0023 | import org.junit.jupiter.api.extension.ExtendWith;
+0024 | import org.mockito.junit.jupiter.MockitoExtension;
+0025 | import org.springframework.validation.Errors;
+0026 | import org.springframework.validation.MapBindingResult;
+0027 | 
+0028 | import java.time.LocalDate;
+0029 | import java.util.HashMap;
+0030 | 
+0031 | import static org.junit.jupiter.api.Assertions.assertFalse;
+0032 | import static org.junit.jupiter.api.Assertions.assertTrue;
+0033 | 
+0034 | /**
+0035 |  * Test class for {@link PetValidator}
+0036 |  *
+0037 |  * @author Wick Dynex
+0038 |  */
+0039 | @ExtendWith(MockitoExtension.class)
+0040 | @DisabledInNativeImage
+0041 | class PetValidatorTests {
+0042 | 
+0043 | 	private PetValidator petValidator;
+0044 | 
+0045 | 	private Pet pet;
+0046 | 
+0047 | 	private PetType petType;
+0048 | 
+0049 | 	private Errors errors;
+0050 | 
+0051 | 	private static final String petName = "Buddy";
+0052 | 
+0053 | 	private static final String petTypeName = "Dog";
+0054 | 
+0055 | 	private static final LocalDate petBirthDate = LocalDate.of(1990, 1, 1);
+0056 | 
+0057 | 	@BeforeEach
+0058 | 	void setUp() {
+0059 | 		petValidator = new PetValidator();
+0060 | 		pet = new Pet();
+0061 | 		petType = new PetType();
+0062 | 		errors = new MapBindingResult(new HashMap<>(), "pet");
+0063 | 	}
+0064 | 
+0065 | 	@Test
+0066 | 	void supportsPetClass() {
+0067 | 		assertTrue(petValidator.supports(Pet.class));
+0068 | 	}
+0069 | 
+0070 | 	@Test
+0071 | 	void doesNotSupportNonPetClass() {
+0072 | 		assertFalse(petValidator.supports(String.class));
+0073 | 	}
+0074 | 
+0075 | 	@Test
+0076 | 	void validate() {
+0077 | 		petType.setName(petTypeName);
+0078 | 		pet.setName(petName);
+0079 | 		pet.setType(petType);
+0080 | 		pet.setBirthDate(petBirthDate);
+0081 | 
+0082 | 		petValidator.validate(pet, errors);
+0083 | 
+0084 | 		assertFalse(errors.hasErrors());
+0085 | 	}
+0086 | 
+0087 | 	@Nested
+0088 | 	class ValidateHasErrors {
+0089 | 
+0090 | 		@Test
+0091 | 		void validateWithInvalidPetName() {
+0092 | 			petType.setName(petTypeName);
+0093 | 			pet.setName("");
+0094 | 			pet.setType(petType);
+0095 | 			pet.setBirthDate(petBirthDate);
+0096 | 
+0097 | 			petValidator.validate(pet, errors);
+0098 | 
+0099 | 			assertTrue(errors.hasFieldErrors("name"));
+0100 | 		}
+0101 | 
+0102 | 		@Test
+0103 | 		void validateWithInvalidPetType() {
+0104 | 			pet.setName(petName);
+0105 | 			pet.setType(null);
+0106 | 			pet.setBirthDate(petBirthDate);
+0107 | 
+0108 | 			petValidator.validate(pet, errors);
+0109 | 
+0110 | 			assertTrue(errors.hasFieldErrors("type"));
+0111 | 		}
+0112 | 
+0113 | 		@Test
+0114 | 		void validateWithInvalidBirthDate() {
+0115 | 			petType.setName(petTypeName);
+0116 | 			pet.setName(petName);
+0117 | 			pet.setType(petType);
+0118 | 			pet.setBirthDate(null);
+0119 | 
+0120 | 			petValidator.validate(pet, errors);
+0121 | 
+0122 | 			assertTrue(errors.hasFieldErrors("birthDate"));
+0123 | 		}
+0124 | 
+0125 | 		@Test
+0126 | 		void validateWithLongPetName() {
+0127 | 			petType.setName(petTypeName);
+0128 | 			pet.setName("A".repeat(31));
+0129 | 			pet.setType(petType);
+0130 | 			pet.setBirthDate(petBirthDate);
+0131 | 
+0132 | 			petValidator.validate(pet, errors);
+0133 | 
+0134 | 			assertTrue(errors.hasFieldErrors("name"));
+0135 | 		}
+0136 | 
+0137 | 	}
+0138 | 
+0139 | }
+----- END TEST FILE 10 -----
+
+----- BEGIN TEST FILE 11 -----
+Test Class: VisitControllerTests
+Source Path: src/test/java/org/springframework/samples/petclinic/owner/VisitControllerTests.java
+Java Source Code:
+0001 | /*
+0002 |  * Copyright 2012-2025 the original author or authors.
+0003 |  *
+0004 |  * Licensed under the Apache License, Version 2.0 (the "License");
+0005 |  * you may not use this file except in compliance with the License.
+0006 |  * You may obtain a copy of the License at
+0007 |  *
+0008 |  *      https://www.apache.org/licenses/LICENSE-2.0
+0009 |  *
+0010 |  * Unless required by applicable law or agreed to in writing, software
+0011 |  * distributed under the License is distributed on an "AS IS" BASIS,
+0012 |  * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+0013 |  * See the License for the specific language governing permissions and
+0014 |  * limitations under the License.
+0015 |  */
+0016 | 
+0017 | package org.springframework.samples.petclinic.owner;
+0018 | 
+0019 | import static org.mockito.BDDMockito.given;
+0020 | import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
+0021 | import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
+0022 | import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.model;
+0023 | import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
+0024 | import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.view;
+0025 | 
+0026 | import org.junit.jupiter.api.BeforeEach;
+0027 | import org.junit.jupiter.api.Test;
+0028 | import org.junit.jupiter.api.condition.DisabledInNativeImage;
+0029 | import org.springframework.beans.factory.annotation.Autowired;
+0030 | import org.springframework.boot.webmvc.test.autoconfigure.WebMvcTest;
+0031 | import org.springframework.test.context.aot.DisabledInAotMode;
+0032 | import org.springframework.test.context.bean.override.mockito.MockitoBean;
+0033 | import org.springframework.test.web.servlet.MockMvc;
+0034 | 
+0035 | import java.time.LocalDate;
+0036 | import java.util.Optional;
+0037 | 
+0038 | /**
+0039 |  * Test class for {@link VisitController}
+0040 |  *
+0041 |  * @author Colin But
+0042 |  * @author Wick Dynex
+0043 |  */
+0044 | @WebMvcTest(VisitController.class)
+0045 | @DisabledInNativeImage
+0046 | @DisabledInAotMode
+0047 | class VisitControllerTests {
+0048 | 
+0049 | 	private static final int TEST_OWNER_ID = 1;
+0050 | 
+0051 | 	private static final int TEST_PET_ID = 1;
+0052 | 
+0053 | 	@Autowired
+0054 | 	private MockMvc mockMvc;
+0055 | 
+0056 | 	@MockitoBean
+0057 | 	private OwnerRepository owners;
+0058 | 
+0059 | 	@BeforeEach
+0060 | 	void init() {
+0061 | 		Owner owner = new Owner();
+0062 | 		Pet pet = new Pet();
+0063 | 		owner.addPet(pet);
+0064 | 		pet.setId(TEST_PET_ID);
+0065 | 		given(this.owners.findById(TEST_OWNER_ID)).willReturn(Optional.of(owner));
+0066 | 	}
+0067 | 
+0068 | 	@Test
+0069 | 	void initNewVisitForm() throws Exception {
+0070 | 		mockMvc.perform(get("/owners/{ownerId}/pets/{petId}/visits/new", TEST_OWNER_ID, TEST_PET_ID))
+0071 | 			.andExpect(status().isOk())
+0072 | 			.andExpect(view().name("pets/createOrUpdateVisitForm"));
+0073 | 	}
+0074 | 
+0075 | 	@Test
+0076 | 	void processNewVisitFormSuccess() throws Exception {
+0077 | 		mockMvc
+0078 | 			.perform(post("/owners/{ownerId}/pets/{petId}/visits/new", TEST_OWNER_ID, TEST_PET_ID)
+0079 | 				.param("name", "George")
+0080 | 				.param("date", LocalDate.now().plusDays(1).toString())
+0081 | 				.param("description", "Visit Description"))
+0082 | 			.andExpect(status().is3xxRedirection())
+0083 | 			.andExpect(view().name("redirect:/owners/{ownerId}"));
+0084 | 	}
+0085 | 
+0086 | 	@Test
+0087 | 	void processNewVisitFormHasErrors() throws Exception {
+0088 | 		mockMvc
+0089 | 			.perform(post("/owners/{ownerId}/pets/{petId}/visits/new", TEST_OWNER_ID, TEST_PET_ID).param("name",
+0090 | 					"George"))
+0091 | 			.andExpect(model().attributeHasErrors("visit"))
+0092 | 			.andExpect(status().isOk())
+0093 | 			.andExpect(view().name("pets/createOrUpdateVisitForm"));
+0094 | 	}
+0095 | 
+0096 | 	@Test
+0097 | 	void processNewVisitFormHasErrorsWhenVisitDateIsNotInFuture() throws Exception {
+0098 | 		mockMvc
+0099 | 			.perform(post("/owners/{ownerId}/pets/{petId}/visits/new", TEST_OWNER_ID, TEST_PET_ID)
+0100 | 				.param("name", "George")
+0101 | 				.param("date", LocalDate.now().toString())
+0102 | 				.param("description", "Visit Description"))
+0103 | 			.andExpect(model().attributeHasFieldErrors("visit", "date"))
+0104 | 			.andExpect(model().attributeHasFieldErrorCode("visit", "date", "typeMismatch.visitDate"))
+0105 | 			.andExpect(status().isOk())
+0106 | 			.andExpect(view().name("pets/createOrUpdateVisitForm"));
+0107 | 	}
+0108 | 
+0109 | 	@Test
+0110 | 	void processNewVisitFormHasErrorsWhenDescriptionIsTooLong() throws Exception {
+0111 | 		mockMvc
+0112 | 			.perform(post("/owners/{ownerId}/pets/{petId}/visits/new", TEST_OWNER_ID, TEST_PET_ID)
+0113 | 				.param("name", "George")
+0114 | 				.param("date", LocalDate.now().plusDays(1).toString())
+0115 | 				.param("description", "a".repeat(256)))
+0116 | 			.andExpect(model().attributeHasFieldErrors("visit", "description"))
+0117 | 			.andExpect(status().isOk())
+0118 | 			.andExpect(view().name("pets/createOrUpdateVisitForm"));
+0119 | 	}
+0120 | 
+0121 | }
+----- END TEST FILE 11 -----
+
+----- BEGIN TEST FILE 12 -----
+Test Class: ClinicServiceTests
+Source Path: src/test/java/org/springframework/samples/petclinic/service/ClinicServiceTests.java
+Java Source Code:
+0001 | /*
+0002 |  * Copyright 2012-2025 the original author or authors.
+0003 |  *
+0004 |  * Licensed under the Apache License, Version 2.0 (the "License");
+0005 |  * you may not use this file except in compliance with the License.
+0006 |  * You may obtain a copy of the License at
+0007 |  *
+0008 |  *      https://www.apache.org/licenses/LICENSE-2.0
+0009 |  *
+0010 |  * Unless required by applicable law or agreed to in writing, software
+0011 |  * distributed under the License is distributed on an "AS IS" BASIS,
+0012 |  * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+0013 |  * See the License for the specific language governing permissions and
+0014 |  * limitations under the License.
+0015 |  */
+0016 | 
+0017 | package org.springframework.samples.petclinic.service;
+0018 | 
+0019 | import static org.assertj.core.api.Assertions.assertThat;
+0020 | import static org.junit.jupiter.api.Assertions.assertThrows;
+0021 | 
+0022 | import org.springframework.dao.DataIntegrityViolationException;
+0023 | import java.time.LocalDate;
+0024 | import java.util.Collection;
+0025 | import java.util.Optional;
+0026 | 
+0027 | import org.junit.jupiter.api.Test;
+0028 | import org.springframework.beans.factory.annotation.Autowired;
+0029 | import org.springframework.boot.data.jpa.test.autoconfigure.DataJpaTest;
+0030 | import org.springframework.boot.jdbc.test.autoconfigure.AutoConfigureTestDatabase;
+0031 | import org.springframework.boot.jdbc.test.autoconfigure.AutoConfigureTestDatabase.Replace;
+0032 | import org.springframework.data.domain.Page;
+0033 | import org.springframework.data.domain.Pageable;
+0034 | import org.springframework.samples.petclinic.owner.Owner;
+0035 | import org.springframework.samples.petclinic.owner.OwnerRepository;
+0036 | import org.springframework.samples.petclinic.owner.Pet;
+0037 | import org.springframework.samples.petclinic.owner.PetType;
+0038 | import org.springframework.samples.petclinic.owner.PetTypeRepository;
+0039 | import org.springframework.samples.petclinic.owner.Visit;
+0040 | import org.springframework.samples.petclinic.vet.Vet;
+0041 | import org.springframework.samples.petclinic.vet.VetRepository;
+0042 | import org.springframework.transaction.annotation.Transactional;
+0043 | 
+0044 | /**
+0045 |  * Integration test of the Service and the Repository layer.
+0046 |  * <p>
+0047 |  * ClinicServiceSpringDataJpaTests subclasses benefit from the following services provided
+0048 |  * by the Spring TestContext Framework:
+0049 |  * </p>
+0050 |  * <ul>
+0051 |  * <li><strong>Spring IoC container caching</strong> which spares us unnecessary set up
+0052 |  * time between test execution.</li>
+0053 |  * <li><strong>Dependency Injection</strong> of test fixture instances, meaning that we
+0054 |  * don't need to perform application context lookups. See the use of
+0055 |  * {@link Autowired @Autowired} on the <code> </code> instance variable, which uses
+0056 |  * autowiring <em>by type</em>.
+0057 |  * <li><strong>Transaction management</strong>, meaning each test method is executed in
+0058 |  * its own transaction, which is automatically rolled back by default. Thus, even if tests
+0059 |  * insert or otherwise change database state, there is no need for a teardown or cleanup
+0060 |  * script.
+0061 |  * <li>An {@link org.springframework.context.ApplicationContext ApplicationContext} is
+0062 |  * also inherited and can be used for explicit bean lookup if necessary.</li>
+0063 |  * </ul>
+0064 |  *
+0065 |  * @author Ken Krebs
+0066 |  * @author Rod Johnson
+0067 |  * @author Juergen Hoeller
+0068 |  * @author Sam Brannen
+0069 |  * @author Michael Isvy
+0070 |  * @author Dave Syer
+0071 |  */
+0072 | @DataJpaTest
+0073 | // Ensure that if the mysql profile is active we connect to the real database:
+0074 | @AutoConfigureTestDatabase(replace = Replace.NONE)
+0075 | // @TestPropertySource("/application-postgres.properties")
+0076 | class ClinicServiceTests {
+0077 | 
+0078 | 	@Autowired
+0079 | 	protected OwnerRepository owners;
+0080 | 
+0081 | 	@Autowired
+0082 | 	protected PetTypeRepository types;
+0083 | 
+0084 | 	@Autowired
+0085 | 	protected VetRepository vets;
+0086 | 
+0087 | 	private final Pageable pageable = Pageable.unpaged();
+0088 | 
+0089 | 	@Test
+0090 | 	void shouldFindOwnersByLastName() {
+0091 | 		Page<Owner> owners = this.owners.findByLastNameStartingWith("Davis", pageable);
+0092 | 		assertThat(owners).hasSize(2);
+0093 | 
+0094 | 		owners = this.owners.findByLastNameStartingWith("Daviss", pageable);
+0095 | 		assertThat(owners).isEmpty();
+0096 | 	}
+0097 | 
+0098 | 	@Test
+0099 | 	void shouldFindSingleOwnerWithPet() {
+0100 | 		Optional<Owner> optionalOwner = this.owners.findById(1);
+0101 | 		assertThat(optionalOwner).isPresent();
+0102 | 		Owner owner = optionalOwner.get();
+0103 | 		assertThat(owner.getLastName()).startsWith("Franklin");
+0104 | 		assertThat(owner.getPets()).hasSize(1);
+0105 | 		assertThat(owner.getPets().get(0).getType()).isNotNull();
+0106 | 		assertThat(owner.getPets().get(0).getType().getName()).isEqualTo("cat");
+0107 | 	}
+0108 | 
+0109 | 	@Test
+0110 | 	@Transactional
+0111 | 	void shouldInsertOwner() {
+0112 | 		Page<Owner> owners = this.owners.findByLastNameStartingWith("Schultz", pageable);
+0113 | 		int found = (int) owners.getTotalElements();
+0114 | 
+0115 | 		Owner owner = new Owner();
+0116 | 		owner.setFirstName("Sam");
+0117 | 		owner.setLastName("Schultz");
+0118 | 		owner.setAddress("4, Evans Street");
+0119 | 		owner.setCity("Wollongong");
+0120 | 		owner.setTelephone("4444444444");
+0121 | 		this.owners.save(owner);
+0122 | 		assertThat(owner.getId()).isNotZero();
+0123 | 
+0124 | 		owners = this.owners.findByLastNameStartingWith("Schultz", pageable);
+0125 | 		assertThat(owners.getTotalElements()).isEqualTo(found + 1);
+0126 | 	}
+0127 | 
+0128 | 	@Test
+0129 | 	@Transactional
+0130 | 	void shouldUpdateOwner() {
+0131 | 		Optional<Owner> optionalOwner = this.owners.findById(1);
+0132 | 		assertThat(optionalOwner).isPresent();
+0133 | 		Owner owner = optionalOwner.get();
+0134 | 		String oldLastName = owner.getLastName();
+0135 | 		String newLastName = oldLastName + "X";
+0136 | 
+0137 | 		owner.setLastName(newLastName);
+0138 | 		this.owners.save(owner);
+0139 | 
+0140 | 		// retrieving new name from database
+0141 | 		optionalOwner = this.owners.findById(1);
+0142 | 		assertThat(optionalOwner).isPresent();
+0143 | 		owner = optionalOwner.get();
+0144 | 		assertThat(owner.getLastName()).isEqualTo(newLastName);
+0145 | 	}
+0146 | 
+0147 | 	@Test
+0148 | 	void shouldFindAllPetTypes() {
+0149 | 		Collection<PetType> petTypes = this.types.findPetTypes();
+0150 | 
+0151 | 		PetType petType1 = EntityUtils.getById(petTypes, PetType.class, 1);
+0152 | 		assertThat(petType1.getName()).isEqualTo("cat");
+0153 | 		PetType petType4 = EntityUtils.getById(petTypes, PetType.class, 4);
+0154 | 		assertThat(petType4.getName()).isEqualTo("snake");
+0155 | 	}
+0156 | 
+0157 | 	@Test
+0158 | 	@Transactional
+0159 | 	void shouldInsertPetIntoDatabaseAndGenerateId() {
+0160 | 		Optional<Owner> optionalOwner = this.owners.findById(6);
+0161 | 		assertThat(optionalOwner).isPresent();
+0162 | 		Owner owner6 = optionalOwner.get();
+0163 | 
+0164 | 		int found = owner6.getPets().size();
+0165 | 
+0166 | 		Pet pet = new Pet();
+0167 | 		pet.setName("bowser");
+0168 | 		Collection<PetType> types = this.types.findPetTypes();
+0169 | 		pet.setType(EntityUtils.getById(types, PetType.class, 2));
+0170 | 		pet.setBirthDate(LocalDate.now());
+0171 | 		owner6.addPet(pet);
+0172 | 		assertThat(owner6.getPets()).hasSize(found + 1);
+0173 | 
+0174 | 		this.owners.save(owner6);
+0175 | 
+0176 | 		optionalOwner = this.owners.findById(6);
+0177 | 		assertThat(optionalOwner).isPresent();
+0178 | 		owner6 = optionalOwner.get();
+0179 | 		assertThat(owner6.getPets()).hasSize(found + 1);
+0180 | 		// checks that id has been generated
+0181 | 		pet = owner6.getPet("bowser");
+0182 | 		assertThat(pet.getId()).isNotNull();
+0183 | 	}
+0184 | 
+0185 | 	@Test
+0186 | 	@Transactional
+0187 | 	void shouldUpdatePetName() {
+0188 | 		Optional<Owner> optionalOwner = this.owners.findById(6);
+0189 | 		assertThat(optionalOwner).isPresent();
+0190 | 		Owner owner6 = optionalOwner.get();
+0191 | 
+0192 | 		Pet pet7 = owner6.getPet(7);
+0193 | 		String oldName = pet7.getName();
+0194 | 
+0195 | 		String newName = oldName + "X";
+0196 | 		pet7.setName(newName);
+0197 | 		this.owners.save(owner6);
+0198 | 
+0199 | 		optionalOwner = this.owners.findById(6);
+0200 | 		assertThat(optionalOwner).isPresent();
+0201 | 		owner6 = optionalOwner.get();
+0202 | 		pet7 = owner6.getPet(7);
+0203 | 		assertThat(pet7.getName()).isEqualTo(newName);
+0204 | 	}
+0205 | 
+0206 | 	@Test
+0207 | 	void shouldFindVets() {
+0208 | 		Collection<Vet> vets = this.vets.findAll();
+0209 | 
+0210 | 		Vet vet = EntityUtils.getById(vets, Vet.class, 3);
+0211 | 		assertThat(vet.getLastName()).isEqualTo("Douglas");
+0212 | 		assertThat(vet.getNrOfSpecialties()).isEqualTo(2);
+0213 | 		assertThat(vet.getSpecialties().get(0).getName()).isEqualTo("dentistry");
+0214 | 		assertThat(vet.getSpecialties().get(1).getName()).isEqualTo("surgery");
+0215 | 	}
+0216 | 
+0217 | 	@Test
+0218 | 	@Transactional
+0219 | 	void shouldAddNewVisitForPet() {
+0220 | 		Optional<Owner> optionalOwner = this.owners.findById(6);
+0221 | 		assertThat(optionalOwner).isPresent();
+0222 | 		Owner owner6 = optionalOwner.get();
+0223 | 
+0224 | 		Pet pet7 = owner6.getPet(7);
+0225 | 		int found = pet7.getVisits().size();
+0226 | 		Visit visit = new Visit();
+0227 | 		visit.setDescription("test");
+0228 | 
+0229 | 		owner6.addVisit(pet7.getId(), visit);
+0230 | 		this.owners.save(owner6);
+0231 | 
+0232 | 		assertThat(pet7.getVisits()) //
+0233 | 			.hasSize(found + 1) //
+0234 | 			.allMatch(value -> value.getId() != null);
+0235 | 	}
+0236 | 
+0237 | 	@Test
+0238 | 	void shouldFindVisitsByPetId() {
+0239 | 		Optional<Owner> optionalOwner = this.owners.findById(6);
+0240 | 		assertThat(optionalOwner).isPresent();
+0241 | 		Owner owner6 = optionalOwner.get();
+0242 | 
+0243 | 		Pet pet7 = owner6.getPet(7);
+0244 | 		Collection<Visit> visits = pet7.getVisits();
+0245 | 
+0246 | 		assertThat(visits) //
+0247 | 			.hasSize(2) //
+0248 | 			.element(0)
+0249 | 			.extracting(Visit::getDate)
+0250 | 			.isNotNull();
+0251 | 	}
+0252 | 
+0253 | 	@Test
+0254 | 	@Transactional
+0255 | 	void shouldFailToInsertDuplicatePetNameForSameOwner() {
+0256 | 		Optional<Owner> optionalOwner = this.owners.findById(1);
+0257 | 		assertThat(optionalOwner).isPresent();
+0258 | 		Owner owner = optionalOwner.get();
+0259 | 
+0260 | 		Pet pet1 = new Pet();
+0261 | 		pet1.setName("DuplicatePetName");
+0262 | 		Collection<PetType> types = this.types.findPetTypes();
+0263 | 		pet1.setType(EntityUtils.getById(types, PetType.class, 1));
+0264 | 		pet1.setBirthDate(LocalDate.now());
+0265 | 		owner.addPet(pet1);
+0266 | 		this.owners.saveAndFlush(owner);
+0267 | 
+0268 | 		Pet pet2 = new Pet();
+0269 | 		pet2.setName("duplicatepetname"); // Case-insensitive duplicate name
+0270 | 		pet2.setType(EntityUtils.getById(types, PetType.class, 1));
+0271 | 		pet2.setBirthDate(LocalDate.now());
+0272 | 		owner.addPet(pet2);
+0273 | 
+0274 | 		assertThrows(DataIntegrityViolationException.class, () -> {
+0275 | 			this.owners.saveAndFlush(owner);
+0276 | 		});
+0277 | 	}
+0278 | 
+0279 | 	@Test
+0280 | 	@Transactional
+0281 | 	void shouldAllowSamePetNameForDifferentOwners() {
+0282 | 		Collection<PetType> types = this.types.findPetTypes();
+0283 | 		PetType catType = EntityUtils.getById(types, PetType.class, 1);
+0284 | 
+0285 | 		Optional<Owner> owner1Opt = this.owners.findById(1);
+0286 | 		assertThat(owner1Opt).isPresent();
+0287 | 		Owner owner1 = owner1Opt.get();
+0288 | 
+0289 | 		Pet pet1 = new Pet();
+0290 | 		pet1.setName("SamePetName");
+0291 | 		pet1.setType(catType);
+0292 | 		pet1.setBirthDate(LocalDate.now());
+0293 | 		owner1.addPet(pet1);
+0294 | 		this.owners.saveAndFlush(owner1);
+0295 | 
+0296 | 		Optional<Owner> owner2Opt = this.owners.findById(2);
+0297 | 		assertThat(owner2Opt).isPresent();
+0298 | 		Owner owner2 = owner2Opt.get();
+0299 | 
+0300 | 		Pet pet2 = new Pet();
+0301 | 		pet2.setName("samepetname"); // Case-insensitive duplicate name, but for a
+0302 | 										// different owner
+0303 | 		pet2.setType(catType);
+0304 | 		pet2.setBirthDate(LocalDate.now());
+0305 | 		owner2.addPet(pet2);
+0306 | 
+0307 | 		// Saving for different owner should succeed
+0308 | 		this.owners.saveAndFlush(owner2);
+0309 | 
+0310 | 		// Verify both exist
+0311 | 		assertThat(owner1.getPet("SamePetName")).isNotNull();
+0312 | 		assertThat(owner2.getPet("samepetname")).isNotNull();
+0313 | 	}
+0314 | 
+0315 | }
+----- END TEST FILE 12 -----
+
+----- BEGIN TEST FILE 13 -----
+Test Class: CrashControllerIntegrationTests
+Source Path: src/test/java/org/springframework/samples/petclinic/system/CrashControllerIntegrationTests.java
+Java Source Code:
+0001 | /*
+0002 |  * Copyright 2012-2025 the original author or authors.
+0003 |  *
+0004 |  * Licensed under the Apache License, Version 2.0 (the "License");
+0005 |  * you may not use this file except in compliance with the License.
+0006 |  * You may obtain a copy of the License at
+0007 |  *
+0008 |  *      https://www.apache.org/licenses/LICENSE-2.0
+0009 |  *
+0010 |  * Unless required by applicable law or agreed to in writing, software
+0011 |  * distributed under the License is distributed on an "AS IS" BASIS,
+0012 |  * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+0013 |  * See the License for the specific language governing permissions and
+0014 |  * limitations under the License.
+0015 |  */
+0016 | 
+0017 | package org.springframework.samples.petclinic.system;
+0018 | 
+0019 | import static org.assertj.core.api.Assertions.assertThat;
+0020 | import static org.springframework.boot.test.context.SpringBootTest.WebEnvironment.RANDOM_PORT;
+0021 | 
+0022 | import java.util.Map;
+0023 | 
+0024 | import org.junit.jupiter.api.Test;
+0025 | import org.springframework.beans.factory.annotation.Autowired;
+0026 | import org.springframework.beans.factory.annotation.Value;
+0027 | import org.springframework.boot.autoconfigure.SpringBootApplication;
+0028 | import org.springframework.boot.hibernate.autoconfigure.HibernateJpaAutoConfiguration;
+0029 | import org.springframework.boot.jdbc.autoconfigure.DataSourceAutoConfiguration;
+0030 | import org.springframework.boot.jdbc.autoconfigure.DataSourceTransactionManagerAutoConfiguration;
+0031 | import org.springframework.boot.resttestclient.autoconfigure.AutoConfigureRestTestClient;
+0032 | import org.springframework.boot.test.context.SpringBootTest;
+0033 | import org.springframework.core.ParameterizedTypeReference;
+0034 | import org.springframework.http.HttpStatus;
+0035 | import org.springframework.http.MediaType;
+0036 | import org.springframework.test.web.servlet.client.RestTestClient;
+0037 | 
+0038 | /**
+0039 |  * Integration Test for {@link CrashController}.
+0040 |  *
+0041 |  * @author Alex Lutz
+0042 |  */
+0043 | // NOT Waiting https://github.com/spring-projects/spring-boot/issues/5574
+0044 | @SpringBootTest(webEnvironment = RANDOM_PORT,
+0045 | 		properties = { "spring.web.error.include-message=ALWAYS", "management.endpoints.access.default=none" })
+0046 | @AutoConfigureRestTestClient
+0047 | class CrashControllerIntegrationTests {
+0048 | 
+0049 | 	@Value("${local.server.port}")
+0050 | 	private int port;
+0051 | 
+0052 | 	@Autowired
+0053 | 	private RestTestClient rest;
+0054 | 
+0055 | 	@Test
+0056 | 	void triggerExceptionJson() {
+0057 | 		rest.get()
+0058 | 			.uri("http://localhost:" + port + "/oups")
+0059 | 			.exchange()
+0060 | 			.expectStatus()
+0061 | 			.isEqualTo(HttpStatus.INTERNAL_SERVER_ERROR)
+0062 | 			.expectBody(new ParameterizedTypeReference<Map<String, Object>>() {
+0063 | 			})
+0064 | 			.value(body -> {
+0065 | 				assertThat(body).containsKey("timestamp");
+0066 | 				assertThat(body).containsKey("status");
+0067 | 				assertThat(body).containsKey("error");
+0068 | 				assertThat(body).containsEntry("message",
+0069 | 						"Expected: controller used to showcase what happens when an exception is thrown");
+0070 | 				assertThat(body).containsEntry("path", "/oups");
+0071 | 			});
+0072 | 	}
+0073 | 
+0074 | 	@Test
+0075 | 	void triggerExceptionHtml() {
+0076 | 		rest.get()
+0077 | 			.uri("http://localhost:" + port + "/oups")
+0078 | 			.accept(MediaType.TEXT_HTML)
+0079 | 			.exchange()
+0080 | 			.expectStatus()
+0081 | 			.isEqualTo(HttpStatus.INTERNAL_SERVER_ERROR)
+0082 | 			.expectBody(String.class)
+0083 | 			.value(body -> {
+0084 | 				assertThat(body).containsSubsequence("<body>", "<h2>", "Something happened...", "</h2>", "<p>",
+0085 | 						"Expected:", "controller", "used", "to", "showcase", "what", "happens", "when", "an",
+0086 | 						"exception", "is", "thrown", "</p>", "</body>");
+0087 | 				assertThat(body).doesNotContain("Whitelabel Error Page",
+0088 | 						"This application has no explicit mapping for");
+0089 | 			});
+0090 | 	}
+0091 | 
+0092 | 	@SpringBootApplication(exclude = { DataSourceAutoConfiguration.class,
+0093 | 			DataSourceTransactionManagerAutoConfiguration.class, HibernateJpaAutoConfiguration.class })
+0094 | 	static class TestConfiguration {
+0095 | 
+0096 | 	}
+0097 | 
+0098 | }
+----- END TEST FILE 13 -----
+
+----- BEGIN TEST FILE 14 -----
+Test Class: CrashControllerTests
+Source Path: src/test/java/org/springframework/samples/petclinic/system/CrashControllerTests.java
+Java Source Code:
+0001 | /*
+0002 |  * Copyright 2012-2025 the original author or authors.
+0003 |  *
+0004 |  * Licensed under the Apache License, Version 2.0 (the "License");
+0005 |  * you may not use this file except in compliance with the License.
+0006 |  * You may obtain a copy of the License at
+0007 |  *
+0008 |  *      https://www.apache.org/licenses/LICENSE-2.0
+0009 |  *
+0010 |  * Unless required by applicable law or agreed to in writing, software
+0011 |  * distributed under the License is distributed on an "AS IS" BASIS,
+0012 |  * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+0013 |  * See the License for the specific language governing permissions and
+0014 |  * limitations under the License.
+0015 |  */
+0016 | 
+0017 | package org.springframework.samples.petclinic.system;
+0018 | 
+0019 | import org.junit.jupiter.api.Test;
+0020 | 
+0021 | import static org.assertj.core.api.Assertions.assertThatExceptionOfType;
+0022 | 
+0023 | /**
+0024 |  * Test class for {@link CrashController}
+0025 |  *
+0026 |  * @author Colin But
+0027 |  * @author Alex Lutz
+0028 |  */
+0029 | // Waiting https://github.com/spring-projects/spring-boot/issues/5574 ..good
+0030 | // luck ((plain(st) UNIT test)! :)
+0031 | class CrashControllerTests {
+0032 | 
+0033 | 	final CrashController testee = new CrashController();
+0034 | 
+0035 | 	@Test
+0036 | 	void triggerException() {
+0037 | 		assertThatExceptionOfType(RuntimeException.class).isThrownBy(() -> testee.triggerException())
+0038 | 			.withMessageContaining("Expected: controller used to showcase what happens when an exception is thrown");
+0039 | 	}
+0040 | 
+0041 | }
+----- END TEST FILE 14 -----
+
+----- BEGIN TEST FILE 15 -----
+Test Class: I18nPropertiesSyncTest
+Source Path: src/test/java/org/springframework/samples/petclinic/system/I18nPropertiesSyncTest.java
+Java Source Code:
+0001 | package org.springframework.samples.petclinic.system;
+0002 | 
+0003 | import org.junit.jupiter.api.Test;
+0004 | 
+0005 | import java.nio.file.Files;
+0006 | import java.nio.file.Path;
+0007 | import java.util.HashMap;
+0008 | import java.util.List;
+0009 | import java.util.Map;
+0010 | import java.util.Properties;
+0011 | import java.util.Set;
+0012 | import java.util.TreeSet;
+0013 | import java.util.regex.Pattern;
+0014 | import java.util.stream.Stream;
+0015 | 
+0016 | import static org.junit.jupiter.api.Assertions.fail;
+0017 | 
+0018 | /**
+0019 |  * This test ensures that there are no hard-coded strings without internationalization in
+0020 |  * any HTML files. Also ensures that a string is translated in every language to avoid
+0021 |  * partial translations.
+0022 |  *
+0023 |  * @author Anuj Ashok Potdar
+0024 |  */
+0025 | public class I18nPropertiesSyncTest {
+0026 | 
+0027 | 	private static final String I18N_DIR = "src/main/resources";
+0028 | 
+0029 | 	private static final String BASE_NAME = "messages";
+0030 | 
+0031 | 	public static final String PROPERTIES = ".properties";
+0032 | 
+0033 | 	private static final Pattern HTML_TEXT_LITERAL = Pattern.compile(">([^<>{}]+)<");
+0034 | 
+0035 | 	private static final Pattern BRACKET_ONLY = Pattern.compile("<[^>]*>\\s*[\\[\\]](?:&nbsp;)?\\s*</[^>]*>");
+0036 | 
+0037 | 	private static final Pattern HAS_TH_TEXT_ATTRIBUTE = Pattern.compile("th:(u)?text\\s*=\\s*\"[^\"]+\"");
+0038 | 
+0039 | 	@Test
+0040 | 	void checkNonInternationalizedStrings() throws Exception {
+0041 | 		Path root = Path.of("src/main");
+0042 | 		List<Path> files;
+0043 | 
+0044 | 		try (Stream<Path> stream = Files.walk(root)) {
+0045 | 			files = stream.filter(p -> p.toString().endsWith(".java") || p.toString().endsWith(".html"))
+0046 | 				.filter(p -> !p.toString().contains("/test/"))
+0047 | 				.filter(p -> !p.getFileName().toString().endsWith("Test.java"))
+0048 | 				.toList();
+0049 | 		}
+0050 | 
+0051 | 		StringBuilder report = new StringBuilder();
+0052 | 
+0053 | 		for (Path file : files) {
+0054 | 			List<String> lines = Files.readAllLines(file);
+0055 | 			for (int i = 0; i < lines.size(); i++) {
+0056 | 				String line = lines.get(i).trim();
+0057 | 
+0058 | 				if (line.startsWith("//") || line.startsWith("@") || line.contains("log.")
+0059 | 						|| line.contains("System.out")) {
+0060 | 					continue;
+0061 | 				}
+0062 | 
+0063 | 				if (file.toString().endsWith(".html")) {
+0064 | 					boolean hasLiteralText = HTML_TEXT_LITERAL.matcher(line).find();
+0065 | 					boolean hasThTextAttribute = HAS_TH_TEXT_ATTRIBUTE.matcher(line).find();
+0066 | 					boolean isBracketOnly = BRACKET_ONLY.matcher(line).find();
+0067 | 
+0068 | 					if (hasLiteralText && !line.contains("#{") && !hasThTextAttribute && !isBracketOnly) {
+0069 | 						report.append("HTML: ")
+0070 | 							.append(file)
+0071 | 							.append(" Line ")
+0072 | 							.append(i + 1)
+0073 | 							.append(": ")
+0074 | 							.append(line)
+0075 | 							.append("\n");
+0076 | 					}
+0077 | 				}
+0078 | 			}
+0079 | 		}
+0080 | 
+0081 | 		if (!report.isEmpty()) {
+0082 | 			fail("Hardcoded (non-internationalized) strings found:\n" + report);
+0083 | 		}
+0084 | 	}
+0085 | 
+0086 | 	@Test
+0087 | 	void checkI18nPropertyFilesAreInSync() throws Exception {
+0088 | 		List<Path> propertyFiles;
+0089 | 		try (Stream<Path> stream = Files.walk(Path.of(I18N_DIR))) {
+0090 | 			propertyFiles = stream.filter(p -> p.getFileName().toString().startsWith(BASE_NAME))
+0091 | 				.filter(p -> p.getFileName().toString().endsWith(PROPERTIES))
+0092 | 				.toList();
+0093 | 		}
+0094 | 
+0095 | 		Map<String, Properties> localeToProps = new HashMap<>();
+0096 | 
+0097 | 		for (Path path : propertyFiles) {
+0098 | 			Properties props = new Properties();
+0099 | 			try (var reader = Files.newBufferedReader(path)) {
+0100 | 				props.load(reader);
+0101 | 				localeToProps.put(path.getFileName().toString(), props);
+0102 | 			}
+0103 | 		}
+0104 | 
+0105 | 		String baseFile = BASE_NAME + PROPERTIES;
+0106 | 		Properties baseProps = localeToProps.get(baseFile);
+0107 | 		if (baseProps == null) {
+0108 | 			fail("Base properties file '" + baseFile + "' not found.");
+0109 | 			return;
+0110 | 		}
+0111 | 
+0112 | 		Set<String> baseKeys = baseProps.stringPropertyNames();
+0113 | 		StringBuilder report = new StringBuilder();
+0114 | 
+0115 | 		for (Map.Entry<String, Properties> entry : localeToProps.entrySet()) {
+0116 | 			String fileName = entry.getKey();
+0117 | 			// We use fallback logic to include english strings, hence messages_en is not
+0118 | 			// populated.
+0119 | 			if (fileName.equals(baseFile) || "messages_en.properties".equals(fileName)) {
+0120 | 				continue;
+0121 | 			}
+0122 | 
+0123 | 			Properties props = entry.getValue();
+0124 | 			Set<String> missingKeys = new TreeSet<>(baseKeys);
+0125 | 			missingKeys.removeAll(props.stringPropertyNames());
+0126 | 
+0127 | 			if (!missingKeys.isEmpty()) {
+0128 | 				report.append("Missing keys in ").append(fileName).append(":\n");
+0129 | 				missingKeys.forEach(k -> report.append("  ").append(k).append("\n"));
+0130 | 			}
+0131 | 		}
+0132 | 
+0133 | 		if (!report.isEmpty()) {
+0134 | 			fail("Translation files are not in sync:\n" + report);
+0135 | 		}
+0136 | 	}
+0137 | 
+0138 | }
+----- END TEST FILE 15 -----
+
+----- BEGIN TEST FILE 16 -----
+Test Class: WelcomeControllerTests
+Source Path: src/test/java/org/springframework/samples/petclinic/system/WelcomeControllerTests.java
+Java Source Code:
+0001 | /*
+0002 |  * Copyright 2012-2025 the original author or authors.
+0003 |  *
+0004 |  * Licensed under the Apache License, Version 2.0 (the "License");
+0005 |  * you may not use this file except in compliance with the License.
+0006 |  * You may obtain a copy of the License at
+0007 |  *
+0008 |  *      https://www.apache.org/licenses/LICENSE-2.0
+0009 |  *
+0010 |  * Unless required by applicable law or agreed to in writing, software
+0011 |  * distributed under the License is distributed on an "AS IS" BASIS,
+0012 |  * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+0013 |  * See the License for the specific language governing permissions and
+0014 |  * limitations under the License.
+0015 |  */
+0016 | 
+0017 | package org.springframework.samples.petclinic.system;
+0018 | 
+0019 | import org.junit.jupiter.api.Test;
+0020 | import org.junit.jupiter.api.condition.DisabledInNativeImage;
+0021 | import org.springframework.beans.factory.annotation.Autowired;
+0022 | import org.springframework.boot.webmvc.test.autoconfigure.WebMvcTest;
+0023 | import org.springframework.test.context.aot.DisabledInAotMode;
+0024 | import org.springframework.test.web.servlet.MockMvc;
+0025 | 
+0026 | import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
+0027 | import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
+0028 | import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.view;
+0029 | 
+0030 | @WebMvcTest(WelcomeController.class)
+0031 | @DisabledInNativeImage
+0032 | @DisabledInAotMode
+0033 | class WelcomeControllerTests {
+0034 | 
+0035 | 	@Autowired
+0036 | 	private MockMvc mockMvc;
+0037 | 
+0038 | 	@Test
+0039 | 	void welcome() throws Exception {
+0040 | 		mockMvc.perform(get("/")).andExpect(status().isOk()).andExpect(view().name("welcome"));
+0041 | 	}
+0042 | 
+0043 | }
+----- END TEST FILE 16 -----
+
+----- BEGIN TEST FILE 17 -----
+Test Class: VetControllerTests
+Source Path: src/test/java/org/springframework/samples/petclinic/vet/VetControllerTests.java
+Java Source Code:
+0001 | /*
+0002 |  * Copyright 2012-2025 the original author or authors.
+0003 |  *
+0004 |  * Licensed under the Apache License, Version 2.0 (the "License");
+0005 |  * you may not use this file except in compliance with the License.
+0006 |  * You may obtain a copy of the License at
+0007 |  *
+0008 |  *      https://www.apache.org/licenses/LICENSE-2.0
+0009 |  *
+0010 |  * Unless required by applicable law or agreed to in writing, software
+0011 |  * distributed under the License is distributed on an "AS IS" BASIS,
+0012 |  * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+0013 |  * See the License for the specific language governing permissions and
+0014 |  * limitations under the License.
+0015 |  */
+0016 | 
+0017 | package org.springframework.samples.petclinic.vet;
+0018 | 
+0019 | import org.assertj.core.util.Lists;
+0020 | import org.junit.jupiter.api.BeforeEach;
+0021 | import org.junit.jupiter.api.Test;
+0022 | import org.junit.jupiter.api.condition.DisabledInNativeImage;
+0023 | import org.springframework.beans.factory.annotation.Autowired;
+0024 | import org.springframework.boot.webmvc.test.autoconfigure.WebMvcTest;
+0025 | import org.springframework.data.domain.PageImpl;
+0026 | import org.springframework.data.domain.Pageable;
+0027 | import org.springframework.http.MediaType;
+0028 | import org.springframework.test.context.aot.DisabledInAotMode;
+0029 | import org.springframework.test.context.bean.override.mockito.MockitoBean;
+0030 | import org.springframework.test.web.servlet.MockMvc;
+0031 | import org.springframework.test.web.servlet.ResultActions;
+0032 | import org.springframework.test.web.servlet.request.MockMvcRequestBuilders;
+0033 | 
+0034 | import java.util.List;
+0035 | 
+0036 | import static org.mockito.ArgumentMatchers.any;
+0037 | import static org.mockito.BDDMockito.given;
+0038 | import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
+0039 | import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
+0040 | 
+0041 | /**
+0042 |  * Test class for the {@link VetController}
+0043 |  */
+0044 | 
+0045 | @WebMvcTest(VetController.class)
+0046 | @DisabledInNativeImage
+0047 | @DisabledInAotMode
+0048 | class VetControllerTests {
+0049 | 
+0050 | 	@Autowired
+0051 | 	private MockMvc mockMvc;
+0052 | 
+0053 | 	@MockitoBean
+0054 | 	private VetRepository vets;
+0055 | 
+0056 | 	private Vet james() {
+0057 | 		Vet james = new Vet();
+0058 | 		james.setFirstName("James");
+0059 | 		james.setLastName("Carter");
+0060 | 		james.setId(1);
+0061 | 		return james;
+0062 | 	}
+0063 | 
+0064 | 	private Vet helen() {
+0065 | 		Vet helen = new Vet();
+0066 | 		helen.setFirstName("Helen");
+0067 | 		helen.setLastName("Leary");
+0068 | 		helen.setId(2);
+0069 | 		Specialty radiology = new Specialty();
+0070 | 		radiology.setId(1);
+0071 | 		radiology.setName("radiology");
+0072 | 		helen.addSpecialty(radiology);
+0073 | 		return helen;
+0074 | 	}
+0075 | 
+0076 | 	@BeforeEach
+0077 | 	void setup() {
+0078 | 		given(this.vets.findAll()).willReturn(Lists.newArrayList(james(), helen()));
+0079 | 		given(this.vets.findAll(any(Pageable.class)))
+0080 | 			.willReturn(new PageImpl<Vet>(Lists.newArrayList(james(), helen())));
+0081 | 
+0082 | 	}
+0083 | 
+0084 | 	@Test
+0085 | 	void showVetListHtml() throws Exception {
+0086 | 
+0087 | 		mockMvc.perform(MockMvcRequestBuilders.get("/vets.html?page=1"))
+0088 | 			.andExpect(status().isOk())
+0089 | 			.andExpect(model().attributeExists("listVets"))
+0090 | 			.andExpect(view().name("vets/vetList"));
+0091 | 
+0092 | 	}
+0093 | 
+0094 | 	@Test
+0095 | 	void showVetListRedirectsOutOfBoundsPageToFirstPage() throws Exception {
+0096 | 		for (int page : List.of(0, 2)) {
+0097 | 			mockMvc.perform(get("/vets.html").param("page", Integer.toString(page)))
+0098 | 				.andExpect(status().is3xxRedirection())
+0099 | 				.andExpect(redirectedUrl("/vets.html?page=1"));
+0100 | 		}
+0101 | 	}
+0102 | 
+0103 | 	@Test
+0104 | 	void showResourcesVetList() throws Exception {
+0105 | 		ResultActions actions = mockMvc.perform(get("/vets").accept(MediaType.APPLICATION_JSON))
+0106 | 			.andExpect(status().isOk());
+0107 | 		actions.andExpect(content().contentType(MediaType.APPLICATION_JSON))
+0108 | 			.andExpect(jsonPath("$.vetList[0].id").value(1));
+0109 | 	}
+0110 | 
+0111 | }
+----- END TEST FILE 17 -----
+
+----- BEGIN TEST FILE 18 -----
+Test Class: VetTests
+Source Path: src/test/java/org/springframework/samples/petclinic/vet/VetTests.java
+Java Source Code:
+0001 | /*
+0002 |  * Copyright 2012-2025 the original author or authors.
+0003 |  *
+0004 |  * Licensed under the Apache License, Version 2.0 (the "License");
+0005 |  * you may not use this file except in compliance with the License.
+0006 |  * You may obtain a copy of the License at
+0007 |  *
+0008 |  *      https://www.apache.org/licenses/LICENSE-2.0
+0009 |  *
+0010 |  * Unless required by applicable law or agreed to in writing, software
+0011 |  * distributed under the License is distributed on an "AS IS" BASIS,
+0012 |  * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+0013 |  * See the License for the specific language governing permissions and
+0014 |  * limitations under the License.
+0015 |  */
+0016 | package org.springframework.samples.petclinic.vet;
+0017 | 
+0018 | import org.junit.jupiter.api.Test;
+0019 | import org.springframework.util.SerializationUtils;
+0020 | 
+0021 | import static org.assertj.core.api.Assertions.assertThat;
+0022 | 
+0023 | /**
+0024 |  * @author Dave Syer
+0025 |  */
+0026 | class VetTests {
+0027 | 
+0028 | 	@Test
+0029 | 	void serialization() {
+0030 | 		Vet vet = new Vet();
+0031 | 		vet.setFirstName("Zaphod");
+0032 | 		vet.setLastName("Beeblebrox");
+0033 | 		vet.setId(123);
+0034 | 		@SuppressWarnings("deprecation")
+0035 | 		Vet other = (Vet) SerializationUtils.deserialize(SerializationUtils.serialize(vet));
+0036 | 		assertThat(other.getFirstName()).isEqualTo(vet.getFirstName());
+0037 | 		assertThat(other.getLastName()).isEqualTo(vet.getLastName());
+0038 | 		assertThat(other.getId()).isEqualTo(vet.getId());
+0039 | 	}
+0040 | 
+0041 | }
+----- END TEST FILE 18 -----
+
+==================================================
+FINAL INSTRUCTION
+==================================================
+
+Analyze all supplied classes. Return valid JSON only.
+
