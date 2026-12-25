@@ -1,0 +1,75 @@
+project_id,test_class,source_path,smell,label,test_method,line_start,line_end,code_excerpt,reason
+S03,AnalyticsIT,backend/src/test/java/org/pomodoro/analytics/AnalyticsIT.java,Assertion Roulette,1,emptyAnalytics,45,51,".statusCode( 200 )
+                .body( ""todayFocusSeconds"", equalTo( 0 ) )
+                .body( ""currentStreakDays"", equalTo( 0 ) )
+                .body( ""longestStreakDays"", equalTo( 0 ) )
+                .body( ""completedSessions"", equalTo( 0 ) )
+                .body( ""completionRate"", nullValue() )
+                .body( ""daily"", hasSize( 14 ) );",Multiple checks in this test lack individual diagnostic messages. See emptyAnalytics.
+S03,AnalyticsIT,backend/src/test/java/org/pomodoro/analytics/AnalyticsIT.java,Conditional Test Logic,0,,,,,No qualifying control flow was identified in the declared test methods.
+S03,AnalyticsIT,backend/src/test/java/org/pomodoro/analytics/AnalyticsIT.java,Duplicate Assert,0,,,,,No redundant checks of the same unchanged state were identified within a test method.
+S03,AnalyticsIT,backend/src/test/java/org/pomodoro/analytics/AnalyticsIT.java,Magic Number Test,1,emptyAnalytics,51,51,".body( ""daily"", hasSize( 14 ) );",The daily analytics series is expected to have 14 entries.
+S03,AuthIT,backend/src/test/java/org/pomodoro/auth/AuthIT.java,Assertion Roulette,1,neverReturnsThePasswordHash,52,54,".statusCode( 201 )
+                .body( ""passwordHash"", nullValue() )
+                .body( ""password"", nullValue() );",Multiple checks in this test lack individual diagnostic messages. See neverReturnsThePasswordHash.
+S03,AuthIT,backend/src/test/java/org/pomodoro/auth/AuthIT.java,Conditional Test Logic,0,,,,,No qualifying control flow was identified in the declared test methods.
+S03,AuthIT,backend/src/test/java/org/pomodoro/auth/AuthIT.java,Duplicate Assert,0,,,,,No redundant checks of the same unchanged state were identified within a test method.
+S03,AuthIT,backend/src/test/java/org/pomodoro/auth/AuthIT.java,Magic Number Test,0,,,,,No qualifying unnamed numeric literal was identified in the declared test methods or their parameter annotations.
+S03,BlogIT,backend/src/test/java/org/pomodoro/blog/BlogIT.java,Assertion Roulette,1,listsThePosts,96,101,".statusCode( 200 )
+                .body( ""totalElements"", equalTo( 4 ) )
+                .body( ""content[0].slug"", equalTo( NEWEST_POST ) )
+                .body( ""content[0].body"", nullValue() )
+                .body( ""content[0].estimatedReadingMinutes"", equalTo( 1 ) )
+                .body( ""content.myProgress"", everyItem( equalTo( ""UNREAD"" ) ) );",Multiple checks in this test lack individual diagnostic messages. See listsThePosts.
+S03,BlogIT,backend/src/test/java/org/pomodoro/blog/BlogIT.java,Conditional Test Logic,0,,,,,No qualifying control flow was identified in the declared test methods.
+S03,BlogIT,backend/src/test/java/org/pomodoro/blog/BlogIT.java,Duplicate Assert,0,,,,,No redundant checks of the same unchanged state were identified within a test method.
+S03,BlogIT,backend/src/test/java/org/pomodoro/blog/BlogIT.java,Magic Number Test,1,findsOnePost,153,153,".body( ""wordCount"", greaterThanOrEqualTo( 100 ) );",The post word count is checked against 100.
+S03,SessionIT,backend/src/test/java/org/pomodoro/session/SessionIT.java,Assertion Roulette,1,startsASession,34,40,".statusCode( 201 )
+                .body( ""id"", notNullValue() )
+                .body( ""status"", equalTo( ""ACTIVE"" ) )
+                .body( ""type"", equalTo( ""WORK"" ) )
+                .body( ""startedAt"", notNullValue() )
+                .body( ""endedAt"", nullValue() )
+                .body( ""elapsedSeconds"", nullValue() );",Multiple checks in this test lack individual diagnostic messages. See startsASession.
+S03,SessionIT,backend/src/test/java/org/pomodoro/session/SessionIT.java,Conditional Test Logic,0,,,,,No qualifying control flow was identified in the declared test methods.
+S03,SessionIT,backend/src/test/java/org/pomodoro/session/SessionIT.java,Duplicate Assert,0,,,,,No redundant checks of the same unchanged state were identified within a test method.
+S03,SessionIT,backend/src/test/java/org/pomodoro/session/SessionIT.java,Magic Number Test,1,completesASession,78,78,"long sessionId = startSession( user.getToken(), ""WORK"", 1500 );",The session is started with a planned duration of 1500 seconds.
+S03,StreakCalculatorTest,backend/src/test/java/ut/org/pomodoro/helper/streak/StreakCalculatorTest.java,Assertion Roulette,1,consecutiveDaysEndingToday,54,55,"assertThat( streaks.currentDays() ).isEqualTo( 3 );
+        assertThat( streaks.longestDays() ).isEqualTo( 3 );",Multiple checks in this test lack individual diagnostic messages. See consecutiveDaysEndingToday.
+S03,StreakCalculatorTest,backend/src/test/java/ut/org/pomodoro/helper/streak/StreakCalculatorTest.java,Conditional Test Logic,0,,,,,No qualifying control flow was identified in the declared test methods.
+S03,StreakCalculatorTest,backend/src/test/java/ut/org/pomodoro/helper/streak/StreakCalculatorTest.java,Duplicate Assert,0,,,,,No redundant checks of the same unchanged state were identified within a test method.
+S03,StreakCalculatorTest,backend/src/test/java/ut/org/pomodoro/helper/streak/StreakCalculatorTest.java,Magic Number Test,1,crossesAMonthBoundary,140,140,"LocalDate firstOfSeptember = LocalDate.of( 2026, 9, 1 );",The date fixture uses year 2026 and month 9.
+S03,AnalyticsServiceTest,backend/src/test/java/ut/org/pomodoro/service/analytics/AnalyticsServiceTest.java,Assertion Roulette,1,sumsTodayAndTheWeek,145,147,"assertThat( response.getTodayFocusSeconds() ).isEqualTo( 1800L );
+        assertThat( response.getWeekFocusSeconds() ).isEqualTo( 3000L );
+        assertThat( response.getTotalFocusSeconds() ).isEqualTo( 3600L );",Multiple checks in this test lack individual diagnostic messages. See sumsTodayAndTheWeek.
+S03,AnalyticsServiceTest,backend/src/test/java/ut/org/pomodoro/service/analytics/AnalyticsServiceTest.java,Conditional Test Logic,0,,,,,No qualifying control flow was identified in the declared test methods.
+S03,AnalyticsServiceTest,backend/src/test/java/ut/org/pomodoro/service/analytics/AnalyticsServiceTest.java,Duplicate Assert,0,,,,,No redundant checks of the same unchanged state were identified within a test method.
+S03,AnalyticsServiceTest,backend/src/test/java/ut/org/pomodoro/service/analytics/AnalyticsServiceTest.java,Magic Number Test,1,fillsInDaysWithNoSessions,114,114,"givenDailyFocus( List.of( day( TODAY, 3000L, 2L ) ) );",The daily focus fixture uses 3000 seconds.
+S03,RegisterRequestValidatorTest,backend/src/test/java/ut/org/pomodoro/service/auth/register/RegisterRequestValidatorTest.java,Assertion Roulette,1,rejectsPasswordBCryptWouldTruncate,66,67,"assertThat( error.getField() ).isEqualTo( ""password"" );
+                                    assertThat( error.getMessage() ).contains( ""at most 72"" );",Multiple checks in this test lack individual diagnostic messages. See rejectsPasswordBCryptWouldTruncate.
+S03,RegisterRequestValidatorTest,backend/src/test/java/ut/org/pomodoro/service/auth/register/RegisterRequestValidatorTest.java,Conditional Test Logic,0,,,,,No qualifying control flow was identified in the declared test methods.
+S03,RegisterRequestValidatorTest,backend/src/test/java/ut/org/pomodoro/service/auth/register/RegisterRequestValidatorTest.java,Duplicate Assert,0,,,,,No redundant checks of the same unchanged state were identified within a test method.
+S03,RegisterRequestValidatorTest,backend/src/test/java/ut/org/pomodoro/service/auth/register/RegisterRequestValidatorTest.java,Magic Number Test,1,rejectsPasswordBCryptWouldTruncate,60,60,"""a@b.com"", ""x"".repeat( 73 ), VALID_DISPLAY_NAME ) )",The invalid password is generated with length 73.
+S03,ReadingServiceTest,backend/src/test/java/ut/org/pomodoro/service/reading/ReadingServiceTest.java,Assertion Roulette,1,openingResumesFromNow,113,116,"assertThat( existing.getLastHeartbeatAt() ).isEqualTo( NOW );
+        assertThat( response.getActiveSeconds() ).isZero();
+        assertThat( response.getSecondsRequiredToComplete() ).isEqualTo( 60L );
+        assertThat( response.getHeartbeatIntervalSeconds() ).isEqualTo( 15 );",Multiple checks in this test lack individual diagnostic messages. See openingResumesFromNow.
+S03,ReadingServiceTest,backend/src/test/java/ut/org/pomodoro/service/reading/ReadingServiceTest.java,Conditional Test Logic,0,,,,,No qualifying control flow was identified in the declared test methods.
+S03,ReadingServiceTest,backend/src/test/java/ut/org/pomodoro/service/reading/ReadingServiceTest.java,Duplicate Assert,0,,,,,No redundant checks of the same unchanged state were identified within a test method.
+S03,ReadingServiceTest,backend/src/test/java/ut/org/pomodoro/service/reading/ReadingServiceTest.java,Magic Number Test,1,openingResumesFromNow,102,102,"ReadingSession existing = sessionOf( reader, NOW.minusSeconds( 3_600 ) );","The existing session is 3,600 seconds old."
+S03,ReadingTimeTrackerTest,backend/src/test/java/ut/org/pomodoro/service/reading/ReadingTimeTrackerTest.java,Assertion Roulette,1,creditsTheTimeBetweenHeartbeats,72,73,"assertThat( session.getActiveMillis() ).isEqualTo( 10_000L );
+        assertThat( session.getLastHeartbeatAt() ).isEqualTo( at( 10 ) );",Multiple checks in this test lack individual diagnostic messages. See creditsTheTimeBetweenHeartbeats.
+S03,ReadingTimeTrackerTest,backend/src/test/java/ut/org/pomodoro/service/reading/ReadingTimeTrackerTest.java,Conditional Test Logic,0,,,,,No qualifying control flow was identified in the declared test methods.
+S03,ReadingTimeTrackerTest,backend/src/test/java/ut/org/pomodoro/service/reading/ReadingTimeTrackerTest.java,Duplicate Assert,0,,,,,No redundant checks of the same unchanged state were identified within a test method.
+S03,ReadingTimeTrackerTest,backend/src/test/java/ut/org/pomodoro/service/reading/ReadingTimeTrackerTest.java,Magic Number Test,1,creditsTheTimeBetweenHeartbeats,70,70,"tracker.recordHeartbeat( session, 0, at( 10 ) );",The heartbeat is timed at 10 seconds.
+S03,SessionServiceTest,backend/src/test/java/ut/org/pomodoro/service/session/SessionServiceTest.java,Assertion Roulette,1,startStampsTheServerTime,100,103,"assertThat( response.getStartedAt() ).isEqualTo( NOW );
+        assertThat( response.getStatus() ).isEqualTo( SessionStatus.ACTIVE );
+        assertThat( response.getEndedAt() ).isNull();
+        assertThat( response.getElapsedSeconds() ).isNull();",Multiple checks in this test lack individual diagnostic messages. See startStampsTheServerTime.
+S03,SessionServiceTest,backend/src/test/java/ut/org/pomodoro/service/session/SessionServiceTest.java,Conditional Test Logic,0,,,,,No qualifying control flow was identified in the declared test methods.
+S03,SessionServiceTest,backend/src/test/java/ut/org/pomodoro/service/session/SessionServiceTest.java,Duplicate Assert,0,,,,,No redundant checks of the same unchanged state were identified within a test method.
+S03,SessionServiceTest,backend/src/test/java/ut/org/pomodoro/service/session/SessionServiceTest.java,Magic Number Test,1,startStampsTheServerTime,97,97,.plannedDurationSeconds( 1500 ),The start request specifies 1500 seconds.
+S03,StartSessionRequestValidatorTest,backend/src/test/java/ut/org/pomodoro/service/session/StartSessionRequestValidatorTest.java,Assertion Roulette,0,,,,,No test method contains two qualifying assertions without individual diagnostic messages.
+S03,StartSessionRequestValidatorTest,backend/src/test/java/ut/org/pomodoro/service/session/StartSessionRequestValidatorTest.java,Conditional Test Logic,0,,,,,No qualifying control flow was identified in the declared test methods.
+S03,StartSessionRequestValidatorTest,backend/src/test/java/ut/org/pomodoro/service/session/StartSessionRequestValidatorTest.java,Duplicate Assert,0,,,,,No redundant checks of the same unchanged state were identified within a test method.
+S03,StartSessionRequestValidatorTest,backend/src/test/java/ut/org/pomodoro/service/session/StartSessionRequestValidatorTest.java,Magic Number Test,1,acceptsDurationsWithinBounds,40,40,"@ValueSource( ints = { MINIMUM, 1500, MAXIMUM } )",The parameter source includes a duration of 1500 seconds.

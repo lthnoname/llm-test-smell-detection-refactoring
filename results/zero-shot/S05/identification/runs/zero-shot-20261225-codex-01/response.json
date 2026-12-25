@@ -1,0 +1,67 @@
+{
+  "results": [
+    {
+      "project_id": "S05",
+      "test_class": "SpringBootStarterKitApplicationTests",
+      "source_path": "src/test/java/com/allydevs/starter/SpringBootStarterKitApplicationTests.java",
+      "predictions": {
+        "Assertion Roulette": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No test method contains two qualifying assertions without individual diagnostic messages."
+        },
+        "Conditional Test Logic": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No qualifying control flow was identified in the declared test methods."
+        },
+        "Duplicate Assert": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No redundant checks of the same unchanged state were identified within a test method."
+        },
+        "Magic Number Test": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No qualifying unnamed numeric literal was identified in the declared test methods or their parameter annotations."
+        }
+      },
+      "limitations": "Static analysis of supplied source only."
+    },
+    {
+      "project_id": "S05",
+      "test_class": "ApiControllerTests",
+      "source_path": "src/test/java/com/allydevs/starter/web/ApiControllerTests.java",
+      "predictions": {
+        "Assertion Roulette": {
+          "label": 1,
+          "evidence": [
+            {
+              "test_method": "returnsApplicationInfo",
+              "line_start": 25,
+              "line_end": 28,
+              "code_excerpt": ".andExpect(status().isOk())\n        .andExpect(jsonPath(\"$.name\").value(\"Spring Boot Starter Kit\"))\n        .andExpect(jsonPath(\"$.version\").value(\"0.1.0\"))\n        .andExpect(jsonPath(\"$.status\").value(\"UP\"));"
+            }
+          ],
+          "reason": "Multiple checks in this test lack individual diagnostic messages. See returnsApplicationInfo."
+        },
+        "Conditional Test Logic": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No qualifying control flow was identified in the declared test methods."
+        },
+        "Duplicate Assert": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No redundant checks of the same unchanged state were identified within a test method."
+        },
+        "Magic Number Test": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No qualifying unnamed numeric literal was identified in the declared test methods or their parameter annotations."
+        }
+      },
+      "limitations": "Static analysis of supplied source only."
+    }
+  ]
+}

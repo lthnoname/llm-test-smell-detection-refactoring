@@ -1,0 +1,452 @@
+{
+  "results": [
+    {
+      "project_id": "S03",
+      "test_class": "AnalyticsIT",
+      "source_path": "backend/src/test/java/org/pomodoro/analytics/AnalyticsIT.java",
+      "predictions": {
+        "Assertion Roulette": {
+          "label": 1,
+          "evidence": [
+            {
+              "test_method": "emptyAnalytics",
+              "line_start": 45,
+              "line_end": 51,
+              "code_excerpt": ".statusCode( 200 )\n                .body( \"todayFocusSeconds\", equalTo( 0 ) )\n                .body( \"currentStreakDays\", equalTo( 0 ) )\n                .body( \"longestStreakDays\", equalTo( 0 ) )\n                .body( \"completedSessions\", equalTo( 0 ) )\n                .body( \"completionRate\", nullValue() )\n                .body( \"daily\", hasSize( 14 ) );"
+            }
+          ],
+          "reason": "Multiple checks in this test lack individual diagnostic messages. See emptyAnalytics."
+        },
+        "Conditional Test Logic": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No qualifying control flow was identified in the declared test methods."
+        },
+        "Duplicate Assert": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No redundant checks of the same unchanged state were identified within a test method."
+        },
+        "Magic Number Test": {
+          "label": 1,
+          "evidence": [
+            {
+              "test_method": "emptyAnalytics",
+              "line_start": 51,
+              "line_end": 51,
+              "code_excerpt": ".body( \"daily\", hasSize( 14 ) );"
+            }
+          ],
+          "reason": "The daily analytics series is expected to have 14 entries."
+        }
+      },
+      "limitations": "Static analysis of supplied source only."
+    },
+    {
+      "project_id": "S03",
+      "test_class": "AuthIT",
+      "source_path": "backend/src/test/java/org/pomodoro/auth/AuthIT.java",
+      "predictions": {
+        "Assertion Roulette": {
+          "label": 1,
+          "evidence": [
+            {
+              "test_method": "neverReturnsThePasswordHash",
+              "line_start": 52,
+              "line_end": 54,
+              "code_excerpt": ".statusCode( 201 )\n                .body( \"passwordHash\", nullValue() )\n                .body( \"password\", nullValue() );"
+            }
+          ],
+          "reason": "Multiple checks in this test lack individual diagnostic messages. See neverReturnsThePasswordHash."
+        },
+        "Conditional Test Logic": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No qualifying control flow was identified in the declared test methods."
+        },
+        "Duplicate Assert": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No redundant checks of the same unchanged state were identified within a test method."
+        },
+        "Magic Number Test": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No qualifying unnamed numeric literal was identified in the declared test methods or their parameter annotations."
+        }
+      },
+      "limitations": "Static analysis of supplied source only."
+    },
+    {
+      "project_id": "S03",
+      "test_class": "BlogIT",
+      "source_path": "backend/src/test/java/org/pomodoro/blog/BlogIT.java",
+      "predictions": {
+        "Assertion Roulette": {
+          "label": 1,
+          "evidence": [
+            {
+              "test_method": "listsThePosts",
+              "line_start": 96,
+              "line_end": 101,
+              "code_excerpt": ".statusCode( 200 )\n                .body( \"totalElements\", equalTo( 4 ) )\n                .body( \"content[0].slug\", equalTo( NEWEST_POST ) )\n                .body( \"content[0].body\", nullValue() )\n                .body( \"content[0].estimatedReadingMinutes\", equalTo( 1 ) )\n                .body( \"content.myProgress\", everyItem( equalTo( \"UNREAD\" ) ) );"
+            }
+          ],
+          "reason": "Multiple checks in this test lack individual diagnostic messages. See listsThePosts."
+        },
+        "Conditional Test Logic": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No qualifying control flow was identified in the declared test methods."
+        },
+        "Duplicate Assert": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No redundant checks of the same unchanged state were identified within a test method."
+        },
+        "Magic Number Test": {
+          "label": 1,
+          "evidence": [
+            {
+              "test_method": "findsOnePost",
+              "line_start": 153,
+              "line_end": 153,
+              "code_excerpt": ".body( \"wordCount\", greaterThanOrEqualTo( 100 ) );"
+            }
+          ],
+          "reason": "The post word count is checked against 100."
+        }
+      },
+      "limitations": "Static analysis of supplied source only."
+    },
+    {
+      "project_id": "S03",
+      "test_class": "SessionIT",
+      "source_path": "backend/src/test/java/org/pomodoro/session/SessionIT.java",
+      "predictions": {
+        "Assertion Roulette": {
+          "label": 1,
+          "evidence": [
+            {
+              "test_method": "startsASession",
+              "line_start": 34,
+              "line_end": 40,
+              "code_excerpt": ".statusCode( 201 )\n                .body( \"id\", notNullValue() )\n                .body( \"status\", equalTo( \"ACTIVE\" ) )\n                .body( \"type\", equalTo( \"WORK\" ) )\n                .body( \"startedAt\", notNullValue() )\n                .body( \"endedAt\", nullValue() )\n                .body( \"elapsedSeconds\", nullValue() );"
+            }
+          ],
+          "reason": "Multiple checks in this test lack individual diagnostic messages. See startsASession."
+        },
+        "Conditional Test Logic": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No qualifying control flow was identified in the declared test methods."
+        },
+        "Duplicate Assert": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No redundant checks of the same unchanged state were identified within a test method."
+        },
+        "Magic Number Test": {
+          "label": 1,
+          "evidence": [
+            {
+              "test_method": "completesASession",
+              "line_start": 78,
+              "line_end": 78,
+              "code_excerpt": "long sessionId = startSession( user.getToken(), \"WORK\", 1500 );"
+            }
+          ],
+          "reason": "The session is started with a planned duration of 1500 seconds."
+        }
+      },
+      "limitations": "Static analysis of supplied source only."
+    },
+    {
+      "project_id": "S03",
+      "test_class": "StreakCalculatorTest",
+      "source_path": "backend/src/test/java/ut/org/pomodoro/helper/streak/StreakCalculatorTest.java",
+      "predictions": {
+        "Assertion Roulette": {
+          "label": 1,
+          "evidence": [
+            {
+              "test_method": "consecutiveDaysEndingToday",
+              "line_start": 54,
+              "line_end": 55,
+              "code_excerpt": "assertThat( streaks.currentDays() ).isEqualTo( 3 );\n        assertThat( streaks.longestDays() ).isEqualTo( 3 );"
+            }
+          ],
+          "reason": "Multiple checks in this test lack individual diagnostic messages. See consecutiveDaysEndingToday."
+        },
+        "Conditional Test Logic": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No qualifying control flow was identified in the declared test methods."
+        },
+        "Duplicate Assert": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No redundant checks of the same unchanged state were identified within a test method."
+        },
+        "Magic Number Test": {
+          "label": 1,
+          "evidence": [
+            {
+              "test_method": "crossesAMonthBoundary",
+              "line_start": 140,
+              "line_end": 140,
+              "code_excerpt": "LocalDate firstOfSeptember = LocalDate.of( 2026, 9, 1 );"
+            }
+          ],
+          "reason": "The date fixture uses year 2026 and month 9."
+        }
+      },
+      "limitations": "Static analysis of supplied source only."
+    },
+    {
+      "project_id": "S03",
+      "test_class": "AnalyticsServiceTest",
+      "source_path": "backend/src/test/java/ut/org/pomodoro/service/analytics/AnalyticsServiceTest.java",
+      "predictions": {
+        "Assertion Roulette": {
+          "label": 1,
+          "evidence": [
+            {
+              "test_method": "sumsTodayAndTheWeek",
+              "line_start": 145,
+              "line_end": 147,
+              "code_excerpt": "assertThat( response.getTodayFocusSeconds() ).isEqualTo( 1800L );\n        assertThat( response.getWeekFocusSeconds() ).isEqualTo( 3000L );\n        assertThat( response.getTotalFocusSeconds() ).isEqualTo( 3600L );"
+            }
+          ],
+          "reason": "Multiple checks in this test lack individual diagnostic messages. See sumsTodayAndTheWeek."
+        },
+        "Conditional Test Logic": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No qualifying control flow was identified in the declared test methods."
+        },
+        "Duplicate Assert": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No redundant checks of the same unchanged state were identified within a test method."
+        },
+        "Magic Number Test": {
+          "label": 1,
+          "evidence": [
+            {
+              "test_method": "fillsInDaysWithNoSessions",
+              "line_start": 114,
+              "line_end": 114,
+              "code_excerpt": "givenDailyFocus( List.of( day( TODAY, 3000L, 2L ) ) );"
+            }
+          ],
+          "reason": "The daily focus fixture uses 3000 seconds."
+        }
+      },
+      "limitations": "Static analysis of supplied source only."
+    },
+    {
+      "project_id": "S03",
+      "test_class": "RegisterRequestValidatorTest",
+      "source_path": "backend/src/test/java/ut/org/pomodoro/service/auth/register/RegisterRequestValidatorTest.java",
+      "predictions": {
+        "Assertion Roulette": {
+          "label": 1,
+          "evidence": [
+            {
+              "test_method": "rejectsPasswordBCryptWouldTruncate",
+              "line_start": 66,
+              "line_end": 67,
+              "code_excerpt": "assertThat( error.getField() ).isEqualTo( \"password\" );\n                                    assertThat( error.getMessage() ).contains( \"at most 72\" );"
+            }
+          ],
+          "reason": "Multiple checks in this test lack individual diagnostic messages. See rejectsPasswordBCryptWouldTruncate."
+        },
+        "Conditional Test Logic": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No qualifying control flow was identified in the declared test methods."
+        },
+        "Duplicate Assert": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No redundant checks of the same unchanged state were identified within a test method."
+        },
+        "Magic Number Test": {
+          "label": 1,
+          "evidence": [
+            {
+              "test_method": "rejectsPasswordBCryptWouldTruncate",
+              "line_start": 60,
+              "line_end": 60,
+              "code_excerpt": "\"a@b.com\", \"x\".repeat( 73 ), VALID_DISPLAY_NAME ) )"
+            }
+          ],
+          "reason": "The invalid password is generated with length 73."
+        }
+      },
+      "limitations": "Static analysis of supplied source only."
+    },
+    {
+      "project_id": "S03",
+      "test_class": "ReadingServiceTest",
+      "source_path": "backend/src/test/java/ut/org/pomodoro/service/reading/ReadingServiceTest.java",
+      "predictions": {
+        "Assertion Roulette": {
+          "label": 1,
+          "evidence": [
+            {
+              "test_method": "openingResumesFromNow",
+              "line_start": 113,
+              "line_end": 116,
+              "code_excerpt": "assertThat( existing.getLastHeartbeatAt() ).isEqualTo( NOW );\n        assertThat( response.getActiveSeconds() ).isZero();\n        assertThat( response.getSecondsRequiredToComplete() ).isEqualTo( 60L );\n        assertThat( response.getHeartbeatIntervalSeconds() ).isEqualTo( 15 );"
+            }
+          ],
+          "reason": "Multiple checks in this test lack individual diagnostic messages. See openingResumesFromNow."
+        },
+        "Conditional Test Logic": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No qualifying control flow was identified in the declared test methods."
+        },
+        "Duplicate Assert": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No redundant checks of the same unchanged state were identified within a test method."
+        },
+        "Magic Number Test": {
+          "label": 1,
+          "evidence": [
+            {
+              "test_method": "openingResumesFromNow",
+              "line_start": 102,
+              "line_end": 102,
+              "code_excerpt": "ReadingSession existing = sessionOf( reader, NOW.minusSeconds( 3_600 ) );"
+            }
+          ],
+          "reason": "The existing session is 3,600 seconds old."
+        }
+      },
+      "limitations": "Static analysis of supplied source only."
+    },
+    {
+      "project_id": "S03",
+      "test_class": "ReadingTimeTrackerTest",
+      "source_path": "backend/src/test/java/ut/org/pomodoro/service/reading/ReadingTimeTrackerTest.java",
+      "predictions": {
+        "Assertion Roulette": {
+          "label": 1,
+          "evidence": [
+            {
+              "test_method": "creditsTheTimeBetweenHeartbeats",
+              "line_start": 72,
+              "line_end": 73,
+              "code_excerpt": "assertThat( session.getActiveMillis() ).isEqualTo( 10_000L );\n        assertThat( session.getLastHeartbeatAt() ).isEqualTo( at( 10 ) );"
+            }
+          ],
+          "reason": "Multiple checks in this test lack individual diagnostic messages. See creditsTheTimeBetweenHeartbeats."
+        },
+        "Conditional Test Logic": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No qualifying control flow was identified in the declared test methods."
+        },
+        "Duplicate Assert": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No redundant checks of the same unchanged state were identified within a test method."
+        },
+        "Magic Number Test": {
+          "label": 1,
+          "evidence": [
+            {
+              "test_method": "creditsTheTimeBetweenHeartbeats",
+              "line_start": 70,
+              "line_end": 70,
+              "code_excerpt": "tracker.recordHeartbeat( session, 0, at( 10 ) );"
+            }
+          ],
+          "reason": "The heartbeat is timed at 10 seconds."
+        }
+      },
+      "limitations": "Static analysis of supplied source only."
+    },
+    {
+      "project_id": "S03",
+      "test_class": "SessionServiceTest",
+      "source_path": "backend/src/test/java/ut/org/pomodoro/service/session/SessionServiceTest.java",
+      "predictions": {
+        "Assertion Roulette": {
+          "label": 1,
+          "evidence": [
+            {
+              "test_method": "startStampsTheServerTime",
+              "line_start": 100,
+              "line_end": 103,
+              "code_excerpt": "assertThat( response.getStartedAt() ).isEqualTo( NOW );\n        assertThat( response.getStatus() ).isEqualTo( SessionStatus.ACTIVE );\n        assertThat( response.getEndedAt() ).isNull();\n        assertThat( response.getElapsedSeconds() ).isNull();"
+            }
+          ],
+          "reason": "Multiple checks in this test lack individual diagnostic messages. See startStampsTheServerTime."
+        },
+        "Conditional Test Logic": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No qualifying control flow was identified in the declared test methods."
+        },
+        "Duplicate Assert": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No redundant checks of the same unchanged state were identified within a test method."
+        },
+        "Magic Number Test": {
+          "label": 1,
+          "evidence": [
+            {
+              "test_method": "startStampsTheServerTime",
+              "line_start": 97,
+              "line_end": 97,
+              "code_excerpt": ".plannedDurationSeconds( 1500 )"
+            }
+          ],
+          "reason": "The start request specifies 1500 seconds."
+        }
+      },
+      "limitations": "Static analysis of supplied source only."
+    },
+    {
+      "project_id": "S03",
+      "test_class": "StartSessionRequestValidatorTest",
+      "source_path": "backend/src/test/java/ut/org/pomodoro/service/session/StartSessionRequestValidatorTest.java",
+      "predictions": {
+        "Assertion Roulette": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No test method contains two qualifying assertions without individual diagnostic messages."
+        },
+        "Conditional Test Logic": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No qualifying control flow was identified in the declared test methods."
+        },
+        "Duplicate Assert": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No redundant checks of the same unchanged state were identified within a test method."
+        },
+        "Magic Number Test": {
+          "label": 1,
+          "evidence": [
+            {
+              "test_method": "acceptsDurationsWithinBounds",
+              "line_start": 40,
+              "line_end": 40,
+              "code_excerpt": "@ValueSource( ints = { MINIMUM, 1500, MAXIMUM } )"
+            }
+          ],
+          "reason": "The parameter source includes a duration of 1500 seconds."
+        }
+      },
+      "limitations": "Static analysis of supplied source only."
+    }
+  ]
+}

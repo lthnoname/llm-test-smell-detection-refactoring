@@ -1,0 +1,543 @@
+{
+  "results": [
+    {
+      "project_id": "S07",
+      "test_class": "SpringConfigTests",
+      "source_path": "src/test/java/org/springframework/samples/petclinic/SpringConfigTests.java",
+      "predictions": {
+        "Assertion Roulette": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No test method contains two qualifying assertions without individual diagnostic messages."
+        },
+        "Conditional Test Logic": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No qualifying control flow was identified in the declared test methods."
+        },
+        "Duplicate Assert": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No redundant checks of the same unchanged state were identified within a test method."
+        },
+        "Magic Number Test": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No qualifying unnamed numeric literal was identified in the declared test methods or their parameter annotations."
+        }
+      },
+      "limitations": "Static analysis of supplied source only."
+    },
+    {
+      "project_id": "S07",
+      "test_class": "ValidatorTests",
+      "source_path": "src/test/java/org/springframework/samples/petclinic/model/ValidatorTests.java",
+      "predictions": {
+        "Assertion Roulette": {
+          "label": 1,
+          "evidence": [
+            {
+              "test_method": "shouldNotValidateWhenFirstNameEmpty",
+              "line_start": 42,
+              "line_end": 45,
+              "code_excerpt": "assertThat(constraintViolations.size()).isEqualTo(1);\n        ConstraintViolation<Person> violation = constraintViolations.iterator().next();\n        assertThat(violation.getPropertyPath().toString()).isEqualTo(\"firstName\");\n        assertThat(violation.getMessage()).isEqualTo(\"must not be blank\");"
+            }
+          ],
+          "reason": "Multiple checks in this test lack individual diagnostic messages. See shouldNotValidateWhenFirstNameEmpty."
+        },
+        "Conditional Test Logic": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No qualifying control flow was identified in the declared test methods."
+        },
+        "Duplicate Assert": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No redundant checks of the same unchanged state were identified within a test method."
+        },
+        "Magic Number Test": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No qualifying unnamed numeric literal was identified in the declared test methods or their parameter annotations."
+        }
+      },
+      "limitations": "Static analysis of supplied source only."
+    },
+    {
+      "project_id": "S07",
+      "test_class": "OwnerRestControllerV1Tests",
+      "source_path": "src/test/java/org/springframework/samples/petclinic/rest/controller/OwnerRestControllerV1Tests.java",
+      "predictions": {
+        "Assertion Roulette": {
+          "label": 1,
+          "evidence": [
+            {
+              "test_method": "testBlankOwnerFieldShouldReturnBadRequest",
+              "line_start": 162,
+              "line_end": 163,
+              "code_excerpt": ".andExpect(status().isBadRequest())\n            .andExpect(jsonPath(\"$.schemaValidationErrors[0].field\").value(field));"
+            }
+          ],
+          "reason": "Multiple checks in this test lack individual diagnostic messages. See testBlankOwnerFieldShouldReturnBadRequest."
+        },
+        "Conditional Test Logic": {
+          "label": 1,
+          "evidence": [
+            {
+              "test_method": "testBlankOwnerFieldShouldReturnBadRequest",
+              "line_start": 157,
+              "line_end": 157,
+              "code_excerpt": "String path = method.equals(\"POST\") ? \"/api/owners\" : \"/api/owners/1\";"
+            }
+          ],
+          "reason": "A ternary selects the owner endpoint for POST or PUT."
+        },
+        "Duplicate Assert": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No redundant checks of the same unchanged state were identified within a test method."
+        },
+        "Magic Number Test": {
+          "label": 1,
+          "evidence": [
+            {
+              "test_method": "testCreatePetWithUnknownOwnerShouldReturnNotFound",
+              "line_start": 493,
+              "line_end": 493,
+              "code_excerpt": "given(this.clinicService.findOwnerById(1000000)).willReturn(null);"
+            }
+          ],
+          "reason": "The missing owner lookup uses ID 1000000."
+        }
+      },
+      "limitations": "Static analysis of supplied source only."
+    },
+    {
+      "project_id": "S07",
+      "test_class": "PetRestControllerV1Tests",
+      "source_path": "src/test/java/org/springframework/samples/petclinic/rest/controller/PetRestControllerV1Tests.java",
+      "predictions": {
+        "Assertion Roulette": {
+          "label": 1,
+          "evidence": [
+            {
+              "test_method": "testGetPetSuccess",
+              "line_start": 115,
+              "line_end": 118,
+              "code_excerpt": ".andExpect(status().isOk())\n            .andExpect(content().contentType(\"application/json\"))\n            .andExpect(jsonPath(\"$.id\").value(3))\n            .andExpect(jsonPath(\"$.name\").value(\"Rosy\"));"
+            }
+          ],
+          "reason": "Multiple checks in this test lack individual diagnostic messages. See testGetPetSuccess."
+        },
+        "Conditional Test Logic": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No qualifying control flow was identified in the declared test methods."
+        },
+        "Duplicate Assert": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No redundant checks of the same unchanged state were identified within a test method."
+        },
+        "Magic Number Test": {
+          "label": 1,
+          "evidence": [
+            {
+              "test_method": "testGetPetSuccess",
+              "line_start": 112,
+              "line_end": 112,
+              "code_excerpt": "given(this.clinicService.findPetById(3)).willReturn(petMapper.toPet(pets.get(0)));"
+            }
+          ],
+          "reason": "The pet lookup uses ID 3."
+        }
+      },
+      "limitations": "Static analysis of supplied source only."
+    },
+    {
+      "project_id": "S07",
+      "test_class": "PetTypeRestControllerV1Tests",
+      "source_path": "src/test/java/org/springframework/samples/petclinic/rest/controller/PetTypeRestControllerV1Tests.java",
+      "predictions": {
+        "Assertion Roulette": {
+          "label": 1,
+          "evidence": [
+            {
+              "test_method": "testBlankPetTypeNameShouldReturnBadRequest",
+              "line_start": 121,
+              "line_end": 122,
+              "code_excerpt": ".andExpect(status().isBadRequest())\n        .andExpect(jsonPath(\"$.schemaValidationErrors[0].field\").value(\"name\"));"
+            }
+          ],
+          "reason": "Multiple checks in this test lack individual diagnostic messages. See testBlankPetTypeNameShouldReturnBadRequest."
+        },
+        "Conditional Test Logic": {
+          "label": 1,
+          "evidence": [
+            {
+              "test_method": "testBlankPetTypeNameShouldReturnBadRequest",
+              "line_start": 118,
+              "line_end": 120,
+              "code_excerpt": "method.equals(\"POST\")\n                    ? petTypeMapper.toPetTypeFieldsDto(petType)\n                    : petTypeMapper.toPetTypeDto(petType))))"
+            }
+          ],
+          "reason": "A ternary selects the request payload for POST or PUT."
+        },
+        "Duplicate Assert": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No redundant checks of the same unchanged state were identified within a test method."
+        },
+        "Magic Number Test": {
+          "label": 1,
+          "evidence": [
+            {
+              "test_method": "testGetPetTypeNotFound",
+              "line_start": 182,
+              "line_end": 182,
+              "code_excerpt": "given(this.clinicService.findPetTypeById(999)).willReturn(null);"
+            }
+          ],
+          "reason": "The missing pet type lookup uses ID 999."
+        }
+      },
+      "limitations": "Static analysis of supplied source only."
+    },
+    {
+      "project_id": "S07",
+      "test_class": "SpecialtyRestControllerV1Tests",
+      "source_path": "src/test/java/org/springframework/samples/petclinic/rest/controller/SpecialtyRestControllerV1Tests.java",
+      "predictions": {
+        "Assertion Roulette": {
+          "label": 1,
+          "evidence": [
+            {
+              "test_method": "testBlankSpecialtyNameShouldReturnBadRequest",
+              "line_start": 113,
+              "line_end": 114,
+              "code_excerpt": ".andExpect(status().isBadRequest())\n            .andExpect(jsonPath(\"$.schemaValidationErrors[0].field\").value(\"name\"));"
+            }
+          ],
+          "reason": "Multiple checks in this test lack individual diagnostic messages. See testBlankSpecialtyNameShouldReturnBadRequest."
+        },
+        "Conditional Test Logic": {
+          "label": 1,
+          "evidence": [
+            {
+              "test_method": "testBlankSpecialtyNameShouldReturnBadRequest",
+              "line_start": 108,
+              "line_end": 108,
+              "code_excerpt": "String path = method.equals(\"POST\") ? \"/api/specialties\" : \"/api/specialties/1\";"
+            }
+          ],
+          "reason": "A ternary selects the specialty endpoint for POST or PUT."
+        },
+        "Duplicate Assert": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No redundant checks of the same unchanged state were identified within a test method."
+        },
+        "Magic Number Test": {
+          "label": 1,
+          "evidence": [
+            {
+              "test_method": "testCreateSpecialtyValidNameSuccess",
+              "line_start": 129,
+              "line_end": 129,
+              "code_excerpt": "newSpecialty.setId(999);"
+            }
+          ],
+          "reason": "The specialty fixture uses ID 999."
+        }
+      },
+      "limitations": "Static analysis of supplied source only."
+    },
+    {
+      "project_id": "S07",
+      "test_class": "UserRestControllerV1Tests",
+      "source_path": "src/test/java/org/springframework/samples/petclinic/rest/controller/UserRestControllerV1Tests.java",
+      "predictions": {
+        "Assertion Roulette": {
+          "label": 1,
+          "evidence": [
+            {
+              "test_method": "testCreateUserInvalidRoleError",
+              "line_start": 82,
+              "line_end": 84,
+              "code_excerpt": "postUser(user).andExpect(status().isBadRequest())\n            .andExpect(jsonPath(\"$.title\").value(\"MethodArgumentNotValidException\"))\n            .andExpect(jsonPath(\"$.schemaValidationErrors[0].field\").value(\"roles[0].name\"));"
+            }
+          ],
+          "reason": "Multiple checks in this test lack individual diagnostic messages. See testCreateUserInvalidRoleError."
+        },
+        "Conditional Test Logic": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No qualifying control flow was identified in the declared test methods."
+        },
+        "Duplicate Assert": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No redundant checks of the same unchanged state were identified within a test method."
+        },
+        "Magic Number Test": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No qualifying unnamed numeric literal was identified in the declared test methods or their parameter annotations."
+        }
+      },
+      "limitations": "Static analysis of supplied source only."
+    },
+    {
+      "project_id": "S07",
+      "test_class": "V2RestControllersTests",
+      "source_path": "src/test/java/org/springframework/samples/petclinic/rest/controller/V2RestControllersTests.java",
+      "predictions": {
+        "Assertion Roulette": {
+          "label": 1,
+          "evidence": [
+            {
+              "test_method": "testGetOwnersPageSuccess",
+              "line_start": 105,
+              "line_end": 114,
+              "code_excerpt": ".andExpect(status().isOk())\n            .andExpect(content().contentType(\"application/json\"))\n            .andExpect(jsonPath(\"$.content[0].id\").value(1))\n            .andExpect(jsonPath(\"$.content[0].firstName\").value(\"George\"))\n            .andExpect(jsonPath(\"$.content[1].id\").value(2))\n            .andExpect(jsonPath(\"$.content[1].firstName\").value(\"Betty\"))\n            .andExpect(jsonPath(\"$.page\").value(0))\n            .andExpect(jsonPath(\"$.size\").value(2))\n            .andExpect(jsonPath(\"$.totalElements\").value(4))\n            .andExpect(jsonPath(\"$.totalPages\").value(2));"
+            }
+          ],
+          "reason": "Multiple checks in this test lack individual diagnostic messages. See testGetOwnersPageSuccess."
+        },
+        "Conditional Test Logic": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No qualifying control flow was identified in the declared test methods."
+        },
+        "Duplicate Assert": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No redundant checks of the same unchanged state were identified within a test method."
+        },
+        "Magic Number Test": {
+          "label": 1,
+          "evidence": [
+            {
+              "test_method": "testGetOwnersPageSuccess",
+              "line_start": 99,
+              "line_end": 99,
+              "code_excerpt": "var pageRequest = PageRequest.of(0, 2, Sort.by(\"id\"));"
+            }
+          ],
+          "reason": "The owner page request specifies size 2."
+        }
+      },
+      "limitations": "Static analysis of supplied source only."
+    },
+    {
+      "project_id": "S07",
+      "test_class": "VetRestControllerV1Tests",
+      "source_path": "src/test/java/org/springframework/samples/petclinic/rest/controller/VetRestControllerV1Tests.java",
+      "predictions": {
+        "Assertion Roulette": {
+          "label": 1,
+          "evidence": [
+            {
+              "test_method": "testGetVetSuccess",
+              "line_start": 102,
+              "line_end": 104,
+              "code_excerpt": ".andExpect(content().contentType(\"application/json\"))\n            .andExpect(jsonPath(\"$.id\").value(1))\n            .andExpect(jsonPath(\"$.firstName\").value(\"James\"));"
+            }
+          ],
+          "reason": "Multiple checks in this test lack individual diagnostic messages. See testGetVetSuccess."
+        },
+        "Conditional Test Logic": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No qualifying control flow was identified in the declared test methods."
+        },
+        "Duplicate Assert": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No redundant checks of the same unchanged state were identified within a test method."
+        },
+        "Magic Number Test": {
+          "label": 1,
+          "evidence": [
+            {
+              "test_method": "testGetVetNotFound",
+              "line_start": 110,
+              "line_end": 110,
+              "code_excerpt": "given(this.clinicService.findVetById(999)).willReturn(null);"
+            }
+          ],
+          "reason": "The missing vet lookup uses ID 999."
+        }
+      },
+      "limitations": "Static analysis of supplied source only."
+    },
+    {
+      "project_id": "S07",
+      "test_class": "VisitRestControllerV1Tests",
+      "source_path": "src/test/java/org/springframework/samples/petclinic/rest/controller/VisitRestControllerV1Tests.java",
+      "predictions": {
+        "Assertion Roulette": {
+          "label": 1,
+          "evidence": [
+            {
+              "test_method": "testBlankVisitDescriptionShouldReturnBadRequest",
+              "line_start": 135,
+              "line_end": 136,
+              "code_excerpt": ".andExpect(status().isBadRequest())\n            .andExpect(jsonPath(\"$.schemaValidationErrors[0].field\").value(\"description\"));"
+            }
+          ],
+          "reason": "Multiple checks in this test lack individual diagnostic messages. See testBlankVisitDescriptionShouldReturnBadRequest."
+        },
+        "Conditional Test Logic": {
+          "label": 1,
+          "evidence": [
+            {
+              "test_method": "testBlankVisitDescriptionShouldReturnBadRequest",
+              "line_start": 130,
+              "line_end": 130,
+              "code_excerpt": "String path = method.equals(\"POST\") ? \"/api/visits\" : \"/api/visits/2\";"
+            }
+          ],
+          "reason": "A ternary selects the visit endpoint for POST or PUT."
+        },
+        "Duplicate Assert": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No redundant checks of the same unchanged state were identified within a test method."
+        },
+        "Magic Number Test": {
+          "label": 1,
+          "evidence": [
+            {
+              "test_method": "testGetVisitSuccess",
+              "line_start": 143,
+              "line_end": 143,
+              "code_excerpt": "given(this.clinicService.findVisitById(2)).willReturn(visits.get(0));"
+            }
+          ],
+          "reason": "The visit lookup uses ID 2."
+        }
+      },
+      "limitations": "Static analysis of supplied source only."
+    },
+    {
+      "project_id": "S07",
+      "test_class": "AbstractClinicServiceTests",
+      "source_path": "src/test/java/org/springframework/samples/petclinic/service/clinicService/AbstractClinicServiceTests.java",
+      "predictions": {
+        "Assertion Roulette": {
+          "label": 1,
+          "evidence": [
+            {
+              "test_method": "shouldFindOwnersByLastName",
+              "line_start": 65,
+              "line_end": 68,
+              "code_excerpt": "assertThat(owners.size()).isEqualTo(2);\n\n        owners = this.clinicService.findOwnerByLastName(\"Daviss\");\n        assertThat(owners.isEmpty()).isTrue();"
+            }
+          ],
+          "reason": "Multiple checks in this test lack individual diagnostic messages. See shouldFindOwnersByLastName."
+        },
+        "Conditional Test Logic": {
+          "label": 1,
+          "evidence": [
+            {
+              "test_method": "shouldFindSpecialtiesByNameIn",
+              "line_start": 520,
+              "line_end": 520,
+              "code_excerpt": "for (Specialty expected : expectedSpecialties) {"
+            }
+          ],
+          "reason": "An enhanced for loop checks each expected specialty."
+        },
+        "Duplicate Assert": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No redundant checks of the same unchanged state were identified within a test method."
+        },
+        "Magic Number Test": {
+          "label": 1,
+          "evidence": [
+            {
+              "test_method": "shouldFindOwnersByLastName",
+              "line_start": 65,
+              "line_end": 65,
+              "code_excerpt": "assertThat(owners.size()).isEqualTo(2);"
+            }
+          ],
+          "reason": "The owner search is expected to return 2 results."
+        }
+      },
+      "limitations": "Static analysis of supplied source only."
+    },
+    {
+      "project_id": "S07",
+      "test_class": "AbstractUserServiceTests",
+      "source_path": "src/test/java/org/springframework/samples/petclinic/service/userService/AbstractUserServiceTests.java",
+      "predictions": {
+        "Assertion Roulette": {
+          "label": 1,
+          "evidence": [
+            {
+              "test_method": "shouldAddUser",
+              "line_start": 32,
+              "line_end": 33,
+              "code_excerpt": "assertThat(user.getRoles().parallelStream().allMatch(role -> role.getName().startsWith(\"ROLE_\")), is(true));\n        assertThat(user.getRoles().parallelStream().allMatch(role -> role.getUser() != null), is(true));"
+            }
+          ],
+          "reason": "Multiple checks in this test lack individual diagnostic messages. See shouldAddUser."
+        },
+        "Conditional Test Logic": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No qualifying control flow was identified in the declared test methods."
+        },
+        "Duplicate Assert": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No redundant checks of the same unchanged state were identified within a test method."
+        },
+        "Magic Number Test": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No qualifying unnamed numeric literal was identified in the declared test methods or their parameter annotations."
+        }
+      },
+      "limitations": "Static analysis of supplied source only."
+    },
+    {
+      "project_id": "S07",
+      "test_class": "PetAgeValidatorTest",
+      "source_path": "src/test/java/org/springframework/validation/PetAgeValidatorTest.java",
+      "predictions": {
+        "Assertion Roulette": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No test method contains two qualifying assertions without individual diagnostic messages."
+        },
+        "Conditional Test Logic": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No qualifying control flow was identified in the declared test methods."
+        },
+        "Duplicate Assert": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No redundant checks of the same unchanged state were identified within a test method."
+        },
+        "Magic Number Test": {
+          "label": 1,
+          "evidence": [
+            {
+              "test_method": "shouldReturnFalseWhenBirthDateIsOlderThan50Years",
+              "line_start": 32,
+              "line_end": 32,
+              "code_excerpt": "LocalDate tooOldDate = LocalDate.now().minusYears(51);"
+            }
+          ],
+          "reason": "The invalid birth date is 51 years in the past."
+        }
+      },
+      "limitations": "Static analysis of supplied source only."
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "project_id": "S07",
+  "strategy": "zero-shot",
+  "task": "identification",
+  "run_id": "zero-shot-20261225-codex-01",
+  "execution_mode": "single_master_prompt",
+  "batch_size": 13,
+  "expected_predictions": 52,
+  "actual_predictions": 52,
+  "source_commit": "476026ae8bc519b197bc70d55f936b3c6449972d",
+  "input_prompt_path": "D:\\DoAn\\Kiem_Chung_Phan_Mem\\LLM-Based_Test_Smell_Detection_and_Refactoring\\results\\zero-shot\\S07\\identification\\prompt.txt",
+  "input_prompt_sha256": "26b098dd0161efaa050db11c5e20a3c480f5457f4026306ed783c3c2a36afd28",
+  "model": "Codex",
+  "model_version": null,
+  "generation_settings": null,
+  "status": "complete"
+}

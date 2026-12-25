@@ -1,0 +1,46 @@
+project_id,test_class,source_path,smell,label,test_method,line_start,line_end,code_excerpt,reason
+S08,AuthControllerIT,src/test/java/com/victor/portfolio/restapi/auth/AuthControllerIT.java,Assertion Roulette,1,login_withValidAdminCredentials_returnsJwtToken,33,37,".andExpect(status().isOk())
+                .andExpect(jsonPath(""$.code"").value(0))
+                .andExpect(jsonPath(""$.message"").value(""OK""))
+                .andExpect(jsonPath(""$.data.tokenType"").value(""Bearer""))
+                .andExpect(jsonPath(""$.data.accessToken"").isNotEmpty());",Multiple checks in this test lack individual diagnostic messages. See login_withValidAdminCredentials_returnsJwtToken.
+S08,AuthControllerIT,src/test/java/com/victor/portfolio/restapi/auth/AuthControllerIT.java,Conditional Test Logic,0,,,,,No qualifying control flow was identified in the declared test methods.
+S08,AuthControllerIT,src/test/java/com/victor/portfolio/restapi/auth/AuthControllerIT.java,Duplicate Assert,0,,,,,No redundant checks of the same unchanged state were identified within a test method.
+S08,AuthControllerIT,src/test/java/com/victor/portfolio/restapi/auth/AuthControllerIT.java,Magic Number Test,0,,,,,No qualifying unnamed numeric literal was identified in the declared test methods or their parameter annotations.
+S08,ProductPaginationIT,src/test/java/com/victor/portfolio/restapi/product/ProductPaginationIT.java,Assertion Roulette,1,listProducts_shouldReturnPagedResponse,27,32,".andExpect(status().isOk())
+                .andExpect(content().contentTypeCompatibleWith(MediaType.APPLICATION_JSON))
+                .andExpect(jsonPath(""$.code"").value(0))
+                .andExpect(jsonPath(""$.data.page"").value(0))
+                .andExpect(jsonPath(""$.data.size"").value(2))
+                .andExpect(jsonPath(""$.data.items"").isArray());",Multiple checks in this test lack individual diagnostic messages. See listProducts_shouldReturnPagedResponse.
+S08,ProductPaginationIT,src/test/java/com/victor/portfolio/restapi/product/ProductPaginationIT.java,Conditional Test Logic,0,,,,,No qualifying control flow was identified in the declared test methods.
+S08,ProductPaginationIT,src/test/java/com/victor/portfolio/restapi/product/ProductPaginationIT.java,Duplicate Assert,0,,,,,No redundant checks of the same unchanged state were identified within a test method.
+S08,ProductPaginationIT,src/test/java/com/victor/portfolio/restapi/product/ProductPaginationIT.java,Magic Number Test,1,listProducts_shouldReturnPagedResponse,31,31,".andExpect(jsonPath(""$.data.size"").value(2))",The response page size is checked against 2.
+S08,ProductReadIT,src/test/java/com/victor/portfolio/restapi/product/ProductReadIT.java,Assertion Roulette,1,listCategories_withoutToken_isPublic_andReturnsSeededData,25,31,".andExpect(status().isOk())
+                .andExpect(jsonPath(""$.code"").value(0))
+                .andExpect(jsonPath(""$.message"").value(""OK""))
+                .andExpect(jsonPath(""$.data"").isArray())
+                .andExpect(jsonPath(""$.data.length()"", greaterThanOrEqualTo(3)))
+                .andExpect(jsonPath(""$.data[0].code"").isNotEmpty())
+                .andExpect(jsonPath(""$.data[0].name"").isNotEmpty());",Multiple checks in this test lack individual diagnostic messages. See listCategories_withoutToken_isPublic_andReturnsSeededData.
+S08,ProductReadIT,src/test/java/com/victor/portfolio/restapi/product/ProductReadIT.java,Conditional Test Logic,0,,,,,No qualifying control flow was identified in the declared test methods.
+S08,ProductReadIT,src/test/java/com/victor/portfolio/restapi/product/ProductReadIT.java,Duplicate Assert,0,,,,,No redundant checks of the same unchanged state were identified within a test method.
+S08,ProductReadIT,src/test/java/com/victor/portfolio/restapi/product/ProductReadIT.java,Magic Number Test,1,listCategories_withoutToken_isPublic_andReturnsSeededData,29,29,".andExpect(jsonPath(""$.data.length()"", greaterThanOrEqualTo(3)))",The category response must have at least 3 entries.
+S08,ProductSecurityIT,src/test/java/com/victor/portfolio/restapi/product/ProductSecurityIT.java,Assertion Roulette,1,createProduct_withAdminToken_reachesController_andReturnsValidationError,45,48,".andExpect(status().isBadRequest())
+                .andExpect(jsonPath(""$.code"").value(1))
+                .andExpect(jsonPath(""$.message"").value(""Validation failed""))
+                .andExpect(jsonPath(""$.data"").isMap());",Multiple checks in this test lack individual diagnostic messages. See createProduct_withAdminToken_reachesController_andReturnsValidationError.
+S08,ProductSecurityIT,src/test/java/com/victor/portfolio/restapi/product/ProductSecurityIT.java,Conditional Test Logic,0,,,,,No qualifying control flow was identified in the declared test methods.
+S08,ProductSecurityIT,src/test/java/com/victor/portfolio/restapi/product/ProductSecurityIT.java,Duplicate Assert,0,,,,,No redundant checks of the same unchanged state were identified within a test method.
+S08,ProductSecurityIT,src/test/java/com/victor/portfolio/restapi/product/ProductSecurityIT.java,Magic Number Test,0,,,,,No qualifying unnamed numeric literal was identified in the declared test methods or their parameter annotations.
+S08,ProductValidationIT,src/test/java/com/victor/portfolio/restapi/product/ProductValidationIT.java,Assertion Roulette,1,createProduct_shouldReturn400_whenPayloadIsInvalid,41,42,".andExpect(status().isBadRequest())
+                .andExpect(content().contentTypeCompatibleWith(MediaType.APPLICATION_JSON));",Multiple checks in this test lack individual diagnostic messages. See createProduct_shouldReturn400_whenPayloadIsInvalid.
+S08,ProductValidationIT,src/test/java/com/victor/portfolio/restapi/product/ProductValidationIT.java,Conditional Test Logic,0,,,,,No qualifying control flow was identified in the declared test methods.
+S08,ProductValidationIT,src/test/java/com/victor/portfolio/restapi/product/ProductValidationIT.java,Duplicate Assert,0,,,,,No redundant checks of the same unchanged state were identified within a test method.
+S08,ProductValidationIT,src/test/java/com/victor/portfolio/restapi/product/ProductValidationIT.java,Magic Number Test,0,,,,,No qualifying unnamed numeric literal was identified in the declared test methods or their parameter annotations.
+S08,ProductWriteIT,src/test/java/com/victor/portfolio/restapi/product/ProductWriteIT.java,Assertion Roulette,1,createProduct_withAdminToken_andNonExistingCategory_returns404,62,64,".andExpect(status().isNotFound())
+                .andExpect(jsonPath(""$.code"").value(1))
+                .andExpect(jsonPath(""$.message"").value(""Category not found: 999""));",Multiple checks in this test lack individual diagnostic messages. See createProduct_withAdminToken_andNonExistingCategory_returns404.
+S08,ProductWriteIT,src/test/java/com/victor/portfolio/restapi/product/ProductWriteIT.java,Conditional Test Logic,0,,,,,No qualifying control flow was identified in the declared test methods.
+S08,ProductWriteIT,src/test/java/com/victor/portfolio/restapi/product/ProductWriteIT.java,Duplicate Assert,0,,,,,No redundant checks of the same unchanged state were identified within a test method.
+S08,ProductWriteIT,src/test/java/com/victor/portfolio/restapi/product/ProductWriteIT.java,Magic Number Test,0,,,,,No qualifying unnamed numeric literal was identified in the declared test methods or their parameter annotations.

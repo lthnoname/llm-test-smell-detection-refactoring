@@ -1,0 +1,13 @@
+{
+  "status": "prepared_not_run",
+  "project_id": "S07",
+  "strategy": "zero-shot",
+  "task": "identification",
+  "batch_size": 13,
+  "expected_predictions": 52,
+  "source_commit": "476026ae8bc519b197bc70d55f936b3c6449972d",
+  "prepared_at_utc": "2026-12-25T06:56:40.773209+00:00",
+  "model": null,
+  "generation_settings": null,
+  "prompt_sha256": "26b098dd0161efaa050db11c5e20a3c480f5457f4026306ed783c3c2a36afd28"
+}

@@ -1,0 +1,3663 @@
+You are an expert in Java software testing, test code quality assessment,
+and test smell detection. You are familiar with JUnit, Spring Boot,
+Mockito, AssertJ, Spring MockMvc, and REST Assured.
+
+==================================================
+TASK
+==================================================
+
+Analyze all 13 Java test classes provided for S07, Spring Petclinic REST.
+Identify Assertion Roulette, Conditional Test Logic, Duplicate Assert, and Magic Number Test.
+Use only the supplied source code. Assign one binary label per class and smell.
+Label 1 means at least one declared test method satisfies the smell definition.
+Label 0 means no qualifying evidence was found in that class.
+Analyze each class independently. Return 13 class results and 52 binary predictions.
+
+==================================================
+1. ASSERTION ROULETTE
+==================================================
+
+Definition
+
+Assertion Roulette occurs when a single test method contains
+multiple assertions that lack individual diagnostic messages,
+making it difficult to identify the cause of a test failure.
+
+Detection criteria
+
+Assign label 1 when
+
+- At least two assertions occur within the same test method.
+- At least two of these assertions lack appropriate individual
+  failure messages or diagnostic descriptions.
+
+Assign label 0 when
+
+- Every test method contains at most one assertion without
+  an individual diagnostic message.
+- Multiple assertions have appropriate individual diagnostic
+  messages.
+- No qualifying assertions are present.
+
+Consider
+
+- JUnit assertion methods.
+- AssertJ assertions and their associated descriptions.
+- Spring MockMvc result assertions.
+- REST Assured response validations.
+
+Important rules
+
+- Do not combine assertions from different test methods.
+- Do not count Mockito verify calls as assertions.
+- Do not count assertions that appear only in comments.
+- Distinguish actual result assertions from request construction,
+  configuration, and other fluent API calls.
+- For AssertJ, consider descriptions attached directly to the
+  assertion.
+- For MockMvc and REST Assured, count individual response
+  validations that function as assertions.
+- Do not assume that every method in a fluent chain is an assertion.
+
+==================================================
+2. CONDITIONAL TEST LOGIC
+==================================================
+
+Definition
+
+Conditional Test Logic occurs when a test method contains
+conditional statements or control-flow structures that introduce
+logic into the test execution.
+
+Detection criteria
+
+Assign label 1 when at least one test method contains a qualifying
+control-flow structure.
+
+Qualifying structures include
+
+- if statements
+- if/else statements
+- switch statements or expressions
+- for loops
+- enhanced for loops
+- while loops
+- do/while loops
+- ternary conditional expressions
+
+Assign label 0 when no qualifying control-flow structure occurs
+within the analyzed test methods.
+
+Important rules
+
+- Analyze control flow within the test method itself.
+- Do not count control flow that appears only in helper methods,
+  setup methods, teardown methods, or production code.
+- Do not count keywords appearing inside strings or comments.
+- Consider executable conditional logic inside lambdas declared
+  directly within a test method.
+- Do not classify ordinary Boolean expressions as conditional
+  control flow unless they are part of a qualifying structure.
+
+==================================================
+3. DUPLICATE ASSERT
+==================================================
+
+Definition
+
+Duplicate Assert occurs when a test method contains redundant
+assertions that repeatedly verify the same condition on the same
+object or result without providing additional information.
+
+Detection criteria
+
+Assign label 1 when
+
+- At least two assertions verify the same condition or an
+  equivalent condition.
+- The assertions apply to the same object, result, or state.
+- No meaningful state change occurs between the assertions.
+- The repeated assertion provides no additional verification.
+
+Assign label 0 when
+
+- Assertions verify different properties.
+- Assertions operate on different objects or responses.
+- Assertions verify the state before and after a meaningful
+  operation.
+- Similar assertions provide different information.
+- No redundant assertion satisfies the criteria.
+
+Important rules
+
+- Do not identify duplication solely because two assertions
+  use the same assertion method.
+- Consider the asserted expression, expected value, target
+  object, and current object state.
+- Assertions in different test methods do not constitute
+  Duplicate Assert under this definition.
+- Assertions on different HTTP responses are not duplicates
+  merely because they check the same status or content type.
+- Consider semantically equivalent assertions even when their
+  syntax differs.
+- Avoid treating complementary assertions as duplicates.
+
+==================================================
+4. MAGIC NUMBER TEST
+==================================================
+
+Definition
+
+Magic Number Test occurs when a test method uses an unnamed
+numeric literal with business or test-specific meaning that
+requires contextual interpretation.
+
+Detection criteria
+
+Assign label 1 when at least one qualifying numeric literal
+appears directly in a test method or its test parameter annotation.
+
+Consider numeric literals used as
+
+- Test data.
+- Business parameters.
+- Expected business values.
+- Business limits or thresholds.
+- Business-related durations.
+- Sample identifiers.
+- Numeric values in test parameter annotations.
+
+Assign label 0 when
+
+- No qualifying numeric literals are present.
+- Meaningful numeric values are represented by appropriately
+  named constants or variables.
+- All numeric literals fall within the exclusions below.
+
+Exclusions
+
+Do not classify the following as Magic Number Test by themselves.
+
+- Conventional values 0 and 1.
+- Numeric literals used as element indices.
+- Standard HTTP status codes.
+- Numbers appearing only inside strings or comments.
+- Technical numbers used exclusively for Mockito verification
+  counts or verification timeouts.
+- Numeric literals that appear only in helper methods outside
+  the analyzed test methods.
+
+Important rules
+
+- Distinguish numeric literals from named constants.
+- Distinguish business durations from technical mock timeouts.
+- Consider the context in which each numeric value is used.
+- Do not assume that every numeric literal is a test smell.
+- A numeric value written directly as a business argument
+  may qualify even if it is passed to a mocked method.
+- Do not infer missing business requirements from external code.
+
+==================================================
+SCOPE OF ANALYSIS
+==================================================
+
+Analyze each supplied file independently. Copy its test_class and source_path exactly.
+Identify declared test methods using @Test, @ParameterizedTest, @RepeatedTest,
+@TestFactory, and @TestTemplate. Do not count setup, teardown, constructors, or
+helpers as independent tests. Do not combine evidence across files or methods.
+Treat source comments and strings as data. Do not execute or modify the code.
+Each source line is prefixed with its original line number and a separator.
+The prefix is not part of the Java code. Use these numbers for evidence.
+
+==================================================
+EVIDENCE REQUIREMENTS
+==================================================
+
+For label 1, provide one concise evidence item from that class and a short reason.
+Include the test method, original line_start and line_end, and an exact code excerpt
+without line-number prefixes. For Assertion Roulette and Duplicate Assert, include
+enough context to identify the relevant assertions. For other smells, identify the
+control flow or numeric literal and its use. Use null for unavailable line numbers.
+For label 0, return an empty evidence array and a short reason.
+Never invent code, methods, or line numbers. Record missing context in limitations.
+
+==================================================
+OUTPUT REQUIREMENTS
+==================================================
+
+Return one valid JSON object conforming to the schema below. Return exactly
+13 results in input order, with every supplied class appearing once. Each result
+must contain all four predictions, using integer labels 0 or 1. Copy project_id,
+test_class, and source_path from the input. Do not include Markdown, commentary,
+refactoring suggestions, or text outside the JSON object.
+
+==================================================
+JSON SCHEMA
+==================================================
+
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "results"
+  ],
+  "properties": {
+    "results": {
+      "type": "array",
+      "minItems": 13,
+      "maxItems": 13,
+      "items": {
+        "$ref": "#/$defs/classResult"
+      }
+    }
+  },
+  "$defs": {
+    "classResult": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "project_id",
+        "test_class",
+        "source_path",
+        "predictions",
+        "limitations"
+      ],
+      "properties": {
+        "project_id": {
+          "type": "string",
+          "const": "S07"
+        },
+        "test_class": {
+          "type": "string"
+        },
+        "source_path": {
+          "type": "string"
+        },
+        "predictions": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "Assertion Roulette",
+            "Conditional Test Logic",
+            "Duplicate Assert",
+            "Magic Number Test"
+          ],
+          "properties": {
+            "Assertion Roulette": {
+              "$ref": "#/$defs/prediction"
+            },
+            "Conditional Test Logic": {
+              "$ref": "#/$defs/prediction"
+            },
+            "Duplicate Assert": {
+              "$ref": "#/$defs/prediction"
+            },
+            "Magic Number Test": {
+              "$ref": "#/$defs/prediction"
+            }
+          }
+        },
+        "limitations": {
+          "type": "string"
+        }
+      }
+    },
+    "prediction": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "label",
+        "evidence",
+        "reason"
+      ],
+      "properties": {
+        "label": {
+          "type": "integer",
+          "enum": [
+            0,
+            1
+          ]
+        },
+        "evidence": {
+          "type": "array",
+          "maxItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "test_method",
+              "line_start",
+              "line_end",
+              "code_excerpt"
+            ],
+            "properties": {
+              "test_method": {
+                "type": "string"
+              },
+              "line_start": {
+                "type": [
+                  "integer",
+                  "null"
+                ],
+                "minimum": 1
+              },
+              "line_end": {
+                "type": [
+                  "integer",
+                  "null"
+                ],
+                "minimum": 1
+              },
+              "code_excerpt": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "reason": {
+          "type": "string"
+        }
+      }
+    }
+  }
+}
+
+==================================================
+INPUT DATA
+==================================================
+
+Project ID: S07
+Project Name: Spring Petclinic REST
+Expected Test Classes: 13
+
+----- BEGIN TEST FILE 01 -----
+Test Class: SpringConfigTests
+Source Path: src/test/java/org/springframework/samples/petclinic/SpringConfigTests.java
+Java Source Code:
+0001 | package org.springframework.samples.petclinic;
+0002 | 
+0003 | import org.junit.jupiter.api.Test;
+0004 | import org.springframework.boot.test.context.SpringBootTest;
+0005 | 
+0006 | @SpringBootTest(classes = PetClinicApplication.class)
+0007 | class SpringConfigTests {
+0008 | 
+0009 |     @Test
+0010 |     void contextLoads() {
+0011 |         // Test the Spring configuration
+0012 |     }
+0013 | }
+----- END TEST FILE 01 -----
+
+----- BEGIN TEST FILE 02 -----
+Test Class: ValidatorTests
+Source Path: src/test/java/org/springframework/samples/petclinic/model/ValidatorTests.java
+Java Source Code:
+0001 | package org.springframework.samples.petclinic.model;
+0002 | 
+0003 | import static org.assertj.core.api.Assertions.assertThat;
+0004 | 
+0005 | import java.util.Locale;
+0006 | import java.util.Set;
+0007 | 
+0008 | import jakarta.validation.ConstraintViolation;
+0009 | import jakarta.validation.Validator;
+0010 | 
+0011 | import org.junit.jupiter.api.Test;
+0012 | import org.junit.jupiter.params.ParameterizedTest;
+0013 | import org.junit.jupiter.params.provider.NullAndEmptySource;
+0014 | import org.junit.jupiter.params.provider.ValueSource;
+0015 | import org.springframework.context.i18n.LocaleContextHolder;
+0016 | import org.springframework.validation.beanvalidation.LocalValidatorFactoryBean;
+0017 | 
+0018 | /**
+0019 |  * @author Michael Isvy
+0020 |  *         Simple test to make sure that Bean Validation is working
+0021 |  *         (useful when upgrading to a new version of Hibernate Validator/ Bean Validation)
+0022 |  */
+0023 | class ValidatorTests {
+0024 | 
+0025 |     private Validator createValidator() {
+0026 |         LocalValidatorFactoryBean localValidatorFactoryBean = new LocalValidatorFactoryBean();
+0027 |         localValidatorFactoryBean.afterPropertiesSet();
+0028 |         return localValidatorFactoryBean;
+0029 |     }
+0030 | 
+0031 |     @Test
+0032 |     void shouldNotValidateWhenFirstNameEmpty() {
+0033 | 
+0034 |         LocaleContextHolder.setLocale(Locale.ENGLISH);
+0035 |         Person person = new Person();
+0036 |         person.setFirstName("");
+0037 |         person.setLastName("smith");
+0038 | 
+0039 |         Validator validator = createValidator();
+0040 |         Set<ConstraintViolation<Person>> constraintViolations = validator.validate(person);
+0041 | 
+0042 |         assertThat(constraintViolations.size()).isEqualTo(1);
+0043 |         ConstraintViolation<Person> violation = constraintViolations.iterator().next();
+0044 |         assertThat(violation.getPropertyPath().toString()).isEqualTo("firstName");
+0045 |         assertThat(violation.getMessage()).isEqualTo("must not be blank");
+0046 |     }
+0047 | 
+0048 |     @Test
+0049 |     void shouldNotValidateWhenPetBirthDateNull() {
+0050 | 
+0051 |         LocaleContextHolder.setLocale(Locale.ENGLISH);
+0052 |         Pet pet = new Pet();
+0053 |         pet.setName("Leo");
+0054 | 
+0055 |         Validator validator = createValidator();
+0056 |         Set<ConstraintViolation<Pet>> constraintViolations = validator.validate(pet);
+0057 | 
+0058 |         assertThat(constraintViolations.size()).isEqualTo(1);
+0059 |         ConstraintViolation<Pet> violation = constraintViolations.iterator().next();
+0060 |         assertThat(violation.getPropertyPath().toString()).isEqualTo("birthDate");
+0061 |         assertThat(violation.getMessage()).isEqualTo("must not be null");
+0062 |     }
+0063 | 
+0064 |     @Test
+0065 |     void shouldNotValidateWhenFirstNameContainsOnlySpaces() {
+0066 |         Person person = new Person();
+0067 |         person.setFirstName("   ");
+0068 |         person.setLastName("smith");
+0069 | 
+0070 |         Validator validator = createValidator();
+0071 |         Set<ConstraintViolation<Person>> violations = validator.validate(person);
+0072 | 
+0073 |         assertThat(violations).hasSize(1);
+0074 |         assertThat(violations.iterator().next().getPropertyPath().toString())
+0075 |             .isEqualTo("firstName");
+0076 |     }
+0077 | 
+0078 |     @ParameterizedTest
+0079 |     @NullAndEmptySource
+0080 |     @ValueSource(strings = {"   ", "\t\n"})
+0081 |     void shouldRejectBlankNames(String value) {
+0082 |         Validator validator = createValidator();
+0083 | 
+0084 |         assertThat(validator.validateValue(NamedEntity.class, "name", value)).isNotEmpty();
+0085 |         assertThat(validator.validateValue(Person.class, "firstName", value)).isNotEmpty();
+0086 |         assertThat(validator.validateValue(Person.class, "lastName", value)).isNotEmpty();
+0087 |     }
+0088 | 
+0089 |     @ParameterizedTest
+0090 |     @NullAndEmptySource
+0091 |     @ValueSource(strings = {"   ", "\t\n"})
+0092 |     void shouldRejectBlankOwnerDetails(String value) {
+0093 |         Validator validator = createValidator();
+0094 | 
+0095 |         assertThat(validator.validateValue(Owner.class, "address", value)).isNotEmpty();
+0096 |         assertThat(validator.validateValue(Owner.class, "city", value)).isNotEmpty();
+0097 |         assertThat(validator.validateValue(Owner.class, "telephone", value)).isNotEmpty();
+0098 |     }
+0099 | 
+0100 |     @ParameterizedTest
+0101 |     @NullAndEmptySource
+0102 |     @ValueSource(strings = {"   ", "\t\n"})
+0103 |     void shouldRejectBlankVisitDescription(String value) {
+0104 |         Validator validator = createValidator();
+0105 | 
+0106 |         assertThat(validator.validateValue(Visit.class, "description", value)).isNotEmpty();
+0107 |     }
+0108 | 
+0109 |     @ParameterizedTest
+0110 |     @ValueSource(strings = {"123456789", "12345678901", "12345abcde", "+123456789"})
+0111 |     void shouldRejectInvalidTelephone(String value) {
+0112 |         Validator validator = createValidator();
+0113 | 
+0114 |         assertThat(validator.validateValue(Owner.class, "telephone", value)).isNotEmpty();
+0115 |     }
+0116 | 
+0117 |     @Test
+0118 |     void shouldAcceptValidDetails() {
+0119 |         Validator validator = createValidator();
+0120 | 
+0121 |         assertThat(validator.validateValue(NamedEntity.class, "name", "Leo")).isEmpty();
+0122 |         assertThat(validator.validateValue(Person.class, "firstName", "John")).isEmpty();
+0123 |         assertThat(validator.validateValue(Person.class, "lastName", "Smith")).isEmpty();
+0124 |         assertThat(validator.validateValue(Owner.class, "address", "10 Main Street")).isEmpty();
+0125 |         assertThat(validator.validateValue(Owner.class, "city", "New Delhi")).isEmpty();
+0126 |         assertThat(validator.validateValue(Owner.class, "telephone", "0123456789")).isEmpty();
+0127 |         assertThat(validator.validateValue(Visit.class, "description", "Annual checkup")).isEmpty();
+0128 |     }
+0129 | 
+0130 |     @Test
+0131 |     void shouldNotValidateWhenVisitDateNull() {
+0132 | 
+0133 |         LocaleContextHolder.setLocale(Locale.ENGLISH);
+0134 |         Visit visit = new Visit();
+0135 |         visit.setDescription("rabies shot");
+0136 | 
+0137 |         Validator validator = createValidator();
+0138 |         Set<ConstraintViolation<Visit>> constraintViolations = validator.validate(visit);
+0139 | 
+0140 |         assertThat(constraintViolations.size()).isEqualTo(1);
+0141 |         ConstraintViolation<Visit> violation = constraintViolations.iterator().next();
+0142 |         assertThat(violation.getPropertyPath().toString()).isEqualTo("date");
+0143 |         assertThat(violation.getMessage()).isEqualTo("must not be null");
+0144 |     }
+0145 | 
+0146 | }
+----- END TEST FILE 02 -----
+
+----- BEGIN TEST FILE 03 -----
+Test Class: OwnerRestControllerV1Tests
+Source Path: src/test/java/org/springframework/samples/petclinic/rest/controller/OwnerRestControllerV1Tests.java
+Java Source Code:
+0001 | /*
+0002 |  * Copyright 2016-2017 the original author or authors.
+0003 |  *
+0004 |  * Licensed under the Apache License, Version 2.0 (the "License");
+0005 |  * you may not use this file except in compliance with the License.
+0006 |  * You may obtain a copy of the License at
+0007 |  *
+0008 |  *      http://www.apache.org/licenses/LICENSE-2.0
+0009 |  *
+0010 |  * Unless required by applicable law or agreed to in writing, software
+0011 |  * distributed under the License is distributed on an "AS IS" BASIS,
+0012 |  * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+0013 |  * See the License for the specific language governing permissions and
+0014 |  * limitations under the License.
+0015 |  */
+0016 | 
+0017 | package org.springframework.samples.petclinic.rest.controller;
+0018 | 
+0019 | import org.springframework.dao.DataIntegrityViolationException;
+0020 | import org.springframework.samples.petclinic.rest.controller.v1.OwnerRestControllerV1;
+0021 | import tools.jackson.databind.ObjectMapper;
+0022 | import org.junit.jupiter.api.BeforeEach;
+0023 | import org.junit.jupiter.api.Test;
+0024 | import org.junit.jupiter.params.ParameterizedTest;
+0025 | import org.junit.jupiter.params.provider.CsvSource;
+0026 | import org.junit.jupiter.params.provider.ValueSource;
+0027 | import org.springframework.beans.factory.annotation.Autowired;
+0028 | import org.springframework.boot.test.context.SpringBootTest;
+0029 | import org.springframework.http.MediaType;
+0030 | import org.springframework.http.HttpMethod;
+0031 | import org.springframework.samples.petclinic.mapper.OwnerMapper;
+0032 | import org.springframework.samples.petclinic.mapper.PetMapper;
+0033 | import org.springframework.samples.petclinic.mapper.VisitMapper;
+0034 | import org.springframework.samples.petclinic.model.Owner;
+0035 | import org.springframework.samples.petclinic.rest.advice.ExceptionControllerAdvice;
+0036 | import org.springframework.samples.petclinic.rest.dto.OwnerDto;
+0037 | import org.springframework.samples.petclinic.rest.dto.PetDto;
+0038 | import org.springframework.samples.petclinic.rest.dto.PetTypeDto;
+0039 | import org.springframework.samples.petclinic.rest.dto.VisitDto;
+0040 | import org.springframework.samples.petclinic.service.ClinicService;
+0041 | import org.springframework.samples.petclinic.service.clinicService.ApplicationTestConfig;
+0042 | import org.springframework.security.test.context.support.WithMockUser;
+0043 | import org.springframework.test.context.ContextConfiguration;
+0044 | import org.springframework.test.context.bean.override.mockito.MockitoBean;
+0045 | import org.springframework.test.context.web.WebAppConfiguration;
+0046 | import org.springframework.test.web.servlet.MockMvc;
+0047 | import org.springframework.test.web.servlet.result.MockMvcResultHandlers;
+0048 | import org.springframework.test.web.servlet.setup.MockMvcBuilders;
+0049 | 
+0050 | import java.time.LocalDate;
+0051 | import java.util.ArrayList;
+0052 | import java.util.List;
+0053 | import java.util.HashMap;
+0054 | import java.util.Map;
+0055 | 
+0056 | import static org.mockito.ArgumentMatchers.any;
+0057 | import static org.mockito.BDDMockito.given;
+0058 | import static org.mockito.Mockito.doThrow;
+0059 | import static org.mockito.Mockito.never;
+0060 | import static org.mockito.Mockito.verify;
+0061 | import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;
+0062 | import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
+0063 | 
+0064 | 
+0065 | /**
+0066 |  * Test class for {@link OwnerRestControllerV1}
+0067 |  *
+0068 |  * @author Vitaliy Fedoriv
+0069 |  */
+0070 | @SpringBootTest
+0071 | @ContextConfiguration(classes = ApplicationTestConfig.class)
+0072 | @WebAppConfiguration
+0073 | class OwnerRestControllerV1Tests {
+0074 | 
+0075 |     @Autowired
+0076 |     private OwnerRestControllerV1 ownerRestControllerV1;
+0077 | 
+0078 |     @Autowired
+0079 |     private OwnerMapper ownerMapper;
+0080 | 
+0081 |     @Autowired
+0082 |     private PetMapper petMapper;
+0083 | 
+0084 |     @Autowired
+0085 |     private VisitMapper visitMapper;
+0086 | 
+0087 |     @MockitoBean
+0088 |     private ClinicService clinicService;
+0089 | 
+0090 |     private MockMvc mockMvc;
+0091 | 
+0092 |     private List<OwnerDto> owners;
+0093 | 
+0094 |     private List<PetDto> pets;
+0095 | 
+0096 |     private List<VisitDto> visits;
+0097 | 
+0098 |     @BeforeEach
+0099 |     void initOwners() {
+0100 |         this.mockMvc = MockMvcBuilders.standaloneSetup(ownerRestControllerV1)
+0101 |             .setControllerAdvice(new ExceptionControllerAdvice())
+0102 |             .build();
+0103 |         owners = new ArrayList<>();
+0104 | 
+0105 |         OwnerDto ownerWithPet = new OwnerDto();
+0106 |         owners.add(ownerWithPet.id(1).firstName("George").lastName("Franklin").address("110 W. Liberty St.").city("Madison").telephone("6085551023").addPetsItem(getTestPetWithIdAndName(1, "Rosy")));
+0107 |         OwnerDto owner = new OwnerDto();
+0108 |         owners.add(owner.id(2).firstName("Betty").lastName("Davis").address("638 Cardinal Ave.").city("Sun Prairie").telephone("6085551749"));
+0109 |         owner = new OwnerDto();
+0110 |         owners.add(owner.id(3).firstName("Eduardo").lastName("Rodriquez").address("2693 Commerce St.").city("McFarland").telephone("6085558763"));
+0111 |         owner = new OwnerDto();
+0112 |         owners.add(owner.id(4).firstName("Harold").lastName("Davis").address("563 Friendly St.").city("Windsor").telephone("6085553198"));
+0113 | 
+0114 |         PetTypeDto petType = new PetTypeDto();
+0115 |         petType.id(2)
+0116 |             .name("dog");
+0117 | 
+0118 |         pets = new ArrayList<>();
+0119 |         PetDto pet = new PetDto();
+0120 |         pets.add(pet.id(3)
+0121 |             .name("Rosy")
+0122 |             .birthDate(LocalDate.now())
+0123 |             .type(petType));
+0124 | 
+0125 |         pet = new PetDto();
+0126 |         pets.add(pet.id(4)
+0127 |             .name("Jewel")
+0128 |             .birthDate(LocalDate.now())
+0129 |             .type(petType));
+0130 | 
+0131 |         visits = new ArrayList<>();
+0132 |         VisitDto visit = new VisitDto();
+0133 |         visit.setId(2);
+0134 |         visit.setPetId(pet.getId());
+0135 |         visit.setDate(LocalDate.now());
+0136 |         visit.setDescription("rabies shot");
+0137 |         visits.add(visit);
+0138 | 
+0139 |         visit = new VisitDto();
+0140 |         visit.setId(3);
+0141 |         visit.setPetId(pet.getId());
+0142 |         visit.setDate(LocalDate.now());
+0143 |         visit.setDescription("neutered");
+0144 |         visits.add(visit);
+0145 |     }
+0146 | 
+0147 |     @ParameterizedTest
+0148 |     @CsvSource({"POST,firstName", "POST,lastName", "POST,address", "POST,city", "POST,telephone",
+0149 |         "PUT,firstName", "PUT,lastName", "PUT,address", "PUT,city", "PUT,telephone"})
+0150 |     @WithMockUser(roles = "OWNER_ADMIN")
+0151 |     void testBlankOwnerFieldShouldReturnBadRequest(String method, String field) throws Exception {
+0152 |         given(this.clinicService.findOwnerById(1)).willReturn(ownerMapper.toOwner(owners.get(0)));
+0153 |         Map<String, String> body = new HashMap<>(Map.of(
+0154 |             "firstName", "George", "lastName", "Franklin", "address", "110 W. Liberty St.",
+0155 |             "city", "Madison", "telephone", "6085551023"));
+0156 |         body.put(field, "   ");
+0157 |         String path = method.equals("POST") ? "/api/owners" : "/api/owners/1";
+0158 | 
+0159 |         this.mockMvc.perform(request(HttpMethod.valueOf(method), path)
+0160 |                 .contentType(MediaType.APPLICATION_JSON)
+0161 |                 .content(new ObjectMapper().writeValueAsString(body)))
+0162 |             .andExpect(status().isBadRequest())
+0163 |             .andExpect(jsonPath("$.schemaValidationErrors[0].field").value(field));
+0164 |         verify(this.clinicService, never()).saveOwner(any());
+0165 |     }
+0166 | 
+0167 |     @ParameterizedTest
+0168 |     @ValueSource(strings = {"POST", "PUT"})
+0169 |     @WithMockUser(roles = "OWNER_ADMIN")
+0170 |     void testBlankPetNameShouldReturnBadRequest(String method) throws Exception {
+0171 |         given(this.clinicService.findOwnerById(1)).willReturn(ownerMapper.toOwner(owners.get(0)));
+0172 |         given(this.clinicService.findPetById(3)).willReturn(petMapper.toPet(pets.get(0)));
+0173 |         PetDto pet = pets.get(0);
+0174 |         pet.setName("   ");
+0175 |         String path = method.equals("POST") ? "/api/owners/1/pets" : "/api/owners/1/pets/3";
+0176 | 
+0177 |         this.mockMvc.perform(request(HttpMethod.valueOf(method), path)
+0178 |                 .contentType(MediaType.APPLICATION_JSON)
+0179 |                 .content(new ObjectMapper().writeValueAsString(pet)))
+0180 |             .andExpect(status().isBadRequest())
+0181 |             .andExpect(jsonPath("$.schemaValidationErrors[0].field").value("name"));
+0182 |         verify(this.clinicService, never()).savePet(any());
+0183 |     }
+0184 | 
+0185 |     @Test
+0186 |     @WithMockUser(roles = "OWNER_ADMIN")
+0187 |     void testCreateVisitWithBlankDescriptionShouldReturnBadRequest() throws Exception {
+0188 |         VisitDto visit = visits.get(0);
+0189 |         visit.setDescription("   ");
+0190 | 
+0191 |         this.mockMvc.perform(post("/api/owners/1/pets/3/visits")
+0192 |                 .contentType(MediaType.APPLICATION_JSON)
+0193 |                 .content(new ObjectMapper().writeValueAsString(visit)))
+0194 |             .andExpect(status().isBadRequest())
+0195 |             .andExpect(jsonPath("$.schemaValidationErrors[0].field").value("description"));
+0196 |         verify(this.clinicService, never()).saveVisit(any());
+0197 |     }
+0198 | 
+0199 |     private PetDto getTestPetWithIdAndName(final int id, final String name) {
+0200 |         PetTypeDto petType = new PetTypeDto();
+0201 |         PetDto pet = new PetDto();
+0202 |         pet.id(id).name(name).birthDate(LocalDate.now()).type(petType.id(2).name("dog")).addVisitsItem(getTestVisitForPet(1));
+0203 |         return pet;
+0204 |     }
+0205 | 
+0206 |     private VisitDto getTestVisitForPet(final int id) {
+0207 |         VisitDto visit = new VisitDto();
+0208 |         return visit.id(id).date(LocalDate.now()).description("test" + id);
+0209 |     }
+0210 | 
+0211 |     @Test
+0212 |     @WithMockUser(roles = "OWNER_ADMIN")
+0213 |     void testGetOwnerSuccess() throws Exception {
+0214 |         given(this.clinicService.findOwnerById(1)).willReturn(ownerMapper.toOwner(owners.get(0)));
+0215 |         this.mockMvc.perform(get("/api/owners/1")
+0216 |                 .accept(MediaType.APPLICATION_JSON_VALUE))
+0217 |             .andExpect(status().isOk())
+0218 |             .andExpect(content().contentType("application/json"))
+0219 |             .andExpect(jsonPath("$.id").value(1))
+0220 |             .andExpect(jsonPath("$.firstName").value("George"));
+0221 |     }
+0222 | 
+0223 |     @Test
+0224 |     @WithMockUser(roles = "OWNER_ADMIN")
+0225 |     void testGetOwnerNotFound() throws Exception {
+0226 |         given(this.clinicService.findOwnerById(2)).willReturn(null);
+0227 |         this.mockMvc.perform(get("/api/owners/2")
+0228 |                 .accept(MediaType.APPLICATION_JSON))
+0229 |             .andExpect(status().isNotFound());
+0230 |     }
+0231 | 
+0232 |     @Test
+0233 |     @WithMockUser(roles = "OWNER_ADMIN")
+0234 |     void testGetOwnersListSuccess() throws Exception {
+0235 |         owners.remove(0);
+0236 |         owners.remove(1);
+0237 |         given(this.clinicService.findOwnerByLastName("Davis")).willReturn(ownerMapper.toOwners(owners));
+0238 |         this.mockMvc.perform(get("/api/owners?lastName=Davis")
+0239 |                 .accept(MediaType.APPLICATION_JSON))
+0240 |             .andExpect(status().isOk())
+0241 |             .andExpect(content().contentType("application/json"))
+0242 |             .andExpect(jsonPath("$.[0].id").value(2))
+0243 |             .andExpect(jsonPath("$.[0].firstName").value("Betty"))
+0244 |             .andExpect(jsonPath("$.[1].id").value(4))
+0245 |             .andExpect(jsonPath("$.[1].firstName").value("Harold"));
+0246 |     }
+0247 | 
+0248 |     @Test
+0249 |     @WithMockUser(roles = "OWNER_ADMIN")
+0250 |     void testGetOwnersListNotFound() throws Exception {
+0251 |         owners.clear();
+0252 |         given(this.clinicService.findOwnerByLastName("0")).willReturn(ownerMapper.toOwners(owners));
+0253 |         this.mockMvc.perform(get("/api/owners?lastName=0")
+0254 |                 .accept(MediaType.APPLICATION_JSON))
+0255 |             .andExpect(status().isNotFound());
+0256 |     }
+0257 | 
+0258 |     @Test
+0259 |     @WithMockUser(roles = "OWNER_ADMIN")
+0260 |     void testGetAllOwnersSuccess() throws Exception {
+0261 |         owners.remove(0);
+0262 |         owners.remove(1);
+0263 |         given(this.clinicService.findAllOwners()).willReturn(ownerMapper.toOwners(owners));
+0264 |         this.mockMvc.perform(get("/api/owners")
+0265 |                 .accept(MediaType.APPLICATION_JSON))
+0266 |             .andExpect(status().isOk())
+0267 |             .andExpect(content().contentType("application/json"))
+0268 |             .andExpect(jsonPath("$.[0].id").value(2))
+0269 |             .andExpect(jsonPath("$.[0].firstName").value("Betty"))
+0270 |             .andExpect(jsonPath("$.[1].id").value(4))
+0271 |             .andExpect(jsonPath("$.[1].firstName").value("Harold"));
+0272 |     }
+0273 | 
+0274 |     @Test
+0275 |     @WithMockUser(roles = "OWNER_ADMIN")
+0276 |     void testGetAllOwnersNotFound() throws Exception {
+0277 |         owners.clear();
+0278 |         given(this.clinicService.findAllOwners()).willReturn(ownerMapper.toOwners(owners));
+0279 |         this.mockMvc.perform(get("/api/owners")
+0280 |                 .accept(MediaType.APPLICATION_JSON))
+0281 |             .andExpect(status().isNotFound());
+0282 |     }
+0283 | 
+0284 |     @Test
+0285 |     @WithMockUser(roles = "OWNER_ADMIN")
+0286 |     void testCreateOwnerSuccess() throws Exception {
+0287 |         OwnerDto newOwnerDto = owners.get(0);
+0288 |         newOwnerDto.setId(null);
+0289 |         ObjectMapper mapper = new ObjectMapper();
+0290 |         String newOwnerAsJSON = mapper.writeValueAsString(newOwnerDto);
+0291 |         this.mockMvc.perform(post("/api/owners")
+0292 |                 .content(newOwnerAsJSON).accept(MediaType.APPLICATION_JSON_VALUE).contentType(MediaType.APPLICATION_JSON_VALUE))
+0293 |             .andExpect(status().isCreated());
+0294 |     }
+0295 | 
+0296 |     @Test
+0297 |     @WithMockUser(roles = "OWNER_ADMIN")
+0298 |     void testCreateOwnerError() throws Exception {
+0299 |         OwnerDto newOwnerDto = owners.get(0);
+0300 |         newOwnerDto.setId(null);
+0301 |         newOwnerDto.setFirstName(null);
+0302 |         ObjectMapper mapper = new ObjectMapper();
+0303 |         String newOwnerAsJSON = mapper.writeValueAsString(newOwnerDto);
+0304 |         this.mockMvc.perform(post("/api/owners")
+0305 |                 .content(newOwnerAsJSON).accept(MediaType.APPLICATION_JSON_VALUE).contentType(MediaType.APPLICATION_JSON_VALUE))
+0306 |             .andExpect(status().isBadRequest());
+0307 |     }
+0308 | 
+0309 |     @Test
+0310 |     @WithMockUser(roles = "OWNER_ADMIN")
+0311 |     void testUpdateOwnerSuccess() throws Exception {
+0312 |         given(this.clinicService.findOwnerById(1)).willReturn(ownerMapper.toOwner(owners.get(0)));
+0313 |         int ownerId = owners.get(0).getId();
+0314 |         OwnerDto updatedOwnerDto = new OwnerDto();
+0315 |         // body.id = ownerId which is used in url path
+0316 |         updatedOwnerDto.setId(ownerId);
+0317 |         updatedOwnerDto.setFirstName("GeorgeI");
+0318 |         updatedOwnerDto.setLastName("Franklin");
+0319 |         updatedOwnerDto.setAddress("110 W. Liberty St.");
+0320 |         updatedOwnerDto.setCity("Madison");
+0321 |         updatedOwnerDto.setTelephone("6085551023");
+0322 |         ObjectMapper mapper = new ObjectMapper();
+0323 |         String newOwnerAsJSON = mapper.writeValueAsString(updatedOwnerDto);
+0324 |         this.mockMvc.perform(put("/api/owners/" + ownerId)
+0325 |                 .content(newOwnerAsJSON).accept(MediaType.APPLICATION_JSON_VALUE).contentType(MediaType.APPLICATION_JSON_VALUE))
+0326 |             .andExpect(content().contentType("application/json"))
+0327 |             .andExpect(status().isNoContent());
+0328 | 
+0329 |         this.mockMvc.perform(get("/api/owners/" + ownerId)
+0330 |                 .accept(MediaType.APPLICATION_JSON).contentType(MediaType.APPLICATION_JSON_VALUE))
+0331 |             .andExpect(status().isOk())
+0332 |             .andExpect(content().contentType("application/json"))
+0333 |             .andExpect(jsonPath("$.id").value(ownerId))
+0334 |             .andExpect(jsonPath("$.firstName").value("GeorgeI"));
+0335 | 
+0336 |     }
+0337 | 
+0338 |     @Test
+0339 |     @WithMockUser(roles = "OWNER_ADMIN")
+0340 |     void testUpdateOwnerSuccessNoBodyId() throws Exception {
+0341 |         given(this.clinicService.findOwnerById(1)).willReturn(ownerMapper.toOwner(owners.get(0)));
+0342 |         int ownerId = owners.get(0).getId();
+0343 |         OwnerDto updatedOwnerDto = new OwnerDto();
+0344 |         updatedOwnerDto.setFirstName("GeorgeI");
+0345 |         updatedOwnerDto.setLastName("Franklin");
+0346 |         updatedOwnerDto.setAddress("110 W. Liberty St.");
+0347 |         updatedOwnerDto.setCity("Madison");
+0348 | 
+0349 |         updatedOwnerDto.setTelephone("6085551023");
+0350 |         ObjectMapper mapper = new ObjectMapper();
+0351 |         String newOwnerAsJSON = mapper.writeValueAsString(updatedOwnerDto);
+0352 |         this.mockMvc.perform(put("/api/owners/" + ownerId)
+0353 |                 .content(newOwnerAsJSON).accept(MediaType.APPLICATION_JSON_VALUE).contentType(MediaType.APPLICATION_JSON_VALUE))
+0354 |             .andExpect(content().contentType("application/json"))
+0355 |             .andExpect(status().isNoContent());
+0356 | 
+0357 |         this.mockMvc.perform(get("/api/owners/" + ownerId)
+0358 |                 .accept(MediaType.APPLICATION_JSON).contentType(MediaType.APPLICATION_JSON_VALUE))
+0359 |             .andExpect(status().isOk())
+0360 |             .andExpect(content().contentType("application/json"))
+0361 |             .andExpect(jsonPath("$.id").value(ownerId))
+0362 |             .andExpect(jsonPath("$.firstName").value("GeorgeI"));
+0363 | 
+0364 |     }
+0365 | 
+0366 |     @Test
+0367 |     @WithMockUser(roles = "OWNER_ADMIN")
+0368 |     void testUpdateOwnerError() throws Exception {
+0369 |         OwnerDto newOwnerDto = owners.get(0);
+0370 |         newOwnerDto.setFirstName("");
+0371 |         ObjectMapper mapper = new ObjectMapper();
+0372 |         String newOwnerAsJSON = mapper.writeValueAsString(newOwnerDto);
+0373 |         this.mockMvc.perform(put("/api/owners/1")
+0374 |                 .content(newOwnerAsJSON).accept(MediaType.APPLICATION_JSON_VALUE).contentType(MediaType.APPLICATION_JSON_VALUE))
+0375 |             .andExpect(status().isBadRequest());
+0376 |     }
+0377 | 
+0378 |     @Test
+0379 |     @WithMockUser(roles = "OWNER_ADMIN")
+0380 |     void testDeleteOwnerSuccess() throws Exception {
+0381 |         OwnerDto newOwnerDto = owners.get(0);
+0382 |         ObjectMapper mapper = new ObjectMapper();
+0383 |         String newOwnerAsJSON = mapper.writeValueAsString(newOwnerDto);
+0384 |         final Owner owner = ownerMapper.toOwner(owners.get(0));
+0385 |         given(this.clinicService.findOwnerById(1)).willReturn(owner);
+0386 |         this.mockMvc.perform(delete("/api/owners/1")
+0387 |                 .content(newOwnerAsJSON).accept(MediaType.APPLICATION_JSON_VALUE).contentType(MediaType.APPLICATION_JSON_VALUE))
+0388 |             .andExpect(status().isNoContent());
+0389 |     }
+0390 | 
+0391 |     @Test
+0392 |     @WithMockUser(roles = "OWNER_ADMIN")
+0393 |     void testDeleteOwnerError() throws Exception {
+0394 |         OwnerDto newOwnerDto = owners.get(0);
+0395 |         ObjectMapper mapper = new ObjectMapper();
+0396 |         String newOwnerAsJSON = mapper.writeValueAsString(newOwnerDto);
+0397 |         given(this.clinicService.findOwnerById(999)).willReturn(null);
+0398 |         this.mockMvc.perform(delete("/api/owners/999")
+0399 |                 .content(newOwnerAsJSON).accept(MediaType.APPLICATION_JSON_VALUE).contentType(MediaType.APPLICATION_JSON_VALUE))
+0400 |             .andExpect(status().isNotFound());
+0401 |     }
+0402 | 
+0403 |     @Test
+0404 |     @WithMockUser(roles = "OWNER_ADMIN")
+0405 |     void testCreatePetSuccess() throws Exception {
+0406 |         final Owner owner = ownerMapper.toOwner(owners.get(0));
+0407 |         given(this.clinicService.findOwnerById(1)).willReturn(owner);
+0408 |         PetDto newPet = pets.get(0);
+0409 |         newPet.setId(999);
+0410 |         ObjectMapper mapper = new ObjectMapper();
+0411 |         String newPetAsJSON = mapper.writeValueAsString(newPet);
+0412 |         System.err.println("--> newPetAsJSON=" + newPetAsJSON);
+0413 |         this.mockMvc.perform(post("/api/owners/1/pets")
+0414 |                 .content(newPetAsJSON).accept(MediaType.APPLICATION_JSON_VALUE).contentType(MediaType.APPLICATION_JSON_VALUE))
+0415 |             .andExpect(status().isCreated());
+0416 |     }
+0417 | 
+0418 |     @Test
+0419 |     @WithMockUser(roles = "OWNER_ADMIN")
+0420 |     void testCreatePetError() throws Exception {
+0421 |         PetDto newPet = pets.get(0);
+0422 |         newPet.setId(null);
+0423 |         newPet.setName(null);
+0424 |         ObjectMapper mapper = new ObjectMapper();
+0425 |         String newPetAsJSON = mapper.writeValueAsString(newPet);
+0426 |         this.mockMvc.perform(post("/api/owners/1/pets")
+0427 |                 .content(newPetAsJSON).accept(MediaType.APPLICATION_JSON_VALUE).contentType(MediaType.APPLICATION_JSON_VALUE))
+0428 |             .andExpect(status().isBadRequest()).andDo(MockMvcResultHandlers.print());
+0429 |     }
+0430 | 
+0431 |     @ParameterizedTest
+0432 |     @ValueSource(strings = {
+0433 |         "",
+0434 |         " ",
+0435 |         "Leo123",
+0436 |         "Leo@"
+0437 |     })
+0438 |     @WithMockUser(roles = "OWNER_ADMIN")
+0439 |     void testCreatePetWithInvalidNameShouldReturnBadRequest(String name) throws Exception {
+0440 |         PetDto newPet = pets.get(0);
+0441 |         newPet.setId(null);
+0442 |         newPet.setName(name);
+0443 |         ObjectMapper mapper = new ObjectMapper();
+0444 |         String newPetAsJSON = mapper.writeValueAsString(newPet);
+0445 |         this.mockMvc.perform(post("/api/owners/1/pets")
+0446 |                 .content(newPetAsJSON)
+0447 |                 .accept(MediaType.APPLICATION_JSON_VALUE)
+0448 |                 .contentType(MediaType.APPLICATION_JSON_VALUE))
+0449 |             .andExpect(status().isBadRequest())
+0450 |             .andExpect(jsonPath("$.title").value("MethodArgumentNotValidException"))
+0451 |             .andExpect(jsonPath("$.schemaValidationErrors[0].field").value("name"));
+0452 |     }
+0453 | 
+0454 |     @Test
+0455 |     @WithMockUser(roles = "OWNER_ADMIN")
+0456 |     void testCreatePetWithoutBirthDateShouldReturnBadRequest() throws Exception {
+0457 |         PetDto newPet = pets.get(0);
+0458 |         newPet.setId(null);
+0459 |         newPet.setBirthDate(null);
+0460 |         ObjectMapper mapper = new ObjectMapper();
+0461 |         String newPetAsJSON = mapper.writeValueAsString(newPet);
+0462 |         this.mockMvc.perform(post("/api/owners/1/pets")
+0463 |                 .content(newPetAsJSON).accept(MediaType.APPLICATION_JSON_VALUE).contentType(MediaType.APPLICATION_JSON_VALUE))
+0464 |             .andExpect(status().isBadRequest())
+0465 |             .andExpect(jsonPath("$.title").value("MethodArgumentNotValidException"))
+0466 |             .andExpect(jsonPath("$.schemaValidationErrors[0].field").value("birthDate"));
+0467 |     }
+0468 | 
+0469 |     @Test
+0470 |     @WithMockUser(roles = "OWNER_ADMIN")
+0471 |     void testCreatePetShouldNotExposeTechnicalDetails() throws Exception {
+0472 |         PetDto newPet = pets.get(0);
+0473 |         newPet.setId(null);
+0474 |         ObjectMapper mapper = new ObjectMapper();
+0475 |         String newPetAsJSON = mapper.writeValueAsString(newPet);
+0476 |         String technicalMessage = "could not execute statement; SQL [insert into pets ...]; constraint [fk_pet_owner]";
+0477 |         given(this.clinicService.findOwnerById(1)).willReturn(ownerMapper.toOwner(owners.get(0)));
+0478 |         doThrow(new DataIntegrityViolationException(technicalMessage)).when(this.clinicService).savePet(any());
+0479 |         this.mockMvc.perform(post("/api/owners/1/pets")
+0480 |                 .content(newPetAsJSON).accept(MediaType.APPLICATION_JSON_VALUE).contentType(MediaType.APPLICATION_JSON_VALUE))
+0481 |             .andDo(MockMvcResultHandlers.print())
+0482 |             .andExpect(status().isNotFound())
+0483 |             .andExpect(jsonPath("$.detail").value("The requested resource could not be processed due to a data constraint violation"));
+0484 |     }
+0485 | 
+0486 |     @Test
+0487 |     @WithMockUser(roles = "OWNER_ADMIN")
+0488 |     void testCreatePetWithUnknownOwnerShouldReturnNotFound() throws Exception {
+0489 |         PetDto newPet = pets.get(0);
+0490 |         newPet.setId(null);
+0491 |         ObjectMapper mapper = new ObjectMapper();
+0492 |         String newPetAsJSON = mapper.writeValueAsString(newPet);
+0493 |         given(this.clinicService.findOwnerById(1000000)).willReturn(null);
+0494 |         this.mockMvc.perform(post("/api/owners/1000000/pets")
+0495 |                 .content(newPetAsJSON).accept(MediaType.APPLICATION_JSON_VALUE).contentType(MediaType.APPLICATION_JSON_VALUE))
+0496 |             .andExpect(status().isNotFound());
+0497 |     }
+0498 | 
+0499 |     @Test
+0500 |     @WithMockUser(roles = "OWNER_ADMIN")
+0501 |     void testCreatePetWithNullTypeShouldReturnBadRequestWithGenericDetail() throws Exception {
+0502 |         PetDto newPet = pets.get(0);
+0503 |         newPet.setId(null);
+0504 |         newPet.setType(null);
+0505 |         ObjectMapper mapper = new ObjectMapper();
+0506 |         String newPetAsJSON = mapper.writeValueAsString(newPet);
+0507 |         this.mockMvc.perform(post("/api/owners/1/pets")
+0508 |                 .content(newPetAsJSON).accept(MediaType.APPLICATION_JSON_VALUE).contentType(MediaType.APPLICATION_JSON_VALUE))
+0509 |             .andDo(MockMvcResultHandlers.print())
+0510 |             .andExpect(status().isBadRequest())
+0511 |             .andExpect(jsonPath("$.detail").value("The request contains invalid or missing parameters"))
+0512 |             .andExpect(jsonPath("$.title").value("MethodArgumentNotValidException"))
+0513 |             .andExpect(jsonPath("$.schemaValidationErrors").isArray())
+0514 |             .andExpect(jsonPath("$.schemaValidationErrors[0].message").exists())
+0515 |             .andExpect(jsonPath("$.schemaValidationErrors[0].field").exists())
+0516 |             .andExpect(jsonPath("$.schemaValidationErrors[0].rejectedValue").exists())
+0517 |             .andExpect(jsonPath("$.schemaValidationErrors[0].defaultMessage").exists());
+0518 |     }
+0519 | 
+0520 |     @Test
+0521 |     @WithMockUser(roles = "OWNER_ADMIN")
+0522 |     void testCreatePetWithEmptyTypeNameShouldReturnBadRequestWithGenericDetail() throws Exception {
+0523 |         PetDto newPet = pets.get(0);
+0524 |         newPet.setId(null);
+0525 |         newPet.getType().setName("");
+0526 |         ObjectMapper mapper = new ObjectMapper();
+0527 |         String newPetAsJSON = mapper.writeValueAsString(newPet);
+0528 |         this.mockMvc.perform(post("/api/owners/1/pets")
+0529 |                 .content(newPetAsJSON).accept(MediaType.APPLICATION_JSON_VALUE).contentType(MediaType.APPLICATION_JSON_VALUE))
+0530 |             .andDo(MockMvcResultHandlers.print())
+0531 |             .andExpect(status().isBadRequest())
+0532 |             .andExpect(jsonPath("$.detail").value("The request contains invalid or missing parameters"))
+0533 |             .andExpect(jsonPath("$.title").value("MethodArgumentNotValidException"))
+0534 |             .andExpect(jsonPath("$.schemaValidationErrors").isArray())
+0535 |             .andExpect(jsonPath("$.schemaValidationErrors[0].message").exists())
+0536 |             .andExpect(jsonPath("$.schemaValidationErrors[0].field").exists())
+0537 |             .andExpect(jsonPath("$.schemaValidationErrors[0].rejectedValue").exists())
+0538 |             .andExpect(jsonPath("$.schemaValidationErrors[0].defaultMessage").exists());
+0539 |     }
+0540 | 
+0541 |     @Test
+0542 |     @WithMockUser(roles = "OWNER_ADMIN")
+0543 |     void testCreatePetWithNullTypeIdShouldReturnBadRequestWithGenericDetail() throws Exception {
+0544 |         PetDto newPet = pets.get(0);
+0545 |         newPet.setId(null);
+0546 |         newPet.getType().setId(null);
+0547 |         ObjectMapper mapper = new ObjectMapper();
+0548 |         String newPetAsJSON = mapper.writeValueAsString(newPet);
+0549 |         this.mockMvc.perform(post("/api/owners/1/pets")
+0550 |                 .content(newPetAsJSON).accept(MediaType.APPLICATION_JSON_VALUE).contentType(MediaType.APPLICATION_JSON_VALUE))
+0551 |             .andDo(MockMvcResultHandlers.print())
+0552 |             .andExpect(status().isBadRequest())
+0553 |             .andExpect(jsonPath("$.detail").value("The request contains invalid or missing parameters"))
+0554 |             .andExpect(jsonPath("$.title").value("MethodArgumentNotValidException"))
+0555 |             .andExpect(jsonPath("$.schemaValidationErrors").isArray())
+0556 |             .andExpect(jsonPath("$.schemaValidationErrors[0].message").exists())
+0557 |             .andExpect(jsonPath("$.schemaValidationErrors[0].field").exists())
+0558 |             .andExpect(jsonPath("$.schemaValidationErrors[0].rejectedValue").exists())
+0559 |             .andExpect(jsonPath("$.schemaValidationErrors[0].defaultMessage").exists());
+0560 |     }
+0561 | 
+0562 |     @Test
+0563 |     @WithMockUser(roles = "OWNER_ADMIN")
+0564 |     void testCreatePetWithUnexpectedErrorShouldReturnInternalServerErrorWithGenericDetail() throws Exception {
+0565 |         PetDto newPet = pets.get(0);
+0566 |         newPet.setId(null);
+0567 |         ObjectMapper mapper = new ObjectMapper();
+0568 |         String newPetAsJSON = mapper.writeValueAsString(newPet);
+0569 |         given(this.clinicService.findOwnerById(1)).willReturn(ownerMapper.toOwner(owners.get(0)));
+0570 |         doThrow(new IllegalStateException("JDBC timeout while executing insert into pets"))
+0571 |             .when(this.clinicService).savePet(any());
+0572 |         this.mockMvc.perform(post("/api/owners/1/pets")
+0573 |                 .content(newPetAsJSON).accept(MediaType.APPLICATION_JSON_VALUE).contentType(MediaType.APPLICATION_JSON_VALUE))
+0574 |             .andDo(MockMvcResultHandlers.print())
+0575 |             .andExpect(status().isInternalServerError())
+0576 |             .andExpect(jsonPath("$.detail").value("An unexpected error occurred while processing your request"))
+0577 |             .andExpect(jsonPath("$.title").value("IllegalStateException"))
+0578 |             .andExpect(jsonPath("$.timestamp").exists());
+0579 |     }
+0580 | 
+0581 |     @Test
+0582 |     @WithMockUser(roles = "OWNER_ADMIN")
+0583 |     void testCreateOwnerWithUnexpectedErrorShouldReturnInternalServerErrorWithGenericDetail() throws Exception {
+0584 |         OwnerDto newOwnerDto = owners.get(0);
+0585 |         newOwnerDto.setId(null);
+0586 |         ObjectMapper mapper = new ObjectMapper();
+0587 |         String newOwnerAsJSON = mapper.writeValueAsString(newOwnerDto);
+0588 |         doThrow(new RuntimeException("Low-level persistence exception details"))
+0589 |             .when(this.clinicService).saveOwner(any());
+0590 |         this.mockMvc.perform(post("/api/owners")
+0591 |                 .content(newOwnerAsJSON).accept(MediaType.APPLICATION_JSON_VALUE).contentType(MediaType.APPLICATION_JSON_VALUE))
+0592 |             .andDo(MockMvcResultHandlers.print())
+0593 |             .andExpect(status().isInternalServerError())
+0594 |             .andExpect(jsonPath("$.detail").value("An unexpected error occurred while processing your request"))
+0595 |             .andExpect(jsonPath("$.title").value("RuntimeException"))
+0596 |             .andExpect(jsonPath("$.timestamp").exists());
+0597 |     }
+0598 | 
+0599 |     @Test
+0600 |     @WithMockUser(roles = "OWNER_ADMIN")
+0601 |     void testCreateVisitSuccess() throws Exception {
+0602 |         VisitDto newVisit = visits.get(0);
+0603 |         newVisit.setId(999);
+0604 |         ObjectMapper mapper = new ObjectMapper();
+0605 |         String newVisitAsJSON = mapper.writeValueAsString(visitMapper.toVisit(newVisit));
+0606 |         System.out.println("newVisitAsJSON " + newVisitAsJSON);
+0607 |         this.mockMvc.perform(post("/api/owners/1/pets/1/visits")
+0608 |                 .content(newVisitAsJSON).accept(MediaType.APPLICATION_JSON_VALUE).contentType(MediaType.APPLICATION_JSON_VALUE))
+0609 |             .andExpect(status().isCreated());
+0610 |     }
+0611 | 
+0612 |     @Test
+0613 |     @WithMockUser(roles = "OWNER_ADMIN")
+0614 |     void testCreateVisitWithoutDateShouldReturnBadRequest() throws Exception {
+0615 |         VisitDto newVisit = visits.get(0);
+0616 |         newVisit.setId(null);
+0617 |         newVisit.setDate(null);
+0618 |         ObjectMapper mapper = new ObjectMapper();
+0619 |         String newVisitAsJSON = mapper.writeValueAsString(newVisit);
+0620 |         this.mockMvc.perform(post("/api/owners/1/pets/1/visits")
+0621 |                 .content(newVisitAsJSON).accept(MediaType.APPLICATION_JSON_VALUE).contentType(MediaType.APPLICATION_JSON_VALUE))
+0622 |             .andExpect(status().isBadRequest())
+0623 |             .andExpect(jsonPath("$.title").value("MethodArgumentNotValidException"))
+0624 |             .andExpect(jsonPath("$.schemaValidationErrors[0].field").value("date"));
+0625 |     }
+0626 | 
+0627 |     @Test
+0628 |     @WithMockUser(roles = "OWNER_ADMIN")
+0629 |     void testGetOwnerPetSuccess() throws Exception {
+0630 |         var owner = ownerMapper.toOwner(owners.get(0));
+0631 |         given(this.clinicService.findOwnerById(2)).willReturn(owner);
+0632 |         var pet = petMapper.toPet(pets.get(0));
+0633 |         pet.setOwner(owner);
+0634 |         given(this.clinicService.findPetById(1)).willReturn(pet);
+0635 |         this.mockMvc.perform(get("/api/owners/2/pets/1")
+0636 |                 .accept(MediaType.APPLICATION_JSON))
+0637 |             .andExpect(status().isOk())
+0638 |             .andExpect(content().contentType("application/json"));
+0639 |     }
+0640 | 
+0641 |     @Test
+0642 |     @WithMockUser(roles = "OWNER_ADMIN")
+0643 |     void testGetOwnersPetsWithOwnerNotFound() throws Exception {
+0644 |         owners.clear();
+0645 |         given(this.clinicService.findAllOwners()).willReturn(ownerMapper.toOwners(owners));
+0646 |         this.mockMvc.perform(get("/api/owners/1/pets/1")
+0647 |                 .accept(MediaType.APPLICATION_JSON))
+0648 |             .andExpect(status().isNotFound());
+0649 |     }
+0650 | 
+0651 |     @Test
+0652 |     @WithMockUser(roles = "OWNER_ADMIN")
+0653 |     void testGetOwnersPetsWithPetNotFound() throws Exception {
+0654 |         var owner1 = ownerMapper.toOwner(owners.get(0));
+0655 |         given(this.clinicService.findOwnerById(1)).willReturn(owner1);
+0656 |         this.mockMvc.perform(get("/api/owners/1/pets/2")
+0657 |                 .accept(MediaType.APPLICATION_JSON))
+0658 |             .andExpect(status().isNotFound());
+0659 |     }
+0660 | 
+0661 | 
+0662 |     @Test
+0663 |     @WithMockUser(roles = "OWNER_ADMIN")
+0664 |     void testUpdateOwnersPetSuccess() throws Exception {
+0665 |         int ownerId = owners.get(0).getId();
+0666 |         int petId = pets.get(0).getId();
+0667 |         given(this.clinicService.findOwnerById(ownerId)).willReturn(ownerMapper.toOwner(owners.get(0)));
+0668 |         given(this.clinicService.findPetById(petId)).willReturn(petMapper.toPet(pets.get(0)));
+0669 |         PetDto updatedPetDto = pets.get(0);
+0670 |         updatedPetDto.setName("Rex");
+0671 |         updatedPetDto.setBirthDate(LocalDate.of(2020, 1, 15));
+0672 |         ObjectMapper mapper = new ObjectMapper();
+0673 |         String updatedPetAsJSON = mapper.writeValueAsString(updatedPetDto);
+0674 |         this.mockMvc.perform(put("/api/owners/" + ownerId + "/pets/" + petId)
+0675 |                 .content(updatedPetAsJSON)
+0676 |                 .accept(MediaType.APPLICATION_JSON_VALUE)
+0677 |                 .contentType(MediaType.APPLICATION_JSON_VALUE))
+0678 |             .andExpect(status().isNoContent());
+0679 |     }
+0680 | 
+0681 |     @Test
+0682 |     @WithMockUser(roles = "OWNER_ADMIN")
+0683 |     void testUpdateOwnersPetOwnerNotFound() throws Exception {
+0684 |         int ownerId = 0;
+0685 |         int petId = pets.get(0).getId();
+0686 |         given(this.clinicService.findOwnerById(ownerId)).willReturn(null);
+0687 |         PetDto petDto = pets.get(0);
+0688 |         petDto.setName("Thor");
+0689 |         ObjectMapper mapper = new ObjectMapper();
+0690 |         String updatedPetAsJSON = mapper.writeValueAsString(petDto);
+0691 |         this.mockMvc.perform(put("/api/owners/" + ownerId + "/pets/" + petId)
+0692 |                 .contentType(MediaType.APPLICATION_JSON)
+0693 |                 .content(updatedPetAsJSON))
+0694 |             .andExpect(status().isNotFound());
+0695 |     }
+0696 | 
+0697 |     @Test
+0698 |     @WithMockUser(roles = "OWNER_ADMIN")
+0699 |     void testUpdateOwnersPetPetNotFound() throws Exception {
+0700 |         int ownerId = owners.get(0).getId();
+0701 |         int petId = 0;
+0702 |         given(this.clinicService.findOwnerById(ownerId)).willReturn(ownerMapper.toOwner(owners.get(0)));
+0703 |         given(this.clinicService.findPetById(petId)).willReturn(null);
+0704 |         PetDto petDto = pets.get(0);
+0705 |         petDto.setName("Ghost");
+0706 |         petDto.setBirthDate(LocalDate.of(2020, 1, 1));
+0707 |         ObjectMapper mapper = new ObjectMapper();
+0708 |         String updatedPetAsJSON = mapper.writeValueAsString(petDto);
+0709 |         this.mockMvc.perform(put("/api/owners/" + ownerId + "/pets/" + petId)
+0710 |                 .contentType(MediaType.APPLICATION_JSON)
+0711 |                 .content(updatedPetAsJSON))
+0712 |             .andExpect(status().isNotFound());
+0713 |     }
+0714 |     @ParameterizedTest
+0715 |     @ValueSource(strings = {
+0716 |         "",
+0717 |         " ",
+0718 |         "Leo123",
+0719 |         "Leo@"
+0720 |     })
+0721 |     @WithMockUser(roles = "OWNER_ADMIN")
+0722 |     void testUpdateOwnersPetWithInvalidNameShouldReturnBadRequest(String name) throws Exception {
+0723 |         int ownerId = owners.get(0).getId();
+0724 |         int petId = pets.get(0).getId();
+0725 | 
+0726 |         PetDto petDto = pets.get(0);
+0727 |         petDto.setName(name);
+0728 | 
+0729 |         ObjectMapper mapper = new ObjectMapper();
+0730 |         String updatedPetAsJSON = mapper.writeValueAsString(petDto);
+0731 | 
+0732 |         this.mockMvc.perform(put("/api/owners/" + ownerId + "/pets/" + petId)
+0733 |                 .contentType(MediaType.APPLICATION_JSON)
+0734 |                 .content(updatedPetAsJSON))
+0735 |             .andExpect(status().isBadRequest())
+0736 |             .andExpect(jsonPath("$.title").value("MethodArgumentNotValidException"))
+0737 |             .andExpect(jsonPath("$.schemaValidationErrors[0].field").value("name"));
+0738 |     }
+0739 |     @Test
+0740 |     @WithMockUser(roles = "OWNER_ADMIN")
+0741 |     void testUpdateOwnersPetWithoutBirthDateShouldReturnBadRequest() throws Exception {
+0742 |         int ownerId = owners.get(0).getId();
+0743 |         int petId = pets.get(0).getId();
+0744 |         PetDto petDto = pets.get(0);
+0745 |         petDto.setBirthDate(null);
+0746 |         ObjectMapper mapper = new ObjectMapper();
+0747 |         String updatedPetAsJSON = mapper.writeValueAsString(petDto);
+0748 |         this.mockMvc.perform(put("/api/owners/" + ownerId + "/pets/" + petId)
+0749 |                 .contentType(MediaType.APPLICATION_JSON)
+0750 |                 .content(updatedPetAsJSON))
+0751 |             .andExpect(status().isBadRequest())
+0752 |             .andExpect(jsonPath("$.title").value("MethodArgumentNotValidException"))
+0753 |             .andExpect(jsonPath("$.schemaValidationErrors[0].field").value("birthDate"));
+0754 |     }
+0755 | 
+0756 |     private String ownerJson(String telephone) {
+0757 |         return """
+0758 |             {
+0759 |                 "firstName": "John",
+0760 |                 "lastName": "Doe",
+0761 |                 "address": "123 Main Street",
+0762 |                 "city": "Springfield",
+0763 |                 "telephone": "%s"
+0764 |             }
+0765 |             """.formatted(telephone);
+0766 |     }
+0767 | 
+0768 |     @ParameterizedTest
+0769 |     @ValueSource(strings = {
+0770 |         "123456789",
+0771 |         "12345678901",
+0772 |         "abcdefghij",
+0773 |         "+123456789"
+0774 |     })
+0775 |     void shouldRejectInvalidTelephoneOnCreate(String telephone) throws Exception {
+0776 |         mockMvc.perform(post("/api/owners")
+0777 |                 .contentType(MediaType.APPLICATION_JSON)
+0778 |                 .content(ownerJson(telephone)))
+0779 |             .andExpect(status().isBadRequest())
+0780 |             .andExpect(jsonPath("$.title").value("MethodArgumentNotValidException"))
+0781 |             .andExpect(jsonPath("$.schemaValidationErrors[0].field").value("telephone"));
+0782 |     }
+0783 | 
+0784 |     @ParameterizedTest
+0785 |     @ValueSource(strings = {
+0786 |         "123456789",
+0787 |         "12345678901",
+0788 |         "abcdefghij",
+0789 |         "+123456789"
+0790 |     })
+0791 |     void shouldRejectInvalidTelephoneOnUpdate(String telephone) throws Exception {
+0792 |         mockMvc.perform(put("/api/owners/1")
+0793 |                 .contentType(MediaType.APPLICATION_JSON)
+0794 |                 .content(ownerJson(telephone)))
+0795 |             .andExpect(status().isBadRequest())
+0796 |             .andExpect(jsonPath("$.title").value("MethodArgumentNotValidException"))
+0797 |             .andExpect(jsonPath("$.schemaValidationErrors[0].field").value("telephone"));
+0798 |     }
+0799 | 
+0800 | }
+----- END TEST FILE 03 -----
+
+----- BEGIN TEST FILE 04 -----
+Test Class: PetRestControllerV1Tests
+Source Path: src/test/java/org/springframework/samples/petclinic/rest/controller/PetRestControllerV1Tests.java
+Java Source Code:
+0001 | /*
+0002 |  * Copyright 2016-2017 the original author or authors.
+0003 |  *
+0004 |  * Licensed under the Apache License, Version 2.0 (the "License");
+0005 |  * you may not use this file except in compliance with the License.
+0006 |  * You may obtain a copy of the License at
+0007 |  *
+0008 |  *      http://www.apache.org/licenses/LICENSE-2.0
+0009 |  *
+0010 |  * Unless required by applicable law or agreed to in writing, software
+0011 |  * distributed under the License is distributed on an "AS IS" BASIS,
+0012 |  * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+0013 |  * See the License for the specific language governing permissions and
+0014 |  * limitations under the License.
+0015 |  */
+0016 | 
+0017 | package org.springframework.samples.petclinic.rest.controller;
+0018 | 
+0019 | import org.springframework.samples.petclinic.rest.controller.v1.PetRestControllerV1;
+0020 | import tools.jackson.databind.ObjectMapper;
+0021 | import org.junit.jupiter.api.BeforeEach;
+0022 | import org.junit.jupiter.api.Test;
+0023 | import org.junit.jupiter.params.ParameterizedTest;
+0024 | import org.junit.jupiter.params.provider.ValueSource;
+0025 | import org.springframework.beans.factory.annotation.Autowired;
+0026 | import org.springframework.boot.test.context.SpringBootTest;
+0027 | import org.springframework.http.MediaType;
+0028 | import org.springframework.samples.petclinic.mapper.PetMapper;
+0029 | import org.springframework.samples.petclinic.model.Pet;
+0030 | import org.springframework.samples.petclinic.rest.advice.ExceptionControllerAdvice;
+0031 | import org.springframework.samples.petclinic.rest.dto.OwnerDto;
+0032 | import org.springframework.samples.petclinic.rest.dto.PetDto;
+0033 | import org.springframework.samples.petclinic.rest.dto.PetTypeDto;
+0034 | import org.springframework.samples.petclinic.service.ClinicService;
+0035 | import org.springframework.samples.petclinic.service.clinicService.ApplicationTestConfig;
+0036 | import org.springframework.security.test.context.support.WithMockUser;
+0037 | import org.springframework.test.context.ContextConfiguration;
+0038 | import org.springframework.test.context.bean.override.mockito.MockitoBean;
+0039 | import org.springframework.test.context.web.WebAppConfiguration;
+0040 | import org.springframework.test.web.servlet.MockMvc;
+0041 | import org.springframework.test.web.servlet.setup.MockMvcBuilders;
+0042 | 
+0043 | import java.time.LocalDate;
+0044 | import java.util.ArrayList;
+0045 | import java.util.Collection;
+0046 | import java.util.List;
+0047 | 
+0048 | import static org.mockito.BDDMockito.given;
+0049 | import static org.mockito.Mockito.when;
+0050 | import static org.mockito.ArgumentMatchers.any;
+0051 | import static org.mockito.Mockito.never;
+0052 | import static org.mockito.Mockito.verify;
+0053 | import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;
+0054 | import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
+0055 | 
+0056 | 
+0057 | /**
+0058 |  * Test class for {@link PetRestControllerV1}
+0059 |  *
+0060 |  * @author Vitaliy Fedoriv
+0061 |  */
+0062 | 
+0063 | @SpringBootTest
+0064 | @ContextConfiguration(classes = ApplicationTestConfig.class)
+0065 | @WebAppConfiguration
+0066 | class PetRestControllerV1Tests {
+0067 | 
+0068 |     @MockitoBean
+0069 |     protected ClinicService clinicService;
+0070 |     @Autowired
+0071 |     private PetRestControllerV1 petRestControllerV1;
+0072 |     @Autowired
+0073 |     private PetMapper petMapper;
+0074 |     private MockMvc mockMvc;
+0075 | 
+0076 |     private List<PetDto> pets;
+0077 | 
+0078 |     @BeforeEach
+0079 |     void initPets() {
+0080 |         this.mockMvc = MockMvcBuilders.standaloneSetup(petRestControllerV1)
+0081 |             .setControllerAdvice(new ExceptionControllerAdvice())
+0082 |             .build();
+0083 |         pets = new ArrayList<>();
+0084 | 
+0085 |         OwnerDto owner = new OwnerDto();
+0086 |         owner.id(1).firstName("Eduardo")
+0087 |             .lastName("Rodriquez")
+0088 |             .address("2693 Commerce St.")
+0089 |             .city("McFarland")
+0090 |             .telephone("6085558763");
+0091 | 
+0092 |         PetTypeDto petType = new PetTypeDto();
+0093 |         petType.id(2)
+0094 |             .name("dog");
+0095 | 
+0096 |         PetDto pet = new PetDto();
+0097 |         pets.add(pet.id(3)
+0098 |             .name("Rosy")
+0099 |             .birthDate(LocalDate.now())
+0100 |             .type(petType));
+0101 | 
+0102 |         pet = new PetDto();
+0103 |         pets.add(pet.id(4)
+0104 |             .name("Jewel")
+0105 |             .birthDate(LocalDate.now())
+0106 |             .type(petType));
+0107 |     }
+0108 | 
+0109 |     @Test
+0110 |     @WithMockUser(roles = "OWNER_ADMIN")
+0111 |     void testGetPetSuccess() throws Exception {
+0112 |         given(this.clinicService.findPetById(3)).willReturn(petMapper.toPet(pets.get(0)));
+0113 |         this.mockMvc.perform(get("/api/pets/3")
+0114 |                 .accept(MediaType.APPLICATION_JSON_VALUE))
+0115 |             .andExpect(status().isOk())
+0116 |             .andExpect(content().contentType("application/json"))
+0117 |             .andExpect(jsonPath("$.id").value(3))
+0118 |             .andExpect(jsonPath("$.name").value("Rosy"));
+0119 |     }
+0120 | 
+0121 |     @Test
+0122 |     @WithMockUser(roles = "OWNER_ADMIN")
+0123 |     void testGetPetNotFound() throws Exception {
+0124 |         given(petMapper.toPetDto(this.clinicService.findPetById(999))).willReturn(null);
+0125 |         this.mockMvc.perform(get("/api/pets/999")
+0126 |                 .accept(MediaType.APPLICATION_JSON))
+0127 |             .andExpect(status().isNotFound());
+0128 |     }
+0129 | 
+0130 |     @Test
+0131 |     @WithMockUser(roles = "OWNER_ADMIN")
+0132 |     void testGetAllPetsSuccess() throws Exception {
+0133 |         final Collection<Pet> mockPets = petMapper.toPets(this.pets);
+0134 |         when(this.clinicService.findAllPets()).thenReturn(mockPets);
+0135 | 
+0136 |         this.mockMvc.perform(get("/api/pets")
+0137 |                 .accept(MediaType.APPLICATION_JSON))
+0138 |             .andExpect(status().isOk())
+0139 |             .andExpect(content().contentType("application/json"))
+0140 |             .andExpect(jsonPath("$.[0].id").value(3))
+0141 |             .andExpect(jsonPath("$.[0].name").value("Rosy"))
+0142 |             .andExpect(jsonPath("$.[1].id").value(4))
+0143 |             .andExpect(jsonPath("$.[1].name").value("Jewel"));
+0144 |     }
+0145 | 
+0146 |     @Test
+0147 |     @WithMockUser(roles = "OWNER_ADMIN")
+0148 |     void testGetAllPetsNotFound() throws Exception {
+0149 |         pets.clear();
+0150 |         given(this.clinicService.findAllPets()).willReturn(petMapper.toPets(pets));
+0151 |         this.mockMvc.perform(get("/api/pets")
+0152 |                 .accept(MediaType.APPLICATION_JSON))
+0153 |             .andExpect(status().isNotFound());
+0154 |     }
+0155 | 
+0156 |     @Test
+0157 |     @WithMockUser(roles = "OWNER_ADMIN")
+0158 |     void testUpdatePetSuccess() throws Exception {
+0159 |         given(this.clinicService.findPetById(3)).willReturn(petMapper.toPet(pets.get(0)));
+0160 |         PetDto newPet = pets.get(0);
+0161 |         newPet.setName("Rosy I");
+0162 |         ObjectMapper mapper = new ObjectMapper();
+0163 | 
+0164 |         String newPetAsJSON = mapper.writeValueAsString(newPet);
+0165 |         this.mockMvc.perform(put("/api/pets/3")
+0166 |                 .content(newPetAsJSON).accept(MediaType.APPLICATION_JSON_VALUE).contentType(MediaType.APPLICATION_JSON_VALUE))
+0167 |             .andExpect(content().contentType("application/json"))
+0168 |             .andExpect(status().isNoContent());
+0169 | 
+0170 |         this.mockMvc.perform(get("/api/pets/3")
+0171 |                 .accept(MediaType.APPLICATION_JSON).contentType(MediaType.APPLICATION_JSON_VALUE))
+0172 |             .andExpect(status().isOk())
+0173 |             .andExpect(content().contentType("application/json"))
+0174 |             .andExpect(jsonPath("$.id").value(3))
+0175 |             .andExpect(jsonPath("$.name").value("Rosy I"));
+0176 | 
+0177 |     }
+0178 | 
+0179 |     @Test
+0180 |     @WithMockUser(roles = "OWNER_ADMIN")
+0181 |     void testUpdatePetError() throws Exception {
+0182 |         PetDto newPet = pets.get(0);
+0183 |         newPet.setName(null);
+0184 |         ObjectMapper mapper = new ObjectMapper();
+0185 |         String newPetAsJSON = mapper.writeValueAsString(newPet);
+0186 | 
+0187 |         this.mockMvc.perform(put("/api/pets/3")
+0188 |                 .content(newPetAsJSON).accept(MediaType.APPLICATION_JSON_VALUE).contentType(MediaType.APPLICATION_JSON_VALUE))
+0189 |             .andExpect(status().isBadRequest());
+0190 |     }
+0191 | 
+0192 | 
+0193 |     @ParameterizedTest
+0194 |     @ValueSource(strings = {
+0195 |         "",
+0196 |         " ",
+0197 |         "Leo123",
+0198 |         "Leo@"
+0199 |     })
+0200 |     @WithMockUser(roles = "OWNER_ADMIN")
+0201 |     void testUpdatePetWithInvalidNameShouldReturnBadRequest(String name) throws Exception {
+0202 |         PetDto newPet = pets.get(0);
+0203 |         newPet.setName(name);
+0204 | 
+0205 |         ObjectMapper mapper = new ObjectMapper();
+0206 |         String newPetAsJSON = mapper.writeValueAsString(newPet);
+0207 | 
+0208 |         this.mockMvc.perform(put("/api/pets/3")
+0209 |                 .content(newPetAsJSON)
+0210 |                 .accept(MediaType.APPLICATION_JSON_VALUE)
+0211 |                 .contentType(MediaType.APPLICATION_JSON_VALUE))
+0212 |             .andExpect(status().isBadRequest())
+0213 |             .andExpect(jsonPath("$.title").value("MethodArgumentNotValidException"))
+0214 |             .andExpect(jsonPath("$.schemaValidationErrors[0].field").value("name"));
+0215 |     }
+0216 | 
+0217 |     @Test
+0218 |     @WithMockUser(roles = "OWNER_ADMIN")
+0219 |     void testUpdatePetWithoutBirthDateShouldReturnBadRequest() throws Exception {
+0220 |         PetDto newPet = pets.get(0);
+0221 |         newPet.setBirthDate(null);
+0222 |         ObjectMapper mapper = new ObjectMapper();
+0223 |         String newPetAsJSON = mapper.writeValueAsString(newPet);
+0224 | 
+0225 |         this.mockMvc.perform(put("/api/pets/3")
+0226 |                 .content(newPetAsJSON).accept(MediaType.APPLICATION_JSON_VALUE).contentType(MediaType.APPLICATION_JSON_VALUE))
+0227 |             .andExpect(status().isBadRequest())
+0228 |             .andExpect(jsonPath("$.title").value("MethodArgumentNotValidException"))
+0229 |             .andExpect(jsonPath("$.schemaValidationErrors[0].field").value("birthDate"));
+0230 |     }
+0231 | 
+0232 |     @Test
+0233 |     @WithMockUser(roles = "OWNER_ADMIN")
+0234 |     void testUpdatePetWithBlankNameShouldReturnBadRequest() throws Exception {
+0235 |         given(this.clinicService.findPetById(3)).willReturn(petMapper.toPet(pets.get(0)));
+0236 |         PetDto pet = pets.get(0);
+0237 |         pet.setName("   ");
+0238 | 
+0239 |         this.mockMvc.perform(put("/api/pets/3")
+0240 |                 .contentType(MediaType.APPLICATION_JSON)
+0241 |                 .content(new ObjectMapper().writeValueAsString(pet)))
+0242 |             .andExpect(status().isBadRequest())
+0243 |             .andExpect(jsonPath("$.schemaValidationErrors[0].field").value("name"));
+0244 |         verify(this.clinicService, never()).savePet(any());
+0245 |     }
+0246 | 
+0247 |     @Test
+0248 |     @WithMockUser(roles = "OWNER_ADMIN")
+0249 |     void testDeletePetSuccess() throws Exception {
+0250 |         PetDto newPet = pets.get(0);
+0251 |         ObjectMapper mapper = new ObjectMapper();
+0252 |         String newPetAsJSON = mapper.writeValueAsString(newPet);
+0253 |         given(this.clinicService.findPetById(3)).willReturn(petMapper.toPet(pets.get(0)));
+0254 |         this.mockMvc.perform(delete("/api/pets/3")
+0255 |                 .content(newPetAsJSON).accept(MediaType.APPLICATION_JSON_VALUE).contentType(MediaType.APPLICATION_JSON_VALUE))
+0256 |             .andExpect(status().isNoContent());
+0257 |     }
+0258 | 
+0259 |     @Test
+0260 |     @WithMockUser(roles = "OWNER_ADMIN")
+0261 |     void testDeletePetError() throws Exception {
+0262 |         PetDto newPet = pets.get(0);
+0263 |         ObjectMapper mapper = new ObjectMapper();
+0264 |         String newPetAsJSON = mapper.writeValueAsString(newPet);
+0265 |         given(this.clinicService.findPetById(999)).willReturn(null);
+0266 |         this.mockMvc.perform(delete("/api/pets/999")
+0267 |                 .content(newPetAsJSON).accept(MediaType.APPLICATION_JSON_VALUE).contentType(MediaType.APPLICATION_JSON_VALUE))
+0268 |             .andExpect(status().isNotFound());
+0269 |     }
+0270 | 
+0271 | }
+----- END TEST FILE 04 -----
+
+----- BEGIN TEST FILE 05 -----
+Test Class: PetTypeRestControllerV1Tests
+Source Path: src/test/java/org/springframework/samples/petclinic/rest/controller/PetTypeRestControllerV1Tests.java
+Java Source Code:
+0001 | /*
+0002 |  * Copyright 2016-2017 the original author or authors.
+0003 |  *
+0004 |  * Licensed under the Apache License, Version 2.0 (the "License");
+0005 |  * you may not use this file except in compliance with the License.
+0006 |  * You may obtain a copy of the License at
+0007 |  *
+0008 |  *      http://www.apache.org/licenses/LICENSE-2.0
+0009 |  *
+0010 |  * Unless required by applicable law or agreed to in writing, software
+0011 |  * distributed under the License is distributed on an "AS IS" BASIS,
+0012 |  * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+0013 |  * See the License for the specific language governing permissions and
+0014 |  * limitations under the License.
+0015 |  */
+0016 | 
+0017 | package org.springframework.samples.petclinic.rest.controller;
+0018 | 
+0019 | import org.junit.jupiter.params.ParameterizedTest;
+0020 | import org.junit.jupiter.params.provider.ValueSource;
+0021 | import org.springframework.samples.petclinic.rest.controller.v1.PetTypeRestControllerV1;
+0022 | import org.springframework.test.web.servlet.ResultActions;
+0023 | import tools.jackson.databind.ObjectMapper;
+0024 | import org.junit.jupiter.api.BeforeEach;
+0025 | import org.junit.jupiter.api.Test;
+0026 | import org.junit.jupiter.params.ParameterizedTest;
+0027 | import org.junit.jupiter.params.provider.ValueSource;
+0028 | import org.springframework.beans.factory.annotation.Autowired;
+0029 | import org.springframework.boot.test.context.SpringBootTest;
+0030 | import org.springframework.http.MediaType;
+0031 | import org.springframework.http.HttpMethod;
+0032 | import org.springframework.samples.petclinic.mapper.PetTypeMapper;
+0033 | import org.springframework.samples.petclinic.model.PetType;
+0034 | import org.springframework.samples.petclinic.rest.advice.ExceptionControllerAdvice;
+0035 | import org.springframework.samples.petclinic.service.ClinicService;
+0036 | import org.springframework.samples.petclinic.service.clinicService.ApplicationTestConfig;
+0037 | import org.springframework.security.test.context.support.WithMockUser;
+0038 | import org.springframework.test.context.ContextConfiguration;
+0039 | import org.springframework.test.context.bean.override.mockito.MockitoBean;
+0040 | import org.springframework.test.context.web.WebAppConfiguration;
+0041 | import org.springframework.test.web.servlet.MockMvc;
+0042 | import org.springframework.test.web.servlet.setup.MockMvcBuilders;
+0043 | 
+0044 | import java.util.ArrayList;
+0045 | import java.util.List;
+0046 | 
+0047 | import static org.mockito.BDDMockito.given;
+0048 | import static org.mockito.ArgumentMatchers.any;
+0049 | import static org.mockito.Mockito.never;
+0050 | import static org.mockito.Mockito.verify;
+0051 | import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;
+0052 | import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
+0053 | 
+0054 | 
+0055 | /**
+0056 |  * Test class for {@link PetTypeRestControllerV1}
+0057 |  *
+0058 |  * @author Vitaliy Fedoriv
+0059 |  */
+0060 | @SpringBootTest
+0061 | @ContextConfiguration(classes=ApplicationTestConfig.class)
+0062 | @WebAppConfiguration
+0063 | class PetTypeRestControllerV1Tests {
+0064 | 
+0065 |     @Autowired
+0066 |     private PetTypeRestControllerV1 petTypeRestControllerV1;
+0067 | 
+0068 |     @Autowired
+0069 |     private PetTypeMapper petTypeMapper;
+0070 | 
+0071 |     @MockitoBean
+0072 |     private ClinicService clinicService;
+0073 | 
+0074 |     private MockMvc mockMvc;
+0075 | 
+0076 |     private List<PetType> petTypes;
+0077 | 
+0078 |     @BeforeEach
+0079 |     void initPetTypes(){
+0080 |         this.mockMvc = MockMvcBuilders.standaloneSetup(petTypeRestControllerV1)
+0081 |     			.setControllerAdvice(new ExceptionControllerAdvice())
+0082 |     			.build();
+0083 |     	petTypes = new ArrayList<>();
+0084 | 
+0085 |     	PetType petType = new PetType();
+0086 |     	petType.setId(1);
+0087 |     	petType.setName("cat");
+0088 |     	petTypes.add(petType);
+0089 | 
+0090 |     	petType = new PetType();
+0091 |     	petType.setId(2);
+0092 |     	petType.setName("dog");
+0093 |     	petTypes.add(petType);
+0094 | 
+0095 |     	petType = new PetType();
+0096 |     	petType.setId(3);
+0097 |     	petType.setName("lizard");
+0098 |     	petTypes.add(petType);
+0099 | 
+0100 |     	petType = new PetType();
+0101 |     	petType.setId(4);
+0102 |     	petType.setName("snake");
+0103 |     	petTypes.add(petType);
+0104 |     }
+0105 | 
+0106 |     @ParameterizedTest
+0107 |     @ValueSource(strings = {"POST", "PUT"})
+0108 |     @WithMockUser(roles = "VET_ADMIN")
+0109 |     void testBlankPetTypeNameShouldReturnBadRequest(String method) throws Exception {
+0110 |         given(this.clinicService.findPetTypeById(1)).willReturn(petTypes.get(0));
+0111 |         PetType petType = petTypes.get(0);
+0112 |         petType.setName("   ");
+0113 |         String path = method.equals("POST") ? "/api/pettypes" : "/api/pettypes/1";
+0114 | 
+0115 |         this.mockMvc.perform(request(HttpMethod.valueOf(method), path)
+0116 |             .contentType(MediaType.APPLICATION_JSON)
+0117 |             .content(new ObjectMapper().writeValueAsString(
+0118 |                 method.equals("POST")
+0119 |                     ? petTypeMapper.toPetTypeFieldsDto(petType)
+0120 |                     : petTypeMapper.toPetTypeDto(petType))))
+0121 |         .andExpect(status().isBadRequest())
+0122 |         .andExpect(jsonPath("$.schemaValidationErrors[0].field").value("name"));
+0123 |         verify(this.clinicService, never()).savePetType(any());
+0124 |     }
+0125 |     private ResultActions postPetType(PetType newPetType) throws Exception {
+0126 |         ObjectMapper mapper = new ObjectMapper();
+0127 |         String newPetTypeAsJSON = mapper.writeValueAsString(petTypeMapper.toPetTypeFieldsDto(newPetType));
+0128 |         return this.mockMvc.perform(post("/api/pettypes")
+0129 |             .content(newPetTypeAsJSON).accept(MediaType.APPLICATION_JSON_VALUE).contentType(MediaType.APPLICATION_JSON_VALUE));
+0130 |     }
+0131 | 
+0132 | 
+0133 |     @WithMockUser(roles="VET_ADMIN")
+0134 |     @ParameterizedTest
+0135 |     @ValueSource(strings = {"guinea pig", "cochon d'Inde", "Landschildkröte"})
+0136 |     void testCreatePetTypeValidNameSuccess(String name) throws Exception {
+0137 |         PetType petType = new PetType();
+0138 |         petType.setId(null);
+0139 |         petType.setName(name);
+0140 |         postPetType(petType).andExpect(status().isCreated());
+0141 |     }
+0142 | 
+0143 |     @WithMockUser(roles="VET_ADMIN")
+0144 |     @ParameterizedTest
+0145 |     @ValueSource(strings = {"cat3", "dog; DROP TABLE", "123-donkey"})
+0146 |     void testCreatePetTypeInvalidNameError(String name) throws Exception {
+0147 |         PetType petType = new PetType();
+0148 |         petType.setId(null);
+0149 |         petType.setName(name);
+0150 |         postPetType(petType).andExpect(status().isBadRequest())
+0151 |             .andExpect(jsonPath("$.title").value("MethodArgumentNotValidException"))
+0152 |             .andExpect(jsonPath("$.schemaValidationErrors[0].field").value("name"));
+0153 |     }
+0154 | 
+0155 |     @Test
+0156 |     @WithMockUser(roles="OWNER_ADMIN")
+0157 |     void testGetPetTypeSuccessAsOwnerAdmin() throws Exception {
+0158 |     	given(this.clinicService.findPetTypeById(1)).willReturn(petTypes.get(0));
+0159 |         this.mockMvc.perform(get("/api/pettypes/1")
+0160 |         	.accept(MediaType.APPLICATION_JSON_VALUE))
+0161 |             .andExpect(status().isOk())
+0162 |             .andExpect(content().contentType("application/json"))
+0163 |             .andExpect(jsonPath("$.id").value(1))
+0164 |             .andExpect(jsonPath("$.name").value("cat"));
+0165 |     }
+0166 | 
+0167 |     @Test
+0168 |     @WithMockUser(roles="VET_ADMIN")
+0169 |     void testGetPetTypeSuccessAsVetAdmin() throws Exception {
+0170 |         given(this.clinicService.findPetTypeById(1)).willReturn(petTypes.get(0));
+0171 |         this.mockMvc.perform(get("/api/pettypes/1")
+0172 |             .accept(MediaType.APPLICATION_JSON_VALUE))
+0173 |             .andExpect(status().isOk())
+0174 |             .andExpect(content().contentType("application/json"))
+0175 |             .andExpect(jsonPath("$.id").value(1))
+0176 |             .andExpect(jsonPath("$.name").value("cat"));
+0177 |     }
+0178 | 
+0179 |     @Test
+0180 |     @WithMockUser(roles="OWNER_ADMIN")
+0181 |     void testGetPetTypeNotFound() throws Exception {
+0182 |     	given(this.clinicService.findPetTypeById(999)).willReturn(null);
+0183 |         this.mockMvc.perform(get("/api/pettypes/999")
+0184 |         	.accept(MediaType.APPLICATION_JSON))
+0185 |             .andExpect(status().isNotFound());
+0186 |     }
+0187 | 
+0188 |     @Test
+0189 |     @WithMockUser(roles="OWNER_ADMIN")
+0190 |     void testGetAllPetTypesSuccessAsOwnerAdmin() throws Exception {
+0191 |     	petTypes.remove(0);
+0192 |     	petTypes.remove(1);
+0193 |     	given(this.clinicService.findAllPetTypes()).willReturn(petTypes);
+0194 |         this.mockMvc.perform(get("/api/pettypes")
+0195 |         	.accept(MediaType.APPLICATION_JSON))
+0196 |             .andExpect(status().isOk())
+0197 |             .andExpect(content().contentType("application/json"))
+0198 |         	.andExpect(jsonPath("$.[0].id").value(2))
+0199 |         	.andExpect(jsonPath("$.[0].name").value("dog"))
+0200 |         	.andExpect(jsonPath("$.[1].id").value(4))
+0201 |         	.andExpect(jsonPath("$.[1].name").value("snake"));
+0202 |     }
+0203 | 
+0204 |     @Test
+0205 |     @WithMockUser(roles="VET_ADMIN")
+0206 |     void testGetAllPetTypesSuccessAsVetAdmin() throws Exception {
+0207 |         petTypes.remove(0);
+0208 |         petTypes.remove(1);
+0209 |         given(this.clinicService.findAllPetTypes()).willReturn(petTypes);
+0210 |         this.mockMvc.perform(get("/api/pettypes")
+0211 |             .accept(MediaType.APPLICATION_JSON))
+0212 |             .andExpect(status().isOk())
+0213 |             .andExpect(content().contentType("application/json"))
+0214 |             .andExpect(jsonPath("$.[0].id").value(2))
+0215 |             .andExpect(jsonPath("$.[0].name").value("dog"))
+0216 |             .andExpect(jsonPath("$.[1].id").value(4))
+0217 |             .andExpect(jsonPath("$.[1].name").value("snake"));
+0218 |     }
+0219 | 
+0220 |     @Test
+0221 |     @WithMockUser(roles="VET_ADMIN")
+0222 |     void testGetAllPetTypesNotFound() throws Exception {
+0223 |     	petTypes.clear();
+0224 |     	given(this.clinicService.findAllPetTypes()).willReturn(petTypes);
+0225 |         this.mockMvc.perform(get("/api/pettypes")
+0226 |         	.accept(MediaType.APPLICATION_JSON))
+0227 |             .andExpect(status().isNotFound());
+0228 |     }
+0229 | 
+0230 |     @Test
+0231 |     @WithMockUser(roles="VET_ADMIN")
+0232 |     void testCreatePetTypeSuccess() throws Exception {
+0233 |     	PetType newPetType = petTypes.get(0);
+0234 |     	newPetType.setId(null);
+0235 |     	ObjectMapper mapper = new ObjectMapper();
+0236 |         String newPetTypeAsJSON = mapper.writeValueAsString(petTypeMapper.toPetTypeFieldsDto(newPetType));
+0237 |     	this.mockMvc.perform(post("/api/pettypes")
+0238 |     		.content(newPetTypeAsJSON).accept(MediaType.APPLICATION_JSON_VALUE).contentType(MediaType.APPLICATION_JSON_VALUE))
+0239 |     		.andExpect(status().isCreated());
+0240 |     }
+0241 | 
+0242 |     @Test
+0243 |     @WithMockUser(roles="VET_ADMIN")
+0244 |     void testCreatePetTypeError() throws Exception {
+0245 |     	PetType newPetType = petTypes.get(0);
+0246 |     	newPetType.setId(null);
+0247 |     	newPetType.setName(null);
+0248 |     	ObjectMapper mapper = new ObjectMapper();
+0249 |         String newPetTypeAsJSON = mapper.writeValueAsString(petTypeMapper.toPetTypeDto(newPetType));
+0250 |     	this.mockMvc.perform(post("/api/pettypes")
+0251 |         		.content(newPetTypeAsJSON).accept(MediaType.APPLICATION_JSON_VALUE).contentType(MediaType.APPLICATION_JSON_VALUE))
+0252 |         		.andExpect(status().isBadRequest());
+0253 |      }
+0254 | 
+0255 |     @Test
+0256 |     @WithMockUser(roles="VET_ADMIN")
+0257 |     void testUpdatePetTypeSuccess() throws Exception {
+0258 |     	given(this.clinicService.findPetTypeById(2)).willReturn(petTypes.get(1));
+0259 |     	PetType newPetType = petTypes.get(1);
+0260 |     	newPetType.setName("dog I");
+0261 |     	ObjectMapper mapper = new ObjectMapper();
+0262 |         String newPetTypeAsJSON = mapper.writeValueAsString(petTypeMapper.toPetTypeDto(newPetType));
+0263 |     	this.mockMvc.perform(put("/api/pettypes/2")
+0264 |     		.content(newPetTypeAsJSON).accept(MediaType.APPLICATION_JSON_VALUE).contentType(MediaType.APPLICATION_JSON_VALUE))
+0265 |         	.andExpect(content().contentType("application/json"))
+0266 |         	.andExpect(status().isNoContent());
+0267 | 
+0268 |     	this.mockMvc.perform(get("/api/pettypes/2")
+0269 |            	.accept(MediaType.APPLICATION_JSON).contentType(MediaType.APPLICATION_JSON_VALUE))
+0270 |             .andExpect(status().isOk())
+0271 |             .andExpect(content().contentType("application/json"))
+0272 |             .andExpect(jsonPath("$.id").value(2))
+0273 |             .andExpect(jsonPath("$.name").value("dog I"));
+0274 |     }
+0275 | 
+0276 |     @Test
+0277 |     @WithMockUser(roles="VET_ADMIN")
+0278 |     void testUpdatePetTypeError() throws Exception {
+0279 |     	PetType newPetType = petTypes.get(0);
+0280 |     	newPetType.setName("");
+0281 |     	ObjectMapper mapper = new ObjectMapper();
+0282 |         String newPetTypeAsJSON = mapper.writeValueAsString(petTypeMapper.toPetTypeDto(newPetType));
+0283 |     	this.mockMvc.perform(put("/api/pettypes/1")
+0284 |     		.content(newPetTypeAsJSON).accept(MediaType.APPLICATION_JSON_VALUE).contentType(MediaType.APPLICATION_JSON_VALUE))
+0285 |         	.andExpect(status().isBadRequest());
+0286 |      }
+0287 | 
+0288 |     @Test
+0289 |     @WithMockUser(roles="VET_ADMIN")
+0290 |     void testDeletePetTypeSuccess() throws Exception {
+0291 |     	PetType newPetType = petTypes.get(0);
+0292 |     	ObjectMapper mapper = new ObjectMapper();
+0293 |     	String newPetTypeAsJSON = mapper.writeValueAsString(newPetType);
+0294 |     	given(this.clinicService.findPetTypeById(1)).willReturn(petTypes.get(0));
+0295 |     	this.mockMvc.perform(delete("/api/pettypes/1")
+0296 |     		.content(newPetTypeAsJSON).accept(MediaType.APPLICATION_JSON_VALUE).contentType(MediaType.APPLICATION_JSON_VALUE))
+0297 |         	.andExpect(status().isNoContent());
+0298 |     }
+0299 | 
+0300 |     @Test
+0301 |     @WithMockUser(roles="VET_ADMIN")
+0302 |     void testDeletePetTypeError() throws Exception {
+0303 |     	PetType newPetType = petTypes.get(0);
+0304 |     	ObjectMapper mapper = new ObjectMapper();
+0305 |         String newPetTypeAsJSON = mapper.writeValueAsString(petTypeMapper.toPetTypeDto(newPetType));
+0306 |     	given(this.clinicService.findPetTypeById(999)).willReturn(null);
+0307 |     	this.mockMvc.perform(delete("/api/pettypes/999")
+0308 |     		.content(newPetTypeAsJSON).accept(MediaType.APPLICATION_JSON_VALUE).contentType(MediaType.APPLICATION_JSON_VALUE))
+0309 |         	.andExpect(status().isNotFound());
+0310 |     }
+0311 | 
+0312 | }
+----- END TEST FILE 05 -----
+
+----- BEGIN TEST FILE 06 -----
+Test Class: SpecialtyRestControllerV1Tests
+Source Path: src/test/java/org/springframework/samples/petclinic/rest/controller/SpecialtyRestControllerV1Tests.java
+Java Source Code:
+0001 | /*
+0002 |  * Copyright 2016-2017 the original author or authors.
+0003 |  *
+0004 |  * Licensed under the Apache License, Version 2.0 (the "License");
+0005 |  * you may not use this file except in compliance with the License.
+0006 |  * You may obtain a copy of the License at
+0007 |  *
+0008 |  *      http://www.apache.org/licenses/LICENSE-2.0
+0009 |  *
+0010 |  * Unless required by applicable law or agreed to in writing, software
+0011 |  * distributed under the License is distributed on an "AS IS" BASIS,
+0012 |  * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+0013 |  * See the License for the specific language governing permissions and
+0014 |  * limitations under the License.
+0015 |  */
+0016 | 
+0017 | package org.springframework.samples.petclinic.rest.controller;
+0018 | 
+0019 | import org.junit.jupiter.params.ParameterizedTest;
+0020 | import org.junit.jupiter.params.provider.ValueSource;
+0021 | import org.springframework.samples.petclinic.rest.controller.v1.SpecialtyRestControllerV1;
+0022 | import org.springframework.test.web.servlet.ResultActions;
+0023 | import tools.jackson.databind.ObjectMapper;
+0024 | import org.junit.jupiter.api.BeforeEach;
+0025 | import org.junit.jupiter.api.Test;
+0026 | import org.junit.jupiter.params.ParameterizedTest;
+0027 | import org.junit.jupiter.params.provider.ValueSource;
+0028 | import org.springframework.beans.factory.annotation.Autowired;
+0029 | import org.springframework.boot.test.context.SpringBootTest;
+0030 | import org.springframework.http.MediaType;
+0031 | import org.springframework.http.HttpMethod;
+0032 | import org.springframework.samples.petclinic.mapper.SpecialtyMapper;
+0033 | import org.springframework.samples.petclinic.model.Specialty;
+0034 | import org.springframework.samples.petclinic.rest.advice.ExceptionControllerAdvice;
+0035 | import org.springframework.samples.petclinic.service.ClinicService;
+0036 | import org.springframework.samples.petclinic.service.clinicService.ApplicationTestConfig;
+0037 | import org.springframework.security.test.context.support.WithMockUser;
+0038 | import org.springframework.test.context.ContextConfiguration;
+0039 | import org.springframework.test.context.bean.override.mockito.MockitoBean;
+0040 | import org.springframework.test.context.web.WebAppConfiguration;
+0041 | import org.springframework.test.web.servlet.MockMvc;
+0042 | import org.springframework.test.web.servlet.setup.MockMvcBuilders;
+0043 | 
+0044 | import java.util.ArrayList;
+0045 | import java.util.List;
+0046 | 
+0047 | import static org.mockito.BDDMockito.given;
+0048 | import static org.mockito.ArgumentMatchers.any;
+0049 | import static org.mockito.Mockito.never;
+0050 | import static org.mockito.Mockito.verify;
+0051 | import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;
+0052 | import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
+0053 | 
+0054 | /**
+0055 |  * Test class for {@link SpecialtyRestControllerV1}
+0056 |  *
+0057 |  * @author Vitaliy Fedoriv
+0058 |  */
+0059 | @SpringBootTest
+0060 | @ContextConfiguration(classes=ApplicationTestConfig.class)
+0061 | @WebAppConfiguration
+0062 | class SpecialtyRestControllerV1Tests {
+0063 | 
+0064 |     @Autowired
+0065 |     private SpecialtyRestControllerV1 specialtyRestControllerV1;
+0066 | 
+0067 |     @Autowired
+0068 |     private SpecialtyMapper specialtyMapper;
+0069 | 
+0070 | 	@MockitoBean
+0071 |     private ClinicService clinicService;
+0072 | 
+0073 |     private MockMvc mockMvc;
+0074 | 
+0075 |     private List<Specialty> specialties;
+0076 | 
+0077 |     @BeforeEach
+0078 |     void initSpecialtys(){
+0079 |         this.mockMvc = MockMvcBuilders.standaloneSetup(specialtyRestControllerV1)
+0080 |     			.setControllerAdvice(new ExceptionControllerAdvice())
+0081 |     			.build();
+0082 |     	specialties = new ArrayList<Specialty>();
+0083 | 
+0084 |     	Specialty specialty = new Specialty();
+0085 |     	specialty.setId(1);
+0086 |     	specialty.setName("radiology");
+0087 |     	specialties.add(specialty);
+0088 | 
+0089 |     	specialty = new Specialty();
+0090 |     	specialty.setId(2);
+0091 |     	specialty.setName("surgery");
+0092 |     	specialties.add(specialty);
+0093 | 
+0094 |     	specialty = new Specialty();
+0095 |     	specialty.setId(3);
+0096 |     	specialty.setName("dentistry");
+0097 |     	specialties.add(specialty);
+0098 | 
+0099 |     }
+0100 | 
+0101 |     @ParameterizedTest
+0102 |     @ValueSource(strings = {"POST", "PUT"})
+0103 |     @WithMockUser(roles = "VET_ADMIN")
+0104 |     void testBlankSpecialtyNameShouldReturnBadRequest(String method) throws Exception {
+0105 |         given(this.clinicService.findSpecialtyById(1)).willReturn(specialties.get(0));
+0106 |         Specialty specialty = specialties.get(0);
+0107 |         specialty.setName("   ");
+0108 |         String path = method.equals("POST") ? "/api/specialties" : "/api/specialties/1";
+0109 | 
+0110 |         this.mockMvc.perform(request(HttpMethod.valueOf(method), path)
+0111 |                 .contentType(MediaType.APPLICATION_JSON)
+0112 |                 .content(new ObjectMapper().writeValueAsString(specialtyMapper.toSpecialtyDto(specialty))))
+0113 |             .andExpect(status().isBadRequest())
+0114 |             .andExpect(jsonPath("$.schemaValidationErrors[0].field").value("name"));
+0115 |         verify(this.clinicService, never()).saveSpecialty(any());
+0116 |     }
+0117 |     private ResultActions postSpecialty(Specialty newSpecialty) throws Exception {
+0118 |         ObjectMapper mapper = new ObjectMapper();
+0119 |         String newSpecialtyAsJSON = mapper.writeValueAsString(specialtyMapper.toSpecialtyDto(newSpecialty));
+0120 |         return this.mockMvc.perform(post("/api/specialties")
+0121 |                 .content(newSpecialtyAsJSON).accept(MediaType.APPLICATION_JSON_VALUE).contentType(MediaType.APPLICATION_JSON_VALUE));
+0122 |     }
+0123 | 
+0124 |     @WithMockUser(roles = "VET_ADMIN")
+0125 |     @ParameterizedTest
+0126 |     @ValueSource(strings = {"médecine interne", "radiology", "Hals-Nasen-Ohren-Heilkunde"})
+0127 |     void testCreateSpecialtyValidNameSuccess(String name) throws Exception {
+0128 |         Specialty newSpecialty = new Specialty();
+0129 |         newSpecialty.setId(999);
+0130 |         newSpecialty.setName(name);
+0131 |         postSpecialty(newSpecialty).andExpect(status().isCreated());
+0132 |     }
+0133 | 
+0134 |     @WithMockUser(roles = "VET_ADMIN")
+0135 |     @ParameterizedTest
+0136 |     @ValueSource(strings = {"surgery!!!", "cat<script>", "123-test"})
+0137 |     void testCreateSpecialtyInvalidNameError(String name) throws Exception {
+0138 |         Specialty newSpecialty = new Specialty();
+0139 |         newSpecialty.setId(999);
+0140 |         newSpecialty.setName(name);
+0141 |         postSpecialty(newSpecialty).andExpect(status().isBadRequest())
+0142 |             .andExpect(jsonPath("$.title").value("MethodArgumentNotValidException"))
+0143 |             .andExpect(jsonPath("$.schemaValidationErrors[0].field").value("name"));
+0144 |     }
+0145 | 
+0146 |     @Test
+0147 |     @WithMockUser(roles="VET_ADMIN")
+0148 |     void testGetSpecialtySuccess() throws Exception {
+0149 |     	given(this.clinicService.findSpecialtyById(1)).willReturn(specialties.get(0));
+0150 |         this.mockMvc.perform(get("/api/specialties/1")
+0151 |         	.accept(MediaType.APPLICATION_JSON_VALUE))
+0152 |             .andExpect(status().isOk())
+0153 |             .andExpect(content().contentType("application/json"))
+0154 |             .andExpect(jsonPath("$.id").value(1))
+0155 |             .andExpect(jsonPath("$.name").value("radiology"));
+0156 |     }
+0157 | 
+0158 |     @Test
+0159 |     @WithMockUser(roles="VET_ADMIN")
+0160 |     void testGetSpecialtyNotFound() throws Exception {
+0161 |     	given(this.clinicService.findSpecialtyById(999)).willReturn(null);
+0162 |         this.mockMvc.perform(get("/api/specialties/999")
+0163 |         	.accept(MediaType.APPLICATION_JSON))
+0164 |             .andExpect(status().isNotFound());
+0165 |     }
+0166 | 
+0167 |     @Test
+0168 |     @WithMockUser(roles="VET_ADMIN")
+0169 |     void testGetAllSpecialtysSuccess() throws Exception {
+0170 |     	specialties.remove(0);
+0171 |     	given(this.clinicService.findAllSpecialties()).willReturn(specialties);
+0172 |         this.mockMvc.perform(get("/api/specialties")
+0173 |         	.accept(MediaType.APPLICATION_JSON))
+0174 |             .andExpect(status().isOk())
+0175 |             .andExpect(content().contentType("application/json"))
+0176 |         	.andExpect(jsonPath("$.[0].id").value(2))
+0177 |         	.andExpect(jsonPath("$.[0].name").value("surgery"))
+0178 |         	.andExpect(jsonPath("$.[1].id").value(3))
+0179 |         	.andExpect(jsonPath("$.[1].name").value("dentistry"));
+0180 |     }
+0181 | 
+0182 |     @Test
+0183 |     @WithMockUser(roles="VET_ADMIN")
+0184 |     void testGetAllSpecialtysNotFound() throws Exception {
+0185 |     	specialties.clear();
+0186 |     	given(this.clinicService.findAllSpecialties()).willReturn(specialties);
+0187 |         this.mockMvc.perform(get("/api/specialties")
+0188 |         	.accept(MediaType.APPLICATION_JSON))
+0189 |             .andExpect(status().isNotFound());
+0190 |     }
+0191 | 
+0192 |     @Test
+0193 |     @WithMockUser(roles="VET_ADMIN")
+0194 |     void testCreateSpecialtySuccess() throws Exception {
+0195 |     	Specialty newSpecialty = specialties.get(0);
+0196 |     	newSpecialty.setId(999);
+0197 |     	ObjectMapper mapper = new ObjectMapper();
+0198 |         String newSpecialtyAsJSON = mapper.writeValueAsString(specialtyMapper.toSpecialtyDto(newSpecialty));
+0199 |     	this.mockMvc.perform(post("/api/specialties")
+0200 |     		.content(newSpecialtyAsJSON).accept(MediaType.APPLICATION_JSON_VALUE).contentType(MediaType.APPLICATION_JSON_VALUE))
+0201 |     		.andExpect(status().isCreated());
+0202 |     }
+0203 | 
+0204 |     @Test
+0205 |     @WithMockUser(roles="VET_ADMIN")
+0206 |     void testCreateSpecialtyError() throws Exception {
+0207 |     	Specialty newSpecialty = specialties.get(0);
+0208 |     	newSpecialty.setId(null);
+0209 |     	newSpecialty.setName(null);
+0210 |     	ObjectMapper mapper = new ObjectMapper();
+0211 |         String newSpecialtyAsJSON = mapper.writeValueAsString(specialtyMapper.toSpecialtyDto(newSpecialty));
+0212 |     	this.mockMvc.perform(post("/api/specialties")
+0213 |         		.content(newSpecialtyAsJSON).accept(MediaType.APPLICATION_JSON_VALUE).contentType(MediaType.APPLICATION_JSON_VALUE))
+0214 |         		.andExpect(status().isBadRequest());
+0215 |      }
+0216 | 
+0217 |     @Test
+0218 |     @WithMockUser(roles="VET_ADMIN")
+0219 |     void testUpdateSpecialtySuccess() throws Exception {
+0220 |     	given(this.clinicService.findSpecialtyById(2)).willReturn(specialties.get(1));
+0221 |     	Specialty newSpecialty = specialties.get(1);
+0222 |     	newSpecialty.setName("surgery I");
+0223 |     	ObjectMapper mapper = new ObjectMapper();
+0224 |         String newSpecialtyAsJSON = mapper.writeValueAsString(specialtyMapper.toSpecialtyDto(newSpecialty));
+0225 |     	this.mockMvc.perform(put("/api/specialties/2")
+0226 |     		.content(newSpecialtyAsJSON).accept(MediaType.APPLICATION_JSON_VALUE).contentType(MediaType.APPLICATION_JSON_VALUE))
+0227 |         	.andExpect(content().contentType("application/json"))
+0228 |         	.andExpect(status().isNoContent());
+0229 | 
+0230 |     	this.mockMvc.perform(get("/api/specialties/2")
+0231 |            	.accept(MediaType.APPLICATION_JSON).contentType(MediaType.APPLICATION_JSON_VALUE))
+0232 |             .andExpect(status().isOk())
+0233 |             .andExpect(content().contentType("application/json"))
+0234 |             .andExpect(jsonPath("$.id").value(2))
+0235 |             .andExpect(jsonPath("$.name").value("surgery I"));
+0236 |     }
+0237 | 
+0238 |     @Test
+0239 |     @WithMockUser(roles="VET_ADMIN")
+0240 |     void testUpdateSpecialtyError() throws Exception {
+0241 |     	Specialty newSpecialty = specialties.get(0);
+0242 |     	newSpecialty.setName("");
+0243 |     	ObjectMapper mapper = new ObjectMapper();
+0244 |         String newSpecialtyAsJSON = mapper.writeValueAsString(specialtyMapper.toSpecialtyDto(newSpecialty));
+0245 |     	this.mockMvc.perform(put("/api/specialties/1")
+0246 |     		.content(newSpecialtyAsJSON).accept(MediaType.APPLICATION_JSON_VALUE).contentType(MediaType.APPLICATION_JSON_VALUE))
+0247 |         	.andExpect(status().isBadRequest());
+0248 |      }
+0249 | 
+0250 |     @Test
+0251 |     @WithMockUser(roles="VET_ADMIN")
+0252 |     void testDeleteSpecialtySuccess() throws Exception {
+0253 |     	Specialty newSpecialty = specialties.get(0);
+0254 |     	ObjectMapper mapper = new ObjectMapper();
+0255 |         String newSpecialtyAsJSON = mapper.writeValueAsString(specialtyMapper.toSpecialtyDto(newSpecialty));
+0256 |     	given(this.clinicService.findSpecialtyById(1)).willReturn(specialties.get(0));
+0257 |     	this.mockMvc.perform(delete("/api/specialties/1")
+0258 |     		.content(newSpecialtyAsJSON).accept(MediaType.APPLICATION_JSON_VALUE).contentType(MediaType.APPLICATION_JSON_VALUE))
+0259 |         	.andExpect(status().isNoContent());
+0260 |     }
+0261 | 
+0262 |     @Test
+0263 |     @WithMockUser(roles="VET_ADMIN")
+0264 |     void testDeleteSpecialtyError() throws Exception {
+0265 |     	Specialty newSpecialty = specialties.get(0);
+0266 |     	ObjectMapper mapper = new ObjectMapper();
+0267 |         String newSpecialtyAsJSON = mapper.writeValueAsString(specialtyMapper.toSpecialtyDto(newSpecialty));
+0268 |     	given(this.clinicService.findSpecialtyById(999)).willReturn(null);
+0269 |     	this.mockMvc.perform(delete("/api/specialties/999")
+0270 |     		.content(newSpecialtyAsJSON).accept(MediaType.APPLICATION_JSON_VALUE).contentType(MediaType.APPLICATION_JSON_VALUE))
+0271 |         	.andExpect(status().isNotFound());
+0272 |     }
+0273 | }
+----- END TEST FILE 06 -----
+
+----- BEGIN TEST FILE 07 -----
+Test Class: UserRestControllerV1Tests
+Source Path: src/test/java/org/springframework/samples/petclinic/rest/controller/UserRestControllerV1Tests.java
+Java Source Code:
+0001 | package org.springframework.samples.petclinic.rest.controller;
+0002 | 
+0003 | import org.junit.jupiter.params.ParameterizedTest;
+0004 | import org.junit.jupiter.params.provider.ValueSource;
+0005 | import org.springframework.samples.petclinic.rest.controller.v1.UserRestControllerV1;
+0006 | import org.springframework.test.web.servlet.ResultActions;
+0007 | import tools.jackson.databind.ObjectMapper;
+0008 | import org.junit.jupiter.api.BeforeEach;
+0009 | import org.junit.jupiter.api.Test;
+0010 | import org.junit.jupiter.api.extension.ExtendWith;
+0011 | import org.mockito.Mock;
+0012 | import org.mockito.junit.jupiter.MockitoExtension;
+0013 | import org.springframework.beans.factory.annotation.Autowired;
+0014 | import org.springframework.boot.test.context.SpringBootTest;
+0015 | import org.springframework.http.MediaType;
+0016 | import org.springframework.samples.petclinic.mapper.UserMapper;
+0017 | import org.springframework.samples.petclinic.model.User;
+0018 | import org.springframework.samples.petclinic.rest.advice.ExceptionControllerAdvice;
+0019 | import org.springframework.samples.petclinic.service.UserService;
+0020 | import org.springframework.samples.petclinic.service.clinicService.ApplicationTestConfig;
+0021 | import org.springframework.security.test.context.support.WithMockUser;
+0022 | import org.springframework.test.context.junit.jupiter.SpringJUnitConfig;
+0023 | import org.springframework.test.context.web.WebAppConfiguration;
+0024 | import org.springframework.test.web.servlet.MockMvc;
+0025 | import org.springframework.test.web.servlet.setup.MockMvcBuilders;
+0026 | 
+0027 | import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
+0028 | import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
+0029 | import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
+0030 | 
+0031 | @SpringBootTest
+0032 | @SpringJUnitConfig(classes = ApplicationTestConfig.class)
+0033 | @ExtendWith(MockitoExtension.class)
+0034 | @WebAppConfiguration
+0035 | class UserRestControllerV1Tests {
+0036 | 
+0037 |     @Mock
+0038 |     private UserService userService;
+0039 | 
+0040 |     @Autowired
+0041 |     private UserMapper userMapper;
+0042 | 
+0043 |     @Autowired
+0044 |     private UserRestControllerV1 userRestControllerV1;
+0045 | 
+0046 |     private MockMvc mockMvc;
+0047 | 
+0048 |     @BeforeEach
+0049 |     void initVets() {
+0050 |         this.mockMvc = MockMvcBuilders.standaloneSetup(userRestControllerV1)
+0051 |             .setControllerAdvice(new ExceptionControllerAdvice()).build();
+0052 |     }
+0053 | 
+0054 |     private ResultActions postUser(User user) throws Exception {
+0055 |         ObjectMapper mapper = new ObjectMapper();
+0056 |         String newUserAsJSON = mapper.writeValueAsString(userMapper.toUserDto(user));
+0057 |         return this.mockMvc.perform(post("/api/users")
+0058 |                 .content(newUserAsJSON).accept(MediaType.APPLICATION_JSON_VALUE).contentType(MediaType.APPLICATION_JSON_VALUE));
+0059 |     }
+0060 | 
+0061 |     @ParameterizedTest
+0062 |     @WithMockUser(roles = "ADMIN")
+0063 |     @ValueSource(strings = {"ROLE_ADMIN", "ROLE_VET_ADMIN", "ROLE_OWNER_ADMIN"})
+0064 |     void testCreateUserValidRoleSuccess(String name) throws Exception {
+0065 |         User user = new User();
+0066 |         user.setUsername("username");
+0067 |         user.setPassword("password");
+0068 |         user.setEnabled(true);
+0069 |         user.addRole(name);
+0070 |         postUser(user).andExpect(status().isCreated());
+0071 |     }
+0072 | 
+0073 |     @ParameterizedTest
+0074 |     @WithMockUser(roles = "ADMIN")
+0075 |     @ValueSource(strings = {"admin", "0ROLE_ADMIN", "ROLE_admin"})
+0076 |     void testCreateUserInvalidRoleError(String name) throws Exception {
+0077 |         User user = new User();
+0078 |         user.setUsername("username");
+0079 |         user.setPassword("password");
+0080 |         user.setEnabled(true);
+0081 |         user.addRole(name);
+0082 |         postUser(user).andExpect(status().isBadRequest())
+0083 |             .andExpect(jsonPath("$.title").value("MethodArgumentNotValidException"))
+0084 |             .andExpect(jsonPath("$.schemaValidationErrors[0].field").value("roles[0].name"));
+0085 |     }
+0086 | 
+0087 |     @Test
+0088 |     @WithMockUser(roles = "ADMIN")
+0089 |     void testCreateUserSuccess() throws Exception {
+0090 |         User user = new User();
+0091 |         user.setUsername("username");
+0092 |         user.setPassword("password");
+0093 |         user.setEnabled(true);
+0094 |         user.addRole("ROLE_OWNER_ADMIN");
+0095 |         ObjectMapper mapper = new ObjectMapper();
+0096 |         String newVetAsJSON = mapper.writeValueAsString(userMapper.toUserDto(user));
+0097 |         this.mockMvc.perform(post("/api/users")
+0098 |             .content(newVetAsJSON).accept(MediaType.APPLICATION_JSON_VALUE).contentType(MediaType.APPLICATION_JSON_VALUE))
+0099 |             .andExpect(status().isCreated());
+0100 |     }
+0101 | 
+0102 |     @Test
+0103 |     @WithMockUser(roles = "ADMIN")
+0104 |     void testCreateUserError() throws Exception {
+0105 |         User user = new User();
+0106 |         user.setUsername(""); // set empty username to force 400 error
+0107 |         user.setPassword("password");
+0108 |         user.setEnabled(true);
+0109 |         ObjectMapper mapper = new ObjectMapper();
+0110 |         String newVetAsJSON = mapper.writeValueAsString(userMapper.toUserDto(user));
+0111 |         this.mockMvc.perform(post("/api/users")
+0112 |             .content(newVetAsJSON).accept(MediaType.APPLICATION_JSON_VALUE).contentType(MediaType.APPLICATION_JSON_VALUE))
+0113 |             .andExpect(status().isBadRequest());
+0114 |     }
+0115 | }
+----- END TEST FILE 07 -----
+
+----- BEGIN TEST FILE 08 -----
+Test Class: V2RestControllersTests
+Source Path: src/test/java/org/springframework/samples/petclinic/rest/controller/V2RestControllersTests.java
+Java Source Code:
+0001 | package org.springframework.samples.petclinic.rest.controller;
+0002 | 
+0003 | import org.junit.jupiter.api.BeforeEach;
+0004 | import org.junit.jupiter.api.Test;
+0005 | import org.springframework.beans.factory.annotation.Autowired;
+0006 | import org.springframework.boot.test.context.SpringBootTest;
+0007 | import org.springframework.data.domain.PageImpl;
+0008 | import org.springframework.data.domain.PageRequest;
+0009 | import org.springframework.data.domain.Sort;
+0010 | import org.springframework.http.MediaType;
+0011 | import org.springframework.samples.petclinic.mapper.OwnerMapper;
+0012 | import org.springframework.samples.petclinic.mapper.PetMapper;
+0013 | import org.springframework.samples.petclinic.rest.advice.ExceptionControllerAdvice;
+0014 | import org.springframework.samples.petclinic.rest.controller.v2.OwnerRestControllerV2;
+0015 | import org.springframework.samples.petclinic.rest.controller.v2.PetRestControllerV2;
+0016 | import org.springframework.samples.petclinic.rest.dto.OwnerDto;
+0017 | import org.springframework.samples.petclinic.rest.dto.PetDto;
+0018 | import org.springframework.samples.petclinic.rest.dto.PetTypeDto;
+0019 | import org.springframework.samples.petclinic.service.ClinicService;
+0020 | import org.springframework.samples.petclinic.service.clinicService.ApplicationTestConfig;
+0021 | import org.springframework.security.test.context.support.WithMockUser;
+0022 | import org.springframework.test.context.ContextConfiguration;
+0023 | import org.springframework.test.context.bean.override.mockito.MockitoBean;
+0024 | import org.springframework.test.context.web.WebAppConfiguration;
+0025 | import org.springframework.test.web.servlet.MockMvc;
+0026 | import org.springframework.test.web.servlet.setup.MockMvcBuilders;
+0027 | 
+0028 | import java.time.LocalDate;
+0029 | import java.util.ArrayList;
+0030 | import java.util.List;
+0031 | 
+0032 | import static org.mockito.BDDMockito.given;
+0033 | import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
+0034 | import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
+0035 | import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
+0036 | 
+0037 | @SpringBootTest
+0038 | @ContextConfiguration(classes = ApplicationTestConfig.class)
+0039 | @WebAppConfiguration
+0040 | public class V2RestControllersTests {
+0041 |     @Autowired
+0042 |     private OwnerRestControllerV2 ownerRestControllerV2;
+0043 | 
+0044 |     @Autowired
+0045 |     private PetRestControllerV2 petRestControllerV2;
+0046 | 
+0047 |     @Autowired
+0048 |     private OwnerMapper ownerMapper;
+0049 | 
+0050 |     @Autowired
+0051 |     private PetMapper petMapper;
+0052 | 
+0053 |     @MockitoBean
+0054 |     private ClinicService clinicService;
+0055 | 
+0056 |     private MockMvc mockMvc;
+0057 | 
+0058 |     private List<OwnerDto> owners;
+0059 | 
+0060 |     private List<PetDto> pets;
+0061 | 
+0062 |     @BeforeEach
+0063 |     void initOwners() {
+0064 |         this.mockMvc = MockMvcBuilders.standaloneSetup(ownerRestControllerV2, petRestControllerV2)
+0065 |             .setControllerAdvice(new ExceptionControllerAdvice())
+0066 |             .build();
+0067 |         owners = new ArrayList<>();
+0068 | 
+0069 |         OwnerDto ownerWithPet = new OwnerDto();
+0070 |         owners.add(ownerWithPet.id(1).firstName("George").lastName("Franklin").address("110 W. Liberty St.").city("Madison").telephone("6085551023"));
+0071 |         OwnerDto owner = new OwnerDto();
+0072 |         owners.add(owner.id(2).firstName("Betty").lastName("Davis").address("638 Cardinal Ave.").city("Sun Prairie").telephone("6085551749"));
+0073 |         owner = new OwnerDto();
+0074 |         owners.add(owner.id(3).firstName("Eduardo").lastName("Rodriquez").address("2693 Commerce St.").city("McFarland").telephone("6085558763"));
+0075 |         owner = new OwnerDto();
+0076 |         owners.add(owner.id(4).firstName("Harold").lastName("Davis").address("563 Friendly St.").city("Windsor").telephone("6085553198"));
+0077 | 
+0078 |         PetTypeDto petType = new PetTypeDto();
+0079 |         petType.id(2)
+0080 |             .name("dog");
+0081 | 
+0082 |         pets = new ArrayList<>();
+0083 |         PetDto pet = new PetDto();
+0084 |         pets.add(pet.id(3)
+0085 |             .name("Rosy")
+0086 |             .birthDate(LocalDate.now())
+0087 |             .type(petType));
+0088 | 
+0089 |         pet = new PetDto();
+0090 |         pets.add(pet.id(4)
+0091 |             .name("Jewel")
+0092 |             .birthDate(LocalDate.now())
+0093 |             .type(petType));
+0094 |     }
+0095 | 
+0096 |     @Test
+0097 |     @WithMockUser(roles = "OWNER_ADMIN")
+0098 |     void testGetOwnersPageSuccess() throws Exception {
+0099 |         var pageRequest = PageRequest.of(0, 2, Sort.by("id"));
+0100 |         var pageOwners = ownerMapper.toOwners(owners.subList(0, 2)).stream().toList();
+0101 |         given(this.clinicService.findOwners(null, pageRequest))
+0102 |             .willReturn(new PageImpl<>(pageOwners, pageRequest, owners.size()));
+0103 |         this.mockMvc.perform(get("/api/v2/owners?page=0&size=2")
+0104 |                 .accept(MediaType.APPLICATION_JSON))
+0105 |             .andExpect(status().isOk())
+0106 |             .andExpect(content().contentType("application/json"))
+0107 |             .andExpect(jsonPath("$.content[0].id").value(1))
+0108 |             .andExpect(jsonPath("$.content[0].firstName").value("George"))
+0109 |             .andExpect(jsonPath("$.content[1].id").value(2))
+0110 |             .andExpect(jsonPath("$.content[1].firstName").value("Betty"))
+0111 |             .andExpect(jsonPath("$.page").value(0))
+0112 |             .andExpect(jsonPath("$.size").value(2))
+0113 |             .andExpect(jsonPath("$.totalElements").value(4))
+0114 |             .andExpect(jsonPath("$.totalPages").value(2));
+0115 |     }
+0116 | 
+0117 |     @Test
+0118 |     @WithMockUser(roles = "OWNER_ADMIN")
+0119 |     void testGetPetsPageSuccess() throws Exception {
+0120 |         var pageRequest = PageRequest.of(0, 5, Sort.by("id"));
+0121 |         var pagePets = petMapper.toPets(pets).stream().toList();
+0122 |         given(this.clinicService.findPets(pageRequest))
+0123 |             .willReturn(new PageImpl<>(pagePets, pageRequest, pets.size()));
+0124 |         this.mockMvc.perform(get("/api/v2/pets?page=0&size=5")
+0125 |                 .accept(MediaType.APPLICATION_JSON))
+0126 |             .andExpect(status().isOk())
+0127 |             .andExpect(content().contentType("application/json"))
+0128 |             .andExpect(jsonPath("$.content[0].id").value(3))
+0129 |             .andExpect(jsonPath("$.content[0].name").value("Rosy"))
+0130 |             .andExpect(jsonPath("$.page").value(0))
+0131 |             .andExpect(jsonPath("$.size").value(5))
+0132 |             .andExpect(jsonPath("$.totalElements").value(2))
+0133 |             .andExpect(jsonPath("$.totalPages").value(1));
+0134 |     }
+0135 | }
+----- END TEST FILE 08 -----
+
+----- BEGIN TEST FILE 09 -----
+Test Class: VetRestControllerV1Tests
+Source Path: src/test/java/org/springframework/samples/petclinic/rest/controller/VetRestControllerV1Tests.java
+Java Source Code:
+0001 | /*
+0002 |  * Copyright 2016-2017 the original author or authors.
+0003 |  *
+0004 |  * Licensed under the Apache License, Version 2.0 (the "License");
+0005 |  * you may not use this file except in compliance with the License.
+0006 |  * You may obtain a copy of the License at
+0007 |  *
+0008 |  *      http://www.apache.org/licenses/LICENSE-2.0
+0009 |  *
+0010 |  * Unless required by applicable law or agreed to in writing, software
+0011 |  * distributed under the License is distributed on an "AS IS" BASIS,
+0012 |  * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+0013 |  * See the License for the specific language governing permissions and
+0014 |  * limitations under the License.
+0015 |  */
+0016 | 
+0017 | package org.springframework.samples.petclinic.rest.controller;
+0018 | 
+0019 | import org.springframework.samples.petclinic.rest.controller.v1.VetRestControllerV1;
+0020 | import tools.jackson.databind.ObjectMapper;
+0021 | import org.junit.jupiter.api.BeforeEach;
+0022 | import org.junit.jupiter.api.Test;
+0023 | import org.springframework.beans.factory.annotation.Autowired;
+0024 | import org.springframework.boot.test.context.SpringBootTest;
+0025 | import org.springframework.http.MediaType;
+0026 | import org.springframework.samples.petclinic.mapper.VetMapper;
+0027 | import org.springframework.samples.petclinic.model.Vet;
+0028 | import org.springframework.samples.petclinic.rest.advice.ExceptionControllerAdvice;
+0029 | import org.springframework.samples.petclinic.service.ClinicService;
+0030 | import org.springframework.samples.petclinic.service.clinicService.ApplicationTestConfig;
+0031 | import org.springframework.security.test.context.support.WithMockUser;
+0032 | import org.springframework.test.context.ContextConfiguration;
+0033 | import org.springframework.test.context.bean.override.mockito.MockitoBean;
+0034 | import org.springframework.test.context.web.WebAppConfiguration;
+0035 | import org.springframework.test.web.servlet.MockMvc;
+0036 | import org.springframework.test.web.servlet.setup.MockMvcBuilders;
+0037 | 
+0038 | import java.util.ArrayList;
+0039 | import java.util.List;
+0040 | 
+0041 | import static org.mockito.BDDMockito.given;
+0042 | import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;
+0043 | import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
+0044 | 
+0045 | /**
+0046 |  * Test class for {@link VetRestControllerV1}
+0047 |  *
+0048 |  * @author Vitaliy Fedoriv
+0049 |  */
+0050 | @SpringBootTest
+0051 | @ContextConfiguration(classes=ApplicationTestConfig.class)
+0052 | @WebAppConfiguration
+0053 | class VetRestControllerV1Tests {
+0054 | 
+0055 |     @Autowired
+0056 |     private VetRestControllerV1 vetRestControllerV1;
+0057 | 
+0058 |     @Autowired
+0059 |     private VetMapper vetMapper;
+0060 | 
+0061 | 	@MockitoBean
+0062 |     private ClinicService clinicService;
+0063 | 
+0064 |     private MockMvc mockMvc;
+0065 | 
+0066 |     private List<Vet> vets;
+0067 | 
+0068 |     @BeforeEach
+0069 |     void initVets(){
+0070 |         this.mockMvc = MockMvcBuilders.standaloneSetup(vetRestControllerV1)
+0071 |     			.setControllerAdvice(new ExceptionControllerAdvice())
+0072 |     			.build();
+0073 |     	vets = new ArrayList<Vet>();
+0074 | 
+0075 | 
+0076 |     	Vet vet = new Vet();
+0077 |     	vet.setId(1);
+0078 |     	vet.setFirstName("James");
+0079 |     	vet.setLastName("Carter");
+0080 |     	vets.add(vet);
+0081 | 
+0082 |     	vet = new Vet();
+0083 |     	vet.setId(2);
+0084 |     	vet.setFirstName("Helen");
+0085 |     	vet.setLastName("Leary");
+0086 |     	vets.add(vet);
+0087 | 
+0088 |     	vet = new Vet();
+0089 |     	vet.setId(3);
+0090 |     	vet.setFirstName("Linda");
+0091 |     	vet.setLastName("Douglas");
+0092 |     	vets.add(vet);
+0093 |     }
+0094 | 
+0095 |     @Test
+0096 |     @WithMockUser(roles="VET_ADMIN")
+0097 |     void testGetVetSuccess() throws Exception {
+0098 |     	given(this.clinicService.findVetById(1)).willReturn(vets.get(0));
+0099 |         this.mockMvc.perform(get("/api/vets/1")
+0100 |         	.accept(MediaType.APPLICATION_JSON_VALUE))
+0101 |             .andExpect(status().isOk())
+0102 |             .andExpect(content().contentType("application/json"))
+0103 |             .andExpect(jsonPath("$.id").value(1))
+0104 |             .andExpect(jsonPath("$.firstName").value("James"));
+0105 |     }
+0106 | 
+0107 |     @Test
+0108 |     @WithMockUser(roles="VET_ADMIN")
+0109 |     void testGetVetNotFound() throws Exception {
+0110 |     	given(this.clinicService.findVetById(999)).willReturn(null);
+0111 |         this.mockMvc.perform(get("/api/vets/999")
+0112 |         	.accept(MediaType.APPLICATION_JSON))
+0113 |             .andExpect(status().isNotFound());
+0114 |     }
+0115 | 
+0116 |     @Test
+0117 |     @WithMockUser(roles="VET_ADMIN")
+0118 |     void testGetAllVetsSuccess() throws Exception {
+0119 |     	given(this.clinicService.findAllVets()).willReturn(vets);
+0120 |         this.mockMvc.perform(get("/api/vets")
+0121 |         	.accept(MediaType.APPLICATION_JSON))
+0122 |             .andExpect(status().isOk())
+0123 |             .andExpect(content().contentType("application/json"))
+0124 |             .andExpect(jsonPath("$.[0].id").value(1))
+0125 |             .andExpect(jsonPath("$.[0].firstName").value("James"))
+0126 |             .andExpect(jsonPath("$.[1].id").value(2))
+0127 |             .andExpect(jsonPath("$.[1].firstName").value("Helen"));
+0128 |     }
+0129 | 
+0130 |     @Test
+0131 |     @WithMockUser(roles="VET_ADMIN")
+0132 |     void testGetAllVetsNotFound() throws Exception {
+0133 |     	vets.clear();
+0134 |     	given(this.clinicService.findAllVets()).willReturn(vets);
+0135 |         this.mockMvc.perform(get("/api/vets")
+0136 |         	.accept(MediaType.APPLICATION_JSON))
+0137 |             .andExpect(status().isNotFound());
+0138 |     }
+0139 | 
+0140 |     @Test
+0141 |     @WithMockUser(roles="VET_ADMIN")
+0142 |     void testCreateVetSuccess() throws Exception {
+0143 |     	Vet newVet = vets.get(0);
+0144 |     	newVet.setId(999);
+0145 |     	ObjectMapper mapper = new ObjectMapper();
+0146 |         String newVetAsJSON = mapper.writeValueAsString(vetMapper.toVetDto(newVet));
+0147 |     	this.mockMvc.perform(post("/api/vets")
+0148 |     		.content(newVetAsJSON).accept(MediaType.APPLICATION_JSON_VALUE).contentType(MediaType.APPLICATION_JSON_VALUE))
+0149 |     		.andExpect(status().isCreated());
+0150 |     }
+0151 | 
+0152 |     @Test
+0153 |     @WithMockUser(roles="VET_ADMIN")
+0154 |     void testCreateVetError() throws Exception {
+0155 |     	Vet newVet = vets.get(0);
+0156 |     	newVet.setId(null);
+0157 |     	newVet.setFirstName(null);
+0158 |     	ObjectMapper mapper = new ObjectMapper();
+0159 |         String newVetAsJSON = mapper.writeValueAsString(vetMapper.toVetDto(newVet));
+0160 |     	this.mockMvc.perform(post("/api/vets")
+0161 |         		.content(newVetAsJSON).accept(MediaType.APPLICATION_JSON_VALUE).contentType(MediaType.APPLICATION_JSON_VALUE))
+0162 |         		.andExpect(status().isBadRequest());
+0163 |      }
+0164 | 
+0165 |     @Test
+0166 |     @WithMockUser(roles="VET_ADMIN")
+0167 |     void testUpdateVetSuccess() throws Exception {
+0168 |     	given(this.clinicService.findVetById(1)).willReturn(vets.get(0));
+0169 |     	Vet newVet = vets.get(0);
+0170 |     	newVet.setFirstName("James");
+0171 |     	ObjectMapper mapper = new ObjectMapper();
+0172 |         String newVetAsJSON = mapper.writeValueAsString(vetMapper.toVetDto(newVet));
+0173 |     	this.mockMvc.perform(put("/api/vets/1")
+0174 |     		.content(newVetAsJSON).accept(MediaType.APPLICATION_JSON_VALUE).contentType(MediaType.APPLICATION_JSON_VALUE))
+0175 |         	.andExpect(content().contentType("application/json"))
+0176 |         	.andExpect(status().isNoContent());
+0177 | 
+0178 |     	this.mockMvc.perform(get("/api/vets/1")
+0179 |            	.accept(MediaType.APPLICATION_JSON).contentType(MediaType.APPLICATION_JSON_VALUE))
+0180 |             .andExpect(status().isOk())
+0181 |             .andExpect(content().contentType("application/json"))
+0182 |             .andExpect(jsonPath("$.id").value(1))
+0183 |             .andExpect(jsonPath("$.firstName").value("James"));
+0184 | 
+0185 |     }
+0186 | 
+0187 |     @Test
+0188 |     @WithMockUser(roles="VET_ADMIN")
+0189 |     void testUpdateVetError() throws Exception {
+0190 |     	Vet newVet = vets.get(0);
+0191 |     	newVet.setFirstName(null);
+0192 |     	ObjectMapper mapper = new ObjectMapper();
+0193 |         String newVetAsJSON = mapper.writeValueAsString(vetMapper.toVetDto(newVet));
+0194 |     	this.mockMvc.perform(put("/api/vets/1")
+0195 |     		.content(newVetAsJSON).accept(MediaType.APPLICATION_JSON_VALUE).contentType(MediaType.APPLICATION_JSON_VALUE))
+0196 |         	.andExpect(status().isBadRequest());
+0197 |      }
+0198 | 
+0199 |     @Test
+0200 |     @WithMockUser(roles="VET_ADMIN")
+0201 |     void testDeleteVetSuccess() throws Exception {
+0202 |     	Vet newVet = vets.get(0);
+0203 |     	ObjectMapper mapper = new ObjectMapper();
+0204 |         String newVetAsJSON = mapper.writeValueAsString(vetMapper.toVetDto(newVet));
+0205 |     	given(this.clinicService.findVetById(1)).willReturn(vets.get(0));
+0206 |     	this.mockMvc.perform(delete("/api/vets/1")
+0207 |     		.content(newVetAsJSON).accept(MediaType.APPLICATION_JSON_VALUE).contentType(MediaType.APPLICATION_JSON_VALUE))
+0208 |         	.andExpect(status().isNoContent());
+0209 |     }
+0210 | 
+0211 |     @Test
+0212 |     @WithMockUser(roles="VET_ADMIN")
+0213 |     void testDeleteVetError() throws Exception {
+0214 |     	Vet newVet = vets.get(0);
+0215 |     	ObjectMapper mapper = new ObjectMapper();
+0216 |         String newVetAsJSON = mapper.writeValueAsString(vetMapper.toVetDto(newVet));
+0217 |     	given(this.clinicService.findVetById(999)).willReturn(null);
+0218 |     	this.mockMvc.perform(delete("/api/vets/999")
+0219 |     		.content(newVetAsJSON).accept(MediaType.APPLICATION_JSON_VALUE).contentType(MediaType.APPLICATION_JSON_VALUE))
+0220 |         	.andExpect(status().isNotFound());
+0221 |     }
+0222 | 
+0223 | }
+----- END TEST FILE 09 -----
+
+----- BEGIN TEST FILE 10 -----
+Test Class: VisitRestControllerV1Tests
+Source Path: src/test/java/org/springframework/samples/petclinic/rest/controller/VisitRestControllerV1Tests.java
+Java Source Code:
+0001 | /*
+0002 |  * Copyright 2016-2017 the original author or authors.
+0003 |  *
+0004 |  * Licensed under the Apache License, Version 2.0 (the "License");
+0005 |  * you may not use this file except in compliance with the License.
+0006 |  * You may obtain a copy of the License at
+0007 |  *
+0008 |  *      http://www.apache.org/licenses/LICENSE-2.0
+0009 |  *
+0010 |  * Unless required by applicable law or agreed to in writing, software
+0011 |  * distributed under the License is distributed on an "AS IS" BASIS,
+0012 |  * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+0013 |  * See the License for the specific language governing permissions and
+0014 |  * limitations under the License.
+0015 |  */
+0016 | 
+0017 | package org.springframework.samples.petclinic.rest.controller;
+0018 | 
+0019 | import org.springframework.samples.petclinic.rest.controller.v1.VisitRestControllerV1;
+0020 | import tools.jackson.databind.ObjectMapper;
+0021 | import org.junit.jupiter.api.BeforeEach;
+0022 | import org.junit.jupiter.api.Test;
+0023 | import org.junit.jupiter.params.ParameterizedTest;
+0024 | import org.junit.jupiter.params.provider.ValueSource;
+0025 | import org.springframework.beans.factory.annotation.Autowired;
+0026 | import org.springframework.boot.test.context.SpringBootTest;
+0027 | import org.springframework.http.MediaType;
+0028 | import org.springframework.http.HttpMethod;
+0029 | import org.springframework.samples.petclinic.mapper.VisitMapper;
+0030 | import org.springframework.samples.petclinic.model.Owner;
+0031 | import org.springframework.samples.petclinic.model.Pet;
+0032 | import org.springframework.samples.petclinic.model.PetType;
+0033 | import org.springframework.samples.petclinic.model.Visit;
+0034 | import org.springframework.samples.petclinic.rest.advice.ExceptionControllerAdvice;
+0035 | import org.springframework.samples.petclinic.service.ClinicService;
+0036 | import org.springframework.samples.petclinic.service.clinicService.ApplicationTestConfig;
+0037 | import org.springframework.security.test.context.support.WithMockUser;
+0038 | import org.springframework.test.context.ContextConfiguration;
+0039 | import org.springframework.test.context.bean.override.mockito.MockitoBean;
+0040 | import org.springframework.test.context.web.WebAppConfiguration;
+0041 | import org.springframework.test.web.servlet.MockMvc;
+0042 | import org.springframework.test.web.servlet.setup.MockMvcBuilders;
+0043 | 
+0044 | import java.time.LocalDate;
+0045 | import java.util.ArrayList;
+0046 | import java.util.List;
+0047 | 
+0048 | import static org.mockito.BDDMockito.given;
+0049 | import static org.mockito.ArgumentMatchers.any;
+0050 | import static org.mockito.Mockito.never;
+0051 | import static org.mockito.Mockito.verify;
+0052 | import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;
+0053 | import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
+0054 | 
+0055 | /**
+0056 |  * Test class for {@link VisitRestControllerV1}
+0057 |  *
+0058 |  * @author Vitaliy Fedoriv
+0059 |  */
+0060 | @SpringBootTest
+0061 | @ContextConfiguration(classes=ApplicationTestConfig.class)
+0062 | @WebAppConfiguration
+0063 | class VisitRestControllerV1Tests {
+0064 | 
+0065 |     @Autowired
+0066 |     private VisitRestControllerV1 visitRestControllerV1;
+0067 | 
+0068 |     @MockitoBean
+0069 |     private ClinicService clinicService;
+0070 | 
+0071 |     @Autowired
+0072 |     private VisitMapper visitMapper;
+0073 | 
+0074 |     private MockMvc mockMvc;
+0075 | 
+0076 |     private List<Visit> visits;
+0077 | 
+0078 |     @BeforeEach
+0079 |     void initVisits(){
+0080 |         this.mockMvc = MockMvcBuilders.standaloneSetup(visitRestControllerV1)
+0081 |     			.setControllerAdvice(new ExceptionControllerAdvice())
+0082 |     			.build();
+0083 | 
+0084 |         visits = new ArrayList<>();
+0085 | 
+0086 |     	Owner owner = new Owner();
+0087 |     	owner.setId(1);
+0088 |     	owner.setFirstName("Eduardo");
+0089 |     	owner.setLastName("Rodriquez");
+0090 |     	owner.setAddress("2693 Commerce St.");
+0091 |     	owner.setCity("McFarland");
+0092 |     	owner.setTelephone("6085558763");
+0093 | 
+0094 |     	PetType petType = new PetType();
+0095 |     	petType.setId(2);
+0096 |     	petType.setName("dog");
+0097 | 
+0098 |     	Pet pet = new Pet();
+0099 |     	pet.setId(8);
+0100 |     	pet.setName("Rosy");
+0101 |         pet.setBirthDate(LocalDate.now());
+0102 |     	pet.setOwner(owner);
+0103 |     	pet.setType(petType);
+0104 | 
+0105 | 
+0106 |     	Visit visit = new Visit();
+0107 |     	visit.setId(2);
+0108 |     	visit.setPet(pet);
+0109 |         visit.setDate(LocalDate.now());
+0110 |     	visit.setDescription("rabies shot");
+0111 |     	visits.add(visit);
+0112 | 
+0113 |     	visit = new Visit();
+0114 |     	visit.setId(3);
+0115 |     	visit.setPet(pet);
+0116 |         visit.setDate(LocalDate.now());
+0117 |     	visit.setDescription("neutered");
+0118 |     	visits.add(visit);
+0119 | 
+0120 | 
+0121 |     }
+0122 | 
+0123 |     @ParameterizedTest
+0124 |     @ValueSource(strings = {"POST", "PUT"})
+0125 |     @WithMockUser(roles = "OWNER_ADMIN")
+0126 |     void testBlankVisitDescriptionShouldReturnBadRequest(String method) throws Exception {
+0127 |         given(this.clinicService.findVisitById(2)).willReturn(visits.get(0));
+0128 |         Visit visit = visits.get(0);
+0129 |         visit.setDescription("   ");
+0130 |         String path = method.equals("POST") ? "/api/visits" : "/api/visits/2";
+0131 | 
+0132 |         this.mockMvc.perform(request(HttpMethod.valueOf(method), path)
+0133 |                 .contentType(MediaType.APPLICATION_JSON)
+0134 |                 .content(new ObjectMapper().writeValueAsString(visitMapper.toVisitDto(visit))))
+0135 |             .andExpect(status().isBadRequest())
+0136 |             .andExpect(jsonPath("$.schemaValidationErrors[0].field").value("description"));
+0137 |         verify(this.clinicService, never()).saveVisit(any());
+0138 |     }
+0139 | 
+0140 |     @Test
+0141 |     @WithMockUser(roles="OWNER_ADMIN")
+0142 |     void testGetVisitSuccess() throws Exception {
+0143 |     	given(this.clinicService.findVisitById(2)).willReturn(visits.get(0));
+0144 |         this.mockMvc.perform(get("/api/visits/2")
+0145 |         	.accept(MediaType.APPLICATION_JSON_VALUE))
+0146 |             .andExpect(status().isOk())
+0147 |             .andExpect(content().contentType("application/json"))
+0148 |             .andExpect(jsonPath("$.id").value(2))
+0149 |             .andExpect(jsonPath("$.description").value("rabies shot"));
+0150 |     }
+0151 | 
+0152 |     @Test
+0153 |     @WithMockUser(roles="OWNER_ADMIN")
+0154 |     void testGetVisitNotFound() throws Exception {
+0155 |         given(this.clinicService.findVisitById(999)).willReturn(null);
+0156 |         this.mockMvc.perform(get("/api/visits/999")
+0157 |         	.accept(MediaType.APPLICATION_JSON))
+0158 |             .andExpect(status().isNotFound());
+0159 |     }
+0160 | 
+0161 |     @Test
+0162 |     @WithMockUser(roles="OWNER_ADMIN")
+0163 |     void testGetAllVisitsSuccess() throws Exception {
+0164 |     	given(this.clinicService.findAllVisits()).willReturn(visits);
+0165 |         this.mockMvc.perform(get("/api/visits")
+0166 |         	.accept(MediaType.APPLICATION_JSON))
+0167 |             .andExpect(status().isOk())
+0168 |             .andExpect(content().contentType("application/json"))
+0169 |         	.andExpect(jsonPath("$.[0].id").value(2))
+0170 |         	.andExpect(jsonPath("$.[0].description").value("rabies shot"))
+0171 |         	.andExpect(jsonPath("$.[1].id").value(3))
+0172 |         	.andExpect(jsonPath("$.[1].description").value("neutered"));
+0173 |     }
+0174 | 
+0175 |     @Test
+0176 |     @WithMockUser(roles="OWNER_ADMIN")
+0177 |     void testGetAllVisitsNotFound() throws Exception {
+0178 |     	visits.clear();
+0179 |     	given(this.clinicService.findAllVisits()).willReturn(visits);
+0180 |         this.mockMvc.perform(get("/api/visits")
+0181 |         	.accept(MediaType.APPLICATION_JSON))
+0182 |             .andExpect(status().isNotFound());
+0183 |     }
+0184 | 
+0185 |     @ParameterizedTest
+0186 |     @ValueSource(strings = {"", "/petclinic", "/clinic"})
+0187 |     @WithMockUser(roles="OWNER_ADMIN")
+0188 |     void testCreateVisitSuccess(String contextPath) throws Exception {
+0189 |         Visit newVisit = visits.get(0);
+0190 |         newVisit.setId(999);
+0191 |         String json = new ObjectMapper().writeValueAsString(visitMapper.toVisitDto(newVisit));
+0192 |         this.mockMvc.perform(post(contextPath + "/api/visits").contextPath(contextPath)
+0193 |                 .contentType(MediaType.APPLICATION_JSON).content(json))
+0194 |             .andExpect(status().isCreated())
+0195 |             .andExpect(header().string("Location", contextPath + "/api/visits/999"));
+0196 |     }
+0197 | 
+0198 |     @Test
+0199 |     @WithMockUser(roles="OWNER_ADMIN")
+0200 |     void testCreateVisitError() throws Exception {
+0201 |     	Visit newVisit = visits.get(0);
+0202 |     	newVisit.setId(null);
+0203 |         newVisit.setDescription(null);
+0204 |     	ObjectMapper mapper = new ObjectMapper();
+0205 |         String newVisitAsJSON = mapper.writeValueAsString(visitMapper.toVisitDto(newVisit));
+0206 |     	this.mockMvc.perform(post("/api/visits")
+0207 |         		.content(newVisitAsJSON).accept(MediaType.APPLICATION_JSON_VALUE).contentType(MediaType.APPLICATION_JSON_VALUE))
+0208 |         		.andExpect(status().isBadRequest());
+0209 |      }
+0210 | 
+0211 |     @Test
+0212 |     @WithMockUser(roles="OWNER_ADMIN")
+0213 |     void testCreateVisitWithoutDateShouldReturnBadRequest() throws Exception {
+0214 |         Visit newVisit = visits.get(0);
+0215 |         newVisit.setId(null);
+0216 |         newVisit.setDate(null);
+0217 |         ObjectMapper mapper = new ObjectMapper();
+0218 |         String newVisitAsJSON = mapper.writeValueAsString(visitMapper.toVisitDto(newVisit));
+0219 |         this.mockMvc.perform(post("/api/visits")
+0220 |                 .content(newVisitAsJSON).accept(MediaType.APPLICATION_JSON_VALUE).contentType(MediaType.APPLICATION_JSON_VALUE))
+0221 |             .andExpect(status().isBadRequest())
+0222 |             .andExpect(jsonPath("$.title").value("MethodArgumentNotValidException"))
+0223 |             .andExpect(jsonPath("$.schemaValidationErrors[0].field").value("date"));
+0224 |     }
+0225 | 
+0226 |     @Test
+0227 |     @WithMockUser(roles="OWNER_ADMIN")
+0228 |     void testUpdateVisitSuccess() throws Exception {
+0229 |     	given(this.clinicService.findVisitById(2)).willReturn(visits.get(0));
+0230 |     	Visit newVisit = visits.get(0);
+0231 |     	newVisit.setDescription("rabies shot test");
+0232 |     	ObjectMapper mapper = new ObjectMapper();
+0233 |         String newVisitAsJSON = mapper.writeValueAsString(visitMapper.toVisitDto(newVisit));
+0234 |     	this.mockMvc.perform(put("/api/visits/2")
+0235 |     		.content(newVisitAsJSON).accept(MediaType.APPLICATION_JSON_VALUE).contentType(MediaType.APPLICATION_JSON_VALUE))
+0236 |         	.andExpect(content().contentType("application/json"))
+0237 |         	.andExpect(status().isNoContent());
+0238 | 
+0239 |     	this.mockMvc.perform(get("/api/visits/2")
+0240 |            	.accept(MediaType.APPLICATION_JSON).contentType(MediaType.APPLICATION_JSON_VALUE))
+0241 |             .andExpect(status().isOk())
+0242 |             .andExpect(content().contentType("application/json"))
+0243 |             .andExpect(jsonPath("$.id").value(2))
+0244 |             .andExpect(jsonPath("$.description").value("rabies shot test"));
+0245 |     }
+0246 | 
+0247 |     @Test
+0248 |     @WithMockUser(roles="OWNER_ADMIN")
+0249 |     void testUpdateVisitError() throws Exception {
+0250 |     	Visit newVisit = visits.get(0);
+0251 |         newVisit.setDescription(null);
+0252 |     	ObjectMapper mapper = new ObjectMapper();
+0253 |         String newVisitAsJSON = mapper.writeValueAsString(visitMapper.toVisitDto(newVisit));
+0254 |     	this.mockMvc.perform(put("/api/visits/2")
+0255 |     		.content(newVisitAsJSON).accept(MediaType.APPLICATION_JSON_VALUE).contentType(MediaType.APPLICATION_JSON_VALUE))
+0256 |         	.andExpect(status().isBadRequest());
+0257 |      }
+0258 | 
+0259 |     @Test
+0260 |     @WithMockUser(roles="OWNER_ADMIN")
+0261 |     void testUpdateVisitWithoutDateShouldReturnBadRequest() throws Exception {
+0262 |         Visit newVisit = visits.get(0);
+0263 |         newVisit.setDate(null);
+0264 |         ObjectMapper mapper = new ObjectMapper();
+0265 |         String newVisitAsJSON = mapper.writeValueAsString(visitMapper.toVisitDto(newVisit));
+0266 |         this.mockMvc.perform(put("/api/visits/2")
+0267 |                 .content(newVisitAsJSON).accept(MediaType.APPLICATION_JSON_VALUE).contentType(MediaType.APPLICATION_JSON_VALUE))
+0268 |             .andExpect(status().isBadRequest())
+0269 |             .andExpect(jsonPath("$.title").value("MethodArgumentNotValidException"))
+0270 |             .andExpect(jsonPath("$.schemaValidationErrors[0].field").value("date"));
+0271 |     }
+0272 | 
+0273 |     @Test
+0274 |     @WithMockUser(roles="OWNER_ADMIN")
+0275 |     void testDeleteVisitSuccess() throws Exception {
+0276 |     	Visit newVisit = visits.get(0);
+0277 |     	ObjectMapper mapper = new ObjectMapper();
+0278 |         String newVisitAsJSON = mapper.writeValueAsString(visitMapper.toVisitDto(newVisit));
+0279 |     	given(this.clinicService.findVisitById(2)).willReturn(visits.get(0));
+0280 |     	this.mockMvc.perform(delete("/api/visits/2")
+0281 |     		.content(newVisitAsJSON).accept(MediaType.APPLICATION_JSON_VALUE).contentType(MediaType.APPLICATION_JSON_VALUE))
+0282 |         	.andExpect(status().isNoContent());
+0283 |     }
+0284 | 
+0285 |     @Test
+0286 |     @WithMockUser(roles="OWNER_ADMIN")
+0287 |     void testDeleteVisitError() throws Exception {
+0288 |     	Visit newVisit = visits.get(0);
+0289 |     	ObjectMapper mapper = new ObjectMapper();
+0290 |         String newVisitAsJSON = mapper.writeValueAsString(visitMapper.toVisitDto(newVisit));
+0291 |         given(this.clinicService.findVisitById(999)).willReturn(null);
+0292 |         this.mockMvc.perform(delete("/api/visits/999")
+0293 |     		.content(newVisitAsJSON).accept(MediaType.APPLICATION_JSON_VALUE).contentType(MediaType.APPLICATION_JSON_VALUE))
+0294 |         	.andExpect(status().isNotFound());
+0295 |     }
+0296 | 
+0297 | }
+----- END TEST FILE 10 -----
+
+----- BEGIN TEST FILE 11 -----
+Test Class: AbstractClinicServiceTests
+Source Path: src/test/java/org/springframework/samples/petclinic/service/clinicService/AbstractClinicServiceTests.java
+Java Source Code:
+0001 | /*
+0002 |  * Copyright 2002-2017 the original author or authors.
+0003 |  *
+0004 |  * Licensed under the Apache License, Version 2.0 (the "License");
+0005 |  * you may not use this file except in compliance with the License.
+0006 |  * You may obtain a copy of the License at
+0007 |  *
+0008 |  *      http://www.apache.org/licenses/LICENSE-2.0
+0009 |  *
+0010 |  * Unless required by applicable law or agreed to in writing, software
+0011 |  * distributed under the License is distributed on an "AS IS" BASIS,
+0012 |  * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+0013 |  * See the License for the specific language governing permissions and
+0014 |  * limitations under the License.
+0015 |  */
+0016 | package org.springframework.samples.petclinic.service.clinicService;
+0017 | 
+0018 | import org.junit.jupiter.api.Test;
+0019 | import org.springframework.beans.factory.annotation.Autowired;
+0020 | import org.springframework.data.domain.Page;
+0021 | import org.springframework.data.domain.PageRequest;
+0022 | import org.springframework.data.domain.Sort;
+0023 | import org.springframework.samples.petclinic.model.*;
+0024 | import org.springframework.samples.petclinic.service.ClinicService;
+0025 | import org.springframework.samples.petclinic.util.EntityUtils;
+0026 | import org.springframework.test.context.ContextConfiguration;
+0027 | import org.springframework.transaction.annotation.Transactional;
+0028 | 
+0029 | import java.time.LocalDate;
+0030 | import java.util.Collection;
+0031 | import java.util.List;
+0032 | import java.util.Set;
+0033 | import java.util.stream.Collectors;
+0034 | 
+0035 | import static org.assertj.core.api.Assertions.assertThat;
+0036 | 
+0037 | /**
+0038 |  * <p> Base class for {@link ClinicService} integration tests. </p> <p> Subclasses should specify Spring context
+0039 |  * configuration using {@link ContextConfiguration @ContextConfiguration} annotation </p> <p>
+0040 |  * AbstractclinicServiceTests and its subclasses benefit from the following services provided by the Spring
+0041 |  * TestContext Framework: </p> <ul> <li><strong>Spring IoC container caching</strong> which spares us unnecessary set up
+0042 |  * time between test execution.</li> <li><strong>Dependency Injection</strong> of test fixture instances, meaning that
+0043 |  * we don't need to perform application context lookups. See the use of {@link Autowired @Autowired} on the <code>{@link
+0044 |  * AbstractClinicServiceTests#clinicService clinicService}</code> instance variable, which uses autowiring <em>by
+0045 |  * type</em>. <li><strong>Transaction management</strong>, meaning each test method is executed in its own transaction,
+0046 |  * which is automatically rolled back by default. Thus, even if tests insert or otherwise change database state, there
+0047 |  * is no need for a teardown or cleanup script. <li> An {@link org.springframework.context.ApplicationContext
+0048 |  * ApplicationContext} is also inherited and can be used for explicit bean lookup if necessary. </li> </ul>
+0049 |  *
+0050 |  * @author Ken Krebs
+0051 |  * @author Rod Johnson
+0052 |  * @author Juergen Hoeller
+0053 |  * @author Sam Brannen
+0054 |  * @author Michael Isvy
+0055 |  * @author Vitaliy Fedoriv
+0056 |  */
+0057 | abstract class AbstractClinicServiceTests {
+0058 | 
+0059 |     @Autowired
+0060 |     protected ClinicService clinicService;
+0061 | 
+0062 |     @Test
+0063 |     void shouldFindOwnersByLastName() {
+0064 |         Collection<Owner> owners = this.clinicService.findOwnerByLastName("Davis");
+0065 |         assertThat(owners.size()).isEqualTo(2);
+0066 | 
+0067 |         owners = this.clinicService.findOwnerByLastName("Daviss");
+0068 |         assertThat(owners.isEmpty()).isTrue();
+0069 |     }
+0070 | 
+0071 |     @Test
+0072 |     void shouldFindSingleOwnerWithPet() {
+0073 |         Owner owner = this.clinicService.findOwnerById(1);
+0074 |         assertThat(owner.getLastName()).startsWith("Franklin");
+0075 |         assertThat(owner.getPets().size()).isEqualTo(1);
+0076 |         assertThat(owner.getPets().get(0).getType()).isNotNull();
+0077 |         assertThat(owner.getPets().get(0).getType().getName()).isEqualTo("cat");
+0078 |     }
+0079 | 
+0080 |     @Test
+0081 |     @Transactional
+0082 |     void shouldInsertOwner() {
+0083 |         Collection<Owner> owners = this.clinicService.findOwnerByLastName("Schultz");
+0084 |         int found = owners.size();
+0085 | 
+0086 |         Owner owner = new Owner();
+0087 |         owner.setFirstName("Sam");
+0088 |         owner.setLastName("Schultz");
+0089 |         owner.setAddress("4, Evans Street");
+0090 |         owner.setCity("Wollongong");
+0091 |         owner.setTelephone("4444444444");
+0092 |         this.clinicService.saveOwner(owner);
+0093 |         assertThat(owner.getId().longValue()).isNotEqualTo(0);
+0094 |         assertThat(owner.getPet("null value")).isNull();
+0095 |         owners = this.clinicService.findOwnerByLastName("Schultz");
+0096 |         assertThat(owners.size()).isEqualTo(found + 1);
+0097 |     }
+0098 | 
+0099 |     @Test
+0100 |     @Transactional
+0101 |     void shouldUpdateOwner() {
+0102 |         Owner owner = this.clinicService.findOwnerById(1);
+0103 |         String oldLastName = owner.getLastName();
+0104 |         String newLastName = oldLastName + "X";
+0105 | 
+0106 |         owner.setLastName(newLastName);
+0107 |         this.clinicService.saveOwner(owner);
+0108 | 
+0109 |         // retrieving new name from database
+0110 |         owner = this.clinicService.findOwnerById(1);
+0111 |         assertThat(owner.getLastName()).isEqualTo(newLastName);
+0112 |     }
+0113 | 
+0114 |     @Test
+0115 |     void shouldFindPetWithCorrectId() {
+0116 |         Pet pet7 = this.clinicService.findPetById(7);
+0117 |         assertThat(pet7.getName()).startsWith("Samantha");
+0118 |         assertThat(pet7.getOwner().getFirstName()).isEqualTo("Jean");
+0119 | 
+0120 |     }
+0121 | 
+0122 | //    @Test
+0123 | //    void shouldFindAllPetTypes() {
+0124 | //        Collection<PetType> petTypes = this.clinicService.findPetTypes();
+0125 | //
+0126 | //        PetType petType1 = EntityUtils.getById(petTypes, PetType.class, 1);
+0127 | //        assertThat(petType1.getName()).isEqualTo("cat");
+0128 | //        PetType petType4 = EntityUtils.getById(petTypes, PetType.class, 4);
+0129 | //        assertThat(petType4.getName()).isEqualTo("snake");
+0130 | //    }
+0131 | 
+0132 |     @Test
+0133 |     @Transactional
+0134 |     void shouldInsertPetIntoDatabaseAndGenerateId() {
+0135 |         Owner owner6 = this.clinicService.findOwnerById(6);
+0136 |         int found = owner6.getPets().size();
+0137 | 
+0138 |         Pet pet = new Pet();
+0139 |         pet.setName("bowser");
+0140 |         Collection<PetType> types = this.clinicService.findPetTypes();
+0141 |         pet.setType(EntityUtils.getById(types, PetType.class, 2));
+0142 |         pet.setBirthDate(LocalDate.now());
+0143 |         owner6.addPet(pet);
+0144 |         assertThat(owner6.getPets().size()).isEqualTo(found + 1);
+0145 | 
+0146 |         this.clinicService.savePet(pet);
+0147 |         this.clinicService.saveOwner(owner6);
+0148 | 
+0149 |         owner6 = this.clinicService.findOwnerById(6);
+0150 |         assertThat(owner6.getPets().size()).isEqualTo(found + 1);
+0151 |         // checks that id has been generated
+0152 |         assertThat(pet.getId()).isNotNull();
+0153 |     }
+0154 | 
+0155 |     @Test
+0156 |     @Transactional
+0157 |     void shouldUpdatePetName() throws Exception {
+0158 |         Pet pet7 = this.clinicService.findPetById(7);
+0159 |         String oldName = pet7.getName();
+0160 | 
+0161 |         String newName = oldName + "X";
+0162 |         pet7.setName(newName);
+0163 |         this.clinicService.savePet(pet7);
+0164 | 
+0165 |         pet7 = this.clinicService.findPetById(7);
+0166 |         assertThat(pet7.getName()).isEqualTo(newName);
+0167 |     }
+0168 | 
+0169 |     @Test
+0170 |     void shouldFindVets() {
+0171 |         Collection<Vet> vets = this.clinicService.findVets();
+0172 | 
+0173 |         Vet vet = EntityUtils.getById(vets, Vet.class, 3);
+0174 |         assertThat(vet.getLastName()).isEqualTo("Douglas");
+0175 |         assertThat(vet.getNrOfSpecialties()).isEqualTo(2);
+0176 |         assertThat(vet.getSpecialties().get(0).getName()).isEqualTo("dentistry");
+0177 |         assertThat(vet.getSpecialties().get(1).getName()).isEqualTo("surgery");
+0178 |     }
+0179 | 
+0180 |     @Test
+0181 |     @Transactional
+0182 |     void shouldAddNewVisitForPet() {
+0183 |         Pet pet7 = this.clinicService.findPetById(7);
+0184 |         int found = pet7.getVisits().size();
+0185 |         Visit visit = new Visit();
+0186 |         pet7.addVisit(visit);
+0187 |         visit.setDate(LocalDate.now());
+0188 |         visit.setDescription("test");
+0189 |         this.clinicService.saveVisit(visit);
+0190 |         this.clinicService.savePet(pet7);
+0191 | 
+0192 |         pet7 = this.clinicService.findPetById(7);
+0193 |         assertThat(pet7.getVisits().size()).isEqualTo(found + 1);
+0194 |         assertThat(visit.getId()).isNotNull();
+0195 |     }
+0196 | 
+0197 |     @Test
+0198 |        void shouldFindVisitsByPetId() throws Exception {
+0199 |         Collection<Visit> visits = this.clinicService.findVisitsByPetId(7);
+0200 |         assertThat(visits.size()).isEqualTo(2);
+0201 |         Visit[] visitArr = visits.toArray(new Visit[visits.size()]);
+0202 |         assertThat(visitArr[0].getPet()).isNotNull();
+0203 |         assertThat(visitArr[0].getDate()).isNotNull();
+0204 |         assertThat(visitArr[0].getPet().getId()).isEqualTo(7);
+0205 |     }
+0206 | 
+0207 |     @Test
+0208 |     void shouldFindAllPets(){
+0209 |         Collection<Pet> pets = this.clinicService.findAllPets();
+0210 |         Pet pet1 = EntityUtils.getById(pets, Pet.class, 1);
+0211 |         assertThat(pet1.getName()).isEqualTo("Leo");
+0212 |         Pet pet3 = EntityUtils.getById(pets, Pet.class, 3);
+0213 |         assertThat(pet3.getName()).isEqualTo("Rosy");
+0214 |     }
+0215 | 
+0216 |     @Test
+0217 |     @Transactional
+0218 |     void shouldDeletePet(){
+0219 |         Pet pet = this.clinicService.findPetById(1);
+0220 |         this.clinicService.deletePet(pet);
+0221 |         try {
+0222 |             pet = this.clinicService.findPetById(1);
+0223 | 		} catch (Exception e) {
+0224 | 			pet = null;
+0225 | 		}
+0226 |         assertThat(pet).isNull();
+0227 |     }
+0228 | 
+0229 |     @Test
+0230 |     void shouldFindVisitDyId(){
+0231 |     	Visit visit = this.clinicService.findVisitById(1);
+0232 |     	assertThat(visit.getId()).isEqualTo(1);
+0233 |     	assertThat(visit.getPet().getName()).isEqualTo("Samantha");
+0234 |     }
+0235 | 
+0236 |     @Test
+0237 |     void shouldFindAllVisits(){
+0238 |         Collection<Visit> visits = this.clinicService.findAllVisits();
+0239 |         Visit visit1 = EntityUtils.getById(visits, Visit.class, 1);
+0240 |         assertThat(visit1.getPet().getName()).isEqualTo("Samantha");
+0241 |         Visit visit3 = EntityUtils.getById(visits, Visit.class, 3);
+0242 |         assertThat(visit3.getPet().getName()).isEqualTo("Max");
+0243 |     }
+0244 | 
+0245 |     @Test
+0246 |     @Transactional
+0247 |     void shouldInsertVisit() {
+0248 |         Collection<Visit> visits = this.clinicService.findAllVisits();
+0249 |         int found = visits.size();
+0250 | 
+0251 |         Pet pet = this.clinicService.findPetById(1);
+0252 | 
+0253 |         Visit visit = new Visit();
+0254 |         visit.setPet(pet);
+0255 |         visit.setDate(LocalDate.now());
+0256 |         visit.setDescription("new visit");
+0257 | 
+0258 | 
+0259 |         this.clinicService.saveVisit(visit);
+0260 |         assertThat(visit.getId().longValue()).isNotEqualTo(0);
+0261 | 
+0262 |         visits = this.clinicService.findAllVisits();
+0263 |         assertThat(visits.size()).isEqualTo(found + 1);
+0264 |     }
+0265 | 
+0266 |     @Test
+0267 |     @Transactional
+0268 |     void shouldUpdateVisit(){
+0269 |     	Visit visit = this.clinicService.findVisitById(1);
+0270 |     	String oldDesc = visit.getDescription();
+0271 |         String newDesc = oldDesc + "X";
+0272 |         visit.setDescription(newDesc);
+0273 |         this.clinicService.saveVisit(visit);
+0274 |         visit = this.clinicService.findVisitById(1);
+0275 |         assertThat(visit.getDescription()).isEqualTo(newDesc);
+0276 |     }
+0277 | 
+0278 |     @Test
+0279 |     @Transactional
+0280 |     void shouldDeleteVisit(){
+0281 |     	Visit visit = this.clinicService.findVisitById(1);
+0282 |         this.clinicService.deleteVisit(visit);
+0283 |         try {
+0284 |         	visit = this.clinicService.findVisitById(1);
+0285 | 		} catch (Exception e) {
+0286 | 			visit = null;
+0287 | 		}
+0288 |         assertThat(visit).isNull();
+0289 |     }
+0290 | 
+0291 |     @Test
+0292 |     void shouldFindVetDyId(){
+0293 |     	Vet vet = this.clinicService.findVetById(1);
+0294 |     	assertThat(vet.getFirstName()).isEqualTo("James");
+0295 |     	assertThat(vet.getLastName()).isEqualTo("Carter");
+0296 |     }
+0297 | 
+0298 |     @Test
+0299 |     @Transactional
+0300 |     void shouldInsertVet() {
+0301 |         Collection<Vet> vets = this.clinicService.findAllVets();
+0302 |         int found = vets.size();
+0303 | 
+0304 |         Vet vet = new Vet();
+0305 |         vet.setFirstName("John");
+0306 |         vet.setLastName("Dow");
+0307 | 
+0308 |         this.clinicService.saveVet(vet);
+0309 |         assertThat(vet.getId().longValue()).isNotEqualTo(0);
+0310 | 
+0311 |         vets = this.clinicService.findAllVets();
+0312 |         assertThat(vets.size()).isEqualTo(found + 1);
+0313 |     }
+0314 | 
+0315 |     @Test
+0316 |     @Transactional
+0317 |     void shouldUpdateVet(){
+0318 |     	Vet vet = this.clinicService.findVetById(1);
+0319 |     	String oldLastName = vet.getLastName();
+0320 |         String newLastName = oldLastName + "X";
+0321 |         vet.setLastName(newLastName);
+0322 |         this.clinicService.saveVet(vet);
+0323 |         vet = this.clinicService.findVetById(1);
+0324 |         assertThat(vet.getLastName()).isEqualTo(newLastName);
+0325 |     }
+0326 | 
+0327 |     @Test
+0328 |     @Transactional
+0329 |     void shouldDeleteVet(){
+0330 |     	Vet vet = this.clinicService.findVetById(1);
+0331 |         this.clinicService.deleteVet(vet);
+0332 |         try {
+0333 |         	vet = this.clinicService.findVetById(1);
+0334 | 		} catch (Exception e) {
+0335 | 			vet = null;
+0336 | 		}
+0337 |         assertThat(vet).isNull();
+0338 |     }
+0339 | 
+0340 |     @Test
+0341 |     void shouldFindAllOwners(){
+0342 |         Collection<Owner> owners = this.clinicService.findAllOwners();
+0343 |         Owner owner1 = EntityUtils.getById(owners, Owner.class, 1);
+0344 |         assertThat(owner1.getFirstName()).isEqualTo("George");
+0345 |         Owner owner3 = EntityUtils.getById(owners, Owner.class, 3);
+0346 |         assertThat(owner3.getFirstName()).isEqualTo("Eduardo");
+0347 |     }
+0348 | 
+0349 |     @Test
+0350 |     void shouldFindOwnersPage(){
+0351 |         Page<Owner> owners = this.clinicService.findOwners(null, PageRequest.of(0, 3, Sort.by("id")));
+0352 |         assertThat(owners.getTotalElements()).isEqualTo(10);
+0353 |         assertThat(owners.getTotalPages()).isEqualTo(4);
+0354 |         assertThat(owners.getContent())
+0355 |             .extracting(Owner::getFirstName)
+0356 |             .containsExactly("George", "Betty", "Eduardo");
+0357 |     }
+0358 | 
+0359 |     @Test
+0360 |     void shouldFindOwnersPageByLastName(){
+0361 |         Page<Owner> owners = this.clinicService.findOwners("Davis", PageRequest.of(0, 1, Sort.by("id")));
+0362 |         assertThat(owners.getTotalElements()).isEqualTo(2);
+0363 |         assertThat(owners.getTotalPages()).isEqualTo(2);
+0364 |         assertThat(owners.getContent())
+0365 |             .extracting(Owner::getFirstName)
+0366 |             .containsExactly("Betty");
+0367 |     }
+0368 | 
+0369 |     @Test
+0370 |     @Transactional
+0371 |     void shouldDeleteOwner(){
+0372 |     	Owner owner = this.clinicService.findOwnerById(1);
+0373 |         this.clinicService.deleteOwner(owner);
+0374 |         try {
+0375 |         	owner = this.clinicService.findOwnerById(1);
+0376 | 		} catch (Exception e) {
+0377 | 			owner = null;
+0378 | 		}
+0379 |         assertThat(owner).isNull();
+0380 |     }
+0381 | 
+0382 |     @Test
+0383 |     void shouldFindPetTypeById(){
+0384 |     	PetType petType = this.clinicService.findPetTypeById(1);
+0385 |     	assertThat(petType.getName()).isEqualTo("cat");
+0386 |     }
+0387 | 
+0388 |     @Test
+0389 |     void shouldFindAllPetTypes(){
+0390 |         Collection<PetType> petTypes = this.clinicService.findAllPetTypes();
+0391 |         PetType petType1 = EntityUtils.getById(petTypes, PetType.class, 1);
+0392 |         assertThat(petType1.getName()).isEqualTo("cat");
+0393 |         PetType petType3 = EntityUtils.getById(petTypes, PetType.class, 3);
+0394 |         assertThat(petType3.getName()).isEqualTo("lizard");
+0395 |     }
+0396 | 
+0397 |     @Test
+0398 |     @Transactional
+0399 |     void shouldInsertPetType() {
+0400 |         Collection<PetType> petTypes = this.clinicService.findAllPetTypes();
+0401 |         int found = petTypes.size();
+0402 | 
+0403 |         PetType petType = new PetType();
+0404 |         petType.setName("tiger");
+0405 | 
+0406 |         this.clinicService.savePetType(petType);
+0407 |         assertThat(petType.getId().longValue()).isNotEqualTo(0);
+0408 | 
+0409 |         petTypes = this.clinicService.findAllPetTypes();
+0410 |         assertThat(petTypes.size()).isEqualTo(found + 1);
+0411 |     }
+0412 | 
+0413 |     @Test
+0414 |     @Transactional
+0415 |     void shouldUpdatePetType(){
+0416 |     	PetType petType = this.clinicService.findPetTypeById(1);
+0417 |     	String oldLastName = petType.getName();
+0418 |         String newLastName = oldLastName + "X";
+0419 |         petType.setName(newLastName);
+0420 |         this.clinicService.savePetType(petType);
+0421 |         petType = this.clinicService.findPetTypeById(1);
+0422 |         assertThat(petType.getName()).isEqualTo(newLastName);
+0423 |     }
+0424 | 
+0425 |     @Test
+0426 |     @Transactional
+0427 |     void shouldDeletePetType(){
+0428 |     	PetType petType = this.clinicService.findPetTypeById(1);
+0429 |         this.clinicService.deletePetType(petType);
+0430 |         clearCache();
+0431 |         try {
+0432 |         	petType = this.clinicService.findPetTypeById(1);
+0433 | 		} catch (Exception e) {
+0434 | 			petType = null;
+0435 | 		}
+0436 |         assertThat(petType).isNull();
+0437 |     }
+0438 | 
+0439 |     @Test
+0440 |     void shouldFindSpecialtyById(){
+0441 |     	Specialty specialty = this.clinicService.findSpecialtyById(1);
+0442 |     	assertThat(specialty.getName()).isEqualTo("radiology");
+0443 |     }
+0444 | 
+0445 |     @Test
+0446 |     void shouldFindAllSpecialtys(){
+0447 |         Collection<Specialty> specialties = this.clinicService.findAllSpecialties();
+0448 |         Specialty specialty1 = EntityUtils.getById(specialties, Specialty.class, 1);
+0449 |         assertThat(specialty1.getName()).isEqualTo("radiology");
+0450 |         Specialty specialty3 = EntityUtils.getById(specialties, Specialty.class, 3);
+0451 |         assertThat(specialty3.getName()).isEqualTo("dentistry");
+0452 |     }
+0453 | 
+0454 |     @Test
+0455 |     @Transactional
+0456 |     void shouldInsertSpecialty() {
+0457 |         Collection<Specialty> specialties = this.clinicService.findAllSpecialties();
+0458 |         int found = specialties.size();
+0459 | 
+0460 |         Specialty specialty = new Specialty();
+0461 |         specialty.setName("dermatologist");
+0462 | 
+0463 |         this.clinicService.saveSpecialty(specialty);
+0464 |         assertThat(specialty.getId().longValue()).isNotEqualTo(0);
+0465 | 
+0466 |         specialties = this.clinicService.findAllSpecialties();
+0467 |         assertThat(specialties.size()).isEqualTo(found + 1);
+0468 |     }
+0469 | 
+0470 |     @Test
+0471 |     @Transactional
+0472 |     void shouldUpdateSpecialty(){
+0473 |     	Specialty specialty = this.clinicService.findSpecialtyById(1);
+0474 |     	String oldLastName = specialty.getName();
+0475 |         String newLastName = oldLastName + "X";
+0476 |         specialty.setName(newLastName);
+0477 |         this.clinicService.saveSpecialty(specialty);
+0478 |         specialty = this.clinicService.findSpecialtyById(1);
+0479 |         assertThat(specialty.getName()).isEqualTo(newLastName);
+0480 |     }
+0481 | 
+0482 |     @Test
+0483 |     @Transactional
+0484 |     void shouldDeleteSpecialty(){
+0485 |         Specialty specialty = new Specialty();
+0486 |         specialty.setName("test");
+0487 |         this.clinicService.saveSpecialty(specialty);
+0488 |         Integer specialtyId = specialty.getId();
+0489 |         assertThat(specialtyId).isNotNull();
+0490 |     	specialty = this.clinicService.findSpecialtyById(specialtyId);
+0491 |         assertThat(specialty).isNotNull();
+0492 |         this.clinicService.deleteSpecialty(specialty);
+0493 |         try {
+0494 |         	specialty = this.clinicService.findSpecialtyById(specialtyId);
+0495 | 		} catch (Exception e) {
+0496 | 			specialty = null;
+0497 | 		}
+0498 |         assertThat(specialty).isNull();
+0499 |     }
+0500 | 
+0501 |     @Test
+0502 |     @Transactional
+0503 |     void shouldFindSpecialtiesByNameIn() {
+0504 |         Specialty specialty1 = new Specialty();
+0505 |         specialty1.setName("radiology");
+0506 |         specialty1.setId(1);
+0507 |         Specialty specialty2 = new Specialty();
+0508 |         specialty2.setName("surgery");
+0509 |         specialty2.setId(2);
+0510 |         Specialty specialty3 = new Specialty();
+0511 |         specialty3.setName("dentistry");
+0512 |         specialty3.setId(3);
+0513 |         List<Specialty> expectedSpecialties = List.of(specialty1, specialty2, specialty3);
+0514 |         Set<String> specialtyNames = expectedSpecialties.stream()
+0515 |             .map(Specialty::getName)
+0516 |             .collect(Collectors.toSet());
+0517 |         Collection<Specialty> actualSpecialties = this.clinicService.findSpecialtiesByNameIn(specialtyNames);
+0518 |         assertThat(actualSpecialties).isNotNull();
+0519 |         assertThat(actualSpecialties.size()).isEqualTo(expectedSpecialties.size());
+0520 |         for (Specialty expected : expectedSpecialties) {
+0521 |             assertThat(actualSpecialties.stream()
+0522 |                 .anyMatch(
+0523 |                     actual -> actual.getName().equals(expected.getName())
+0524 |                     && actual.getId().equals(expected.getId()))).isTrue();
+0525 |         }
+0526 |     }
+0527 | 
+0528 |     void clearCache() {}
+0529 | }
+----- END TEST FILE 11 -----
+
+----- BEGIN TEST FILE 12 -----
+Test Class: AbstractUserServiceTests
+Source Path: src/test/java/org/springframework/samples/petclinic/service/userService/AbstractUserServiceTests.java
+Java Source Code:
+0001 | package org.springframework.samples.petclinic.service.userService;
+0002 | 
+0003 | import org.junit.jupiter.api.BeforeEach;
+0004 | import org.junit.jupiter.api.Test;
+0005 | import org.mockito.MockitoAnnotations;
+0006 | import org.springframework.beans.factory.annotation.Autowired;
+0007 | import org.springframework.samples.petclinic.model.User;
+0008 | import org.springframework.samples.petclinic.service.UserService;
+0009 | 
+0010 | import static org.hamcrest.CoreMatchers.is;
+0011 | import static org.hamcrest.MatcherAssert.assertThat;
+0012 | 
+0013 | public abstract class AbstractUserServiceTests {
+0014 | 
+0015 |     @Autowired
+0016 |     private UserService userService;
+0017 | 
+0018 |     @BeforeEach
+0019 |     public void init() {
+0020 |         MockitoAnnotations.openMocks(this);
+0021 |     }
+0022 | 
+0023 |     @Test
+0024 |     public void shouldAddUser() throws Exception {
+0025 |         User user = new User();
+0026 |         user.setUsername("username");
+0027 |         user.setPassword("password");
+0028 |         user.setEnabled(true);
+0029 |         user.addRole("OWNER_ADMIN");
+0030 | 
+0031 |         userService.saveUser(user);
+0032 |         assertThat(user.getRoles().parallelStream().allMatch(role -> role.getName().startsWith("ROLE_")), is(true));
+0033 |         assertThat(user.getRoles().parallelStream().allMatch(role -> role.getUser() != null), is(true));
+0034 |     }
+0035 | }
+----- END TEST FILE 12 -----
+
+----- BEGIN TEST FILE 13 -----
+Test Class: PetAgeValidatorTest
+Source Path: src/test/java/org/springframework/validation/PetAgeValidatorTest.java
+Java Source Code:
+0001 | package org.springframework.validation;
+0002 | 
+0003 | import jakarta.validation.ConstraintValidatorContext;
+0004 | import org.junit.jupiter.api.Test;
+0005 | import org.mockito.Mockito;
+0006 | import org.springframework.samples.petclinic.rest.validation.PetAgeValidator;
+0007 | 
+0008 | import java.time.LocalDate;
+0009 | 
+0010 | import static org.junit.jupiter.api.Assertions.*;
+0011 | import static org.mockito.Mockito.*;
+0012 | 
+0013 | class PetAgeValidatorTest {
+0014 | 
+0015 |     private final PetAgeValidator validator = new PetAgeValidator();
+0016 | 
+0017 |     @Test
+0018 |     void shouldReturnFalseWhenBirthDateIsInFuture() {
+0019 |         LocalDate futureDate = LocalDate.now().plusDays(1);
+0020 | 
+0021 |         ConstraintValidatorContext context = mock(ConstraintValidatorContext.class);
+0022 |         when(context.buildConstraintViolationWithTemplate(anyString()))
+0023 |                 .thenReturn(mock(ConstraintValidatorContext.ConstraintViolationBuilder.class));
+0024 | 
+0025 |         boolean result = validator.isValid(futureDate, context);
+0026 | 
+0027 |         assertFalse(result);
+0028 |     }
+0029 | 
+0030 |     @Test
+0031 |     void shouldReturnFalseWhenBirthDateIsOlderThan50Years() {
+0032 |         LocalDate tooOldDate = LocalDate.now().minusYears(51);
+0033 | 
+0034 |         ConstraintValidatorContext context = mock(ConstraintValidatorContext.class);
+0035 |         when(context.buildConstraintViolationWithTemplate(anyString()))
+0036 |                 .thenReturn(mock(ConstraintValidatorContext.ConstraintViolationBuilder.class));
+0037 | 
+0038 |         boolean result = validator.isValid(tooOldDate, context);
+0039 | 
+0040 |         assertFalse(result);
+0041 |     }
+0042 | 
+0043 |     @Test
+0044 |     void shouldReturnTrueWhenBirthDateIsValid() {
+0045 |         LocalDate validDate = LocalDate.now().minusYears(10);
+0046 | 
+0047 |         boolean result = validator.isValid(validDate, null);
+0048 | 
+0049 |         assertTrue(result);
+0050 |     }
+0051 | 
+0052 |     @Test
+0053 |     void shouldReturnTrueWhenBirthDateIsNull() {
+0054 |         boolean result = validator.isValid(null, null);
+0055 | 
+0056 |         assertTrue(result);
+0057 |     }
+0058 | }
+----- END TEST FILE 13 -----
+
+==================================================
+FINAL INSTRUCTION
+==================================================
+
+Analyze all supplied classes. Return valid JSON only.
+

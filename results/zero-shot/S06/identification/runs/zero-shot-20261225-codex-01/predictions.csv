@@ -1,0 +1,101 @@
+project_id,test_class,source_path,smell,label,test_method,line_start,line_end,code_excerpt,reason
+S06,MySqlIntegrationTests,src/test/java/org/springframework/samples/petclinic/MySqlIntegrationTests.java,Assertion Roulette,0,,,,,No test method contains two qualifying assertions without individual diagnostic messages.
+S06,MySqlIntegrationTests,src/test/java/org/springframework/samples/petclinic/MySqlIntegrationTests.java,Conditional Test Logic,0,,,,,No qualifying control flow was identified in the declared test methods.
+S06,MySqlIntegrationTests,src/test/java/org/springframework/samples/petclinic/MySqlIntegrationTests.java,Duplicate Assert,0,,,,,No redundant checks of the same unchanged state were identified within a test method.
+S06,MySqlIntegrationTests,src/test/java/org/springframework/samples/petclinic/MySqlIntegrationTests.java,Magic Number Test,0,,,,,No qualifying unnamed numeric literal was identified in the declared test methods or their parameter annotations.
+S06,PetClinicConcurrencyTests,src/test/java/org/springframework/samples/petclinic/PetClinicConcurrencyTests.java,Assertion Roulette,1,testDuplicatePetNameRaceConditionIsBlocked,104,108,"boolean ready = readyLatch.await(10, TimeUnit.SECONDS);
+			assertThat(ready).isTrue();
+			startLatch.countDown();
+			boolean completed = doneLatch.await(10, TimeUnit.SECONDS);
+			assertThat(completed).isTrue();",Multiple checks in this test lack individual diagnostic messages. See testDuplicatePetNameRaceConditionIsBlocked.
+S06,PetClinicConcurrencyTests,src/test/java/org/springframework/samples/petclinic/PetClinicConcurrencyTests.java,Conditional Test Logic,1,testDuplicatePetNameRaceConditionIsBlocked,59,59,for (int i = 0; i < threadCount; i++) {,A for loop submits one task per thread.
+S06,PetClinicConcurrencyTests,src/test/java/org/springframework/samples/petclinic/PetClinicConcurrencyTests.java,Duplicate Assert,0,,,,,No redundant checks of the same unchanged state were identified within a test method.
+S06,PetClinicConcurrencyTests,src/test/java/org/springframework/samples/petclinic/PetClinicConcurrencyTests.java,Magic Number Test,1,testDuplicatePetNameRaceConditionIsBlocked,50,50,int threadCount = 2;,The test configures two concurrent threads.
+S06,PetClinicIntegrationTests,src/test/java/org/springframework/samples/petclinic/PetClinicIntegrationTests.java,Assertion Roulette,1,petFormLocalization,68,69,"assertThat(result.getStatusCode()).isEqualTo(HttpStatus.OK);
+		assertThat(result.getBody()).contains(""Nombre"", ""Fecha de nacimiento"", ""Tipo"", ""Agregar nueva mascota"");",Multiple checks in this test lack individual diagnostic messages. See petFormLocalization.
+S06,PetClinicIntegrationTests,src/test/java/org/springframework/samples/petclinic/PetClinicIntegrationTests.java,Conditional Test Logic,0,,,,,No qualifying control flow was identified in the declared test methods.
+S06,PetClinicIntegrationTests,src/test/java/org/springframework/samples/petclinic/PetClinicIntegrationTests.java,Duplicate Assert,0,,,,,No redundant checks of the same unchanged state were identified within a test method.
+S06,PetClinicIntegrationTests,src/test/java/org/springframework/samples/petclinic/PetClinicIntegrationTests.java,Magic Number Test,0,,,,,No qualifying unnamed numeric literal was identified in the declared test methods or their parameter annotations.
+S06,PostgresIntegrationTests,src/test/java/org/springframework/samples/petclinic/PostgresIntegrationTests.java,Assertion Roulette,0,,,,,No test method contains two qualifying assertions without individual diagnostic messages.
+S06,PostgresIntegrationTests,src/test/java/org/springframework/samples/petclinic/PostgresIntegrationTests.java,Conditional Test Logic,0,,,,,No qualifying control flow was identified in the declared test methods.
+S06,PostgresIntegrationTests,src/test/java/org/springframework/samples/petclinic/PostgresIntegrationTests.java,Duplicate Assert,0,,,,,No redundant checks of the same unchanged state were identified within a test method.
+S06,PostgresIntegrationTests,src/test/java/org/springframework/samples/petclinic/PostgresIntegrationTests.java,Magic Number Test,0,,,,,No qualifying unnamed numeric literal was identified in the declared test methods or their parameter annotations.
+S06,ValidatorTests,src/test/java/org/springframework/samples/petclinic/model/ValidatorTests.java,Assertion Roulette,1,shouldNotValidateWhenFirstNameEmpty,60,61,"assertThat(violation.getPropertyPath()).hasToString(""firstName"");
+		assertThat(violation.getMessage()).isEqualTo(""must not be blank"");",Multiple checks in this test lack individual diagnostic messages. See shouldNotValidateWhenFirstNameEmpty.
+S06,ValidatorTests,src/test/java/org/springframework/samples/petclinic/model/ValidatorTests.java,Conditional Test Logic,0,,,,,No qualifying control flow was identified in the declared test methods.
+S06,ValidatorTests,src/test/java/org/springframework/samples/petclinic/model/ValidatorTests.java,Duplicate Assert,0,,,,,No redundant checks of the same unchanged state were identified within a test method.
+S06,ValidatorTests,src/test/java/org/springframework/samples/petclinic/model/ValidatorTests.java,Magic Number Test,0,,,,,No qualifying unnamed numeric literal was identified in the declared test methods or their parameter annotations.
+S06,OwnerControllerTests,src/test/java/org/springframework/samples/petclinic/owner/OwnerControllerTests.java,Assertion Roulette,1,initCreationForm,113,115,".andExpect(status().isOk())
+			.andExpect(model().attributeExists(""owner""))
+			.andExpect(view().name(""owners/createOrUpdateOwnerForm""));",Multiple checks in this test lack individual diagnostic messages. See initCreationForm.
+S06,OwnerControllerTests,src/test/java/org/springframework/samples/petclinic/owner/OwnerControllerTests.java,Conditional Test Logic,1,processFindFormRedirectsOutOfBoundsPageToFirstPage,206,206,"for (int page : List.of(0, 2)) {",A for loop exercises out-of-bounds pages.
+S06,OwnerControllerTests,src/test/java/org/springframework/samples/petclinic/owner/OwnerControllerTests.java,Duplicate Assert,0,,,,,No redundant checks of the same unchanged state were identified within a test method.
+S06,OwnerControllerTests,src/test/java/org/springframework/samples/petclinic/owner/OwnerControllerTests.java,Magic Number Test,1,processCreationFormRejectsCityLongerThanColumn,146,146,".param(""city"", ""C"".repeat(81))",The invalid city is generated with length 81.
+S06,OwnerTests,src/test/java/org/springframework/samples/petclinic/owner/OwnerTests.java,Assertion Roulette,1,addPetAddsPersistedPet,34,35,"assertTrue(owner.getPets().contains(pet));
+		assertEquals(1, owner.getPets().size());",Multiple checks in this test lack individual diagnostic messages. See addPetAddsPersistedPet.
+S06,OwnerTests,src/test/java/org/springframework/samples/petclinic/owner/OwnerTests.java,Conditional Test Logic,0,,,,,No qualifying control flow was identified in the declared test methods.
+S06,OwnerTests,src/test/java/org/springframework/samples/petclinic/owner/OwnerTests.java,Duplicate Assert,0,,,,,No redundant checks of the same unchanged state were identified within a test method.
+S06,OwnerTests,src/test/java/org/springframework/samples/petclinic/owner/OwnerTests.java,Magic Number Test,1,addPetAddsPersistedPet,29,29,pet.setId(5);,The pet fixture is assigned ID 5.
+S06,PetControllerTests,src/test/java/org/springframework/samples/petclinic/owner/PetControllerTests.java,Assertion Roulette,1,initCreationForm,92,94,".andExpect(status().isOk())
+			.andExpect(view().name(""pets/createOrUpdatePetForm""))
+			.andExpect(model().attributeExists(""pet""));",Multiple checks in this test lack individual diagnostic messages. See initCreationForm.
+S06,PetControllerTests,src/test/java/org/springframework/samples/petclinic/owner/PetControllerTests.java,Conditional Test Logic,0,,,,,No qualifying control flow was identified in the declared test methods.
+S06,PetControllerTests,src/test/java/org/springframework/samples/petclinic/owner/PetControllerTests.java,Duplicate Assert,0,,,,,No redundant checks of the same unchanged state were identified within a test method.
+S06,PetControllerTests,src/test/java/org/springframework/samples/petclinic/owner/PetControllerTests.java,Magic Number Test,0,,,,,No qualifying unnamed numeric literal was identified in the declared test methods or their parameter annotations.
+S06,PetTypeFormatterTests,src/test/java/org/springframework/samples/petclinic/owner/PetTypeFormatterTests.java,Assertion Roulette,0,,,,,No test method contains two qualifying assertions without individual diagnostic messages.
+S06,PetTypeFormatterTests,src/test/java/org/springframework/samples/petclinic/owner/PetTypeFormatterTests.java,Conditional Test Logic,0,,,,,No qualifying control flow was identified in the declared test methods.
+S06,PetTypeFormatterTests,src/test/java/org/springframework/samples/petclinic/owner/PetTypeFormatterTests.java,Duplicate Assert,0,,,,,No redundant checks of the same unchanged state were identified within a test method.
+S06,PetTypeFormatterTests,src/test/java/org/springframework/samples/petclinic/owner/PetTypeFormatterTests.java,Magic Number Test,0,,,,,No qualifying unnamed numeric literal was identified in the declared test methods or their parameter annotations.
+S06,PetValidatorTests,src/test/java/org/springframework/samples/petclinic/owner/PetValidatorTests.java,Assertion Roulette,0,,,,,No test method contains two qualifying assertions without individual diagnostic messages.
+S06,PetValidatorTests,src/test/java/org/springframework/samples/petclinic/owner/PetValidatorTests.java,Conditional Test Logic,0,,,,,No qualifying control flow was identified in the declared test methods.
+S06,PetValidatorTests,src/test/java/org/springframework/samples/petclinic/owner/PetValidatorTests.java,Duplicate Assert,0,,,,,No redundant checks of the same unchanged state were identified within a test method.
+S06,PetValidatorTests,src/test/java/org/springframework/samples/petclinic/owner/PetValidatorTests.java,Magic Number Test,1,validateWithLongPetName,128,128,"pet.setName(""A"".repeat(31));",The invalid pet name is generated with length 31.
+S06,VisitControllerTests,src/test/java/org/springframework/samples/petclinic/owner/VisitControllerTests.java,Assertion Roulette,1,initNewVisitForm,70,72,"mockMvc.perform(get(""/owners/{ownerId}/pets/{petId}/visits/new"", TEST_OWNER_ID, TEST_PET_ID))
+			.andExpect(status().isOk())
+			.andExpect(view().name(""pets/createOrUpdateVisitForm""));",Multiple checks in this test lack individual diagnostic messages. See initNewVisitForm.
+S06,VisitControllerTests,src/test/java/org/springframework/samples/petclinic/owner/VisitControllerTests.java,Conditional Test Logic,0,,,,,No qualifying control flow was identified in the declared test methods.
+S06,VisitControllerTests,src/test/java/org/springframework/samples/petclinic/owner/VisitControllerTests.java,Duplicate Assert,0,,,,,No redundant checks of the same unchanged state were identified within a test method.
+S06,VisitControllerTests,src/test/java/org/springframework/samples/petclinic/owner/VisitControllerTests.java,Magic Number Test,1,processNewVisitFormHasErrorsWhenDescriptionIsTooLong,115,115,".param(""description"", ""a"".repeat(256)))",The overlong description is generated with length 256.
+S06,ClinicServiceTests,src/test/java/org/springframework/samples/petclinic/service/ClinicServiceTests.java,Assertion Roulette,1,shouldFindSingleOwnerWithPet,103,106,"assertThat(owner.getLastName()).startsWith(""Franklin"");
+		assertThat(owner.getPets()).hasSize(1);
+		assertThat(owner.getPets().get(0).getType()).isNotNull();
+		assertThat(owner.getPets().get(0).getType().getName()).isEqualTo(""cat"");",Multiple checks in this test lack individual diagnostic messages. See shouldFindSingleOwnerWithPet.
+S06,ClinicServiceTests,src/test/java/org/springframework/samples/petclinic/service/ClinicServiceTests.java,Conditional Test Logic,0,,,,,No qualifying control flow was identified in the declared test methods.
+S06,ClinicServiceTests,src/test/java/org/springframework/samples/petclinic/service/ClinicServiceTests.java,Duplicate Assert,0,,,,,No redundant checks of the same unchanged state were identified within a test method.
+S06,ClinicServiceTests,src/test/java/org/springframework/samples/petclinic/service/ClinicServiceTests.java,Magic Number Test,1,shouldFindVets,212,212,assertThat(vet.getNrOfSpecialties()).isEqualTo(2);,The vet is expected to have 2 specialties.
+S06,CrashControllerIntegrationTests,src/test/java/org/springframework/samples/petclinic/system/CrashControllerIntegrationTests.java,Assertion Roulette,1,triggerExceptionJson,65,70,"assertThat(body).containsKey(""timestamp"");
+				assertThat(body).containsKey(""status"");
+				assertThat(body).containsKey(""error"");
+				assertThat(body).containsEntry(""message"",
+						""Expected: controller used to showcase what happens when an exception is thrown"");
+				assertThat(body).containsEntry(""path"", ""/oups"");",Multiple checks in this test lack individual diagnostic messages. See triggerExceptionJson.
+S06,CrashControllerIntegrationTests,src/test/java/org/springframework/samples/petclinic/system/CrashControllerIntegrationTests.java,Conditional Test Logic,0,,,,,No qualifying control flow was identified in the declared test methods.
+S06,CrashControllerIntegrationTests,src/test/java/org/springframework/samples/petclinic/system/CrashControllerIntegrationTests.java,Duplicate Assert,0,,,,,No redundant checks of the same unchanged state were identified within a test method.
+S06,CrashControllerIntegrationTests,src/test/java/org/springframework/samples/petclinic/system/CrashControllerIntegrationTests.java,Magic Number Test,0,,,,,No qualifying unnamed numeric literal was identified in the declared test methods or their parameter annotations.
+S06,CrashControllerTests,src/test/java/org/springframework/samples/petclinic/system/CrashControllerTests.java,Assertion Roulette,0,,,,,No test method contains two qualifying assertions without individual diagnostic messages.
+S06,CrashControllerTests,src/test/java/org/springframework/samples/petclinic/system/CrashControllerTests.java,Conditional Test Logic,0,,,,,No qualifying control flow was identified in the declared test methods.
+S06,CrashControllerTests,src/test/java/org/springframework/samples/petclinic/system/CrashControllerTests.java,Duplicate Assert,0,,,,,No redundant checks of the same unchanged state were identified within a test method.
+S06,CrashControllerTests,src/test/java/org/springframework/samples/petclinic/system/CrashControllerTests.java,Magic Number Test,0,,,,,No qualifying unnamed numeric literal was identified in the declared test methods or their parameter annotations.
+S06,I18nPropertiesSyncTest,src/test/java/org/springframework/samples/petclinic/system/I18nPropertiesSyncTest.java,Assertion Roulette,0,,,,,No test method contains two qualifying assertions without individual diagnostic messages.
+S06,I18nPropertiesSyncTest,src/test/java/org/springframework/samples/petclinic/system/I18nPropertiesSyncTest.java,Conditional Test Logic,1,checkNonInternationalizedStrings,53,55,"for (Path file : files) {
+			List<String> lines = Files.readAllLines(file);
+			for (int i = 0; i < lines.size(); i++) {",The test uses nested for loops and if statements to inspect source files.
+S06,I18nPropertiesSyncTest,src/test/java/org/springframework/samples/petclinic/system/I18nPropertiesSyncTest.java,Duplicate Assert,0,,,,,No redundant checks of the same unchanged state were identified within a test method.
+S06,I18nPropertiesSyncTest,src/test/java/org/springframework/samples/petclinic/system/I18nPropertiesSyncTest.java,Magic Number Test,0,,,,,No qualifying unnamed numeric literal was identified in the declared test methods or their parameter annotations.
+S06,WelcomeControllerTests,src/test/java/org/springframework/samples/petclinic/system/WelcomeControllerTests.java,Assertion Roulette,1,welcome,40,40,"mockMvc.perform(get(""/"")).andExpect(status().isOk()).andExpect(view().name(""welcome""));",Multiple checks in this test lack individual diagnostic messages. See welcome.
+S06,WelcomeControllerTests,src/test/java/org/springframework/samples/petclinic/system/WelcomeControllerTests.java,Conditional Test Logic,0,,,,,No qualifying control flow was identified in the declared test methods.
+S06,WelcomeControllerTests,src/test/java/org/springframework/samples/petclinic/system/WelcomeControllerTests.java,Duplicate Assert,0,,,,,No redundant checks of the same unchanged state were identified within a test method.
+S06,WelcomeControllerTests,src/test/java/org/springframework/samples/petclinic/system/WelcomeControllerTests.java,Magic Number Test,0,,,,,No qualifying unnamed numeric literal was identified in the declared test methods or their parameter annotations.
+S06,VetControllerTests,src/test/java/org/springframework/samples/petclinic/vet/VetControllerTests.java,Assertion Roulette,1,showResourcesVetList,105,108,"ResultActions actions = mockMvc.perform(get(""/vets"").accept(MediaType.APPLICATION_JSON))
+			.andExpect(status().isOk());
+		actions.andExpect(content().contentType(MediaType.APPLICATION_JSON))
+			.andExpect(jsonPath(""$.vetList[0].id"").value(1));",Multiple checks in this test lack individual diagnostic messages. See showResourcesVetList.
+S06,VetControllerTests,src/test/java/org/springframework/samples/petclinic/vet/VetControllerTests.java,Conditional Test Logic,1,showVetListRedirectsOutOfBoundsPageToFirstPage,96,96,"for (int page : List.of(0, 2)) {",An enhanced for loop checks out-of-bounds pages.
+S06,VetControllerTests,src/test/java/org/springframework/samples/petclinic/vet/VetControllerTests.java,Duplicate Assert,0,,,,,No redundant checks of the same unchanged state were identified within a test method.
+S06,VetControllerTests,src/test/java/org/springframework/samples/petclinic/vet/VetControllerTests.java,Magic Number Test,0,,,,,No qualifying unnamed numeric literal was identified in the declared test methods or their parameter annotations.
+S06,VetTests,src/test/java/org/springframework/samples/petclinic/vet/VetTests.java,Assertion Roulette,1,serialization,36,38,"assertThat(other.getFirstName()).isEqualTo(vet.getFirstName());
+		assertThat(other.getLastName()).isEqualTo(vet.getLastName());
+		assertThat(other.getId()).isEqualTo(vet.getId());",Multiple checks in this test lack individual diagnostic messages. See serialization.
+S06,VetTests,src/test/java/org/springframework/samples/petclinic/vet/VetTests.java,Conditional Test Logic,0,,,,,No qualifying control flow was identified in the declared test methods.
+S06,VetTests,src/test/java/org/springframework/samples/petclinic/vet/VetTests.java,Duplicate Assert,0,,,,,No redundant checks of the same unchanged state were identified within a test method.
+S06,VetTests,src/test/java/org/springframework/samples/petclinic/vet/VetTests.java,Magic Number Test,1,serialization,33,33,vet.setId(123);,The serialized vet is assigned ID 123.

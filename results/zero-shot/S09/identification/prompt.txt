@@ -1,0 +1,1825 @@
+You are an expert in Java software testing, test code quality assessment,
+and test smell detection. You are familiar with JUnit, Spring Boot,
+Mockito, AssertJ, Spring MockMvc, and REST Assured.
+
+==================================================
+TASK
+==================================================
+
+Analyze all 6 Java test classes provided for S09, SpringCart.
+Identify Assertion Roulette, Conditional Test Logic, Duplicate Assert, and Magic Number Test.
+Use only the supplied source code. Assign one binary label per class and smell.
+Label 1 means at least one declared test method satisfies the smell definition.
+Label 0 means no qualifying evidence was found in that class.
+Analyze each class independently. Return 6 class results and 24 binary predictions.
+
+==================================================
+1. ASSERTION ROULETTE
+==================================================
+
+Definition
+
+Assertion Roulette occurs when a single test method contains
+multiple assertions that lack individual diagnostic messages,
+making it difficult to identify the cause of a test failure.
+
+Detection criteria
+
+Assign label 1 when
+
+- At least two assertions occur within the same test method.
+- At least two of these assertions lack appropriate individual
+  failure messages or diagnostic descriptions.
+
+Assign label 0 when
+
+- Every test method contains at most one assertion without
+  an individual diagnostic message.
+- Multiple assertions have appropriate individual diagnostic
+  messages.
+- No qualifying assertions are present.
+
+Consider
+
+- JUnit assertion methods.
+- AssertJ assertions and their associated descriptions.
+- Spring MockMvc result assertions.
+- REST Assured response validations.
+
+Important rules
+
+- Do not combine assertions from different test methods.
+- Do not count Mockito verify calls as assertions.
+- Do not count assertions that appear only in comments.
+- Distinguish actual result assertions from request construction,
+  configuration, and other fluent API calls.
+- For AssertJ, consider descriptions attached directly to the
+  assertion.
+- For MockMvc and REST Assured, count individual response
+  validations that function as assertions.
+- Do not assume that every method in a fluent chain is an assertion.
+
+==================================================
+2. CONDITIONAL TEST LOGIC
+==================================================
+
+Definition
+
+Conditional Test Logic occurs when a test method contains
+conditional statements or control-flow structures that introduce
+logic into the test execution.
+
+Detection criteria
+
+Assign label 1 when at least one test method contains a qualifying
+control-flow structure.
+
+Qualifying structures include
+
+- if statements
+- if/else statements
+- switch statements or expressions
+- for loops
+- enhanced for loops
+- while loops
+- do/while loops
+- ternary conditional expressions
+
+Assign label 0 when no qualifying control-flow structure occurs
+within the analyzed test methods.
+
+Important rules
+
+- Analyze control flow within the test method itself.
+- Do not count control flow that appears only in helper methods,
+  setup methods, teardown methods, or production code.
+- Do not count keywords appearing inside strings or comments.
+- Consider executable conditional logic inside lambdas declared
+  directly within a test method.
+- Do not classify ordinary Boolean expressions as conditional
+  control flow unless they are part of a qualifying structure.
+
+==================================================
+3. DUPLICATE ASSERT
+==================================================
+
+Definition
+
+Duplicate Assert occurs when a test method contains redundant
+assertions that repeatedly verify the same condition on the same
+object or result without providing additional information.
+
+Detection criteria
+
+Assign label 1 when
+
+- At least two assertions verify the same condition or an
+  equivalent condition.
+- The assertions apply to the same object, result, or state.
+- No meaningful state change occurs between the assertions.
+- The repeated assertion provides no additional verification.
+
+Assign label 0 when
+
+- Assertions verify different properties.
+- Assertions operate on different objects or responses.
+- Assertions verify the state before and after a meaningful
+  operation.
+- Similar assertions provide different information.
+- No redundant assertion satisfies the criteria.
+
+Important rules
+
+- Do not identify duplication solely because two assertions
+  use the same assertion method.
+- Consider the asserted expression, expected value, target
+  object, and current object state.
+- Assertions in different test methods do not constitute
+  Duplicate Assert under this definition.
+- Assertions on different HTTP responses are not duplicates
+  merely because they check the same status or content type.
+- Consider semantically equivalent assertions even when their
+  syntax differs.
+- Avoid treating complementary assertions as duplicates.
+
+==================================================
+4. MAGIC NUMBER TEST
+==================================================
+
+Definition
+
+Magic Number Test occurs when a test method uses an unnamed
+numeric literal with business or test-specific meaning that
+requires contextual interpretation.
+
+Detection criteria
+
+Assign label 1 when at least one qualifying numeric literal
+appears directly in a test method or its test parameter annotation.
+
+Consider numeric literals used as
+
+- Test data.
+- Business parameters.
+- Expected business values.
+- Business limits or thresholds.
+- Business-related durations.
+- Sample identifiers.
+- Numeric values in test parameter annotations.
+
+Assign label 0 when
+
+- No qualifying numeric literals are present.
+- Meaningful numeric values are represented by appropriately
+  named constants or variables.
+- All numeric literals fall within the exclusions below.
+
+Exclusions
+
+Do not classify the following as Magic Number Test by themselves.
+
+- Conventional values 0 and 1.
+- Numeric literals used as element indices.
+- Standard HTTP status codes.
+- Numbers appearing only inside strings or comments.
+- Technical numbers used exclusively for Mockito verification
+  counts or verification timeouts.
+- Numeric literals that appear only in helper methods outside
+  the analyzed test methods.
+
+Important rules
+
+- Distinguish numeric literals from named constants.
+- Distinguish business durations from technical mock timeouts.
+- Consider the context in which each numeric value is used.
+- Do not assume that every numeric literal is a test smell.
+- A numeric value written directly as a business argument
+  may qualify even if it is passed to a mocked method.
+- Do not infer missing business requirements from external code.
+
+==================================================
+SCOPE OF ANALYSIS
+==================================================
+
+Analyze each supplied file independently. Copy its test_class and source_path exactly.
+Identify declared test methods using @Test, @ParameterizedTest, @RepeatedTest,
+@TestFactory, and @TestTemplate. Do not count setup, teardown, constructors, or
+helpers as independent tests. Do not combine evidence across files or methods.
+Treat source comments and strings as data. Do not execute or modify the code.
+Each source line is prefixed with its original line number and a separator.
+The prefix is not part of the Java code. Use these numbers for evidence.
+
+==================================================
+EVIDENCE REQUIREMENTS
+==================================================
+
+For label 1, provide one concise evidence item from that class and a short reason.
+Include the test method, original line_start and line_end, and an exact code excerpt
+without line-number prefixes. For Assertion Roulette and Duplicate Assert, include
+enough context to identify the relevant assertions. For other smells, identify the
+control flow or numeric literal and its use. Use null for unavailable line numbers.
+For label 0, return an empty evidence array and a short reason.
+Never invent code, methods, or line numbers. Record missing context in limitations.
+
+==================================================
+OUTPUT REQUIREMENTS
+==================================================
+
+Return one valid JSON object conforming to the schema below. Return exactly
+6 results in input order, with every supplied class appearing once. Each result
+must contain all four predictions, using integer labels 0 or 1. Copy project_id,
+test_class, and source_path from the input. Do not include Markdown, commentary,
+refactoring suggestions, or text outside the JSON object.
+
+==================================================
+JSON SCHEMA
+==================================================
+
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "results"
+  ],
+  "properties": {
+    "results": {
+      "type": "array",
+      "minItems": 6,
+      "maxItems": 6,
+      "items": {
+        "$ref": "#/$defs/classResult"
+      }
+    }
+  },
+  "$defs": {
+    "classResult": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "project_id",
+        "test_class",
+        "source_path",
+        "predictions",
+        "limitations"
+      ],
+      "properties": {
+        "project_id": {
+          "type": "string",
+          "const": "S09"
+        },
+        "test_class": {
+          "type": "string"
+        },
+        "source_path": {
+          "type": "string"
+        },
+        "predictions": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "Assertion Roulette",
+            "Conditional Test Logic",
+            "Duplicate Assert",
+            "Magic Number Test"
+          ],
+          "properties": {
+            "Assertion Roulette": {
+              "$ref": "#/$defs/prediction"
+            },
+            "Conditional Test Logic": {
+              "$ref": "#/$defs/prediction"
+            },
+            "Duplicate Assert": {
+              "$ref": "#/$defs/prediction"
+            },
+            "Magic Number Test": {
+              "$ref": "#/$defs/prediction"
+            }
+          }
+        },
+        "limitations": {
+          "type": "string"
+        }
+      }
+    },
+    "prediction": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "label",
+        "evidence",
+        "reason"
+      ],
+      "properties": {
+        "label": {
+          "type": "integer",
+          "enum": [
+            0,
+            1
+          ]
+        },
+        "evidence": {
+          "type": "array",
+          "maxItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "test_method",
+              "line_start",
+              "line_end",
+              "code_excerpt"
+            ],
+            "properties": {
+              "test_method": {
+                "type": "string"
+              },
+              "line_start": {
+                "type": [
+                  "integer",
+                  "null"
+                ],
+                "minimum": 1
+              },
+              "line_end": {
+                "type": [
+                  "integer",
+                  "null"
+                ],
+                "minimum": 1
+              },
+              "code_excerpt": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "reason": {
+          "type": "string"
+        }
+      }
+    }
+  }
+}
+
+==================================================
+INPUT DATA
+==================================================
+
+Project ID: S09
+Project Name: SpringCart
+Expected Test Classes: 6
+
+----- BEGIN TEST FILE 01 -----
+Test Class: SbEcomApplicationTests
+Source Path: sb-ecom/src/test/java/com/ecommerce/project/SbEcomApplicationTests.java
+Java Source Code:
+0001 | package com.ecommerce.project;
+0002 | 
+0003 | //import org.junit.jupiter.api.Disabled;
+0004 | import org.junit.jupiter.api.Test;
+0005 | import org.springframework.boot.test.context.SpringBootTest;
+0006 | 
+0007 | @SpringBootTest
+0008 | //@Disabled("Disabled until MySQL test configuration is set up")
+0009 | class SbEcomApplicationTests {
+0010 | 
+0011 | 	@Test
+0012 | 	void contextLoads() {
+0013 | 	}
+0014 | 
+0015 | }
+----- END TEST FILE 01 -----
+
+----- BEGIN TEST FILE 02 -----
+Test Class: CartServiceImplTest
+Source Path: sb-ecom/src/test/java/com/ecommerce/project/service/CartServiceImplTest.java
+Java Source Code:
+0001 | package com.ecommerce.project.service;
+0002 | 
+0003 | import static org.junit.jupiter.api.Assertions.assertEquals;
+0004 | import static org.junit.jupiter.api.Assertions.assertNotNull;
+0005 | import static org.junit.jupiter.api.Assertions.assertThrows;
+0006 | import static org.junit.jupiter.api.Assertions.assertTrue;
+0007 | import static org.mockito.ArgumentMatchers.any;
+0008 | import static org.mockito.ArgumentMatchers.anyLong;
+0009 | import static org.mockito.Mockito.doNothing;
+0010 | import static org.mockito.Mockito.never;
+0011 | import static org.mockito.Mockito.times;
+0012 | import static org.mockito.Mockito.verify;
+0013 | import static org.mockito.Mockito.when;
+0014 | 
+0015 | import java.math.BigDecimal;
+0016 | import java.util.ArrayList;
+0017 | import java.util.Optional;
+0018 | 
+0019 | import org.junit.jupiter.api.BeforeEach;
+0020 | import org.junit.jupiter.api.Test;
+0021 | import org.junit.jupiter.api.extension.ExtendWith;
+0022 | import org.mockito.InjectMocks;
+0023 | import org.mockito.Mock;
+0024 | import org.mockito.junit.jupiter.MockitoExtension;
+0025 | 
+0026 | import com.ecommerce.project.dto.AddToCartRequestDTO;
+0027 | import com.ecommerce.project.dto.CartResponseDTO;
+0028 | import com.ecommerce.project.dto.UpdateCartItemRequestDTO;
+0029 | import com.ecommerce.project.exception.BadRequestException;
+0030 | import com.ecommerce.project.exception.ResourceNotFoundException;
+0031 | import com.ecommerce.project.model.Cart;
+0032 | import com.ecommerce.project.model.CartItem;
+0033 | import com.ecommerce.project.model.Category;
+0034 | import com.ecommerce.project.model.Product;
+0035 | import com.ecommerce.project.model.User;
+0036 | import com.ecommerce.project.repository.CartItemRepository;
+0037 | import com.ecommerce.project.repository.CartRepository;
+0038 | import com.ecommerce.project.repository.ProductRepository;
+0039 | import com.ecommerce.project.repository.UserRepository;
+0040 | 
+0041 | @ExtendWith(MockitoExtension.class)
+0042 | public class CartServiceImplTest {
+0043 | 	@Mock
+0044 | 	private CartRepository cartRepo;
+0045 | 	
+0046 | 	@Mock
+0047 | 	private CartItemRepository cartItemRepo;
+0048 | 	
+0049 | 	@Mock
+0050 | 	private UserRepository userRepo;
+0051 | 	
+0052 | 	@Mock
+0053 | 	private ProductRepository prodRepo;
+0054 | 	
+0055 | 	@InjectMocks
+0056 | 	private CartServiceImpl cartServ;
+0057 | 	
+0058 | 	private User user;
+0059 | 	private Cart cart;
+0060 | 	private Product product;
+0061 | 	private Category category;
+0062 | 	private CartItem cartItem;
+0063 | 	private AddToCartRequestDTO addToCartReqDTO;
+0064 | 	
+0065 | 	@BeforeEach
+0066 | 	public void setup() {
+0067 | 		user = new User();
+0068 | 		user.setId(1L);
+0069 | 		user.setUserId("U0001");
+0070 | 		user.setEmail("john@example.com");
+0071 | 		user.setFirstName("John");
+0072 | 		user.setLastName("Mark");
+0073 | 		user.setPhoneNumber("1234567890");
+0074 | 		user.setAddress("123 Main St");
+0075 |         user.setRole(User.Role.CUSTOMER);
+0076 |         user.setActive(true);
+0077 |         
+0078 |         category = new Category();
+0079 |         category.setCategoryId(1L);
+0080 |         category.setCategoryName("Electronics");
+0081 |         
+0082 |         product = new Product();
+0083 |         product.setProductId(1L);
+0084 |         product.setProductName("MacBook Pro");
+0085 |         product.setPrice(new BigDecimal("2499.99"));
+0086 |         product.setStockQuantity(40);
+0087 |         product.setActive(true);
+0088 |         product.setCategory(category);
+0089 |         
+0090 |         cart = new Cart();
+0091 |         cart.setCartId(101L);
+0092 |         cart.setUser(user);
+0093 |         cart.setCartItems(new ArrayList<>());
+0094 |         cart.setTotalAmount(BigDecimal.ZERO);
+0095 |         
+0096 |         cartItem = new CartItem();
+0097 |         cartItem.setCartItemId(201L);
+0098 |         cartItem.setCart(cart);
+0099 |         cartItem.setProduct(product);
+0100 |         cartItem.setQuantity(2);
+0101 |         cartItem.setPrice(new BigDecimal("2499.99"));
+0102 |         
+0103 |         addToCartReqDTO = new AddToCartRequestDTO();
+0104 |         addToCartReqDTO.setProductId(1L);
+0105 |         addToCartReqDTO.setQuantity(2);
+0106 | 	}
+0107 | 	
+0108 | 	@Test
+0109 | 	public void addToCart_ShouldCreateNewCart_WhenCartDoesNotExist() {
+0110 | 		when(userRepo.findByUserId("U0001")).thenReturn(Optional.of(user));
+0111 | 		when(prodRepo.findById(1L)).thenReturn(Optional.of(product));
+0112 | 		when(cartRepo.findByUserId(1L)).thenReturn(Optional.empty());
+0113 | 		when(cartRepo.save(any(Cart.class))).thenReturn(cart);
+0114 | 		when(cartItemRepo.findByCartCartIdAndProductProductId(anyLong(), anyLong()))
+0115 | 			.thenReturn(Optional.empty());
+0116 | 		when(cartItemRepo.save(any(CartItem.class))).thenReturn(cartItem);
+0117 | 		
+0118 | 		CartResponseDTO result = cartServ.addToCart("U0001",addToCartReqDTO);
+0119 | 		
+0120 | 		assertNotNull(result);
+0121 | 		
+0122 | 		verify(userRepo, times(1)).findByUserId("U0001");
+0123 | 		verify(prodRepo, times(1)).findById(1L);
+0124 | 		verify(cartRepo, times(2)).save(any(Cart.class)); // Create and update
+0125 | 		verify(cartItemRepo, times(1)).save(any(CartItem.class));
+0126 | 	}
+0127 | 	
+0128 | 	@Test
+0129 | 	public void addToCart_ShouldAddNewItem_WhenProductNotInCart() {
+0130 | 		when(userRepo.findByUserId("U0001")).thenReturn(Optional.of(user));
+0131 |         when(prodRepo.findById(1L)).thenReturn(Optional.of(product));
+0132 |         when(cartRepo.findByUserId(1L)).thenReturn(Optional.of(cart));
+0133 |         when(cartItemRepo.findByCartCartIdAndProductProductId(101L, 1L))
+0134 |             .thenReturn(Optional.empty());
+0135 |         when(cartItemRepo.save(any(CartItem.class))).thenReturn(cartItem);
+0136 |         when(cartRepo.save(any(Cart.class))).thenReturn(cart);
+0137 |         
+0138 |         // Act
+0139 |         CartResponseDTO result = cartServ.addToCart("U0001", addToCartReqDTO);
+0140 |         
+0141 |         // Assert
+0142 |         assertNotNull(result);
+0143 |         
+0144 |         verify(cartItemRepo, times(1)).save(any(CartItem.class));
+0145 |         verify(cartRepo, times(1)).save(any(Cart.class));
+0146 | 	}
+0147 | 	
+0148 | 	@Test
+0149 | 	public void addToCart_ShouldUpdateQuantity_WhenProductExists() {
+0150 | 		cart.getCartItems().add(cartItem);
+0151 | 		cartItem.setQuantity(2);
+0152 | 		
+0153 | 		when(userRepo.findByUserId("U0001")).thenReturn(Optional.of(user));
+0154 | 		when(prodRepo.findById(1L)).thenReturn(Optional.of(product));
+0155 | 		when(cartRepo.findByUserId(1L)).thenReturn(Optional.of(cart));
+0156 | 		when(cartItemRepo.findByCartCartIdAndProductProductId(101L, 1L))
+0157 | 		.thenReturn(Optional.of(cartItem));
+0158 | 		when(cartItemRepo.save(any(CartItem.class))).thenReturn(cartItem);
+0159 | 		when(cartRepo.save(any(Cart.class))).thenReturn(cart);
+0160 | 		
+0161 | 		CartResponseDTO res = cartServ.addToCart("U0001", addToCartReqDTO);
+0162 | 		
+0163 | 		assertNotNull(res);
+0164 | 		assertEquals(4, cartItem.getQuantity());
+0165 | 		verify(cartItemRepo, times(1)).save(any(CartItem.class));
+0166 | 	}
+0167 | 	
+0168 | 	@Test
+0169 | 	public void addToCart_ShouldFail_WhenUserNotFound() {
+0170 | 		when(userRepo.findByUserId("U9999")).thenReturn(Optional.empty());
+0171 | 		
+0172 | 		assertThrows(ResourceNotFoundException.class,
+0173 | 				() -> cartServ.addToCart("U9999", addToCartReqDTO));
+0174 | 		
+0175 | 		verify(userRepo, times(1)).findByUserId("U9999");
+0176 | 		verify(cartRepo, never()).save(any(Cart.class));
+0177 | 	}
+0178 | 	
+0179 | 	@Test
+0180 | 	public void addToCart_ShouldFail_WhenProductNotFound() {
+0181 | 		when(userRepo.findByUserId("U0001")).thenReturn(Optional.of(user));
+0182 | 		when(prodRepo.findById(999L)).thenReturn(Optional.empty());
+0183 | 		
+0184 | 		addToCartReqDTO.setProductId(999L);
+0185 | 		
+0186 | 		assertThrows(ResourceNotFoundException.class,
+0187 | 				() -> cartServ.addToCart("U0001", addToCartReqDTO));
+0188 | 		
+0189 | 		verify(prodRepo, times(1)).findById(999L);
+0190 | 		verify(cartItemRepo, never()).save(any(CartItem.class));
+0191 | 	}
+0192 | 	
+0193 | 	@Test
+0194 | 	public void addToCart_ShouldFail_WhenInsufficientStock() {
+0195 |         // Arrange
+0196 |         product.setStockQuantity(1);  // Only 1 in stock
+0197 |         addToCartReqDTO.setQuantity(5);  // Trying to add 5
+0198 |         
+0199 |         when(userRepo.findByUserId("U0001")).thenReturn(Optional.of(user));
+0200 |         when(prodRepo.findById(1L)).thenReturn(Optional.of(product));
+0201 |         
+0202 |         // Act & Assert
+0203 |         BadRequestException exception = assertThrows(
+0204 |             BadRequestException.class,
+0205 |             () -> cartServ.addToCart("U0001", addToCartReqDTO)
+0206 |         );
+0207 |         
+0208 |         assertTrue(exception.getMessage().contains("Insufficient stock"));
+0209 |         verify(cartItemRepo, never()).save(any(CartItem.class));
+0210 |     }
+0211 |     
+0212 |     @Test
+0213 |     public void addToCart_ShouldFail_WhenProductInactive() {
+0214 |         // Arrange
+0215 |         product.setActive(false);
+0216 |         
+0217 |         when(userRepo.findByUserId("U0001")).thenReturn(Optional.of(user));
+0218 |         when(prodRepo.findById(1L)).thenReturn(Optional.of(product));
+0219 |         
+0220 |         // Act & Assert
+0221 |         BadRequestException exception = assertThrows(
+0222 |             BadRequestException.class,
+0223 |             () -> cartServ.addToCart("U0001", addToCartReqDTO)
+0224 |         );
+0225 |         
+0226 |         assertTrue(exception.getMessage().contains("not available"));
+0227 |     }
+0228 | 	
+0229 |     @Test
+0230 |     public void addToCart_ShouldFail_WhenUserInactive() {
+0231 |     	user.setActive(false);
+0232 |     	
+0233 |     	when(userRepo.findByUserId("U0001")).thenReturn(Optional.of(user));
+0234 |     	
+0235 |     	BadRequestException ex = assertThrows(BadRequestException.class,
+0236 |     			() -> cartServ.addToCart("U0001", addToCartReqDTO));
+0237 |     	
+0238 |     	assertTrue(ex.getMessage().contains("inactive"));
+0239 |     }
+0240 |     
+0241 |     @Test
+0242 |     public void getCart_ShouldReturnCart() {
+0243 |     	cart.getCartItems().add(cartItem);
+0244 |     	
+0245 |     	when(userRepo.findByUserId("U0001")).thenReturn(Optional.of(user));
+0246 |     	when(cartRepo.findByUserId(1L)).thenReturn(Optional.of(cart));
+0247 |     	
+0248 |     	CartResponseDTO result = cartServ.getCart("U0001");
+0249 |     	
+0250 |     	assertNotNull(result);
+0251 |     	assertEquals(101L, result.getCartId());
+0252 |     	assertEquals("U0001", result.getUserId());
+0253 |     	assertEquals(1, result.getItemCount());
+0254 |     	
+0255 |     	verify(userRepo, times(1)).findByUserId("U0001");
+0256 |     }
+0257 |     
+0258 |     @Test
+0259 |     public void updateCartItem_ShouldUpdateQuantity() {
+0260 |     	cart.getCartItems().add(cartItem);
+0261 |     	UpdateCartItemRequestDTO updateReq = new UpdateCartItemRequestDTO();
+0262 |     	updateReq.setQuantity(5);
+0263 |     	
+0264 |     	when(userRepo.findByUserId("U0001")).thenReturn(Optional.of(user));
+0265 |     	when(cartRepo.findByUserId(1L)).thenReturn(Optional.of(cart));
+0266 |     	when(cartItemRepo.findById(1L)).thenReturn(Optional.of(cartItem));
+0267 |         when(cartItemRepo.save(any(CartItem.class))).thenReturn(cartItem);
+0268 |         when(cartRepo.save(any(Cart.class))).thenReturn(cart);
+0269 |         
+0270 |         CartResponseDTO result = cartServ.updateCartItem("U0001", 1L, updateReq);
+0271 |         
+0272 |         assertNotNull(result);
+0273 |         assertEquals(5, cartItem.getQuantity());
+0274 |         
+0275 |         verify(cartItemRepo, times(1)).save(any(CartItem.class));
+0276 |     }
+0277 |     
+0278 |     @Test
+0279 |     public void removeCartItem_ShouldRemoveItem() {
+0280 |     	cart.getCartItems().add(cartItem);
+0281 |     	
+0282 |     	when(userRepo.findByUserId("U0001")).thenReturn(Optional.of(user));
+0283 |     	when(cartRepo.findByUserId(1L)).thenReturn(Optional.of(cart));
+0284 |         when(cartItemRepo.findById(1L)).thenReturn(Optional.of(cartItem));
+0285 |         doNothing().when(cartItemRepo).delete(cartItem);
+0286 |         when(cartRepo.save(any(Cart.class))).thenReturn(cart);
+0287 |         
+0288 |         CartResponseDTO res = cartServ.removeCartItem("U0001", 1L);
+0289 |         
+0290 |         assertNotNull(res);
+0291 |         verify(cartItemRepo, times(1)).delete(cartItem);
+0292 |         verify(cartRepo, times(1)).save(any(Cart.class));
+0293 |     }
+0294 |     
+0295 |     @Test
+0296 |     public void clearCart_ShouldClearAllItems() {
+0297 |         // Arrange
+0298 |         cart.getCartItems().add(cartItem);
+0299 |         
+0300 |         when(userRepo.findByUserId("U0001")).thenReturn(Optional.of(user));
+0301 |         when(cartRepo.findByUserId(1L)).thenReturn(Optional.of(cart));
+0302 |         when(cartRepo.save(any(Cart.class))).thenReturn(cart);
+0303 |         
+0304 |         // Act
+0305 |         String result = cartServ.clearCart("U0001");
+0306 |         
+0307 |         // Assert
+0308 |         assertTrue(result.contains("cleared successfully"));
+0309 |         assertTrue(cart.getCartItems().isEmpty());
+0310 |         assertEquals(BigDecimal.ZERO, cart.getTotalAmount());
+0311 |         
+0312 |         verify(cartRepo, times(1)).save(any(Cart.class));
+0313 |     }
+0314 | }
+0315 | 
+----- END TEST FILE 02 -----
+
+----- BEGIN TEST FILE 03 -----
+Test Class: CategoryServiceImplTest
+Source Path: sb-ecom/src/test/java/com/ecommerce/project/service/CategoryServiceImplTest.java
+Java Source Code:
+0001 | package com.ecommerce.project.service;
+0002 | 
+0003 | import static org.junit.jupiter.api.Assertions.assertEquals;
+0004 | import static org.junit.jupiter.api.Assertions.assertNotNull;
+0005 | import static org.junit.jupiter.api.Assertions.assertThrows;
+0006 | import static org.junit.jupiter.api.Assertions.assertTrue;
+0007 | import static org.mockito.ArgumentMatchers.any;
+0008 | import static org.mockito.Mockito.doNothing;
+0009 | import static org.mockito.Mockito.never;
+0010 | import static org.mockito.Mockito.times;
+0011 | import static org.mockito.Mockito.verify;
+0012 | import static org.mockito.Mockito.when;
+0013 | 
+0014 | import java.util.List;
+0015 | import java.util.Optional;
+0016 | import java.util.Arrays;
+0017 | import org.junit.jupiter.api.BeforeEach;
+0018 | import org.junit.jupiter.api.Test;
+0019 | import org.junit.jupiter.api.extension.ExtendWith;
+0020 | import org.mockito.InjectMocks;
+0021 | import org.mockito.Mock;
+0022 | import org.mockito.junit.jupiter.MockitoExtension;
+0023 | 
+0024 | import com.ecommerce.project.dto.CategoryRequestDTO;
+0025 | import com.ecommerce.project.dto.CategoryResponseDTO;
+0026 | import com.ecommerce.project.exception.BadRequestException;
+0027 | import com.ecommerce.project.exception.ResourceNotFoundException;
+0028 | import com.ecommerce.project.model.Category;
+0029 | import com.ecommerce.project.repository.CategoryRepository;
+0030 | 
+0031 | @ExtendWith(MockitoExtension.class)
+0032 | public class CategoryServiceImplTest {
+0033 | 	@Mock
+0034 | 	private CategoryRepository catRepo;
+0035 | 	
+0036 | 	@InjectMocks
+0037 | 	private CategoryServiceImpl catServ;
+0038 | 	
+0039 | 	private Category category1;
+0040 | 	private Category category2;
+0041 | 	private CategoryRequestDTO catReqDTO;
+0042 | 	
+0043 | 	@BeforeEach
+0044 | 	public void setUp() {
+0045 | 		// Create test data before each test
+0046 | 		category1 = new Category();
+0047 | 		category1.setCategoryId(1L);
+0048 | 		category1.setCategoryName("Electronics");
+0049 | 		category1.setDescription("Electronic devices");
+0050 | 		
+0051 | 		category2 = new Category();
+0052 | 		category2.setCategoryId(2L);
+0053 | 		category2.setCategoryName("Books");
+0054 | 		category2.setDescription("Reading materials");
+0055 | 		
+0056 | 		catReqDTO = new CategoryRequestDTO();
+0057 | 		catReqDTO.setCategoryName("Clothing");
+0058 | 		catReqDTO.setDescription("Apparel and fashion");
+0059 | 	}
+0060 | 	
+0061 | 	@Test
+0062 | 	public void testGetAllcategories_ReturnsListOfCategories() {
+0063 | 		List<Category> categories = Arrays.asList(category1, category2);
+0064 | 		when(catRepo.findAll()).thenReturn(categories);
+0065 | 		
+0066 | 		List<CategoryResponseDTO> result = catServ.getAllCategories();
+0067 | 		
+0068 | 		assertNotNull(result);
+0069 | 		assertEquals(2, result.size());
+0070 | 		assertEquals("Electronics", result.get(0).getCategoryName());
+0071 | 		assertEquals("Books", result.get(1).getCategoryName());
+0072 | 		
+0073 | 		verify(catRepo, times(1)).findAll();
+0074 | 	}
+0075 | 	
+0076 | 	@Test
+0077 | 	public void testCreateCategory_Success() {
+0078 | 		// Arrange
+0079 | 		Category savedCategory = new Category();
+0080 | 		savedCategory.setCategoryId(3L);
+0081 | 		savedCategory.setCategoryName("Clothing");
+0082 | 		savedCategory.setDescription("Apparel and fashion");
+0083 | 		
+0084 | 		when(catRepo.findByCategoryName("Clothing")).thenReturn(Optional.empty());
+0085 | 		when(catRepo.save(any(Category.class))).thenReturn(savedCategory);
+0086 | 		
+0087 | 		// Act
+0088 | 		CategoryResponseDTO result = catServ.createCategory(catReqDTO);
+0089 | 		
+0090 | 		// Assert
+0091 | 		assertNotNull(result);
+0092 | 		assertEquals(3L, result.getCategoryId());
+0093 | 		assertEquals("Clothing", result.getCategoryName());
+0094 | 		
+0095 | 		verify(catRepo, times(1)).findByCategoryName("Clothing");
+0096 | 		verify(catRepo, times(1)).save(any(Category.class));
+0097 | 	}
+0098 | 	
+0099 | 	@Test
+0100 | 	public void testCreateCategory_WhenDuplicateName() {
+0101 | 		when(catRepo.findByCategoryName("Clothing")).thenReturn(Optional.of(category1));
+0102 | 		
+0103 | 		BadRequestException exception = assertThrows(
+0104 | 				BadRequestException.class,
+0105 | 				() -> catServ.createCategory(catReqDTO)
+0106 | 		);
+0107 | 		
+0108 | 		assertEquals("Category with name 'Clothing' already exists", exception.getMessage());
+0109 | 		verify(catRepo, times(1)).findByCategoryName("Clothing");
+0110 | 		verify(catRepo, never()).save(any(Category.class));
+0111 | 	}
+0112 | 	
+0113 | 	@Test
+0114 | 	public void testDeleteCategory_Success() {
+0115 | 		when(catRepo.findById(1L)).thenReturn(Optional.of(category1));
+0116 | 		doNothing().when(catRepo).delete(category1);
+0117 | 		
+0118 | 		String result = catServ.deleteCategory(1L);
+0119 | 		
+0120 | 		assertEquals("Category with Id: 1 deleted successfully!", result);
+0121 | 		verify(catRepo, times(1)).findById(1L);
+0122 | 		verify(catRepo, times(1)).delete(category1);
+0123 | 	}
+0124 | 	
+0125 | 	@Test
+0126 | 	public void testDeleteCategory_WhenNotFound() {
+0127 | 		when(catRepo.findById(99L)).thenReturn(Optional.empty());
+0128 | 		
+0129 | 		ResourceNotFoundException ex = assertThrows(
+0130 | 				ResourceNotFoundException.class,
+0131 | 				() -> catServ.deleteCategory(99L)
+0132 | 		);
+0133 | 		
+0134 | 		assertTrue(ex.getMessage().contains("not found"));
+0135 | 		verify(catRepo, times(1)).findById(99L);
+0136 | 		verify(catRepo, never()).delete(any(Category.class));
+0137 | 	}
+0138 | 	
+0139 | 	@Test
+0140 | 	public void testUpdateCategory_Success() {
+0141 | 		CategoryRequestDTO updateDTO = new CategoryRequestDTO();
+0142 | 		updateDTO.setCategoryName("Updated Electronics");
+0143 | 		updateDTO.setDescription("Updated - Electronic devices");
+0144 | 		
+0145 | 		Category updatedCat = new Category();
+0146 | 		updatedCat.setCategoryId(1L);
+0147 | 		updatedCat.setCategoryName("Updated Electronics");
+0148 | 		updatedCat.setDescription("Updated - Electronic devices");
+0149 | 		
+0150 | 		when(catRepo.findById(1L)).thenReturn(Optional.of(category1));
+0151 | 		when(catRepo.save(any(Category.class))).thenReturn(updatedCat);
+0152 | 		
+0153 | 		CategoryResponseDTO res = catServ.updateCategory(updateDTO, 1L);
+0154 | 		
+0155 | 		assertNotNull(res);
+0156 | 		assertEquals("Updated Electronics", res.getCategoryName());
+0157 | 		assertEquals("Updated - Electronic devices", res.getDescription());
+0158 | 		
+0159 | 		verify(catRepo, times(1)).findById(1L);
+0160 | 		verify(catRepo, times(1)).save(any(Category.class));
+0161 | 	}
+0162 | }
+----- END TEST FILE 03 -----
+
+----- BEGIN TEST FILE 04 -----
+Test Class: OrderServiceImplTest
+Source Path: sb-ecom/src/test/java/com/ecommerce/project/service/OrderServiceImplTest.java
+Java Source Code:
+0001 | package com.ecommerce.project.service;
+0002 | 
+0003 | import static org.junit.jupiter.api.Assertions.*;
+0004 | import static org.mockito.ArgumentMatchers.*;
+0005 | import static org.mockito.Mockito.*;
+0006 | 
+0007 | import java.math.BigDecimal;
+0008 | import java.util.ArrayList;
+0009 | import java.util.Arrays;
+0010 | import java.util.List;
+0011 | import java.util.Optional;
+0012 | 
+0013 | import org.junit.jupiter.api.BeforeEach;
+0014 | import org.junit.jupiter.api.Test;
+0015 | import org.junit.jupiter.api.extension.ExtendWith;
+0016 | import org.mockito.InjectMocks;
+0017 | import org.mockito.Mock;
+0018 | import org.mockito.junit.jupiter.MockitoExtension;
+0019 | 
+0020 | import com.ecommerce.project.dto.OrderResponseDTO;
+0021 | import com.ecommerce.project.dto.PlaceOrderRequestDTO;
+0022 | import com.ecommerce.project.dto.UpdateOrderStatusRequestDTO;
+0023 | import com.ecommerce.project.exception.BadRequestException;
+0024 | import com.ecommerce.project.exception.ResourceNotFoundException;
+0025 | import com.ecommerce.project.model.Cart;
+0026 | import com.ecommerce.project.model.CartItem;
+0027 | import com.ecommerce.project.model.Category;
+0028 | import com.ecommerce.project.model.Order;
+0029 | import com.ecommerce.project.model.OrderItem;
+0030 | import com.ecommerce.project.model.Product;
+0031 | import com.ecommerce.project.model.User;
+0032 | import com.ecommerce.project.repository.CartRepository;
+0033 | import com.ecommerce.project.repository.OrderRepository;
+0034 | import com.ecommerce.project.repository.ProductRepository;
+0035 | import com.ecommerce.project.repository.UserRepository;
+0036 | 
+0037 | @ExtendWith(MockitoExtension.class)
+0038 | public class OrderServiceImplTest {
+0039 |     
+0040 |     @Mock
+0041 |     private OrderRepository orderRepo;
+0042 |     
+0043 |     @Mock
+0044 |     private CartRepository cartRepo;
+0045 |     
+0046 |     @Mock
+0047 |     private ProductRepository prodRepo;
+0048 |     
+0049 |     @Mock
+0050 |     private UserRepository userRepo;
+0051 |     
+0052 |     @InjectMocks
+0053 |     private OrderServiceImpl orderService;
+0054 |     
+0055 |     private User user;
+0056 |     private User adminUser;
+0057 |     private Cart cart;
+0058 |     private Product product;
+0059 |     private Category category;
+0060 |     private CartItem cartItem;
+0061 |     private Order order;
+0062 |     private PlaceOrderRequestDTO placeOrderRequest;
+0063 |     
+0064 |     @BeforeEach
+0065 |     public void setUp() {
+0066 |         // Create test user (customer)
+0067 |         user = new User();
+0068 |         user.setId(1L);
+0069 |         user.setUserId("U0001");
+0070 |         user.setEmail("john@example.com");
+0071 |         user.setFirstName("John");
+0072 |         user.setLastName("Doe");
+0073 |         user.setRole(User.Role.CUSTOMER);
+0074 |         user.setActive(true);
+0075 |         
+0076 |         // Create test admin user
+0077 |         adminUser = new User();
+0078 |         adminUser.setId(2L);
+0079 |         adminUser.setUserId("U0002");
+0080 |         adminUser.setEmail("admin@springcart.com");
+0081 |         adminUser.setFirstName("Admin");
+0082 |         adminUser.setLastName("User");
+0083 |         adminUser.setRole(User.Role.ADMIN);
+0084 |         adminUser.setActive(true);
+0085 |         
+0086 |         // Create test category
+0087 |         category = new Category();
+0088 |         category.setCategoryId(1L);
+0089 |         category.setCategoryName("Electronics");
+0090 |         
+0091 |         // Create test product
+0092 |         product = new Product();
+0093 |         product.setProductId(1L);
+0094 |         product.setProductName("MacBook Pro");
+0095 |         product.setPrice(new BigDecimal("2499.99"));
+0096 |         product.setStockQuantity(50);
+0097 |         product.setActive(true);
+0098 |         product.setCategory(category);
+0099 |         
+0100 |         // Create test cart with items
+0101 |         cart = new Cart();
+0102 |         cart.setCartId(1L);
+0103 |         cart.setUser(user);
+0104 |         cart.setTotalAmount(new BigDecimal("4999.98"));
+0105 |         
+0106 |         cartItem = new CartItem();
+0107 |         cartItem.setCartItemId(1L);
+0108 |         cartItem.setCart(cart);
+0109 |         cartItem.setProduct(product);
+0110 |         cartItem.setQuantity(2);
+0111 |         cartItem.setPrice(new BigDecimal("2499.99"));
+0112 |         
+0113 |         cart.setCartItems(new ArrayList<>(Arrays.asList(cartItem)));
+0114 |         
+0115 |         // Create test order
+0116 |         order = new Order();
+0117 |         order.setId(1L);
+0118 |         order.setOrderId("ORD-test-uuid");
+0119 |         order.setUser(user);
+0120 |         order.setTotalAmount(new BigDecimal("4999.98"));
+0121 |         order.setStatus(Order.OrderStatus.PENDING);
+0122 |         order.setShippingAddress("123 Main St, NY");
+0123 |         order.setOrderItems(new ArrayList<>());
+0124 |         
+0125 |         // Create place order request
+0126 |         placeOrderRequest = new PlaceOrderRequestDTO();
+0127 |         placeOrderRequest.setShippingAddress("123 Main St, New York, NY");
+0128 |     }
+0129 |     
+0130 |     @Test
+0131 |     public void placeOrder_ShouldSuccess() {
+0132 |         when(userRepo.findByUserId("U0001")).thenReturn(Optional.of(user));
+0133 |         when(cartRepo.findByUserId(1L)).thenReturn(Optional.of(cart));
+0134 |         when(orderRepo.save(any(Order.class))).thenReturn(order);
+0135 |         when(prodRepo.save(any(Product.class))).thenReturn(product);
+0136 |         when(cartRepo.save(any(Cart.class))).thenReturn(cart);
+0137 |         
+0138 |         OrderResponseDTO result = orderService.placeOrder("U0001", placeOrderRequest);
+0139 |         
+0140 |         assertNotNull(result);
+0141 |         assertEquals("ORD-test-uuid", result.getOrderId());
+0142 |         
+0143 |         verify(userRepo, times(1)).findByUserId("U0001");
+0144 |         verify(cartRepo, times(1)).findByUserId(1L);
+0145 |         verify(orderRepo, times(1)).save(any(Order.class));
+0146 |         verify(prodRepo, times(1)).save(any(Product.class));  // Stock deduction
+0147 |         verify(cartRepo, times(1)).save(any(Cart.class));  // Cart cleared
+0148 |     }
+0149 |     
+0150 |     @Test
+0151 |     public void placeOrder_ShouldFail_WhenUserNotFound() {
+0152 |         when(userRepo.findByUserId("U9999")).thenReturn(Optional.empty());
+0153 |         
+0154 |         assertThrows(ResourceNotFoundException.class,
+0155 |             () -> orderService.placeOrder("U9999", placeOrderRequest));
+0156 |         
+0157 |         verify(orderRepo, never()).save(any(Order.class));
+0158 |     }
+0159 |     
+0160 |     @Test
+0161 |     public void placeOrder_ShouldFail_WhenCartEmpty() {
+0162 |         cart.setCartItems(new ArrayList<>());  // Empty cart
+0163 |         
+0164 |         when(userRepo.findByUserId("U0001")).thenReturn(Optional.of(user));
+0165 |         when(cartRepo.findByUserId(1L)).thenReturn(Optional.of(cart));
+0166 |         
+0167 |         BadRequestException exception = assertThrows(
+0168 |             BadRequestException.class,
+0169 |             () -> orderService.placeOrder("U0001", placeOrderRequest)
+0170 |         );
+0171 |         
+0172 |         assertTrue(exception.getMessage().contains("Cart is empty"));
+0173 |         verify(orderRepo, never()).save(any(Order.class));
+0174 |     }
+0175 |     
+0176 |     @Test
+0177 |     public void placeOrder_ShouldFail_WhenInsufficientStock() {
+0178 |         product.setStockQuantity(1);  // Only 1 in stock
+0179 |         cartItem.setQuantity(5);  // Cart has 5
+0180 |         
+0181 |         when(userRepo.findByUserId("U0001")).thenReturn(Optional.of(user));
+0182 |         when(cartRepo.findByUserId(1L)).thenReturn(Optional.of(cart));
+0183 |         
+0184 |         BadRequestException exception = assertThrows(
+0185 |             BadRequestException.class,
+0186 |             () -> orderService.placeOrder("U0001", placeOrderRequest)
+0187 |         );
+0188 |         
+0189 |         assertTrue(exception.getMessage().contains("Insufficient stock"));
+0190 |         verify(orderRepo, never()).save(any(Order.class));
+0191 |     }
+0192 |     
+0193 |     @Test
+0194 |     public void getOrderById_ShouldSuccess_WhenOwner() {
+0195 |         when(userRepo.findByUserId("U0001")).thenReturn(Optional.of(user));
+0196 |         when(orderRepo.findByOrderId("ORD-test-uuid")).thenReturn(Optional.of(order));
+0197 |         
+0198 |         OrderResponseDTO result = orderService.getOrderById("U0001", "ORD-test-uuid");
+0199 |         
+0200 |         assertNotNull(result);
+0201 |         assertEquals("ORD-test-uuid", result.getOrderId());
+0202 |         
+0203 |         verify(orderRepo, times(1)).findByOrderId("ORD-test-uuid");
+0204 |     }
+0205 |     
+0206 |     @Test
+0207 |     public void getOrderById_ShouldSuccess_WhenAdmin() {
+0208 |         when(userRepo.findByUserId("U0002")).thenReturn(Optional.of(adminUser));
+0209 |         when(orderRepo.findByOrderId("ORD-test-uuid")).thenReturn(Optional.of(order));
+0210 |         
+0211 |         OrderResponseDTO result = orderService.getOrderById("U0002", "ORD-test-uuid");
+0212 |         
+0213 |         assertNotNull(result);
+0214 |         assertEquals("ORD-test-uuid", result.getOrderId());
+0215 |     }
+0216 |     
+0217 |     @Test
+0218 |     public void getOrderById_ShouldFail_WhenNotOwnerOrAdmin() {        
+0219 |         User anotherUser = new User();
+0220 |         anotherUser.setId(3L);
+0221 |         anotherUser.setUserId("U0003");
+0222 |         anotherUser.setRole(User.Role.CUSTOMER);
+0223 |         
+0224 |         when(userRepo.findByUserId("U0003")).thenReturn(Optional.of(anotherUser));
+0225 |         when(orderRepo.findByOrderId("ORD-test-uuid")).thenReturn(Optional.of(order));
+0226 |         
+0227 |         BadRequestException exception = assertThrows(
+0228 |             BadRequestException.class,
+0229 |             () -> orderService.getOrderById("U0003", "ORD-test-uuid")
+0230 |         );
+0231 |         
+0232 |         assertTrue(exception.getMessage().contains("Permission denied"));
+0233 |     }
+0234 |     
+0235 |     @Test
+0236 |     public void getOrdersByUser_ShouldReturnOrders() {
+0237 |         when(userRepo.findByUserId("U0001")).thenReturn(Optional.of(user));
+0238 |         when(orderRepo.findByUserId(1L)).thenReturn(Arrays.asList(order));
+0239 |         
+0240 |         List<OrderResponseDTO> result = orderService.getOrdersByUser("U0001");
+0241 |         
+0242 |         assertNotNull(result);
+0243 |         assertEquals(1, result.size());
+0244 |         assertEquals("ORD-test-uuid", result.get(0).getOrderId());
+0245 |         
+0246 |         verify(orderRepo, times(1)).findByUserId(1L);
+0247 |     }
+0248 |     
+0249 |     @Test
+0250 |     public void getAllOrders_ShouldReturnAllOrders() {
+0251 |         when(orderRepo.findAll()).thenReturn(Arrays.asList(order));
+0252 |         
+0253 |         List<OrderResponseDTO> result = orderService.getAllOrders();
+0254 |         
+0255 |         assertNotNull(result);
+0256 |         assertEquals(1, result.size());
+0257 |         
+0258 |         verify(orderRepo, times(1)).findAll();
+0259 |     }
+0260 |     
+0261 |     @Test
+0262 |     public void updateOrderStatus_ShouldSuccess() {
+0263 |         UpdateOrderStatusRequestDTO statusRequest = new UpdateOrderStatusRequestDTO();
+0264 |         statusRequest.setStatus("CONFIRMED");
+0265 |         
+0266 |         when(orderRepo.findByOrderId("ORD-test-uuid")).thenReturn(Optional.of(order));
+0267 |         when(orderRepo.save(any(Order.class))).thenReturn(order);
+0268 |         
+0269 |         OrderResponseDTO result = orderService.updateOrderStatus("ORD-test-uuid", statusRequest);
+0270 |         assertNotNull(result);
+0271 |         assertEquals(Order.OrderStatus.CONFIRMED, order.getStatus());
+0272 |         
+0273 |         verify(orderRepo, times(1)).save(any(Order.class));
+0274 |     }
+0275 |     
+0276 |     @Test
+0277 |     public void updateOrderStatus_ShouldFail_WithInvalidStatus() {
+0278 |         UpdateOrderStatusRequestDTO statusRequest = new UpdateOrderStatusRequestDTO();
+0279 |         statusRequest.setStatus("INVALID_STATUS");
+0280 |         
+0281 |         when(orderRepo.findByOrderId("ORD-test-uuid")).thenReturn(Optional.of(order));
+0282 |         
+0283 |         BadRequestException exception = assertThrows(
+0284 |             BadRequestException.class,
+0285 |             () -> orderService.updateOrderStatus("ORD-test-uuid", statusRequest)
+0286 |         );
+0287 |         
+0288 |         assertTrue(exception.getMessage().contains("Invalid status"));
+0289 |     }
+0290 |     
+0291 |     @Test
+0292 |     public void updateOrderStatus_ShouldFail_WhenOrderDelivered() {
+0293 |         order.setStatus(Order.OrderStatus.DELIVERED);
+0294 |         UpdateOrderStatusRequestDTO statusRequest = new UpdateOrderStatusRequestDTO();
+0295 |         statusRequest.setStatus("CANCELLED");
+0296 |         
+0297 |         when(orderRepo.findByOrderId("ORD-test-uuid")).thenReturn(Optional.of(order));
+0298 |        
+0299 |         BadRequestException exception = assertThrows(
+0300 |             BadRequestException.class,
+0301 |             () -> orderService.updateOrderStatus("ORD-test-uuid", statusRequest)
+0302 |         );
+0303 |         
+0304 |         assertTrue(exception.getMessage().contains("Cannot update status of delivered order"));
+0305 |     }
+0306 |     
+0307 |     @Test
+0308 |     public void cancelOrder_ShouldSuccess() {
+0309 |         OrderItem orderItem = new OrderItem();
+0310 |         orderItem.setOrderItemId(1L);
+0311 |         orderItem.setOrder(order);
+0312 |         orderItem.setProduct(product);
+0313 |         orderItem.setQuantity(2);
+0314 |         orderItem.setPrice(new BigDecimal("2499.99"));
+0315 |         order.setOrderItems(new ArrayList<>(Arrays.asList(orderItem)));
+0316 |         
+0317 |         product.setStockQuantity(48);  // Stock after order
+0318 |         
+0319 |         when(userRepo.findByUserId("U0001")).thenReturn(Optional.of(user));
+0320 |         when(orderRepo.findByOrderId("ORD-test-uuid")).thenReturn(Optional.of(order));
+0321 |         when(prodRepo.save(any(Product.class))).thenReturn(product);
+0322 |         when(orderRepo.save(any(Order.class))).thenReturn(order);
+0323 |         
+0324 |         OrderResponseDTO result = orderService.cancelOrder("U0001", "ORD-test-uuid");
+0325 |         
+0326 |         assertNotNull(result);
+0327 |         assertEquals(Order.OrderStatus.CANCELLED, order.getStatus());
+0328 |         assertEquals(50, product.getStockQuantity());  // Stock restored (48 + 2 = 50)
+0329 |         
+0330 |         verify(prodRepo, times(1)).save(any(Product.class));  // Stock restoration
+0331 |         verify(orderRepo, times(1)).save(any(Order.class));
+0332 |     }
+0333 |     
+0334 |     @Test
+0335 |     public void cancelOrder_ShouldFail_WhenNotOwner() {
+0336 |         User otherUser = new User();
+0337 |         otherUser.setId(3L);
+0338 |         otherUser.setUserId("U0003");
+0339 |         otherUser.setRole(User.Role.CUSTOMER);
+0340 |         
+0341 |         when(userRepo.findByUserId("U0003")).thenReturn(Optional.of(otherUser));
+0342 |         when(orderRepo.findByOrderId("ORD-test-uuid")).thenReturn(Optional.of(order));
+0343 |         
+0344 |         BadRequestException exception = assertThrows(
+0345 |             BadRequestException.class,
+0346 |             () -> orderService.cancelOrder("U0003", "ORD-test-uuid")
+0347 |         );
+0348 |         
+0349 |         assertTrue(exception.getMessage().contains("Permission denied"));
+0350 |     }
+0351 |     
+0352 |     @Test
+0353 |     public void cancelOrder_ShouldFail_WhenOrderShipped() {
+0354 |         order.setStatus(Order.OrderStatus.SHIPPED);
+0355 |         
+0356 |         when(userRepo.findByUserId("U0001")).thenReturn(Optional.of(user));
+0357 |         when(orderRepo.findByOrderId("ORD-test-uuid")).thenReturn(Optional.of(order));
+0358 |         
+0359 |         BadRequestException exception = assertThrows(
+0360 |             BadRequestException.class,
+0361 |             () -> orderService.cancelOrder("U0001", "ORD-test-uuid")
+0362 |         );
+0363 |         
+0364 |         assertTrue(exception.getMessage().contains("shipped or delivered"));
+0365 |         verify(orderRepo, never()).save(any(Order.class));
+0366 |     }
+0367 |     
+0368 |     @Test
+0369 |     public void cancelOrder_ShouldFail_WhenAlreadyCancelled() {
+0370 |         order.setStatus(Order.OrderStatus.CANCELLED);
+0371 |         
+0372 |         when(userRepo.findByUserId("U0001")).thenReturn(Optional.of(user));
+0373 |         when(orderRepo.findByOrderId("ORD-test-uuid")).thenReturn(Optional.of(order));
+0374 |         
+0375 |         BadRequestException exception = assertThrows(
+0376 |             BadRequestException.class,
+0377 |             () -> orderService.cancelOrder("U0001", "ORD-test-uuid")
+0378 |         );
+0379 |         
+0380 |         assertTrue(exception.getMessage().contains("already cancelled"));
+0381 |     }
+0382 | }
+----- END TEST FILE 04 -----
+
+----- BEGIN TEST FILE 05 -----
+Test Class: ProductServiceImplTest
+Source Path: sb-ecom/src/test/java/com/ecommerce/project/service/ProductServiceImplTest.java
+Java Source Code:
+0001 | package com.ecommerce.project.service;
+0002 | 
+0003 | import static org.junit.jupiter.api.Assertions.assertEquals;
+0004 | import static org.junit.jupiter.api.Assertions.assertNotNull;
+0005 | import static org.junit.jupiter.api.Assertions.assertThrows;
+0006 | import static org.junit.jupiter.api.Assertions.assertTrue;
+0007 | import static org.mockito.ArgumentMatchers.any;
+0008 | import static org.mockito.Mockito.doNothing;
+0009 | import static org.mockito.Mockito.never;
+0010 | import static org.mockito.Mockito.times;
+0011 | import static org.mockito.Mockito.verify;
+0012 | import static org.mockito.Mockito.when;
+0013 | import org.springframework.data.domain.Page;
+0014 | import org.springframework.data.domain.PageImpl;
+0015 | import org.springframework.data.domain.PageRequest;
+0016 | import org.springframework.data.domain.Pageable;
+0017 | 
+0018 | import java.math.BigDecimal;
+0019 | import java.util.Arrays;
+0020 | import java.util.List;
+0021 | import java.util.Optional;
+0022 | 
+0023 | import org.junit.jupiter.api.BeforeEach;
+0024 | import org.junit.jupiter.api.Test;
+0025 | import org.junit.jupiter.api.extension.ExtendWith;
+0026 | import org.mockito.InjectMocks;
+0027 | import org.mockito.Mock;
+0028 | import org.mockito.junit.jupiter.MockitoExtension;
+0029 | import org.springframework.data.domain.PageRequest;
+0030 | 
+0031 | import com.ecommerce.project.dto.ProductRequestDTO;
+0032 | import com.ecommerce.project.dto.ProductResponseDTO;
+0033 | import com.ecommerce.project.exception.ResourceNotFoundException;
+0034 | import com.ecommerce.project.model.Category;
+0035 | import com.ecommerce.project.model.Product;
+0036 | import com.ecommerce.project.repository.CategoryRepository;
+0037 | import com.ecommerce.project.repository.ProductRepository;
+0038 | 
+0039 | @ExtendWith(MockitoExtension.class)
+0040 | public class ProductServiceImplTest {
+0041 | 	@Mock
+0042 | 	private ProductRepository proRepo;
+0043 | 	
+0044 | 	@Mock
+0045 | 	private CategoryRepository catRepo;
+0046 | 	
+0047 | 	@InjectMocks
+0048 | 	private ProductServiceImpl proServ;
+0049 | 	
+0050 | 	private Product pro1;
+0051 | 	private Product pro2;
+0052 | 	private Category category;
+0053 | 	private ProductRequestDTO proReqDTO;
+0054 | 	
+0055 | 	@BeforeEach
+0056 | 	public void setUp() {
+0057 | 		// Create test category
+0058 | 		category = new Category();
+0059 | 		category.setCategoryId(1L);
+0060 | 		category.setCategoryName("Electronics");
+0061 | 		category.setDescription("Electronic Devices");
+0062 | 		
+0063 | 		// Create test products
+0064 | 		pro1 = new Product();
+0065 | 		pro1.setProductId(1001L);
+0066 | 		pro1.setProductName("MacBook Pro");
+0067 | 		pro1.setDescription("16-inch laptop");
+0068 | 		pro1.setPrice(new BigDecimal("2499.99"));
+0069 | 		pro1.setStockQuantity(50);
+0070 | 		pro1.setActive(true);
+0071 | 		pro1.setCategory(category);
+0072 | 		
+0073 | 		pro2 = new Product();
+0074 | 		pro2.setProductId(1002L);
+0075 | 		pro2.setProductName("iPhone 15");
+0076 | 		pro2.setDescription("Latest iPhone");
+0077 | 		pro2.setPrice(new BigDecimal("899.99"));
+0078 | 		pro2.setStockQuantity(100);
+0079 | 		pro2.setActive(true);
+0080 | 		pro2.setCategory(category);
+0081 | 		
+0082 | 		// Create Request DTO
+0083 | 		proReqDTO = new ProductRequestDTO();
+0084 | 		proReqDTO.setProductName("iPad Pro");
+0085 | 		proReqDTO.setDescription("12.9-inch tablet");
+0086 | 		proReqDTO.setPrice(new BigDecimal("1099.99"));
+0087 | 		proReqDTO.setStockQuantity(30);
+0088 | 		proReqDTO.setImageUrl("https://example.com/ipad.jpg");
+0089 | 		proReqDTO.setCategoryId(1L);
+0090 | 	}
+0091 | 	
+0092 | 	@Test
+0093 | 	public void getAllProducts_ShouldReturnList() {
+0094 | 		when(proRepo.findAll()).thenReturn(Arrays.asList(pro1, pro2));
+0095 | 		
+0096 | 		List<ProductResponseDTO> result = proServ.getAllProducts();
+0097 | 		
+0098 | 		assertNotNull(result);
+0099 | 		assertEquals(2, result.size());
+0100 | 		assertEquals("MacBook Pro", result.get(0).getProductName());
+0101 | 		assertEquals("iPhone 15", result.get(1).getProductName());
+0102 | 		
+0103 | 		verify(proRepo, times(1)).findAll();
+0104 | 	}
+0105 | 	
+0106 | 	@Test
+0107 | 	public void getProductById_ShouldReturnProduct() {
+0108 | 		when(proRepo.findById(1001L)).thenReturn(Optional.of(pro1));
+0109 | 		
+0110 | 		ProductResponseDTO res = proServ.getProductById(1001L);
+0111 | 		
+0112 | 		assertNotNull(res);
+0113 | 		assertEquals(1001L, res.getProductId());
+0114 | 		assertEquals("MacBook Pro", res.getProductName());
+0115 | 		assertEquals(new BigDecimal("2499.99"), res.getPrice());
+0116 | 		
+0117 | 		verify(proRepo, times(1)).findById(1001L);
+0118 | 	}
+0119 | 	
+0120 | 	@Test
+0121 | 	public void getProductById_ShouldFail_WhenNotFound() {
+0122 | 		when(proRepo.findById(99L)).thenReturn(Optional.empty());
+0123 | 		
+0124 | 		assertThrows(
+0125 | 				ResourceNotFoundException.class,
+0126 | 				() -> proServ.getProductById(99L)
+0127 | 		);
+0128 | 		
+0129 | 		verify(proRepo, times(1)).findById(99L);
+0130 | 	}
+0131 | 	
+0132 | 	@Test
+0133 | 	public void createProduct_ShouldSucess() {
+0134 | 		Product savedProduct = new Product();
+0135 | 		savedProduct.setProductId(1003L);
+0136 | 		savedProduct.setProductName("iPad Pro");
+0137 | 		savedProduct.setPrice(new BigDecimal("1099.99"));
+0138 | 		savedProduct.setCategory(category);
+0139 | 		
+0140 | 		when(catRepo.findById(1L)).thenReturn(Optional.of(category));
+0141 | 		when(proRepo.save(any(Product.class))).thenReturn(savedProduct);
+0142 | 		
+0143 | 		ProductResponseDTO res = proServ.createProduct(proReqDTO);
+0144 | 		
+0145 | 		assertNotNull(res);
+0146 | 		assertEquals("iPad Pro", res.getProductName());
+0147 |         assertEquals(1L, res.getCategoryId());
+0148 |         
+0149 | 		verify(catRepo, times(1)).findById(1L);
+0150 | 		verify(proRepo, times(1)).save(any(Product.class));
+0151 | 	}
+0152 | 	
+0153 | 	@Test
+0154 | 	public void createProduct_ShouldFail_WhenCategoryNotFound() {
+0155 | 		when(catRepo.findById(99L)).thenReturn(Optional.empty());
+0156 | 		proReqDTO.setCategoryId(99L);
+0157 | 		
+0158 | 		assertThrows(
+0159 | 				ResourceNotFoundException.class,
+0160 | 				() -> proServ.createProduct(proReqDTO)
+0161 | 		);
+0162 | 		
+0163 | 		verify(catRepo, times(1)).findById(99L);
+0164 | 		verify(proRepo, never()).save(any(Product.class));
+0165 | 	}
+0166 | 	
+0167 | 	@Test
+0168 | 	public void deleteProduct_ShouldSuccess() {
+0169 | 		when(proRepo.findById(1001L)).thenReturn(Optional.of(pro1));
+0170 | 		doNothing().when(proRepo).delete(pro1);
+0171 | 		
+0172 | 		String result = proServ.deleteProduct(1001L);
+0173 | 		assertTrue(result.contains("deleted successfully"));
+0174 | 		verify(proRepo, times(1)).findById(1001L);
+0175 | 		verify(proRepo, times(1)).delete(pro1);
+0176 | 	}
+0177 | 	
+0178 | 	@Test
+0179 | 	public void deleteProduct_ShouldFail_WhenNotFound() {
+0180 | 	    // Arrange
+0181 | 	    when(proRepo.findById(999L)).thenReturn(Optional.empty());
+0182 | 	    
+0183 | 	    // Act & Assert
+0184 | 	    assertThrows(ResourceNotFoundException.class,
+0185 | 	        () -> proServ.deleteProduct(999L));
+0186 | 	    
+0187 | 	    verify(proRepo, times(1)).findById(999L);
+0188 | 	    verify(proRepo, never()).delete(any(Product.class));
+0189 | 	}
+0190 | 	
+0191 | 	@Test
+0192 | 	public void updateProduct_ShouldSuccess() {
+0193 | 		ProductRequestDTO updateDTO = new ProductRequestDTO();
+0194 | 		updateDTO.setProductName("Updated MacBook Pro");
+0195 | 	    updateDTO.setDescription("Updated 16-inch laptop");
+0196 | 	    updateDTO.setPrice(new BigDecimal("2699.99"));
+0197 | 	    updateDTO.setStockQuantity(40);
+0198 | 	    updateDTO.setImageUrl("https://example.com/updated.jpg");
+0199 | 	    updateDTO.setCategoryId(1L);
+0200 | 	    
+0201 | 	    Product updatedProduct = new Product();
+0202 | 	    updatedProduct.setProductId(1001L);
+0203 | 	    updatedProduct.setProductName("Updated MacBook Pro");
+0204 | 	    updatedProduct.setPrice(new BigDecimal("2699.99"));
+0205 | 	    updatedProduct.setCategory(category);
+0206 | 	    
+0207 | 	    when(proRepo.findById(1001L)).thenReturn(Optional.of(pro1));
+0208 | 	    when(catRepo.findById(1L)).thenReturn(Optional.of(category));
+0209 | 	    when(proRepo.save(any(Product.class))).thenReturn(updatedProduct);
+0210 | 	    
+0211 | 	    ProductResponseDTO res = proServ.updateProduct(1001L, updateDTO);
+0212 | 	    
+0213 | 	    assertNotNull(res);
+0214 | 	    assertEquals("Updated MacBook Pro", res.getProductName());
+0215 | 	    assertEquals(new BigDecimal("2699.99"), res.getPrice());
+0216 | 	    
+0217 | 	    verify(proRepo, times(1)).findById(1001L);
+0218 | 	    verify(catRepo, times(1)).findById(1L);
+0219 | 	    verify(proRepo, times(1)).save(any(Product.class));
+0220 | 	}
+0221 | 	
+0222 | 	@Test
+0223 | 	public void updateProduct_ShouldFail_WhenProductNotFound() {
+0224 | 		when(proRepo.findById(99L)).thenReturn(Optional.empty());
+0225 | 		
+0226 | 		assertThrows(ResourceNotFoundException.class,
+0227 | 				() -> proServ.updateProduct(99L, proReqDTO));
+0228 | 		
+0229 | 		verify(proRepo, times(1)).findById(99L);
+0230 | 		verify(proRepo, never()).save(any(Product.class));
+0231 | 	}
+0232 | 	
+0233 | 	@Test
+0234 | 	public void searchProducts_ShouldReturnMatchingProducts() {
+0235 | 		when(proRepo.findByProductNameContainingIgnoreCase("mac"))
+0236 | 			.thenReturn(Arrays.asList(pro1));
+0237 | 		
+0238 | 		List<ProductResponseDTO> result = proServ.searchProducts("mac");
+0239 | 		
+0240 | 		assertNotNull(result);
+0241 | 		assertEquals(1, result.size());
+0242 | 		assertEquals("MacBook Pro", result.get(0).getProductName());
+0243 | 		
+0244 | 		verify(proRepo, times(1)).findByProductNameContainingIgnoreCase("mac");
+0245 | 	}
+0246 | 	
+0247 | 	@Test
+0248 | 	public void getProductsByCategory_ShouldReturnProducts() {
+0249 | 		when(catRepo.findById(1L)).thenReturn(Optional.of(category));
+0250 | 		when(proRepo.findByCategoryCategoryId(1L)).thenReturn(Arrays.asList(pro1, pro2));
+0251 | 		
+0252 | 		List<ProductResponseDTO> res = proServ.getProductsByCategory(1L);
+0253 | 		
+0254 | 		assertNotNull(res);
+0255 | 		assertEquals(2, res.size());
+0256 | 		
+0257 | 		verify(catRepo, times(1)).findById(1L);
+0258 | 		verify(proRepo, times(1)).findByCategoryCategoryId(1L);
+0259 | 	}
+0260 | 	
+0261 | 	@Test
+0262 | 	public void getAllProductsWithPagination_ShouldReturnPage() {
+0263 | 		Pageable pageable = PageRequest.of(0,  10);
+0264 | 		List<Product> prodList = Arrays.asList(pro1, pro2);
+0265 | 		Page<Product> productPage = new PageImpl<>(prodList, pageable, 2);
+0266 | 		
+0267 | 		when(proRepo.findAll(pageable)).thenReturn(productPage);
+0268 | 		
+0269 | 		Page<ProductResponseDTO> result = proServ.getAllProducts(pageable);
+0270 | 		
+0271 | 		assertNotNull(result);
+0272 | 		assertEquals(2, result.getTotalElements());
+0273 | 		assertEquals(2, result.getContent().size());
+0274 | 		assertEquals("MacBook Pro", result.getContent().get(0).getProductName());
+0275 | 		
+0276 | 		verify(proRepo, times(1)).findAll(pageable);
+0277 | 	}
+0278 | 	
+0279 | 	@Test
+0280 | 	public void getProductsByCategoryWithPagination_ShouldReturnPage() {
+0281 | 		Pageable pageable = PageRequest.of(0, 10);
+0282 | 		List<Product> prodList = Arrays.asList(pro1, pro2);
+0283 | 		Page<Product> prodPage = new PageImpl<>(prodList, pageable, 2);
+0284 | 				
+0285 | 		when(catRepo.findById(1L)).thenReturn(Optional.of(category));
+0286 | 		when(proRepo.findByCategoryCategoryId(1L, pageable)).thenReturn(prodPage);
+0287 | 		
+0288 | 		Page<ProductResponseDTO> res = proServ.getProductsByCategory(1L, pageable);
+0289 | 		
+0290 | 		assertNotNull(res);
+0291 | 		assertEquals(2, res.getTotalElements());
+0292 | 		assertEquals(2, res.getContent().size());
+0293 | 		
+0294 | 		verify(catRepo, times(1)).findById(1L);
+0295 | 		verify(proRepo, times(1)).findByCategoryCategoryId(1L, pageable);
+0296 | 	}
+0297 | }
+----- END TEST FILE 05 -----
+
+----- BEGIN TEST FILE 06 -----
+Test Class: UserServiceImplTest
+Source Path: sb-ecom/src/test/java/com/ecommerce/project/service/UserServiceImplTest.java
+Java Source Code:
+0001 | package com.ecommerce.project.service;
+0002 | 
+0003 | import static org.junit.jupiter.api.Assertions.assertEquals;
+0004 | import static org.junit.jupiter.api.Assertions.assertFalse;
+0005 | import static org.junit.jupiter.api.Assertions.assertNotNull;
+0006 | import static org.junit.jupiter.api.Assertions.assertThrows;
+0007 | import static org.junit.jupiter.api.Assertions.assertTrue;
+0008 | import static org.mockito.ArgumentMatchers.any;
+0009 | import static org.mockito.Mockito.never;
+0010 | import static org.mockito.Mockito.times;
+0011 | import static org.mockito.Mockito.verify;
+0012 | import static org.mockito.Mockito.when;
+0013 | 
+0014 | import java.util.Arrays;
+0015 | import java.util.List;
+0016 | import java.util.Optional;
+0017 | 
+0018 | import org.junit.jupiter.api.BeforeEach;
+0019 | import org.junit.jupiter.api.Test;
+0020 | import org.junit.jupiter.api.extension.ExtendWith;
+0021 | import org.mockito.InjectMocks;
+0022 | import org.mockito.Mock;
+0023 | import org.mockito.junit.jupiter.MockitoExtension;
+0024 | import org.springframework.security.crypto.password.PasswordEncoder;
+0025 | 
+0026 | import com.ecommerce.project.dto.UserRequestDTO;
+0027 | import com.ecommerce.project.dto.UserResponseDTO;
+0028 | import com.ecommerce.project.exception.BadRequestException;
+0029 | import com.ecommerce.project.exception.ResourceNotFoundException;
+0030 | import com.ecommerce.project.model.User;
+0031 | import com.ecommerce.project.repository.UserRepository;
+0032 | 
+0033 | @ExtendWith(MockitoExtension.class)
+0034 | public class UserServiceImplTest {
+0035 | 	@Mock
+0036 | 	private UserRepository userRepo;
+0037 | 	
+0038 | 	@Mock
+0039 | 	private PasswordEncoder passwordEncoder;
+0040 | 	
+0041 | 	@InjectMocks
+0042 | 	private UserServiceImpl userServ;
+0043 | 	
+0044 | 	private User user1;
+0045 | 	private User user2;
+0046 | 	private UserRequestDTO userReqDTO;
+0047 | 	
+0048 | 	@BeforeEach
+0049 | 	public void setUp() {
+0050 | 		user1 = new User();
+0051 | 		user1.setId(1L);
+0052 | 		user1.setUserId("U0001");
+0053 | 		user1.setEmail("john@example.com");
+0054 | 		user1.setPassword("$2a$10$encryptedPassword");
+0055 | 		user1.setFirstName("John");
+0056 | 		user1.setLastName("Mark");
+0057 | 		user1.setPhoneNumber("1234567890");
+0058 | 		user1.setAddress("123 Main St");
+0059 |         user1.setRole(User.Role.CUSTOMER);
+0060 |         user1.setActive(true);
+0061 | 		
+0062 |         user2 = new User();
+0063 |         user2.setId(2L);
+0064 | 		user2.setUserId("U0002");
+0065 | 		user2.setEmail("peter@example.com");
+0066 | 		user2.setPassword("$2a$10$encryptedPassword");
+0067 | 		user2.setFirstName("Peter");
+0068 | 		user2.setLastName("Smith");
+0069 | 		user2.setPhoneNumber("1234567980");
+0070 | 		user2.setAddress("456 Main St");
+0071 |         user2.setRole(User.Role.CUSTOMER);
+0072 |         user2.setActive(true);
+0073 |         
+0074 |         // Create user request DTO
+0075 |         userReqDTO = new UserRequestDTO();
+0076 |         userReqDTO.setEmail("alice@example.com");
+0077 |         userReqDTO.setPassword("pass123");
+0078 |         userReqDTO.setFirstName("Alice");
+0079 |         userReqDTO.setLastName("Hoe");
+0080 |         userReqDTO.setPhoneNumber("9876543210");
+0081 |         userReqDTO.setAddress("456 Oak Ave");
+0082 | 	}
+0083 | 	
+0084 | 	@Test
+0085 | 	public void registerUser_ShouldSuccess() {
+0086 | 		User savedUser = new User();
+0087 | 		savedUser.setId(3L);
+0088 | 		savedUser.setUserId("U0003");
+0089 | 		savedUser.setEmail("alice@example.com");
+0090 | 		savedUser.setPassword("$2a$10$encryptedPassword");
+0091 | 		savedUser.setFirstName("Alice");
+0092 | 		savedUser.setLastName("Hoe");
+0093 | 		savedUser.setPhoneNumber("9876543210");
+0094 | 		savedUser.setAddress("456 Oak Ave");
+0095 | 		savedUser.setRole(User.Role.CUSTOMER);
+0096 | 		savedUser.setActive(true);
+0097 | 		
+0098 | 		when(userRepo.existsByEmail("alice@example.com")).thenReturn(false);
+0099 | 		when(passwordEncoder.encode("pass123")).thenReturn("$2a$10$encryptedPassword");
+0100 | 		when(userRepo.save(any(User.class))).thenReturn(savedUser);
+0101 | 		
+0102 | 		UserResponseDTO res = userServ.registerUser(userReqDTO);
+0103 | 		
+0104 | 		assertNotNull(res);
+0105 | 		assertEquals("U0003", res.getUserId());
+0106 | 		assertEquals("alice@example.com", res.getEmail());
+0107 |         assertEquals("Alice", res.getFirstname());
+0108 |         assertEquals("CUSTOMER", res.getRole());
+0109 |         assertTrue(res.getActive());
+0110 |         
+0111 |         verify(userRepo, times(1)).existsByEmail("alice@example.com");
+0112 |         verify(passwordEncoder, times(1)).encode("pass123");
+0113 |         verify(userRepo, times(2)).save(any(User.class));
+0114 | 	}
+0115 | 	
+0116 | 	@Test
+0117 | 	public void registerUser_ShouldFail_WhenEmailExists() {
+0118 | 		when(userRepo.existsByEmail("alice@example.com")).thenReturn(true);
+0119 | 		
+0120 | 		BadRequestException ex = assertThrows(
+0121 | 				BadRequestException.class,
+0122 | 				() -> userServ.registerUser(userReqDTO)
+0123 | 		);
+0124 | 		
+0125 | 		assertTrue(ex.getMessage().contains("already registered"));
+0126 | 		verify(userRepo, times(1)).existsByEmail("alice@example.com");
+0127 | 		verify(userRepo, never()).save(any(User.class));
+0128 | 	}
+0129 | 	
+0130 | 	@Test
+0131 | 	public void getAllUsers_ShouldReturnList() {
+0132 | 		when(userRepo.findAll()).thenReturn(Arrays.asList(user1, user2));
+0133 | 		
+0134 | 		List<UserResponseDTO> res = userServ.getAllUsers();
+0135 | 		
+0136 | 		assertNotNull(res);
+0137 | 		assertEquals(2, res.size());
+0138 | 		assertEquals("U0001", res.get(0).getUserId());
+0139 | 		assertEquals("U0002", res.get(1).getUserId());
+0140 | 		
+0141 | 		verify(userRepo, times(1)).findAll();
+0142 | 	}
+0143 | 	
+0144 | 	@Test
+0145 | 	public void getUserByUserId_ShouldReturnUser() {
+0146 | 		when(userRepo.findByUserId("U0001")).thenReturn(Optional.of(user1));
+0147 | 		
+0148 | 		UserResponseDTO res = userServ.getUserByUserId("U0001");
+0149 | 		
+0150 | 		assertNotNull(res);
+0151 | 		assertEquals("U0001", res.getUserId());
+0152 | 		assertEquals("john@example.com", res.getEmail());
+0153 |         assertEquals("John", res.getFirstname());
+0154 |         
+0155 |         verify(userRepo, times(1)).findByUserId("U0001");
+0156 | 	}
+0157 | 	
+0158 | 	@Test
+0159 | 	public void getUserByUserId_ShouldFail_WhenNotFound() {
+0160 | 		when(userRepo.findByUserId("U9999")).thenReturn(Optional.empty());
+0161 | 		
+0162 | 		assertThrows(ResourceNotFoundException.class,
+0163 | 				() -> userServ.getUserByUserId("U9999"));
+0164 | 		
+0165 | 		verify(userRepo, times(1)).findByUserId("U9999");		
+0166 | 	}
+0167 | 	
+0168 | 	@Test
+0169 | 	public void updateUser_ShouldSuccess(){
+0170 | 		UserRequestDTO updateDTO = new UserRequestDTO();
+0171 | 		updateDTO.setEmail("john.updated@example.com");
+0172 |         updateDTO.setPassword("newpass");
+0173 |         updateDTO.setFirstName("John");
+0174 |         updateDTO.setLastName("Mark Updated");
+0175 |         updateDTO.setPhoneNumber("1111111111");
+0176 |         updateDTO.setAddress("999 New Address");
+0177 |         
+0178 | 		when(userRepo.findByUserId("U0001")).thenReturn(Optional.of(user1));
+0179 | 		when(userRepo.existsByEmail("john.updated@example.com")).thenReturn(false);
+0180 | 		when(passwordEncoder.encode("newpass")).thenReturn("$2a$10$newEncryptedPassword");
+0181 | 		when(userRepo.save(any(User.class))).thenReturn(user1);
+0182 | 		
+0183 | 		UserResponseDTO res = userServ.updateUser("U0001", "U0001", updateDTO);
+0184 | 		
+0185 | 		assertNotNull(res);
+0186 |         
+0187 |         verify(userRepo, times(2)).findByUserId("U0001");
+0188 |         verify(userRepo, times(1)).existsByEmail("john.updated@example.com");
+0189 |         verify(passwordEncoder, times(1)).encode("newpass");
+0190 |         verify(userRepo, times(1)).save(any(User.class));
+0191 | 	}
+0192 | 	
+0193 | 	@Test
+0194 | 	public void updateUser_ShouldFail_WhenEmailTaken() {
+0195 | 		UserRequestDTO updateDTO = new UserRequestDTO();
+0196 | 		updateDTO.setEmail("peter@example.com");  // Email taken by user2
+0197 |         updateDTO.setPassword("peter");
+0198 |         updateDTO.setFirstName("Peter");
+0199 |         updateDTO.setLastName("Minn");
+0200 |         
+0201 |         when(userRepo.findByUserId("U0001")).thenReturn(Optional.of(user1));
+0202 |         when(userRepo.existsByEmail("peter@example.com")).thenReturn(true);
+0203 |         
+0204 |         assertThrows(BadRequestException.class,
+0205 |                 () -> userServ.updateUser("U0001", "U0001", updateDTO));
+0206 |         
+0207 |             verify(userRepo, times(1)).existsByEmail("peter@example.com");
+0208 |             verify(userRepo, never()).save(any(User.class));
+0209 | 	}
+0210 | 	
+0211 | 	@Test
+0212 | 	public void deleteUser_ShouldDeactivateUser() {
+0213 | 		when(userRepo.findByUserId("U0001")).thenReturn(Optional.of(user1));
+0214 | 		when(userRepo.save(any(User.class))).thenReturn(user1);
+0215 | 		
+0216 | 		String res = userServ.deleteUser("U0001");
+0217 | 		
+0218 | 		assertTrue(res.contains("deactivated"));
+0219 | 		assertFalse(user1.getActive());
+0220 | 		
+0221 | 		verify(userRepo, times(1)).findByUserId("U0001");
+0222 | 		verify(userRepo, times(1)).save(any(User.class));
+0223 | 	}
+0224 | 	
+0225 | 	@Test
+0226 | 	public void toggleUserStatus_ShouldToggleActive() {
+0227 | 		when(userRepo.findByUserId("U0001")).thenReturn(Optional.of(user1));
+0228 | 		when(userRepo.save(any(User.class))).thenReturn(user1);
+0229 | 		
+0230 | 		boolean originalStatus = user1.getActive();
+0231 | 		
+0232 | 		UserResponseDTO res = userServ.toggleUserStatus("U0001");
+0233 | 		
+0234 | 		assertNotNull(res);
+0235 | 		assertEquals(!originalStatus, user1.getActive());
+0236 | 		
+0237 | 		verify(userRepo, times(1)).findByUserId("U0001");
+0238 | 		verify(userRepo, times(1)).save(any(User.class));
+0239 | 	}
+0240 | }
+----- END TEST FILE 06 -----
+
+==================================================
+FINAL INSTRUCTION
+==================================================
+
+Analyze all supplied classes. Return valid JSON only.
+

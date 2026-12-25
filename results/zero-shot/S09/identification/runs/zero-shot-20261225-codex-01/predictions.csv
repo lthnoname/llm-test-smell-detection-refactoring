@@ -1,0 +1,38 @@
+project_id,test_class,source_path,smell,label,test_method,line_start,line_end,code_excerpt,reason
+S09,SbEcomApplicationTests,sb-ecom/src/test/java/com/ecommerce/project/SbEcomApplicationTests.java,Assertion Roulette,0,,,,,No test method contains two qualifying assertions without individual diagnostic messages.
+S09,SbEcomApplicationTests,sb-ecom/src/test/java/com/ecommerce/project/SbEcomApplicationTests.java,Conditional Test Logic,0,,,,,No qualifying control flow was identified in the declared test methods.
+S09,SbEcomApplicationTests,sb-ecom/src/test/java/com/ecommerce/project/SbEcomApplicationTests.java,Duplicate Assert,0,,,,,No redundant checks of the same unchanged state were identified within a test method.
+S09,SbEcomApplicationTests,sb-ecom/src/test/java/com/ecommerce/project/SbEcomApplicationTests.java,Magic Number Test,0,,,,,No qualifying unnamed numeric literal was identified in the declared test methods or their parameter annotations.
+S09,CartServiceImplTest,sb-ecom/src/test/java/com/ecommerce/project/service/CartServiceImplTest.java,Assertion Roulette,1,addToCart_ShouldUpdateQuantity_WhenProductExists,163,164,"assertNotNull(res);
+		assertEquals(4, cartItem.getQuantity());",Multiple checks in this test lack individual diagnostic messages. See addToCart_ShouldUpdateQuantity_WhenProductExists.
+S09,CartServiceImplTest,sb-ecom/src/test/java/com/ecommerce/project/service/CartServiceImplTest.java,Conditional Test Logic,0,,,,,No qualifying control flow was identified in the declared test methods.
+S09,CartServiceImplTest,sb-ecom/src/test/java/com/ecommerce/project/service/CartServiceImplTest.java,Duplicate Assert,0,,,,,No redundant checks of the same unchanged state were identified within a test method.
+S09,CartServiceImplTest,sb-ecom/src/test/java/com/ecommerce/project/service/CartServiceImplTest.java,Magic Number Test,1,addToCart_ShouldFail_WhenInsufficientStock,197,197,addToCartReqDTO.setQuantity(5);  // Trying to add 5,The requested quantity is 5 against stock of 1.
+S09,CategoryServiceImplTest,sb-ecom/src/test/java/com/ecommerce/project/service/CategoryServiceImplTest.java,Assertion Roulette,1,testGetAllcategories_ReturnsListOfCategories,68,71,"assertNotNull(result);
+		assertEquals(2, result.size());
+		assertEquals(""Electronics"", result.get(0).getCategoryName());
+		assertEquals(""Books"", result.get(1).getCategoryName());",Multiple checks in this test lack individual diagnostic messages. See testGetAllcategories_ReturnsListOfCategories.
+S09,CategoryServiceImplTest,sb-ecom/src/test/java/com/ecommerce/project/service/CategoryServiceImplTest.java,Conditional Test Logic,0,,,,,No qualifying control flow was identified in the declared test methods.
+S09,CategoryServiceImplTest,sb-ecom/src/test/java/com/ecommerce/project/service/CategoryServiceImplTest.java,Duplicate Assert,0,,,,,No redundant checks of the same unchanged state were identified within a test method.
+S09,CategoryServiceImplTest,sb-ecom/src/test/java/com/ecommerce/project/service/CategoryServiceImplTest.java,Magic Number Test,1,testCreateCategory_Success,80,80,savedCategory.setCategoryId(3L);,The saved category fixture uses ID 3.
+S09,OrderServiceImplTest,sb-ecom/src/test/java/com/ecommerce/project/service/OrderServiceImplTest.java,Assertion Roulette,1,placeOrder_ShouldSuccess,140,141,"assertNotNull(result);
+        assertEquals(""ORD-test-uuid"", result.getOrderId());",Multiple checks in this test lack individual diagnostic messages. See placeOrder_ShouldSuccess.
+S09,OrderServiceImplTest,sb-ecom/src/test/java/com/ecommerce/project/service/OrderServiceImplTest.java,Conditional Test Logic,0,,,,,No qualifying control flow was identified in the declared test methods.
+S09,OrderServiceImplTest,sb-ecom/src/test/java/com/ecommerce/project/service/OrderServiceImplTest.java,Duplicate Assert,0,,,,,No redundant checks of the same unchanged state were identified within a test method.
+S09,OrderServiceImplTest,sb-ecom/src/test/java/com/ecommerce/project/service/OrderServiceImplTest.java,Magic Number Test,1,placeOrder_ShouldFail_WhenInsufficientStock,179,179,cartItem.setQuantity(5);  // Cart has 5,The cart quantity is set to 5 against stock of 1.
+S09,ProductServiceImplTest,sb-ecom/src/test/java/com/ecommerce/project/service/ProductServiceImplTest.java,Assertion Roulette,1,getAllProducts_ShouldReturnList,98,101,"assertNotNull(result);
+		assertEquals(2, result.size());
+		assertEquals(""MacBook Pro"", result.get(0).getProductName());
+		assertEquals(""iPhone 15"", result.get(1).getProductName());",Multiple checks in this test lack individual diagnostic messages. See getAllProducts_ShouldReturnList.
+S09,ProductServiceImplTest,sb-ecom/src/test/java/com/ecommerce/project/service/ProductServiceImplTest.java,Conditional Test Logic,0,,,,,No qualifying control flow was identified in the declared test methods.
+S09,ProductServiceImplTest,sb-ecom/src/test/java/com/ecommerce/project/service/ProductServiceImplTest.java,Duplicate Assert,0,,,,,No redundant checks of the same unchanged state were identified within a test method.
+S09,ProductServiceImplTest,sb-ecom/src/test/java/com/ecommerce/project/service/ProductServiceImplTest.java,Magic Number Test,1,createProduct_ShouldSucess,135,135,savedProduct.setProductId(1003L);,The saved product fixture uses ID 1003.
+S09,UserServiceImplTest,sb-ecom/src/test/java/com/ecommerce/project/service/UserServiceImplTest.java,Assertion Roulette,1,registerUser_ShouldSuccess,104,109,"assertNotNull(res);
+		assertEquals(""U0003"", res.getUserId());
+		assertEquals(""alice@example.com"", res.getEmail());
+        assertEquals(""Alice"", res.getFirstname());
+        assertEquals(""CUSTOMER"", res.getRole());
+        assertTrue(res.getActive());",Multiple checks in this test lack individual diagnostic messages. See registerUser_ShouldSuccess.
+S09,UserServiceImplTest,sb-ecom/src/test/java/com/ecommerce/project/service/UserServiceImplTest.java,Conditional Test Logic,0,,,,,No qualifying control flow was identified in the declared test methods.
+S09,UserServiceImplTest,sb-ecom/src/test/java/com/ecommerce/project/service/UserServiceImplTest.java,Duplicate Assert,0,,,,,No redundant checks of the same unchanged state were identified within a test method.
+S09,UserServiceImplTest,sb-ecom/src/test/java/com/ecommerce/project/service/UserServiceImplTest.java,Magic Number Test,1,registerUser_ShouldSuccess,87,87,savedUser.setId(3L);,The saved user fixture uses ID 3.

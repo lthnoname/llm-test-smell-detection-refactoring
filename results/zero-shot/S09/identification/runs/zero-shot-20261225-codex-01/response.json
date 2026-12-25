@@ -1,0 +1,242 @@
+{
+  "results": [
+    {
+      "project_id": "S09",
+      "test_class": "SbEcomApplicationTests",
+      "source_path": "sb-ecom/src/test/java/com/ecommerce/project/SbEcomApplicationTests.java",
+      "predictions": {
+        "Assertion Roulette": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No test method contains two qualifying assertions without individual diagnostic messages."
+        },
+        "Conditional Test Logic": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No qualifying control flow was identified in the declared test methods."
+        },
+        "Duplicate Assert": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No redundant checks of the same unchanged state were identified within a test method."
+        },
+        "Magic Number Test": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No qualifying unnamed numeric literal was identified in the declared test methods or their parameter annotations."
+        }
+      },
+      "limitations": "Static analysis of supplied source only."
+    },
+    {
+      "project_id": "S09",
+      "test_class": "CartServiceImplTest",
+      "source_path": "sb-ecom/src/test/java/com/ecommerce/project/service/CartServiceImplTest.java",
+      "predictions": {
+        "Assertion Roulette": {
+          "label": 1,
+          "evidence": [
+            {
+              "test_method": "addToCart_ShouldUpdateQuantity_WhenProductExists",
+              "line_start": 163,
+              "line_end": 164,
+              "code_excerpt": "assertNotNull(res);\n\t\tassertEquals(4, cartItem.getQuantity());"
+            }
+          ],
+          "reason": "Multiple checks in this test lack individual diagnostic messages. See addToCart_ShouldUpdateQuantity_WhenProductExists."
+        },
+        "Conditional Test Logic": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No qualifying control flow was identified in the declared test methods."
+        },
+        "Duplicate Assert": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No redundant checks of the same unchanged state were identified within a test method."
+        },
+        "Magic Number Test": {
+          "label": 1,
+          "evidence": [
+            {
+              "test_method": "addToCart_ShouldFail_WhenInsufficientStock",
+              "line_start": 197,
+              "line_end": 197,
+              "code_excerpt": "addToCartReqDTO.setQuantity(5);  // Trying to add 5"
+            }
+          ],
+          "reason": "The requested quantity is 5 against stock of 1."
+        }
+      },
+      "limitations": "Static analysis of supplied source only."
+    },
+    {
+      "project_id": "S09",
+      "test_class": "CategoryServiceImplTest",
+      "source_path": "sb-ecom/src/test/java/com/ecommerce/project/service/CategoryServiceImplTest.java",
+      "predictions": {
+        "Assertion Roulette": {
+          "label": 1,
+          "evidence": [
+            {
+              "test_method": "testGetAllcategories_ReturnsListOfCategories",
+              "line_start": 68,
+              "line_end": 71,
+              "code_excerpt": "assertNotNull(result);\n\t\tassertEquals(2, result.size());\n\t\tassertEquals(\"Electronics\", result.get(0).getCategoryName());\n\t\tassertEquals(\"Books\", result.get(1).getCategoryName());"
+            }
+          ],
+          "reason": "Multiple checks in this test lack individual diagnostic messages. See testGetAllcategories_ReturnsListOfCategories."
+        },
+        "Conditional Test Logic": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No qualifying control flow was identified in the declared test methods."
+        },
+        "Duplicate Assert": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No redundant checks of the same unchanged state were identified within a test method."
+        },
+        "Magic Number Test": {
+          "label": 1,
+          "evidence": [
+            {
+              "test_method": "testCreateCategory_Success",
+              "line_start": 80,
+              "line_end": 80,
+              "code_excerpt": "savedCategory.setCategoryId(3L);"
+            }
+          ],
+          "reason": "The saved category fixture uses ID 3."
+        }
+      },
+      "limitations": "Static analysis of supplied source only."
+    },
+    {
+      "project_id": "S09",
+      "test_class": "OrderServiceImplTest",
+      "source_path": "sb-ecom/src/test/java/com/ecommerce/project/service/OrderServiceImplTest.java",
+      "predictions": {
+        "Assertion Roulette": {
+          "label": 1,
+          "evidence": [
+            {
+              "test_method": "placeOrder_ShouldSuccess",
+              "line_start": 140,
+              "line_end": 141,
+              "code_excerpt": "assertNotNull(result);\n        assertEquals(\"ORD-test-uuid\", result.getOrderId());"
+            }
+          ],
+          "reason": "Multiple checks in this test lack individual diagnostic messages. See placeOrder_ShouldSuccess."
+        },
+        "Conditional Test Logic": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No qualifying control flow was identified in the declared test methods."
+        },
+        "Duplicate Assert": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No redundant checks of the same unchanged state were identified within a test method."
+        },
+        "Magic Number Test": {
+          "label": 1,
+          "evidence": [
+            {
+              "test_method": "placeOrder_ShouldFail_WhenInsufficientStock",
+              "line_start": 179,
+              "line_end": 179,
+              "code_excerpt": "cartItem.setQuantity(5);  // Cart has 5"
+            }
+          ],
+          "reason": "The cart quantity is set to 5 against stock of 1."
+        }
+      },
+      "limitations": "Static analysis of supplied source only."
+    },
+    {
+      "project_id": "S09",
+      "test_class": "ProductServiceImplTest",
+      "source_path": "sb-ecom/src/test/java/com/ecommerce/project/service/ProductServiceImplTest.java",
+      "predictions": {
+        "Assertion Roulette": {
+          "label": 1,
+          "evidence": [
+            {
+              "test_method": "getAllProducts_ShouldReturnList",
+              "line_start": 98,
+              "line_end": 101,
+              "code_excerpt": "assertNotNull(result);\n\t\tassertEquals(2, result.size());\n\t\tassertEquals(\"MacBook Pro\", result.get(0).getProductName());\n\t\tassertEquals(\"iPhone 15\", result.get(1).getProductName());"
+            }
+          ],
+          "reason": "Multiple checks in this test lack individual diagnostic messages. See getAllProducts_ShouldReturnList."
+        },
+        "Conditional Test Logic": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No qualifying control flow was identified in the declared test methods."
+        },
+        "Duplicate Assert": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No redundant checks of the same unchanged state were identified within a test method."
+        },
+        "Magic Number Test": {
+          "label": 1,
+          "evidence": [
+            {
+              "test_method": "createProduct_ShouldSucess",
+              "line_start": 135,
+              "line_end": 135,
+              "code_excerpt": "savedProduct.setProductId(1003L);"
+            }
+          ],
+          "reason": "The saved product fixture uses ID 1003."
+        }
+      },
+      "limitations": "Static analysis of supplied source only."
+    },
+    {
+      "project_id": "S09",
+      "test_class": "UserServiceImplTest",
+      "source_path": "sb-ecom/src/test/java/com/ecommerce/project/service/UserServiceImplTest.java",
+      "predictions": {
+        "Assertion Roulette": {
+          "label": 1,
+          "evidence": [
+            {
+              "test_method": "registerUser_ShouldSuccess",
+              "line_start": 104,
+              "line_end": 109,
+              "code_excerpt": "assertNotNull(res);\n\t\tassertEquals(\"U0003\", res.getUserId());\n\t\tassertEquals(\"alice@example.com\", res.getEmail());\n        assertEquals(\"Alice\", res.getFirstname());\n        assertEquals(\"CUSTOMER\", res.getRole());\n        assertTrue(res.getActive());"
+            }
+          ],
+          "reason": "Multiple checks in this test lack individual diagnostic messages. See registerUser_ShouldSuccess."
+        },
+        "Conditional Test Logic": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No qualifying control flow was identified in the declared test methods."
+        },
+        "Duplicate Assert": {
+          "label": 0,
+          "evidence": [],
+          "reason": "No redundant checks of the same unchanged state were identified within a test method."
+        },
+        "Magic Number Test": {
+          "label": 1,
+          "evidence": [
+            {
+              "test_method": "registerUser_ShouldSuccess",
+              "line_start": 87,
+              "line_end": 87,
+              "code_excerpt": "savedUser.setId(3L);"
+            }
+          ],
+          "reason": "The saved user fixture uses ID 3."
+        }
+      },
+      "limitations": "Static analysis of supplied source only."
+    }
+  ]
+}
