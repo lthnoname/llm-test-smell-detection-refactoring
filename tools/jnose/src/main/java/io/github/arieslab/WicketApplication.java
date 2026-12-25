@@ -20,7 +20,9 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.util.Date;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 import java.util.stream.Stream;
@@ -131,31 +133,47 @@ public class WicketApplication extends WebApplication {
     void salvarProjeto(String javaProjectsFolder){
         Path root = Paths.get(javaProjectsFolder);
         List<Path> javaProjects = findJavaProjects(root);
-
-
+        if (javaProjects == null) {
+            return;
+        }
+        Set<Path> registeredPaths = new HashSet<>();
+        Set<String> registeredNames = new HashSet<>();
+        for (Projeto existing : projetoBusiness.listAll()) {
+            if (existing.getPath() != null && !existing.getPath().isBlank()) {
+                registeredPaths.add(Paths.get(existing.getPath()).toAbsolutePath().normalize());
+            }
+            registeredNames.add(existing.getName());
+        }
 
         for (Path javaProject : javaProjects) {
+            Path normalizedPath = javaProject.toAbsolutePath().normalize();
+            if (registeredPaths.contains(normalizedPath)) {
+                continue;
+            }
+            Path gitRoot = findGitRoot(javaProject);
+            String name = javaProject.getFileName().toString();
+            if (registeredNames.contains(name)) {
+                String prefix = gitRoot == null ? name
+                    : gitRoot.getFileName() + "-" +
+                      gitRoot.relativize(normalizedPath).toString().replace(File.separatorChar, '-');
+                name = prefix;
+                int suffix = 2;
+                while (registeredNames.contains(name)) {
+                    name = prefix + "-" + suffix++;
+                }
+            }
             Projeto projeto = new Projeto();
             projeto.setPath(javaProject.toString());
-
             projeto.setJunitVersion(JNose.getJUnitVersion(javaProject.toString()).toString());
-            String lastFolder = javaProject.getFileName().toString();
-            projeto.setName(lastFolder);
+            projeto.setName(name);
             projeto.setStars(0);
-            Path projectFoldetGit = findGitRoot(javaProject);
-            String urlGit = GitCore.getURL(projectFoldetGit.toString());
-            projeto.setUrl(urlGit);
+            projeto.setUrl(gitRoot == null ? "" : GitCore.getURL(gitRoot.toString()));
             projeto.setDateUpdate(new Date());
-
-            Projeto projetoExiste = projetoBusiness.getProjetoByName(projeto.getName());
-
-            if (projetoExiste == null) {
-                projetoBusiness.save(projeto);
-            }
-
+            projetoBusiness.save(projeto);
+            registeredPaths.add(normalizedPath);
+            registeredNames.add(name);
         }
     }
-
 
     /**
      * Traverses upward from the given path to find the directory containing a .git folder.

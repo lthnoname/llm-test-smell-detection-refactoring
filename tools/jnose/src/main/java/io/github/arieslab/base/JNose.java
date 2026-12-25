@@ -288,7 +288,7 @@ public class JNose {
         List<List<String>> todasLinhas = new ArrayList<>();
 
         try {
-            List<TestClass> listFileTests = getInstanceJNoseCore().getFilesTest(pathProjeto);
+            List<TestClass> listFileTests = JNoseIntegrationSupport.getFilesTest(getInstanceJNoseCore(), pathProjeto, null);
             List<String> linhacolunas = new ArrayList<>();
             linhacolunas.add("App");
             linhacolunas.add("TestFileName");
@@ -327,7 +327,7 @@ public class JNose {
      */
     public static List<TestClass> processarProjeto(ProjetoDTO projeto) throws Exception {
         projeto.setProcentagem(25);
-        List<TestClass> listaTestClass = getInstanceJNoseCore().getFilesTest(projeto.getPath());
+        List<TestClass> listaTestClass = JNoseIntegrationSupport.getFilesTest(getInstanceJNoseCore(), projeto.getPath(), null);
         projeto.setProcentagem(100);
         projeto.setProcessado(true);
         projeto.setProcessado2(true);
@@ -510,7 +510,7 @@ public class JNose {
                 try {
                     GitCore.checkout(commit.id(), projeto.getPath());
 
-                    List<TestClass> listTestClass = core.getFilesTest(projeto.getPath(), threadpool);
+                    List<TestClass> listTestClass = JNoseIntegrationSupport.getFilesTest(core, projeto.getPath(), threadpool);
 
                 if (!listTestClass.isEmpty() && primeiraLinha) {
                     primeiraLinha = false;

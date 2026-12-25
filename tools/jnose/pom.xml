@@ -36,6 +36,7 @@
     </scm>
 
     <properties>
+        <jnose.mainClass>io.github.arieslab.JNoseApplication</jnose.mainClass>
         <spring-boot.version>4.0.7</spring-boot.version>
         <wicket.version>10.9.1</wicket.version>
         <slf4j.version>2.0.16</slf4j.version>
@@ -320,7 +321,7 @@
                 <artifactId>spring-boot-maven-plugin</artifactId>
                 <version>${spring-boot.version}</version>
                 <configuration>
-                    <mainClass>io.github.arieslab.JNoseApplication</mainClass>
+                    <mainClass>${jnose.mainClass}</mainClass>
                     <excludes>
                         <exclude>
                             <groupId>org.hibernate.orm</groupId>
