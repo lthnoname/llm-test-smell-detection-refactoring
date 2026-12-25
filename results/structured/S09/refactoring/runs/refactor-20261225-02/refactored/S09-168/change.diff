@@ -1,0 +1,62 @@
+--- original
++++ refactored
+@@ -36,6 +36,9 @@
+ 
+ @ExtendWith(MockitoExtension.class)
+ public class OrderServiceImplTest {
++    private static final int INITIAL_STOCK = 50;
++    private static final int ORDER_QUANTITY = 2;
++    private static final int INSUFFICIENT_STOCK_REQUEST_QUANTITY = 5;
+     
+     @Mock
+     private OrderRepository orderRepo;
+@@ -93,7 +96,7 @@
+         product.setProductId(1L);
+         product.setProductName("MacBook Pro");
+         product.setPrice(new BigDecimal("2499.99"));
+-        product.setStockQuantity(50);
++        product.setStockQuantity(INITIAL_STOCK);
+         product.setActive(true);
+         product.setCategory(category);
+         
+@@ -107,7 +110,7 @@
+         cartItem.setCartItemId(1L);
+         cartItem.setCart(cart);
+         cartItem.setProduct(product);
+-        cartItem.setQuantity(2);
++        cartItem.setQuantity(ORDER_QUANTITY);
+         cartItem.setPrice(new BigDecimal("2499.99"));
+         
+         cart.setCartItems(new ArrayList<>(Arrays.asList(cartItem)));
+@@ -176,7 +179,7 @@
+     @Test
+     public void placeOrder_ShouldFail_WhenInsufficientStock() {
+         product.setStockQuantity(1);  // Only 1 in stock
+-        cartItem.setQuantity(5);  // Cart has 5
++        cartItem.setQuantity(INSUFFICIENT_STOCK_REQUEST_QUANTITY);  // Cart has 5
+         
+         when(userRepo.findByUserId("U0001")).thenReturn(Optional.of(user));
+         when(cartRepo.findByUserId(1L)).thenReturn(Optional.of(cart));
+@@ -310,11 +313,11 @@
+         orderItem.setOrderItemId(1L);
+         orderItem.setOrder(order);
+         orderItem.setProduct(product);
+-        orderItem.setQuantity(2);
++        orderItem.setQuantity(ORDER_QUANTITY);
+         orderItem.setPrice(new BigDecimal("2499.99"));
+         order.setOrderItems(new ArrayList<>(Arrays.asList(orderItem)));
+         
+-        product.setStockQuantity(48);  // Stock after order
++        product.setStockQuantity(INITIAL_STOCK - ORDER_QUANTITY);  // Stock after order
+         
+         when(userRepo.findByUserId("U0001")).thenReturn(Optional.of(user));
+         when(orderRepo.findByOrderId("ORD-test-uuid")).thenReturn(Optional.of(order));
+@@ -325,7 +328,7 @@
+         
+         assertNotNull(result);
+         assertEquals(Order.OrderStatus.CANCELLED, order.getStatus());
+-        assertEquals(50, product.getStockQuantity());  // Stock restored (48 + 2 = 50)
++        assertEquals(INITIAL_STOCK, product.getStockQuantity());  // Stock restored
+         
+         verify(prodRepo, times(1)).save(any(Product.class));  // Stock restoration
+         verify(orderRepo, times(1)).save(any(Order.class));

@@ -1,0 +1,42 @@
+--- original
++++ refactored
+@@ -39,6 +39,17 @@
+ 
+ 	private MockMvc mockMvc;
+ 
++	private static org.springframework.test.web.servlet.ResultMatcher namedExpectation(
++			String message, org.springframework.test.web.servlet.ResultMatcher matcher) {
++		return result -> {
++			try {
++				matcher.match(result);
++			} catch (AssertionError e) {
++				throw new AssertionError(message, e);
++			}
++		};
++	}
++
+ 	@Before
+ 	public void setup() {
+ 		initMocks(this);
+@@ -54,8 +65,8 @@
+ 		when(accountService.findByName(account.getName())).thenReturn(account);
+ 
+ 		mockMvc.perform(get("/" + account.getName()))
+-				.andExpect(jsonPath("$.name").value(account.getName()))
+-				.andExpect(status().isOk());
++				.andExpect(namedExpectation("Account name in response", jsonPath("$.name").value(account.getName())))
++				.andExpect(namedExpectation("Account retrieval status", status().isOk()));
+ 	}
+ 
+ 	@Test
+@@ -67,8 +78,8 @@
+ 		when(accountService.findByName(account.getName())).thenReturn(account);
+ 
+ 		mockMvc.perform(get("/current").principal(new UserPrincipal(account.getName())))
+-				.andExpect(jsonPath("$.name").value(account.getName()))
+-				.andExpect(status().isOk());
++				.andExpect(namedExpectation("Account name in response", jsonPath("$.name").value(account.getName())))
++				.andExpect(namedExpectation("Account retrieval status", status().isOk()));
+ 	}
+ 
+ 	@Test

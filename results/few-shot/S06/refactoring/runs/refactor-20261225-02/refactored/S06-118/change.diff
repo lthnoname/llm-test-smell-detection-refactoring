@@ -1,0 +1,20 @@
+--- original
++++ refactored
+@@ -53,6 +53,8 @@
+ 	private static final String petTypeName = "Dog";
+ 
+ 	private static final LocalDate petBirthDate = LocalDate.of(1990, 1, 1);
++
++	private static final int INVALID_PET_NAME_LENGTH = 31;
+ 
+ 	@BeforeEach
+ 	void setUp() {
+@@ -125,7 +127,7 @@
+ 		@Test
+ 		void validateWithLongPetName() {
+ 			petType.setName(petTypeName);
+-			pet.setName("A".repeat(31));
++			pet.setName("A".repeat(INVALID_PET_NAME_LENGTH));
+ 			pet.setType(petType);
+ 			pet.setBirthDate(petBirthDate);
+ 

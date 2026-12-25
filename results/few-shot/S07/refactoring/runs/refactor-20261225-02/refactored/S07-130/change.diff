@@ -1,0 +1,103 @@
+--- original
++++ refactored
+@@ -39,10 +39,10 @@
+         Validator validator = createValidator();
+         Set<ConstraintViolation<Person>> constraintViolations = validator.validate(person);
+ 
+-        assertThat(constraintViolations.size()).isEqualTo(1);
++        assertThat(constraintViolations.size()).as("First name violation count").isEqualTo(1);
+         ConstraintViolation<Person> violation = constraintViolations.iterator().next();
+-        assertThat(violation.getPropertyPath().toString()).isEqualTo("firstName");
+-        assertThat(violation.getMessage()).isEqualTo("must not be blank");
++        assertThat(violation.getPropertyPath().toString()).as("First name violation property").isEqualTo("firstName");
++        assertThat(violation.getMessage()).as("First name violation message").isEqualTo("must not be blank");
+     }
+ 
+     @Test
+@@ -55,10 +55,10 @@
+         Validator validator = createValidator();
+         Set<ConstraintViolation<Pet>> constraintViolations = validator.validate(pet);
+ 
+-        assertThat(constraintViolations.size()).isEqualTo(1);
++        assertThat(constraintViolations.size()).as("Pet birth date violation count").isEqualTo(1);
+         ConstraintViolation<Pet> violation = constraintViolations.iterator().next();
+-        assertThat(violation.getPropertyPath().toString()).isEqualTo("birthDate");
+-        assertThat(violation.getMessage()).isEqualTo("must not be null");
++        assertThat(violation.getPropertyPath().toString()).as("Pet violation property").isEqualTo("birthDate");
++        assertThat(violation.getMessage()).as("Pet birth date violation message").isEqualTo("must not be null");
+     }
+ 
+     @Test
+@@ -70,9 +70,9 @@
+         Validator validator = createValidator();
+         Set<ConstraintViolation<Person>> violations = validator.validate(person);
+ 
+-        assertThat(violations).hasSize(1);
++        assertThat(violations).as("Whitespace first name violation count").hasSize(1);
+         assertThat(violations.iterator().next().getPropertyPath().toString())
+-            .isEqualTo("firstName");
++            .as("Whitespace first name violation property").isEqualTo("firstName");
+     }
+ 
+     @ParameterizedTest
+@@ -81,9 +81,9 @@
+     void shouldRejectBlankNames(String value) {
+         Validator validator = createValidator();
+ 
+-        assertThat(validator.validateValue(NamedEntity.class, "name", value)).isNotEmpty();
+-        assertThat(validator.validateValue(Person.class, "firstName", value)).isNotEmpty();
+-        assertThat(validator.validateValue(Person.class, "lastName", value)).isNotEmpty();
++        assertThat(validator.validateValue(NamedEntity.class, "name", value)).as("Blank entity name").isNotEmpty();
++        assertThat(validator.validateValue(Person.class, "firstName", value)).as("Blank first name").isNotEmpty();
++        assertThat(validator.validateValue(Person.class, "lastName", value)).as("Blank last name").isNotEmpty();
+     }
+ 
+     @ParameterizedTest
+@@ -92,9 +92,9 @@
+     void shouldRejectBlankOwnerDetails(String value) {
+         Validator validator = createValidator();
+ 
+-        assertThat(validator.validateValue(Owner.class, "address", value)).isNotEmpty();
+-        assertThat(validator.validateValue(Owner.class, "city", value)).isNotEmpty();
+-        assertThat(validator.validateValue(Owner.class, "telephone", value)).isNotEmpty();
++        assertThat(validator.validateValue(Owner.class, "address", value)).as("Blank owner address").isNotEmpty();
++        assertThat(validator.validateValue(Owner.class, "city", value)).as("Blank owner city").isNotEmpty();
++        assertThat(validator.validateValue(Owner.class, "telephone", value)).as("Blank owner telephone").isNotEmpty();
+     }
+ 
+     @ParameterizedTest
+@@ -118,13 +118,13 @@
+     void shouldAcceptValidDetails() {
+         Validator validator = createValidator();
+ 
+-        assertThat(validator.validateValue(NamedEntity.class, "name", "Leo")).isEmpty();
+-        assertThat(validator.validateValue(Person.class, "firstName", "John")).isEmpty();
+-        assertThat(validator.validateValue(Person.class, "lastName", "Smith")).isEmpty();
+-        assertThat(validator.validateValue(Owner.class, "address", "10 Main Street")).isEmpty();
+-        assertThat(validator.validateValue(Owner.class, "city", "New Delhi")).isEmpty();
+-        assertThat(validator.validateValue(Owner.class, "telephone", "0123456789")).isEmpty();
+-        assertThat(validator.validateValue(Visit.class, "description", "Annual checkup")).isEmpty();
++        assertThat(validator.validateValue(NamedEntity.class, "name", "Leo")).as("Valid entity name").isEmpty();
++        assertThat(validator.validateValue(Person.class, "firstName", "John")).as("Valid first name").isEmpty();
++        assertThat(validator.validateValue(Person.class, "lastName", "Smith")).as("Valid last name").isEmpty();
++        assertThat(validator.validateValue(Owner.class, "address", "10 Main Street")).as("Valid owner address").isEmpty();
++        assertThat(validator.validateValue(Owner.class, "city", "New Delhi")).as("Valid owner city").isEmpty();
++        assertThat(validator.validateValue(Owner.class, "telephone", "0123456789")).as("Valid owner telephone").isEmpty();
++        assertThat(validator.validateValue(Visit.class, "description", "Annual checkup")).as("Valid visit description").isEmpty();
+     }
+ 
+     @Test
+@@ -137,10 +137,10 @@
+         Validator validator = createValidator();
+         Set<ConstraintViolation<Visit>> constraintViolations = validator.validate(visit);
+ 
+-        assertThat(constraintViolations.size()).isEqualTo(1);
++        assertThat(constraintViolations.size()).as("Visit date violation count").isEqualTo(1);
+         ConstraintViolation<Visit> violation = constraintViolations.iterator().next();
+-        assertThat(violation.getPropertyPath().toString()).isEqualTo("date");
+-        assertThat(violation.getMessage()).isEqualTo("must not be null");
++        assertThat(violation.getPropertyPath().toString()).as("Visit violation property").isEqualTo("date");
++        assertThat(violation.getMessage()).as("Visit date violation message").isEqualTo("must not be null");
+     }
+ 
+ }

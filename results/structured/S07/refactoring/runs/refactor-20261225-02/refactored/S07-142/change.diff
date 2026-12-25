@@ -1,0 +1,33 @@
+--- original
++++ refactored
+@@ -45,6 +45,17 @@
+ 
+     private MockMvc mockMvc;
+ 
++    private static org.springframework.test.web.servlet.ResultMatcher expectWithMessage(
++            String message, org.springframework.test.web.servlet.ResultMatcher matcher) {
++        return result -> {
++            try {
++                matcher.match(result);
++            } catch (AssertionError error) {
++                throw new AssertionError(message, error);
++            }
++        };
++    }
++
+     @BeforeEach
+     void initVets() {
+         this.mockMvc = MockMvcBuilders.standaloneSetup(userRestControllerV1)
+@@ -79,9 +90,9 @@
+         user.setPassword("password");
+         user.setEnabled(true);
+         user.addRole(name);
+-        postUser(user).andExpect(status().isBadRequest())
+-            .andExpect(jsonPath("$.title").value("MethodArgumentNotValidException"))
+-            .andExpect(jsonPath("$.schemaValidationErrors[0].field").value("roles[0].name"));
++        postUser(user).andExpect(expectWithMessage("Invalid role should return bad request", status().isBadRequest()))
++            .andExpect(expectWithMessage("Invalid role should report a validation exception", jsonPath("$.title").value("MethodArgumentNotValidException")))
++            .andExpect(expectWithMessage("Validation should identify the role name", jsonPath("$.schemaValidationErrors[0].field").value("roles[0].name")));
+     }
+ 
+     @Test

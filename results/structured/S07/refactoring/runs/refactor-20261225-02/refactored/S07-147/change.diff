@@ -1,0 +1,140 @@
+--- original
++++ refactored
+@@ -39,6 +39,7 @@
+ import org.springframework.test.context.bean.override.mockito.MockitoBean;
+ import org.springframework.test.context.web.WebAppConfiguration;
+ import org.springframework.test.web.servlet.MockMvc;
++import org.springframework.test.web.servlet.ResultMatcher;
+ import org.springframework.test.web.servlet.setup.MockMvcBuilders;
+ 
+ import java.time.LocalDate;
+@@ -75,6 +76,16 @@
+ 
+     private List<Visit> visits;
+ 
++    private static ResultMatcher described(String message, ResultMatcher matcher) {
++        return result -> {
++            try {
++                matcher.match(result);
++            } catch (AssertionError failure) {
++                throw new AssertionError(message, failure);
++            }
++        };
++    }
++
+     @BeforeEach
+     void initVisits(){
+         this.mockMvc = MockMvcBuilders.standaloneSetup(visitRestControllerV1)
+@@ -132,8 +143,8 @@
+         this.mockMvc.perform(request(HttpMethod.valueOf(method), path)
+                 .contentType(MediaType.APPLICATION_JSON)
+                 .content(new ObjectMapper().writeValueAsString(visitMapper.toVisitDto(visit))))
+-            .andExpect(status().isBadRequest())
+-            .andExpect(jsonPath("$.schemaValidationErrors[0].field").value("description"));
++            .andExpect(described("Response should be bad request", status().isBadRequest()))
++            .andExpect(described("Description should be the invalid field", jsonPath("$.schemaValidationErrors[0].field").value("description")));
+         verify(this.clinicService, never()).saveVisit(any());
+     }
+ 
+@@ -143,10 +154,10 @@
+     	given(this.clinicService.findVisitById(2)).willReturn(visits.get(0));
+         this.mockMvc.perform(get("/api/visits/2")
+         	.accept(MediaType.APPLICATION_JSON_VALUE))
+-            .andExpect(status().isOk())
+-            .andExpect(content().contentType("application/json"))
+-            .andExpect(jsonPath("$.id").value(2))
+-            .andExpect(jsonPath("$.description").value("rabies shot"));
++            .andExpect(described("Response should be OK", status().isOk()))
++            .andExpect(described("Response content type should be JSON", content().contentType("application/json")))
++            .andExpect(described("Visit ID should be 2", jsonPath("$.id").value(2)))
++            .andExpect(described("Visit description should be rabies shot", jsonPath("$.description").value("rabies shot")));
+     }
+ 
+     @Test
+@@ -164,12 +175,12 @@
+     	given(this.clinicService.findAllVisits()).willReturn(visits);
+         this.mockMvc.perform(get("/api/visits")
+         	.accept(MediaType.APPLICATION_JSON))
+-            .andExpect(status().isOk())
+-            .andExpect(content().contentType("application/json"))
+-        	.andExpect(jsonPath("$.[0].id").value(2))
+-        	.andExpect(jsonPath("$.[0].description").value("rabies shot"))
+-        	.andExpect(jsonPath("$.[1].id").value(3))
+-        	.andExpect(jsonPath("$.[1].description").value("neutered"));
++            .andExpect(described("Response should be OK", status().isOk()))
++            .andExpect(described("Response content type should be JSON", content().contentType("application/json")))
++        	.andExpect(described("First visit ID should be 2", jsonPath("$.[0].id").value(2)))
++        	.andExpect(described("First visit description should be rabies shot", jsonPath("$.[0].description").value("rabies shot")))
++        	.andExpect(described("Second visit ID should be 3", jsonPath("$.[1].id").value(3)))
++        	.andExpect(described("Second visit description should be neutered", jsonPath("$.[1].description").value("neutered")));
+     }
+ 
+     @Test
+@@ -191,8 +202,8 @@
+         String json = new ObjectMapper().writeValueAsString(visitMapper.toVisitDto(newVisit));
+         this.mockMvc.perform(post(contextPath + "/api/visits").contextPath(contextPath)
+                 .contentType(MediaType.APPLICATION_JSON).content(json))
+-            .andExpect(status().isCreated())
+-            .andExpect(header().string("Location", contextPath + "/api/visits/999"));
++            .andExpect(described("Response should be created", status().isCreated()))
++            .andExpect(described("Location should identify the created visit", header().string("Location", contextPath + "/api/visits/999")));
+     }
+ 
+     @Test
+@@ -218,9 +229,9 @@
+         String newVisitAsJSON = mapper.writeValueAsString(visitMapper.toVisitDto(newVisit));
+         this.mockMvc.perform(post("/api/visits")
+                 .content(newVisitAsJSON).accept(MediaType.APPLICATION_JSON_VALUE).contentType(MediaType.APPLICATION_JSON_VALUE))
+-            .andExpect(status().isBadRequest())
+-            .andExpect(jsonPath("$.title").value("MethodArgumentNotValidException"))
+-            .andExpect(jsonPath("$.schemaValidationErrors[0].field").value("date"));
++            .andExpect(described("Response should be bad request", status().isBadRequest()))
++            .andExpect(described("Title should identify the validation exception", jsonPath("$.title").value("MethodArgumentNotValidException")))
++            .andExpect(described("Date should be the invalid field", jsonPath("$.schemaValidationErrors[0].field").value("date")));
+     }
+ 
+     @Test
+@@ -233,15 +244,15 @@
+         String newVisitAsJSON = mapper.writeValueAsString(visitMapper.toVisitDto(newVisit));
+     	this.mockMvc.perform(put("/api/visits/2")
+     		.content(newVisitAsJSON).accept(MediaType.APPLICATION_JSON_VALUE).contentType(MediaType.APPLICATION_JSON_VALUE))
+-        	.andExpect(content().contentType("application/json"))
+-        	.andExpect(status().isNoContent());
++        	.andExpect(described("Response content type should be JSON", content().contentType("application/json")))
++        	.andExpect(described("Response should have no content", status().isNoContent()));
+ 
+     	this.mockMvc.perform(get("/api/visits/2")
+            	.accept(MediaType.APPLICATION_JSON).contentType(MediaType.APPLICATION_JSON_VALUE))
+-            .andExpect(status().isOk())
+-            .andExpect(content().contentType("application/json"))
+-            .andExpect(jsonPath("$.id").value(2))
+-            .andExpect(jsonPath("$.description").value("rabies shot test"));
++            .andExpect(described("Response should be OK", status().isOk()))
++            .andExpect(described("Response content type should be JSON", content().contentType("application/json")))
++            .andExpect(described("Visit ID should be 2", jsonPath("$.id").value(2)))
++            .andExpect(described("Updated visit description should be rabies shot test", jsonPath("$.description").value("rabies shot test")));
+     }
+ 
+     @Test
+@@ -265,9 +276,9 @@
+         String newVisitAsJSON = mapper.writeValueAsString(visitMapper.toVisitDto(newVisit));
+         this.mockMvc.perform(put("/api/visits/2")
+                 .content(newVisitAsJSON).accept(MediaType.APPLICATION_JSON_VALUE).contentType(MediaType.APPLICATION_JSON_VALUE))
+-            .andExpect(status().isBadRequest())
+-            .andExpect(jsonPath("$.title").value("MethodArgumentNotValidException"))
+-            .andExpect(jsonPath("$.schemaValidationErrors[0].field").value("date"));
++            .andExpect(described("Response should be bad request", status().isBadRequest()))
++            .andExpect(described("Title should identify the validation exception", jsonPath("$.title").value("MethodArgumentNotValidException")))
++            .andExpect(described("Date should be the invalid field", jsonPath("$.schemaValidationErrors[0].field").value("date")));
+     }
+ 
+     @Test
+@@ -279,7 +290,7 @@
+     	given(this.clinicService.findVisitById(2)).willReturn(visits.get(0));
+     	this.mockMvc.perform(delete("/api/visits/2")
+     		.content(newVisitAsJSON).accept(MediaType.APPLICATION_JSON_VALUE).contentType(MediaType.APPLICATION_JSON_VALUE))
+-        	.andExpect(status().isNoContent());
++        	.andExpect(described("Response should have no content", status().isNoContent()));
+     }
+ 
+     @Test

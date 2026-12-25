@@ -1,0 +1,211 @@
+--- original
++++ refactored
+@@ -56,13 +56,31 @@
+  */
+ abstract class AbstractClinicServiceTests {
+ 
++    private static final int PET_ID_7 = 7;
++    private static final int OWNER_ID_6 = 6;
++    private static final int PET_TYPE_ID_2 = 2;
++    private static final int PET_ID_3 = 3;
++    private static final int VISIT_ID_3 = 3;
++    private static final int VET_ID_3 = 3;
++    private static final int OWNER_ID_3 = 3;
++    private static final int PET_TYPE_ID_3 = 3;
++    private static final int SPECIALTY_ID_2 = 2;
++    private static final int SPECIALTY_ID_3 = 3;
++    private static final int DAVIS_OWNER_COUNT = 2;
++    private static final int DOUGLAS_SPECIALTY_COUNT = 2;
++    private static final int PET_7_VISIT_COUNT = 2;
++    private static final int OWNER_PAGE_SIZE = 3;
++    private static final int TOTAL_OWNER_COUNT = 10;
++    private static final int OWNER_PAGE_COUNT = 4;
++    private static final int DAVIS_PAGE_COUNT = 2;
++
+     @Autowired
+     protected ClinicService clinicService;
+ 
+     @Test
+     void shouldFindOwnersByLastName() {
+         Collection<Owner> owners = this.clinicService.findOwnerByLastName("Davis");
+-        assertThat(owners.size()).isEqualTo(2);
++        assertThat(owners.size()).isEqualTo(DAVIS_OWNER_COUNT);
+ 
+         owners = this.clinicService.findOwnerByLastName("Daviss");
+         assertThat(owners.isEmpty()).isTrue();
+@@ -113,7 +131,7 @@
+ 
+     @Test
+     void shouldFindPetWithCorrectId() {
+-        Pet pet7 = this.clinicService.findPetById(7);
++        Pet pet7 = this.clinicService.findPetById(PET_ID_7);
+         assertThat(pet7.getName()).startsWith("Samantha");
+         assertThat(pet7.getOwner().getFirstName()).isEqualTo("Jean");
+ 
+@@ -132,13 +150,13 @@
+     @Test
+     @Transactional
+     void shouldInsertPetIntoDatabaseAndGenerateId() {
+-        Owner owner6 = this.clinicService.findOwnerById(6);
++        Owner owner6 = this.clinicService.findOwnerById(OWNER_ID_6);
+         int found = owner6.getPets().size();
+ 
+         Pet pet = new Pet();
+         pet.setName("bowser");
+         Collection<PetType> types = this.clinicService.findPetTypes();
+-        pet.setType(EntityUtils.getById(types, PetType.class, 2));
++        pet.setType(EntityUtils.getById(types, PetType.class, PET_TYPE_ID_2));
+         pet.setBirthDate(LocalDate.now());
+         owner6.addPet(pet);
+         assertThat(owner6.getPets().size()).isEqualTo(found + 1);
+@@ -146,7 +164,7 @@
+         this.clinicService.savePet(pet);
+         this.clinicService.saveOwner(owner6);
+ 
+-        owner6 = this.clinicService.findOwnerById(6);
++        owner6 = this.clinicService.findOwnerById(OWNER_ID_6);
+         assertThat(owner6.getPets().size()).isEqualTo(found + 1);
+         // checks that id has been generated
+         assertThat(pet.getId()).isNotNull();
+@@ -155,14 +173,14 @@
+     @Test
+     @Transactional
+     void shouldUpdatePetName() throws Exception {
+-        Pet pet7 = this.clinicService.findPetById(7);
++        Pet pet7 = this.clinicService.findPetById(PET_ID_7);
+         String oldName = pet7.getName();
+ 
+         String newName = oldName + "X";
+         pet7.setName(newName);
+         this.clinicService.savePet(pet7);
+ 
+-        pet7 = this.clinicService.findPetById(7);
++        pet7 = this.clinicService.findPetById(PET_ID_7);
+         assertThat(pet7.getName()).isEqualTo(newName);
+     }
+ 
+@@ -170,9 +188,9 @@
+     void shouldFindVets() {
+         Collection<Vet> vets = this.clinicService.findVets();
+ 
+-        Vet vet = EntityUtils.getById(vets, Vet.class, 3);
++        Vet vet = EntityUtils.getById(vets, Vet.class, VET_ID_3);
+         assertThat(vet.getLastName()).isEqualTo("Douglas");
+-        assertThat(vet.getNrOfSpecialties()).isEqualTo(2);
++        assertThat(vet.getNrOfSpecialties()).isEqualTo(DOUGLAS_SPECIALTY_COUNT);
+         assertThat(vet.getSpecialties().get(0).getName()).isEqualTo("dentistry");
+         assertThat(vet.getSpecialties().get(1).getName()).isEqualTo("surgery");
+     }
+@@ -180,7 +198,7 @@
+     @Test
+     @Transactional
+     void shouldAddNewVisitForPet() {
+-        Pet pet7 = this.clinicService.findPetById(7);
++        Pet pet7 = this.clinicService.findPetById(PET_ID_7);
+         int found = pet7.getVisits().size();
+         Visit visit = new Visit();
+         pet7.addVisit(visit);
+@@ -189,19 +207,19 @@
+         this.clinicService.saveVisit(visit);
+         this.clinicService.savePet(pet7);
+ 
+-        pet7 = this.clinicService.findPetById(7);
++        pet7 = this.clinicService.findPetById(PET_ID_7);
+         assertThat(pet7.getVisits().size()).isEqualTo(found + 1);
+         assertThat(visit.getId()).isNotNull();
+     }
+ 
+     @Test
+        void shouldFindVisitsByPetId() throws Exception {
+-        Collection<Visit> visits = this.clinicService.findVisitsByPetId(7);
+-        assertThat(visits.size()).isEqualTo(2);
++        Collection<Visit> visits = this.clinicService.findVisitsByPetId(PET_ID_7);
++        assertThat(visits.size()).isEqualTo(PET_7_VISIT_COUNT);
+         Visit[] visitArr = visits.toArray(new Visit[visits.size()]);
+         assertThat(visitArr[0].getPet()).isNotNull();
+         assertThat(visitArr[0].getDate()).isNotNull();
+-        assertThat(visitArr[0].getPet().getId()).isEqualTo(7);
++        assertThat(visitArr[0].getPet().getId()).isEqualTo(PET_ID_7);
+     }
+ 
+     @Test
+@@ -209,7 +227,7 @@
+         Collection<Pet> pets = this.clinicService.findAllPets();
+         Pet pet1 = EntityUtils.getById(pets, Pet.class, 1);
+         assertThat(pet1.getName()).isEqualTo("Leo");
+-        Pet pet3 = EntityUtils.getById(pets, Pet.class, 3);
++        Pet pet3 = EntityUtils.getById(pets, Pet.class, PET_ID_3);
+         assertThat(pet3.getName()).isEqualTo("Rosy");
+     }
+ 
+@@ -238,7 +256,7 @@
+         Collection<Visit> visits = this.clinicService.findAllVisits();
+         Visit visit1 = EntityUtils.getById(visits, Visit.class, 1);
+         assertThat(visit1.getPet().getName()).isEqualTo("Samantha");
+-        Visit visit3 = EntityUtils.getById(visits, Visit.class, 3);
++        Visit visit3 = EntityUtils.getById(visits, Visit.class, VISIT_ID_3);
+         assertThat(visit3.getPet().getName()).isEqualTo("Max");
+     }
+ 
+@@ -342,15 +360,15 @@
+         Collection<Owner> owners = this.clinicService.findAllOwners();
+         Owner owner1 = EntityUtils.getById(owners, Owner.class, 1);
+         assertThat(owner1.getFirstName()).isEqualTo("George");
+-        Owner owner3 = EntityUtils.getById(owners, Owner.class, 3);
++        Owner owner3 = EntityUtils.getById(owners, Owner.class, OWNER_ID_3);
+         assertThat(owner3.getFirstName()).isEqualTo("Eduardo");
+     }
+ 
+     @Test
+     void shouldFindOwnersPage(){
+-        Page<Owner> owners = this.clinicService.findOwners(null, PageRequest.of(0, 3, Sort.by("id")));
+-        assertThat(owners.getTotalElements()).isEqualTo(10);
+-        assertThat(owners.getTotalPages()).isEqualTo(4);
++        Page<Owner> owners = this.clinicService.findOwners(null, PageRequest.of(0, OWNER_PAGE_SIZE, Sort.by("id")));
++        assertThat(owners.getTotalElements()).isEqualTo(TOTAL_OWNER_COUNT);
++        assertThat(owners.getTotalPages()).isEqualTo(OWNER_PAGE_COUNT);
+         assertThat(owners.getContent())
+             .extracting(Owner::getFirstName)
+             .containsExactly("George", "Betty", "Eduardo");
+@@ -359,8 +377,8 @@
+     @Test
+     void shouldFindOwnersPageByLastName(){
+         Page<Owner> owners = this.clinicService.findOwners("Davis", PageRequest.of(0, 1, Sort.by("id")));
+-        assertThat(owners.getTotalElements()).isEqualTo(2);
+-        assertThat(owners.getTotalPages()).isEqualTo(2);
++        assertThat(owners.getTotalElements()).isEqualTo(DAVIS_OWNER_COUNT);
++        assertThat(owners.getTotalPages()).isEqualTo(DAVIS_PAGE_COUNT);
+         assertThat(owners.getContent())
+             .extracting(Owner::getFirstName)
+             .containsExactly("Betty");
+@@ -390,7 +408,7 @@
+         Collection<PetType> petTypes = this.clinicService.findAllPetTypes();
+         PetType petType1 = EntityUtils.getById(petTypes, PetType.class, 1);
+         assertThat(petType1.getName()).isEqualTo("cat");
+-        PetType petType3 = EntityUtils.getById(petTypes, PetType.class, 3);
++        PetType petType3 = EntityUtils.getById(petTypes, PetType.class, PET_TYPE_ID_3);
+         assertThat(petType3.getName()).isEqualTo("lizard");
+     }
+ 
+@@ -447,7 +465,7 @@
+         Collection<Specialty> specialties = this.clinicService.findAllSpecialties();
+         Specialty specialty1 = EntityUtils.getById(specialties, Specialty.class, 1);
+         assertThat(specialty1.getName()).isEqualTo("radiology");
+-        Specialty specialty3 = EntityUtils.getById(specialties, Specialty.class, 3);
++        Specialty specialty3 = EntityUtils.getById(specialties, Specialty.class, SPECIALTY_ID_3);
+         assertThat(specialty3.getName()).isEqualTo("dentistry");
+     }
+ 
+@@ -506,10 +524,10 @@
+         specialty1.setId(1);
+         Specialty specialty2 = new Specialty();
+         specialty2.setName("surgery");
+-        specialty2.setId(2);
++        specialty2.setId(SPECIALTY_ID_2);
+         Specialty specialty3 = new Specialty();
+         specialty3.setName("dentistry");
+-        specialty3.setId(3);
++        specialty3.setId(SPECIALTY_ID_3);
+         List<Specialty> expectedSpecialties = List.of(specialty1, specialty2, specialty3);
+         Set<String> specialtyNames = expectedSpecialties.stream()
+             .map(Specialty::getName)

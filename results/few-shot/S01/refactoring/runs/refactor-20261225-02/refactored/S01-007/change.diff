@@ -1,0 +1,44 @@
+--- original
++++ refactored
+@@ -36,11 +36,11 @@
+     }
+     @Test void emptyDatabaseReturnsEmptyOverviewAndVietnamCalendarBoundaries() {
+         var result = dashboard.overview(7);
+-        assertEquals(LocalDate.parse("2026-10-26"), result.from());
+-        assertEquals(LocalDate.parse("2026-11-01"), result.through());
+-        assertEquals(0, result.current().bookings());
+-        assertTrue(result.topMovies().isEmpty());
+-        assertTrue(result.genres().isEmpty());
++        assertEquals(LocalDate.parse("2026-10-26"), result.from(), "Overview should start on the Vietnam calendar week boundary");
++        assertEquals(LocalDate.parse("2026-11-01"), result.through(), "Overview should end on the current Vietnam date");
++        assertEquals(0, result.current().bookings(), "Empty database should have no current bookings");
++        assertTrue(result.topMovies().isEmpty(), "Empty database should have no top movies");
++        assertTrue(result.genres().isEmpty(), "Empty database should have no genres");
+         verify(bookings).totals(Instant.parse("2026-10-25T17:00:00Z"), Instant.parse("2026-11-01T17:00:00Z"));
+         verify(bookings).totals(Instant.parse("2026-10-18T17:00:00Z"), Instant.parse("2026-10-25T17:00:00Z"));
+     }
+@@ -53,16 +53,16 @@
+         when(catalog.movies(any())).thenReturn(Map.of(movie, new AdminCatalog.Movie(movie, "Historical movie", "/poster.png", "Drama")));
+         when(accounts.names(any())).thenReturn(Map.of(customer, "Alex"));
+         var result = dashboard.overview(30);
+-        assertEquals(1, result.topMovies().size());
+-        assertEquals(5, result.topMovies().getFirst().admissions());
+-        assertEquals(5, result.genres().getFirst().admissions());
+-        assertEquals("Historical movie", result.recentBookings().getFirst().movie());
+-        assertEquals("USD", result.recentBookings().getFirst().currency());
+-        assertEquals("HELD", result.recentBookings().getFirst().status());
+-        assertEquals("Alex", result.recentBookings().getFirst().customer());
++        assertEquals(1, result.topMovies().size(), "One movie should appear in the ranking");
++        assertEquals(5, result.topMovies().getFirst().admissions(), "Movie popularity should use accepted admissions");
++        assertEquals(5, result.genres().getFirst().admissions(), "Genre popularity should use accepted admissions");
++        assertEquals("Historical movie", result.recentBookings().getFirst().movie(), "Recent booking should retain the movie title");
++        assertEquals("USD", result.recentBookings().getFirst().currency(), "Recent booking should retain its original currency");
++        assertEquals("HELD", result.recentBookings().getFirst().status(), "Recent booking should retain its original status");
++        assertEquals("Alex", result.recentBookings().getFirst().customer(), "Recent booking should resolve the customer name");
+     }
+     @Test void invalidPeriodDoesNotReadData() {
+-        assertThrows(IllegalArgumentException.class, () -> dashboard.overview(365));
++        assertThrows(IllegalArgumentException.class, () -> dashboard.overview(365), "Invalid overview period should be rejected");
+         verifyNoInteractions(bookings, accounts, catalog, screenings, admissions, reports);
+     }
+ }

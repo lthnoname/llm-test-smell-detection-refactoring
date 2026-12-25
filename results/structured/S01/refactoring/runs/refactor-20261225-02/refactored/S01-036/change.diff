@@ -1,0 +1,12 @@
+--- original
++++ refactored
+@@ -36,7 +36,8 @@
+         when(repository.byId(id)).thenReturn(Optional.of(account(role)));
+         assertThrows(IdentityException.class, () -> identity.updateProfile(id, " ", ""));
+         assertThrows(IdentityException.class, () -> identity.updateProfile(id, "Customer", "not-a-phone"));
+-        assertThrows(IdentityException.class, () -> identity.updateProfile(id, "x".repeat(151), ""));
++        final int overlongNameLength = 151;
++        assertThrows(IdentityException.class, () -> identity.updateProfile(id, "x".repeat(overlongNameLength), ""));
+         verify(repository, never()).updateProfile(any(), any(), any());
+     }
+ 

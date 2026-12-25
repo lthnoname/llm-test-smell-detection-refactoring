@@ -1,0 +1,31 @@
+--- original
++++ refactored
+@@ -30,19 +30,19 @@
+         when(screenings.movieIdsAtRevision(any())).thenReturn(Map.of(new AdminScreenings.Revision(showtime,1), movie));
+         when(catalog.movies(any())).thenReturn(Map.of(movie, new AdminCatalog.Movie(movie, "Archived movie", "", "Drama")));
+         var result = service.list(1, 25);
+-        assertEquals(80, result.total());
+-        assertEquals("CANCELLED", result.items().getFirst().status());
+-        assertEquals("USD", result.items().getFirst().currency());
+-        assertEquals(new BigDecimal("12.50"), result.items().getFirst().amount());
+-        assertEquals(old, result.items().getFirst().createdAt());
+-        assertEquals("Archived movie", result.items().getFirst().movie());
++        assertEquals(80, result.total(), "Total booking count");
++        assertEquals("CANCELLED", result.items().getFirst().status(), "Booking status");
++        assertEquals("USD", result.items().getFirst().currency(), "Original currency");
++        assertEquals(new BigDecimal("12.50"), result.items().getFirst().amount(), "Original amount");
++        assertEquals(old, result.items().getFirst().createdAt(), "Original creation time");
++        assertEquals("Archived movie", result.items().getFirst().movie(), "Archived movie title");
+         verify(bookings).list(25, 25);
+         verify(bookings, never()).recent(any(), any());
+     }
+     @Test void invalidPagesDoNotReadRepositories() {
+-        assertThrows(IllegalArgumentException.class, () -> service.list(-1, 25));
+-        assertThrows(IllegalArgumentException.class, () -> service.list(0, 0));
+-        assertThrows(IllegalArgumentException.class, () -> service.list(0, 101));
++        assertThrows(IllegalArgumentException.class, () -> service.list(-1, 25), "Negative page");
++        assertThrows(IllegalArgumentException.class, () -> service.list(0, 0), "Zero page size");
++        assertThrows(IllegalArgumentException.class, () -> service.list(0, 101), "Excessive page size");
+         verifyNoInteractions(bookings, accounts, catalog, screenings);
+     }
+ }

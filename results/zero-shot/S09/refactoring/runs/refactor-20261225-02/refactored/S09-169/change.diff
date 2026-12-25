@@ -1,0 +1,110 @@
+--- original
++++ refactored
+@@ -95,10 +95,10 @@
+ 		
+ 		List<ProductResponseDTO> result = proServ.getAllProducts();
+ 		
+-		assertNotNull(result);
+-		assertEquals(2, result.size());
+-		assertEquals("MacBook Pro", result.get(0).getProductName());
+-		assertEquals("iPhone 15", result.get(1).getProductName());
++		assertNotNull(result, "Product results should be returned");
++		assertEquals(2, result.size(), "Both products should be returned");
++		assertEquals("MacBook Pro", result.get(0).getProductName(), "The first product should be the MacBook Pro");
++		assertEquals("iPhone 15", result.get(1).getProductName(), "The second product should be the iPhone 15");
+ 		
+ 		verify(proRepo, times(1)).findAll();
+ 	}
+@@ -109,10 +109,10 @@
+ 		
+ 		ProductResponseDTO res = proServ.getProductById(1001L);
+ 		
+-		assertNotNull(res);
+-		assertEquals(1001L, res.getProductId());
+-		assertEquals("MacBook Pro", res.getProductName());
+-		assertEquals(new BigDecimal("2499.99"), res.getPrice());
++		assertNotNull(res, "The product response should be returned");
++		assertEquals(1001L, res.getProductId(), "The returned product ID should match");
++		assertEquals("MacBook Pro", res.getProductName(), "The returned product name should match");
++		assertEquals(new BigDecimal("2499.99"), res.getPrice(), "The returned product price should match");
+ 		
+ 		verify(proRepo, times(1)).findById(1001L);
+ 	}
+@@ -142,9 +142,9 @@
+ 		
+ 		ProductResponseDTO res = proServ.createProduct(proReqDTO);
+ 		
+-		assertNotNull(res);
+-		assertEquals("iPad Pro", res.getProductName());
+-        assertEquals(1L, res.getCategoryId());
++		assertNotNull(res, "The product response should be returned");
++		assertEquals("iPad Pro", res.getProductName(), "The created product name should match");
++        assertEquals(1L, res.getCategoryId(), "The created product category should match");
+         
+ 		verify(catRepo, times(1)).findById(1L);
+ 		verify(proRepo, times(1)).save(any(Product.class));
+@@ -210,9 +210,9 @@
+ 	    
+ 	    ProductResponseDTO res = proServ.updateProduct(1001L, updateDTO);
+ 	    
+-	    assertNotNull(res);
+-	    assertEquals("Updated MacBook Pro", res.getProductName());
+-	    assertEquals(new BigDecimal("2699.99"), res.getPrice());
++	    assertNotNull(res, "The product response should be returned");
++	    assertEquals("Updated MacBook Pro", res.getProductName(), "The updated product name should match");
++	    assertEquals(new BigDecimal("2699.99"), res.getPrice(), "The updated product price should match");
+ 	    
+ 	    verify(proRepo, times(1)).findById(1001L);
+ 	    verify(catRepo, times(1)).findById(1L);
+@@ -237,9 +237,9 @@
+ 		
+ 		List<ProductResponseDTO> result = proServ.searchProducts("mac");
+ 		
+-		assertNotNull(result);
+-		assertEquals(1, result.size());
+-		assertEquals("MacBook Pro", result.get(0).getProductName());
++		assertNotNull(result, "Product results should be returned");
++		assertEquals(1, result.size(), "The search should return one matching product");
++		assertEquals("MacBook Pro", result.get(0).getProductName(), "The first product should be the MacBook Pro");
+ 		
+ 		verify(proRepo, times(1)).findByProductNameContainingIgnoreCase("mac");
+ 	}
+@@ -251,8 +251,8 @@
+ 		
+ 		List<ProductResponseDTO> res = proServ.getProductsByCategory(1L);
+ 		
+-		assertNotNull(res);
+-		assertEquals(2, res.size());
++		assertNotNull(res, "The product response should be returned");
++		assertEquals(2, res.size(), "Both products in the category should be returned");
+ 		
+ 		verify(catRepo, times(1)).findById(1L);
+ 		verify(proRepo, times(1)).findByCategoryCategoryId(1L);
+@@ -268,10 +268,10 @@
+ 		
+ 		Page<ProductResponseDTO> result = proServ.getAllProducts(pageable);
+ 		
+-		assertNotNull(result);
+-		assertEquals(2, result.getTotalElements());
+-		assertEquals(2, result.getContent().size());
+-		assertEquals("MacBook Pro", result.getContent().get(0).getProductName());
++		assertNotNull(result, "Product results should be returned");
++		assertEquals(2, result.getTotalElements(), "The page should report two total products");
++		assertEquals(2, result.getContent().size(), "The page should contain both products");
++		assertEquals("MacBook Pro", result.getContent().get(0).getProductName(), "The first paged product should be the MacBook Pro");
+ 		
+ 		verify(proRepo, times(1)).findAll(pageable);
+ 	}
+@@ -287,9 +287,9 @@
+ 		
+ 		Page<ProductResponseDTO> res = proServ.getProductsByCategory(1L, pageable);
+ 		
+-		assertNotNull(res);
+-		assertEquals(2, res.getTotalElements());
+-		assertEquals(2, res.getContent().size());
++		assertNotNull(res, "The product response should be returned");
++		assertEquals(2, res.getTotalElements(), "The category page should report two total products");
++		assertEquals(2, res.getContent().size(), "The category page should contain both products");
+ 		
+ 		verify(catRepo, times(1)).findById(1L);
+ 		verify(proRepo, times(1)).findByCategoryCategoryId(1L, pageable);

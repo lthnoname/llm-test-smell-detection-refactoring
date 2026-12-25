@@ -1,0 +1,63 @@
+--- original
++++ refactored
+@@ -93,11 +93,19 @@
+             .type(petType));
+     }
+ 
++    private static final int OWNER_PAGE_SIZE = 2;
++    private static final int TOTAL_OWNERS = 4;
++    private static final int OWNER_PAGE_COUNT = 2;
++    private static final int SECOND_OWNER_ID = 2;
++    private static final int PET_PAGE_SIZE = 5;
++    private static final int FIRST_PET_ID = 3;
++    private static final int TOTAL_PETS = 2;
++
+     @Test
+     @WithMockUser(roles = "OWNER_ADMIN")
+     void testGetOwnersPageSuccess() throws Exception {
+-        var pageRequest = PageRequest.of(0, 2, Sort.by("id"));
+-        var pageOwners = ownerMapper.toOwners(owners.subList(0, 2)).stream().toList();
++        var pageRequest = PageRequest.of(0, OWNER_PAGE_SIZE, Sort.by("id"));
++        var pageOwners = ownerMapper.toOwners(owners.subList(0, OWNER_PAGE_SIZE)).stream().toList();
+         given(this.clinicService.findOwners(null, pageRequest))
+             .willReturn(new PageImpl<>(pageOwners, pageRequest, owners.size()));
+         this.mockMvc.perform(get("/api/v2/owners?page=0&size=2")
+@@ -106,18 +114,18 @@
+             .andExpect(content().contentType("application/json"))
+             .andExpect(jsonPath("$.content[0].id").value(1))
+             .andExpect(jsonPath("$.content[0].firstName").value("George"))
+-            .andExpect(jsonPath("$.content[1].id").value(2))
++            .andExpect(jsonPath("$.content[1].id").value(SECOND_OWNER_ID))
+             .andExpect(jsonPath("$.content[1].firstName").value("Betty"))
+             .andExpect(jsonPath("$.page").value(0))
+-            .andExpect(jsonPath("$.size").value(2))
+-            .andExpect(jsonPath("$.totalElements").value(4))
+-            .andExpect(jsonPath("$.totalPages").value(2));
++            .andExpect(jsonPath("$.size").value(OWNER_PAGE_SIZE))
++            .andExpect(jsonPath("$.totalElements").value(TOTAL_OWNERS))
++            .andExpect(jsonPath("$.totalPages").value(OWNER_PAGE_COUNT));
+     }
+ 
+     @Test
+     @WithMockUser(roles = "OWNER_ADMIN")
+     void testGetPetsPageSuccess() throws Exception {
+-        var pageRequest = PageRequest.of(0, 5, Sort.by("id"));
++        var pageRequest = PageRequest.of(0, PET_PAGE_SIZE, Sort.by("id"));
+         var pagePets = petMapper.toPets(pets).stream().toList();
+         given(this.clinicService.findPets(pageRequest))
+             .willReturn(new PageImpl<>(pagePets, pageRequest, pets.size()));
+@@ -125,11 +133,11 @@
+                 .accept(MediaType.APPLICATION_JSON))
+             .andExpect(status().isOk())
+             .andExpect(content().contentType("application/json"))
+-            .andExpect(jsonPath("$.content[0].id").value(3))
++            .andExpect(jsonPath("$.content[0].id").value(FIRST_PET_ID))
+             .andExpect(jsonPath("$.content[0].name").value("Rosy"))
+             .andExpect(jsonPath("$.page").value(0))
+-            .andExpect(jsonPath("$.size").value(5))
+-            .andExpect(jsonPath("$.totalElements").value(2))
++            .andExpect(jsonPath("$.size").value(PET_PAGE_SIZE))
++            .andExpect(jsonPath("$.totalElements").value(TOTAL_PETS))
+             .andExpect(jsonPath("$.totalPages").value(1));
+     }
+ }

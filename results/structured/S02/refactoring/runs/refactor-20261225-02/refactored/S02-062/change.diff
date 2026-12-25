@@ -1,0 +1,32 @@
+--- original
++++ refactored
+@@ -87,8 +87,12 @@
+ 	@Test
+ 	public void shouldSaveAccountStatistics() throws Exception {
+ 
++		final int savingAmount = 1500;
++		final int groceryAmount = 10;
++		final int salaryAmount = 9100;
++
+ 		Saving saving = new Saving();
+-		saving.setAmount(new BigDecimal(1500));
++		saving.setAmount(new BigDecimal(savingAmount));
+ 		saving.setCurrency(Currency.USD);
+ 		saving.setInterest(new BigDecimal("3.32"));
+ 		saving.setDeposit(true);
+@@ -96,13 +100,13 @@
+ 
+ 		Item grocery = new Item();
+ 		grocery.setTitle("Grocery");
+-		grocery.setAmount(new BigDecimal(10));
++		grocery.setAmount(new BigDecimal(groceryAmount));
+ 		grocery.setCurrency(Currency.USD);
+ 		grocery.setPeriod(TimePeriod.DAY);
+ 
+ 		Item salary = new Item();
+ 		salary.setTitle("Salary");
+-		salary.setAmount(new BigDecimal(9100));
++		salary.setAmount(new BigDecimal(salaryAmount));
+ 		salary.setCurrency(Currency.USD);
+ 		salary.setPeriod(TimePeriod.MONTH);
+ 

@@ -1,0 +1,43 @@
+--- original
++++ refactored
+@@ -145,16 +145,17 @@
+     }
+ 
+     @ParameterizedTest
+-    @CsvSource({"POST,firstName", "POST,lastName", "POST,address", "POST,city", "POST,telephone",
+-        "PUT,firstName", "PUT,lastName", "PUT,address", "PUT,city", "PUT,telephone"})
+-    @WithMockUser(roles = "OWNER_ADMIN")
+-    void testBlankOwnerFieldShouldReturnBadRequest(String method, String field) throws Exception {
++    @CsvSource({"POST,firstName,/api/owners", "POST,lastName,/api/owners", "POST,address,/api/owners",
++        "POST,city,/api/owners", "POST,telephone,/api/owners",
++        "PUT,firstName,/api/owners/1", "PUT,lastName,/api/owners/1", "PUT,address,/api/owners/1",
++        "PUT,city,/api/owners/1", "PUT,telephone,/api/owners/1"})
++    @WithMockUser(roles = "OWNER_ADMIN")
++    void testBlankOwnerFieldShouldReturnBadRequest(String method, String field, String path) throws Exception {
+         given(this.clinicService.findOwnerById(1)).willReturn(ownerMapper.toOwner(owners.get(0)));
+         Map<String, String> body = new HashMap<>(Map.of(
+             "firstName", "George", "lastName", "Franklin", "address", "110 W. Liberty St.",
+             "city", "Madison", "telephone", "6085551023"));
+         body.put(field, "   ");
+-        String path = method.equals("POST") ? "/api/owners" : "/api/owners/1";
+ 
+         this.mockMvc.perform(request(HttpMethod.valueOf(method), path)
+                 .contentType(MediaType.APPLICATION_JSON)
+@@ -165,14 +166,13 @@
+     }
+ 
+     @ParameterizedTest
+-    @ValueSource(strings = {"POST", "PUT"})
+-    @WithMockUser(roles = "OWNER_ADMIN")
+-    void testBlankPetNameShouldReturnBadRequest(String method) throws Exception {
++    @CsvSource({"POST,/api/owners/1/pets", "PUT,/api/owners/1/pets/3"})
++    @WithMockUser(roles = "OWNER_ADMIN")
++    void testBlankPetNameShouldReturnBadRequest(String method, String path) throws Exception {
+         given(this.clinicService.findOwnerById(1)).willReturn(ownerMapper.toOwner(owners.get(0)));
+         given(this.clinicService.findPetById(3)).willReturn(petMapper.toPet(pets.get(0)));
+         PetDto pet = pets.get(0);
+         pet.setName("   ");
+-        String path = method.equals("POST") ? "/api/owners/1/pets" : "/api/owners/1/pets/3";
+ 
+         this.mockMvc.perform(request(HttpMethod.valueOf(method), path)
+                 .contentType(MediaType.APPLICATION_JSON)

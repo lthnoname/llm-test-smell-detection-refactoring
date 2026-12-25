@@ -1,0 +1,23 @@
+--- original
++++ refactored
+@@ -39,8 +39,8 @@
+         verifyNoInteractions(repository);
+     }
+     @Test void missingGenresOrInvalidSlugDoesNotWrite() {
+-        assertThrows(AdminMovies.InvalidMovie.class, () -> movies.create(input("movie", "120", "https://example.test/poster.jpg", List.of())));
+-        assertThrows(AdminMovies.InvalidMovie.class, () -> movies.create(input("Bad Slug", "120", "https://example.test/poster.jpg", List.of("Drama"))));
++        assertThrows(AdminMovies.InvalidMovie.class, () -> movies.create(input("movie", "120", "https://example.test/poster.jpg", List.of())), "Missing genres should be rejected");
++        assertThrows(AdminMovies.InvalidMovie.class, () -> movies.create(input("Bad Slug", "120", "https://example.test/poster.jpg", List.of("Drama"))), "Invalid slug should be rejected");
+         verifyNoInteractions(repository);
+     }
+     @Test void listsAllStatusesWithBoundedServerSearch() {
+@@ -48,7 +48,7 @@
+         when(repository.count("movie")).thenReturn(30L);
+         assertEquals(30, movies.list(1, 25, " Movie ").total());
+         verify(repository).list("movie", 25, 25);
+-        assertThrows(AdminMovies.InvalidMovie.class, () -> movies.list(-1, 25, ""));
+-        assertThrows(AdminMovies.InvalidMovie.class, () -> movies.list(0, 101, ""));
++        assertThrows(AdminMovies.InvalidMovie.class, () -> movies.list(-1, 25, ""), "Negative page index should be rejected");
++        assertThrows(AdminMovies.InvalidMovie.class, () -> movies.list(0, 101, ""), "Out-of-range page size should be rejected");
+     }
+ }

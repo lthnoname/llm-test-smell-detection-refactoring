@@ -1,0 +1,210 @@
+--- original
++++ refactored
+@@ -24,13 +24,34 @@
+ class ReadingTimeTrackerTest {
+ 
+     private static final Instant T0 = Instant.parse( "2026-09-10T09:00:00Z" );
++    private static final int WORDS_PER_MINUTE = 200;
++    private static final double COMPLETION_FRACTION = 0.5;
++    private static final int MIN_SCROLL_PERCENT = 90;
++    private static final int MIN_READING_SECONDS = 10;
++    private static final int HEARTBEAT_INTERVAL_SECONDS = 15;
++    private static final int HEARTBEAT_GRACE_SECONDS = 10;
++    private static final int ENGAGEMENT_INTERVAL_SECONDS = 90;
++    private static final int ENGAGEMENT_RESPONSE_SECONDS = 30;
++    private static final int POST_WORD_COUNT = 400;
++    private static final int SHORT_POST_WORD_COUNT = 10;
++    private static final long FIRST_HEARTBEAT_MILLIS = 10_000L;
++    private static final long MAX_GAP_CREDIT_MILLIS = 25_000L;
++    private static final long FAST_HEARTBEAT_CREDIT_MILLIS = 5_000L;
++    private static final long RESUMED_CREDIT_MILLIS = 20_000L;
++    private static final long TIME_ONLY_CREDIT_MILLIS = 75_000L;
++    private static final long CONFIRMED_CREDIT_MILLIS = 100_000L;
++    private static final long ENGAGEMENT_ISSUED_MILLIS = 90_000L;
++    private static final long ENGAGEMENT_DEADLINE_MILLIS = 120_000L;
++    private static final long LATE_RESUMED_CREDIT_MILLIS = 130_000L;
+ 
+     /**
+      * 200 words a minute, so a 400 word post is estimated at 120 seconds and counts as read after
+      * half of that: 60 seconds. One heartbeat gap is worth at most 15 + 10 = 25 seconds. A check is
+      * issued after 90 seconds of reading and must be answered within 30.
+      */
+-    private static final ReadingRules RULES = new ReadingRules( 200, 0.5, 90, 10, 15, 10, 90, 30 );
++    private static final ReadingRules RULES = new ReadingRules( WORDS_PER_MINUTE, COMPLETION_FRACTION, MIN_SCROLL_PERCENT,
++            MIN_READING_SECONDS, HEARTBEAT_INTERVAL_SECONDS, HEARTBEAT_GRACE_SECONDS,
++            ENGAGEMENT_INTERVAL_SECONDS, ENGAGEMENT_RESPONSE_SECONDS );
+ 
+     private ReadingTimeTracker tracker;
+     private ReadingSession session;
+@@ -41,7 +62,7 @@
+         tracker = new ReadingTimeTrackerImpl( RULES );
+ 
+         session = ReadingSession.builder()
+-                .post( BlogPost.builder().id( 1L ).wordCount( 400 ).build() )
++                .post( BlogPost.builder().id( 1L ).wordCount( POST_WORD_COUNT ).build() )
+                 .lastHeartbeatAt( T0 )
+                 .build();
+     }
+@@ -56,7 +77,7 @@
+     /** Heartbeats every 15 seconds from `fromSecond` up to and including `toSecond`. */
+     private void readSteadily( long fromSecond, long toSecond, int scrollPercent ) {
+ 
+-        for ( long second = fromSecond; second <= toSecond; second += 15 ) {
++        for ( long second = fromSecond; second <= toSecond; second += HEARTBEAT_INTERVAL_SECONDS ) {
+ 
+             tracker.recordHeartbeat( session, scrollPercent, at( second ) );
+         }
+@@ -69,7 +90,7 @@
+ 
+         tracker.recordHeartbeat( session, 0, at( 10 ) );
+ 
+-        assertThat( session.getActiveMillis() ).isEqualTo( 10_000L );
++        assertThat( session.getActiveMillis() ).isEqualTo( FIRST_HEARTBEAT_MILLIS );
+         assertThat( session.getLastHeartbeatAt() ).isEqualTo( at( 10 ) );
+     }
+ 
+@@ -81,7 +102,7 @@
+         // A laptop that slept for ten minutes between two heartbeats.
+         tracker.recordHeartbeat( session, 0, at( 600 ) );
+ 
+-        assertThat( session.getActiveMillis() ).isEqualTo( 25_000L );
++        assertThat( session.getActiveMillis() ).isEqualTo( MAX_GAP_CREDIT_MILLIS );
+     }
+ 
+ 
+@@ -93,7 +114,7 @@
+         tracker.recordHeartbeat( session, 0, at( 5 ) );
+         tracker.recordHeartbeat( session, 0, at( 5 ) );
+ 
+-        assertThat( session.getActiveMillis() ).isEqualTo( 5_000L );
++        assertThat( session.getActiveMillis() ).isEqualTo( FAST_HEARTBEAT_CREDIT_MILLIS );
+     }
+ 
+ 
+@@ -107,7 +128,7 @@
+         tracker.resume( session, at( 3_600 ) );
+         tracker.recordHeartbeat( session, 0, at( 3_610 ) );
+ 
+-        assertThat( session.getActiveMillis() ).isEqualTo( 20_000L );
++        assertThat( session.getActiveMillis() ).isEqualTo( RESUMED_CREDIT_MILLIS );
+     }
+ 
+ 
+@@ -132,7 +153,7 @@
+ 
+         readSteadily( 15, 75, 50 );
+ 
+-        assertThat( session.getActiveMillis() ).isEqualTo( 75_000L );
++        assertThat( session.getActiveMillis() ).isEqualTo( TIME_ONLY_CREDIT_MILLIS );
+         assertThat( session.getCompleted() ).isFalse();
+     }
+ 
+@@ -182,11 +203,11 @@
+         readSteadily( 15, 75, 0 );
+         assertThat( session.hasPendingEngagementCheck() ).isFalse();
+ 
+-        tracker.recordHeartbeat( session, 0, at( 90 ) );
++        tracker.recordHeartbeat( session, 0, at( ENGAGEMENT_INTERVAL_SECONDS ) );
+ 
+         assertThat( session.hasPendingEngagementCheck() ).isTrue();
+-        assertThat( session.getEngagementCheckIssuedAt() ).isEqualTo( at( 90 ) );
+-        assertThat( tracker.engagementCheckSecondsRemaining( session, at( 90 ) ) ).isEqualTo( 30 );
++        assertThat( session.getEngagementCheckIssuedAt() ).isEqualTo( at( ENGAGEMENT_INTERVAL_SECONDS ) );
++        assertThat( tracker.engagementCheckSecondsRemaining( session, at( ENGAGEMENT_INTERVAL_SECONDS ) ) ).isEqualTo( ENGAGEMENT_RESPONSE_SECONDS );
+     }
+ 
+ 
+@@ -194,7 +215,7 @@
+     @DisplayName( "answering in time counts as passed, keeps the clock running and resets the interval" )
+     void answeringInTime() {
+ 
+-        readSteadily( 15, 90, 0 );
++        readSteadily( HEARTBEAT_INTERVAL_SECONDS, ENGAGEMENT_INTERVAL_SECONDS, 0 );
+         String token = session.getEngagementCheckToken();
+ 
+         boolean accepted = tracker.confirmEngagement( session, token, at( 100 ) );
+@@ -205,7 +226,7 @@
+         assertThat( session.hasPendingEngagementCheck() ).isFalse();
+         assertThat( session.getMillisSinceEngagementCheck() ).isZero();
+         // The ten seconds spent reading the prompt are reading too.
+-        assertThat( session.getActiveMillis() ).isEqualTo( 100_000L );
++        assertThat( session.getActiveMillis() ).isEqualTo( CONFIRMED_CREDIT_MILLIS );
+     }
+ 
+ 
+@@ -213,14 +234,14 @@
+     @DisplayName( "a wrong token changes nothing" )
+     void wrongTokenIsRefused() {
+ 
+-        readSteadily( 15, 90, 0 );
++        readSteadily( HEARTBEAT_INTERVAL_SECONDS, ENGAGEMENT_INTERVAL_SECONDS, 0 );
+         String token = session.getEngagementCheckToken();
+ 
+         assertThat( tracker.confirmEngagement( session, "not-the-token", at( 95 ) ) ).isFalse();
+ 
+         assertThat( session.getEngagementCheckToken() ).isEqualTo( token );
+         assertThat( session.getEngagementChecksPassed() ).isZero();
+-        assertThat( session.getActiveMillis() ).isEqualTo( 90_000L );
++        assertThat( session.getActiveMillis() ).isEqualTo( ENGAGEMENT_ISSUED_MILLIS );
+     }
+ 
+ 
+@@ -240,13 +261,13 @@
+     @DisplayName( "an unanswered check stops the clock at its deadline and counts as missed, once" )
+     void missedCheckStopsTheClock() {
+ 
+-        readSteadily( 15, 90, 0 );
++        readSteadily( HEARTBEAT_INTERVAL_SECONDS, ENGAGEMENT_INTERVAL_SECONDS, 0 );
+ 
+         // Heartbeats keep arriving - the page is open - but nobody presses the button.
+         readSteadily( 105, 300, 0 );
+ 
+         // Credited up to the deadline at 120 seconds, and not a millisecond after.
+-        assertThat( session.getActiveMillis() ).isEqualTo( 120_000L );
++        assertThat( session.getActiveMillis() ).isEqualTo( ENGAGEMENT_DEADLINE_MILLIS );
+         assertThat( session.getEngagementChecksMissed() ).isEqualTo( 1 );
+         assertThat( tracker.isPaused( session, at( 300 ) ) ).isTrue();
+         assertThat( tracker.engagementCheckSecondsRemaining( session, at( 300 ) ) ).isZero();
+@@ -265,14 +286,14 @@
+         // Back at the desk five minutes later.
+         assertThat( tracker.confirmEngagement( session, token, at( 390 ) ) ).isTrue();
+ 
+-        assertThat( session.getActiveMillis() ).isEqualTo( 120_000L );
++        assertThat( session.getActiveMillis() ).isEqualTo( ENGAGEMENT_DEADLINE_MILLIS );
+         assertThat( session.getEngagementChecksPassed() ).isZero();
+         assertThat( session.getEngagementChecksMissed() ).isEqualTo( 1 );
+         assertThat( tracker.isPaused( session, at( 390 ) ) ).isFalse();
+ 
+         tracker.recordHeartbeat( session, 0, at( 400 ) );
+ 
+-        assertThat( session.getActiveMillis() ).isEqualTo( 130_000L );
++        assertThat( session.getActiveMillis() ).isEqualTo( LATE_RESUMED_CREDIT_MILLIS );
+     }
+ 
+ 
+@@ -280,7 +301,7 @@
+     @DisplayName( "the countdown rounds up, so it never shows 0 while there is still time" )
+     void countdownRoundsUp() {
+ 
+-        readSteadily( 15, 90, 0 );
++        readSteadily( HEARTBEAT_INTERVAL_SECONDS, ENGAGEMENT_INTERVAL_SECONDS, 0 );
+ 
+         Instant justBeforeTheDeadline = at( 119 ).plusMillis( 1 );
+ 
+@@ -293,12 +314,12 @@
+     @DisplayName( "the reading estimates follow the configured speed" )
+     void estimates() {
+ 
+-        assertThat( RULES.estimatedReadingMinutes( 400 ) ).isEqualTo( 2 );
+-        assertThat( RULES.estimatedReadingMinutes( 401 ) ).isEqualTo( 3 );
++        assertThat( RULES.estimatedReadingMinutes( POST_WORD_COUNT ) ).isEqualTo( 2 );
++        assertThat( RULES.estimatedReadingMinutes( POST_WORD_COUNT + 1 ) ).isEqualTo( 3 );
+         assertThat( RULES.estimatedReadingMinutes( 1 ) ).isEqualTo( 1 );
+-        assertThat( RULES.secondsRequiredToComplete( 400 ) ).isEqualTo( 60 );
++        assertThat( RULES.secondsRequiredToComplete( POST_WORD_COUNT ) ).isEqualTo( 60 );
+         // A very short post still needs the configured minimum.
+-        assertThat( RULES.secondsRequiredToComplete( 10 ) ).isEqualTo( 10 );
++        assertThat( RULES.secondsRequiredToComplete( SHORT_POST_WORD_COUNT ) ).isEqualTo( 10 );
+         assertThat( RULES.maximumWordCountFor( 3 ) ).isEqualTo( 600 );
+     }
+ }

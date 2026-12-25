@@ -1,0 +1,49 @@
+--- original
++++ refactored
+@@ -20,6 +20,7 @@
+ import org.springframework.http.MediaType;
+ import org.springframework.test.context.junit4.SpringRunner;
+ import org.springframework.test.web.servlet.MockMvc;
++import org.springframework.test.web.servlet.ResultMatcher;
+ import org.springframework.test.web.servlet.setup.MockMvcBuilders;
+ 
+ import java.math.BigDecimal;
+@@ -50,6 +51,16 @@
+ 
+ 	private MockMvc mockMvc;
+ 
++	private static ResultMatcher withMessage(String message, ResultMatcher matcher) {
++		return result -> {
++			try {
++				matcher.match(result);
++			} catch (AssertionError e) {
++				throw new AssertionError(message, e);
++			}
++		};
++	}
++
+ 	@Before
+ 	public void setup() {
+ 		initMocks(this);
+@@ -66,8 +77,8 @@
+ 				.thenReturn(ImmutableList.of(dataPoint));
+ 
+ 		mockMvc.perform(get("/test").principal(new UserPrincipal(dataPoint.getId().getAccount())))
+-				.andExpect(jsonPath("$[0].id.account").value(dataPoint.getId().getAccount()))
+-				.andExpect(status().isOk());
++				.andExpect(withMessage("Response account must match the requested account", jsonPath("$[0].id.account").value(dataPoint.getId().getAccount())))
++				.andExpect(withMessage("Statistics request must return OK", status().isOk()));
+ 	}
+ 
+ 	@Test
+@@ -80,8 +91,8 @@
+ 				.thenReturn(ImmutableList.of(dataPoint));
+ 
+ 		mockMvc.perform(get("/current").principal(new UserPrincipal(dataPoint.getId().getAccount())))
+-				.andExpect(jsonPath("$[0].id.account").value(dataPoint.getId().getAccount()))
+-				.andExpect(status().isOk());
++				.andExpect(withMessage("Response account must match the requested account", jsonPath("$[0].id.account").value(dataPoint.getId().getAccount())))
++				.andExpect(withMessage("Statistics request must return OK", status().isOk()));
+ 	}
+ 
+ 	@Test

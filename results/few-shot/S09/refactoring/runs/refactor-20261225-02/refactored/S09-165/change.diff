@@ -1,0 +1,43 @@
+--- original
++++ refactored
+@@ -65,10 +65,10 @@
+ 		
+ 		List<CategoryResponseDTO> result = catServ.getAllCategories();
+ 		
+-		assertNotNull(result);
+-		assertEquals(2, result.size());
+-		assertEquals("Electronics", result.get(0).getCategoryName());
+-		assertEquals("Books", result.get(1).getCategoryName());
++		assertNotNull(result, "Category response must be present");
++		assertEquals(2, result.size(), "Both categories must be returned");
++		assertEquals("Electronics", result.get(0).getCategoryName(), "First category must be Electronics");
++		assertEquals("Books", result.get(1).getCategoryName(), "Second category must be Books");
+ 		
+ 		verify(catRepo, times(1)).findAll();
+ 	}
+@@ -88,9 +88,9 @@
+ 		CategoryResponseDTO result = catServ.createCategory(catReqDTO);
+ 		
+ 		// Assert
+-		assertNotNull(result);
+-		assertEquals(3L, result.getCategoryId());
+-		assertEquals("Clothing", result.getCategoryName());
++		assertNotNull(result, "Category response must be present");
++		assertEquals(3L, result.getCategoryId(), "Response must contain the saved category ID");
++		assertEquals("Clothing", result.getCategoryName(), "Response must contain the created category name");
+ 		
+ 		verify(catRepo, times(1)).findByCategoryName("Clothing");
+ 		verify(catRepo, times(1)).save(any(Category.class));
+@@ -152,9 +152,9 @@
+ 		
+ 		CategoryResponseDTO res = catServ.updateCategory(updateDTO, 1L);
+ 		
+-		assertNotNull(res);
+-		assertEquals("Updated Electronics", res.getCategoryName());
+-		assertEquals("Updated - Electronic devices", res.getDescription());
++		assertNotNull(res, "Updated category response must be present");
++		assertEquals("Updated Electronics", res.getCategoryName(), "Category name must reflect the update");
++		assertEquals("Updated - Electronic devices", res.getDescription(), "Category description must reflect the update");
+ 		
+ 		verify(catRepo, times(1)).findById(1L);
+ 		verify(catRepo, times(1)).save(any(Category.class));

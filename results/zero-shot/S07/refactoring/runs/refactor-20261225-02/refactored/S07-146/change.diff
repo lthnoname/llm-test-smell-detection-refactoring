@@ -1,0 +1,69 @@
+--- original
++++ refactored
+@@ -52,6 +52,10 @@
+ @WebAppConfiguration
+ class VetRestControllerV1Tests {
+ 
++    private static final int HELEN_VET_ID = 2;
++    private static final int LINDA_VET_ID = 3;
++    private static final int UNUSED_VET_ID = 999;
++
+     @Autowired
+     private VetRestControllerV1 vetRestControllerV1;
+ 
+@@ -80,13 +84,13 @@
+     	vets.add(vet);
+ 
+     	vet = new Vet();
+-    	vet.setId(2);
++    	vet.setId(HELEN_VET_ID);
+     	vet.setFirstName("Helen");
+     	vet.setLastName("Leary");
+     	vets.add(vet);
+ 
+     	vet = new Vet();
+-    	vet.setId(3);
++    	vet.setId(LINDA_VET_ID);
+     	vet.setFirstName("Linda");
+     	vet.setLastName("Douglas");
+     	vets.add(vet);
+@@ -107,8 +111,8 @@
+     @Test
+     @WithMockUser(roles="VET_ADMIN")
+     void testGetVetNotFound() throws Exception {
+-    	given(this.clinicService.findVetById(999)).willReturn(null);
+-        this.mockMvc.perform(get("/api/vets/999")
++    	given(this.clinicService.findVetById(UNUSED_VET_ID)).willReturn(null);
++        this.mockMvc.perform(get("/api/vets/" + UNUSED_VET_ID)
+         	.accept(MediaType.APPLICATION_JSON))
+             .andExpect(status().isNotFound());
+     }
+@@ -123,7 +127,7 @@
+             .andExpect(content().contentType("application/json"))
+             .andExpect(jsonPath("$.[0].id").value(1))
+             .andExpect(jsonPath("$.[0].firstName").value("James"))
+-            .andExpect(jsonPath("$.[1].id").value(2))
++            .andExpect(jsonPath("$.[1].id").value(HELEN_VET_ID))
+             .andExpect(jsonPath("$.[1].firstName").value("Helen"));
+     }
+ 
+@@ -141,7 +145,7 @@
+     @WithMockUser(roles="VET_ADMIN")
+     void testCreateVetSuccess() throws Exception {
+     	Vet newVet = vets.get(0);
+-    	newVet.setId(999);
++    	newVet.setId(UNUSED_VET_ID);
+     	ObjectMapper mapper = new ObjectMapper();
+         String newVetAsJSON = mapper.writeValueAsString(vetMapper.toVetDto(newVet));
+     	this.mockMvc.perform(post("/api/vets")
+@@ -214,8 +218,8 @@
+     	Vet newVet = vets.get(0);
+     	ObjectMapper mapper = new ObjectMapper();
+         String newVetAsJSON = mapper.writeValueAsString(vetMapper.toVetDto(newVet));
+-    	given(this.clinicService.findVetById(999)).willReturn(null);
+-    	this.mockMvc.perform(delete("/api/vets/999")
++    	given(this.clinicService.findVetById(UNUSED_VET_ID)).willReturn(null);
++    	this.mockMvc.perform(delete("/api/vets/" + UNUSED_VET_ID)
+     		.content(newVetAsJSON).accept(MediaType.APPLICATION_JSON_VALUE).contentType(MediaType.APPLICATION_JSON_VALUE))
+         	.andExpect(status().isNotFound());
+     }

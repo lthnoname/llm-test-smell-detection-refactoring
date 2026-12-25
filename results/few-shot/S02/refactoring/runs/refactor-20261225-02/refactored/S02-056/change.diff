@@ -1,0 +1,31 @@
+--- original
++++ refactored
+@@ -17,6 +17,7 @@
+ import org.springframework.http.MediaType;
+ import org.springframework.test.context.junit4.SpringRunner;
+ import org.springframework.test.web.servlet.MockMvc;
++import org.springframework.test.web.servlet.ResultMatcher;
+ import org.springframework.test.web.servlet.setup.MockMvcBuilders;
+ 
+ import static org.mockito.Mockito.when;
+@@ -63,8 +64,18 @@
+ 		when(recipientService.findByAccountName(recipient.getAccountName())).thenReturn(recipient);
+ 
+ 		mockMvc.perform(get("/recipients/current").principal(new UserPrincipal(recipient.getAccountName())))
+-				.andExpect(jsonPath("$.accountName").value(recipient.getAccountName()))
+-				.andExpect(status().isOk());
++				.andExpect(withDiagnostic("Account name should match", jsonPath("$.accountName").value(recipient.getAccountName())))
++				.andExpect(withDiagnostic("Retrieving settings should succeed", status().isOk()));
++	}
++
++	private ResultMatcher withDiagnostic(String message, ResultMatcher matcher) {
++		return result -> {
++			try {
++				matcher.match(result);
++			} catch (AssertionError error) {
++				throw new AssertionError(message, error);
++			}
++		};
+ 	}
+ 
+ 	private Recipient getStubRecipient() {

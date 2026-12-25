@@ -1,0 +1,40 @@
+--- original
++++ refactored
+@@ -1,6 +1,7 @@
+ package io.spring.api;
+ 
+ import static io.restassured.module.mockmvc.RestAssuredMockMvc.given;
++import static org.hamcrest.core.DescribedAs.describedAs;
+ import static org.hamcrest.core.IsEqual.equalTo;
+ import static org.mockito.ArgumentMatchers.any;
+ import static org.mockito.ArgumentMatchers.eq;
+@@ -56,12 +57,12 @@
+         .when()
+         .get("/user")
+         .then()
+-        .statusCode(200)
+-        .body("user.email", equalTo(email))
+-        .body("user.username", equalTo(username))
+-        .body("user.bio", equalTo(""))
+-        .body("user.image", equalTo(defaultAvatar))
+-        .body("user.token", equalTo(token));
++        .statusCode(describedAs("Current user response status", equalTo(200)))
++        .body("user.email", describedAs("Current user email", equalTo(email)))
++        .body("user.username", describedAs("Current user username", equalTo(username)))
++        .body("user.bio", describedAs("Current user bio", equalTo("")))
++        .body("user.image", describedAs("Current user image", equalTo(defaultAvatar)))
++        .body("user.token", describedAs("Current user token", equalTo(token)));
+   }
+ 
+   @Test
+@@ -140,8 +141,8 @@
+         .put("/user")
+         .prettyPeek()
+         .then()
+-        .statusCode(422)
+-        .body("errors.email[0]", equalTo("email already exist"));
++        .statusCode(describedAs("Duplicate email response status", equalTo(422)))
++        .body("errors.email[0]", describedAs("Duplicate email error", equalTo("email already exist")));
+   }
+ 
+   private HashMap<String, Object> prepareUpdateParam(

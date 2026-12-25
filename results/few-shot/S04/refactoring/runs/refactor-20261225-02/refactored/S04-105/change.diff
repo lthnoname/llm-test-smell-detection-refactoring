@@ -1,0 +1,36 @@
+--- original
++++ refactored
+@@ -26,9 +26,9 @@
+   public void should_save_and_fetch_user_success() {
+     userRepository.save(user);
+     Optional<User> userOptional = userRepository.findByUsername("aisensiy");
+-    Assertions.assertEquals(userOptional.get(), user);
++    Assertions.assertEquals(userOptional.get(), user, "Username lookup must return the saved user");
+     Optional<User> userOptional2 = userRepository.findByEmail("aisensiy@163.com");
+-    Assertions.assertEquals(userOptional2.get(), user);
++    Assertions.assertEquals(userOptional2.get(), user, "Email lookup must return the saved user");
+   }
+ 
+   @Test
+@@ -37,16 +37,16 @@
+     user.update(newEmail, "", "", "", "");
+     userRepository.save(user);
+     Optional<User> optional = userRepository.findByUsername(user.getUsername());
+-    Assertions.assertTrue(optional.isPresent());
+-    Assertions.assertEquals(optional.get().getEmail(), newEmail);
++    Assertions.assertTrue(optional.isPresent(), "User must be found by username after the email update");
++    Assertions.assertEquals(optional.get().getEmail(), newEmail, "Email must be updated");
+ 
+     String newUsername = "newUsername";
+     user.update("", newUsername, "", "", "");
+     userRepository.save(user);
+     optional = userRepository.findByEmail(user.getEmail());
+-    Assertions.assertTrue(optional.isPresent());
+-    Assertions.assertEquals(optional.get().getUsername(), newUsername);
+-    Assertions.assertEquals(optional.get().getImage(), user.getImage());
++    Assertions.assertTrue(optional.isPresent(), "User must be found by email after the username update");
++    Assertions.assertEquals(optional.get().getUsername(), newUsername, "Username must be updated");
++    Assertions.assertEquals(optional.get().getImage(), user.getImage(), "Image must match the user's image");
+   }
+ 
+   @Test

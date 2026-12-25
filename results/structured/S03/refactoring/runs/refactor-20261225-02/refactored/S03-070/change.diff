@@ -1,0 +1,120 @@
+--- original
++++ refactored
+@@ -20,6 +20,15 @@
+  */
+ class AnalyticsIT extends BaseIT {
+ 
++    private static final int WORK_SESSION_SECONDS = 1500;
++    private static final int BREAK_SESSION_SECONDS = 300;
++    private static final int DEFAULT_WINDOW_DAYS = 14;
++    private static final int REQUESTED_WINDOW_DAYS = 7;
++    private static final int OVERSIZED_WINDOW_DAYS = 100000;
++    private static final int MAX_WINDOW_DAYS = 365;
++    private static final float FULL_COMPLETION_RATE = 1.0f;
++    private static final float HALF_COMPLETION_RATE = 0.5f;
++
+     private void completeASession( String token, String type, int seconds ) {
+ 
+         long sessionId = startSession( token, type, seconds );
+@@ -48,7 +57,7 @@
+                 .body( "longestStreakDays", equalTo( 0 ) )
+                 .body( "completedSessions", equalTo( 0 ) )
+                 .body( "completionRate", nullValue() )
+-                .body( "daily", hasSize( 14 ) );
++                .body( "daily", hasSize( DEFAULT_WINDOW_DAYS ) );
+     }
+ 
+ 
+@@ -58,7 +67,7 @@
+ 
+         AuthResponse user = registerAndLogIn( "counted" );
+ 
+-        completeASession( user.getToken(), "WORK", 1500 );
++        completeASession( user.getToken(), "WORK", WORK_SESSION_SECONDS );
+ 
+         api( user.getToken() )
+                 .when()
+@@ -67,7 +76,7 @@
+                 .statusCode( 200 )
+                 .body( "completedSessions", equalTo( 1 ) )
+                 .body( "abandonedSessions", equalTo( 0 ) )
+-                .body( "completionRate", equalTo( 1.0f ) )
++                .body( "completionRate", equalTo( FULL_COMPLETION_RATE ) )
+                 .body( "currentStreakDays", equalTo( 1 ) )
+                 .body( "longestStreakDays", equalTo( 1 ) )
+                 .body( "todayFocusSeconds", greaterThanOrEqualTo( 0 ) )
+@@ -81,9 +90,9 @@
+ 
+         AuthResponse user = registerAndLogIn( "abandonrate" );
+ 
+-        completeASession( user.getToken(), "WORK", 1500 );
+-
+-        long abandoned = startSession( user.getToken(), "WORK", 1500 );
++        completeASession( user.getToken(), "WORK", WORK_SESSION_SECONDS );
++
++        long abandoned = startSession( user.getToken(), "WORK", WORK_SESSION_SECONDS );
+         api( user.getToken() ).when().post( SESSIONS_URL + "/" + abandoned + "/abandon" )
+                 .then().statusCode( 200 );
+ 
+@@ -94,7 +103,7 @@
+                 .statusCode( 200 )
+                 .body( "completedSessions", equalTo( 1 ) )
+                 .body( "abandonedSessions", equalTo( 1 ) )
+-                .body( "completionRate", equalTo( 0.5f ) )
++                .body( "completionRate", equalTo( HALF_COMPLETION_RATE ) )
+                 .body( "currentStreakDays", equalTo( 1 ) );
+     }
+ 
+@@ -105,7 +114,7 @@
+ 
+         AuthResponse user = registerAndLogIn( "breaks" );
+ 
+-        completeASession( user.getToken(), "SHORT_BREAK", 300 );
++        completeASession( user.getToken(), "SHORT_BREAK", BREAK_SESSION_SECONDS );
+ 
+         api( user.getToken() )
+                 .when()
+@@ -125,7 +134,7 @@
+         AuthResponse mine = registerAndLogIn( "myanalytics" );
+         AuthResponse theirs = registerAndLogIn( "theiranalytics" );
+ 
+-        completeASession( theirs.getToken(), "WORK", 1500 );
++        completeASession( theirs.getToken(), "WORK", WORK_SESSION_SECONDS );
+ 
+         api( mine.getToken() )
+                 .when()
+@@ -143,20 +152,20 @@
+         AuthResponse user = registerAndLogIn( "window" );
+ 
+         api( user.getToken() )
+-                .queryParam( "days", 7 )
+-                .when()
+-                .get( ANALYTICS_URL )
+-                .then()
+-                .statusCode( 200 )
+-                .body( "daily", hasSize( 7 ) );
+-
+-        api( user.getToken() )
+-                .queryParam( "days", 100000 )
+-                .when()
+-                .get( ANALYTICS_URL )
+-                .then()
+-                .statusCode( 200 )
+-                .body( "daily", hasSize( 365 ) );
++                .queryParam( "days", REQUESTED_WINDOW_DAYS )
++                .when()
++                .get( ANALYTICS_URL )
++                .then()
++                .statusCode( 200 )
++                .body( "daily", hasSize( REQUESTED_WINDOW_DAYS ) );
++
++        api( user.getToken() )
++                .queryParam( "days", OVERSIZED_WINDOW_DAYS )
++                .when()
++                .get( ANALYTICS_URL )
++                .then()
++                .statusCode( 200 )
++                .body( "daily", hasSize( MAX_WINDOW_DAYS ) );
+     }
+ 
+ 

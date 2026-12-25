@@ -1,0 +1,33 @@
+--- original
++++ refactored
+@@ -62,12 +62,12 @@
+ 			.expectBody(new ParameterizedTypeReference<Map<String, Object>>() {
+ 			})
+ 			.value(body -> {
+-				assertThat(body).containsKey("timestamp");
+-				assertThat(body).containsKey("status");
+-				assertThat(body).containsKey("error");
+-				assertThat(body).containsEntry("message",
++				assertThat(body).as("JSON error timestamp").containsKey("timestamp");
++				assertThat(body).as("JSON error status").containsKey("status");
++				assertThat(body).as("JSON error field").containsKey("error");
++				assertThat(body).as("JSON error message").containsEntry("message",
+ 						"Expected: controller used to showcase what happens when an exception is thrown");
+-				assertThat(body).containsEntry("path", "/oups");
++				assertThat(body).as("JSON error path").containsEntry("path", "/oups");
+ 			});
+ 	}
+ 
+@@ -81,10 +81,10 @@
+ 			.isEqualTo(HttpStatus.INTERNAL_SERVER_ERROR)
+ 			.expectBody(String.class)
+ 			.value(body -> {
+-				assertThat(body).containsSubsequence("<body>", "<h2>", "Something happened...", "</h2>", "<p>",
++				assertThat(body).as("HTML error body").containsSubsequence("<body>", "<h2>", "Something happened...", "</h2>", "<p>",
+ 						"Expected:", "controller", "used", "to", "showcase", "what", "happens", "when", "an",
+ 						"exception", "is", "thrown", "</p>", "</body>");
+-				assertThat(body).doesNotContain("Whitelabel Error Page",
++				assertThat(body).as("HTML excludes the default error page").doesNotContain("Whitelabel Error Page",
+ 						"This application has no explicit mapping for");
+ 			});
+ 	}

@@ -1,0 +1,98 @@
+--- original
++++ refactored
+@@ -28,8 +28,8 @@
+     @DisplayName( "no active days is a zero streak, not an exception" )
+     void noActiveDays() {
+ 
+-        assertThat( calculator.calculate( Set.of(), TODAY ) ).isEqualTo( Streaks.none() );
+-        assertThat( calculator.calculate( null, TODAY ) ).isEqualTo( Streaks.none() );
++        assertThat( calculator.calculate( Set.of(), TODAY ) ).as( "Empty input streak" ).isEqualTo( Streaks.none() );
++        assertThat( calculator.calculate( null, TODAY ) ).as( "Null input streak" ).isEqualTo( Streaks.none() );
+     }
+ 
+ 
+@@ -39,8 +39,8 @@
+ 
+         Streaks streaks = calculator.calculate( Set.of( TODAY ), TODAY );
+ 
+-        assertThat( streaks.currentDays() ).isEqualTo( 1 );
+-        assertThat( streaks.longestDays() ).isEqualTo( 1 );
++        assertThat( streaks.currentDays() ).as( "Current streak days" ).isEqualTo( 1 );
++        assertThat( streaks.longestDays() ).as( "Longest streak days" ).isEqualTo( 1 );
+     }
+ 
+ 
+@@ -51,8 +51,8 @@
+         Streaks streaks = calculator.calculate(
+                 Set.of( TODAY.minusDays( 2 ), TODAY.minusDays( 1 ), TODAY ), TODAY );
+ 
+-        assertThat( streaks.currentDays() ).isEqualTo( 3 );
+-        assertThat( streaks.longestDays() ).isEqualTo( 3 );
++        assertThat( streaks.currentDays() ).as( "Current streak days" ).isEqualTo( 3 );
++        assertThat( streaks.longestDays() ).as( "Longest streak days" ).isEqualTo( 3 );
+     }
+ 
+ 
+@@ -63,8 +63,8 @@
+         Streaks streaks = calculator.calculate(
+                 Set.of( TODAY.minusDays( 2 ), TODAY.minusDays( 1 ) ), TODAY );
+ 
+-        assertThat( streaks.currentDays() ).isEqualTo( 2 );
+-        assertThat( streaks.longestDays() ).isEqualTo( 2 );
++        assertThat( streaks.currentDays() ).as( "Current streak days" ).isEqualTo( 2 );
++        assertThat( streaks.longestDays() ).as( "Longest streak days" ).isEqualTo( 2 );
+     }
+ 
+ 
+@@ -75,8 +75,8 @@
+         Streaks streaks = calculator.calculate(
+                 Set.of( TODAY.minusDays( 3 ), TODAY.minusDays( 2 ) ), TODAY );
+ 
+-        assertThat( streaks.currentDays() ).isZero();
+-        assertThat( streaks.longestDays() ).isEqualTo( 2 );
++        assertThat( streaks.currentDays() ).as( "Current streak days" ).isZero();
++        assertThat( streaks.longestDays() ).as( "Longest streak days" ).isEqualTo( 2 );
+     }
+ 
+ 
+@@ -95,8 +95,8 @@
+ 
+         Streaks streaks = calculator.calculate( days, TODAY );
+ 
+-        assertThat( streaks.currentDays() ).isEqualTo( 2 );
+-        assertThat( streaks.longestDays() ).isEqualTo( 4 );
++        assertThat( streaks.currentDays() ).as( "Current streak days" ).isEqualTo( 2 );
++        assertThat( streaks.longestDays() ).as( "Longest streak days" ).isEqualTo( 4 );
+     }
+ 
+ 
+@@ -107,8 +107,8 @@
+         Streaks streaks = calculator.calculate(
+                 List.of( TODAY, TODAY, TODAY.minusDays( 1 ) ), TODAY );
+ 
+-        assertThat( streaks.currentDays() ).isEqualTo( 2 );
+-        assertThat( streaks.longestDays() ).isEqualTo( 2 );
++        assertThat( streaks.currentDays() ).as( "Current streak days" ).isEqualTo( 2 );
++        assertThat( streaks.longestDays() ).as( "Longest streak days" ).isEqualTo( 2 );
+     }
+ 
+ 
+@@ -129,7 +129,7 @@
+ 
+         Streaks streaks = calculator.calculate( Set.of( TODAY.plusDays( 1 ) ), TODAY );
+ 
+-        assertThat( streaks.currentDays() ).isEqualTo( 1 );
++        assertThat( streaks.currentDays() ).as( "Current streak days" ).isEqualTo( 1 );
+     }
+ 
+ 
+@@ -143,7 +143,7 @@
+                 Set.of( firstOfSeptember.minusDays( 1 ), firstOfSeptember ),
+                 firstOfSeptember );
+ 
+-        assertThat( streaks.currentDays() ).isEqualTo( 2 );
+-        assertThat( streaks.longestDays() ).isEqualTo( 2 );
++        assertThat( streaks.currentDays() ).as( "Current streak days" ).isEqualTo( 2 );
++        assertThat( streaks.longestDays() ).as( "Longest streak days" ).isEqualTo( 2 );
+     }
+ }

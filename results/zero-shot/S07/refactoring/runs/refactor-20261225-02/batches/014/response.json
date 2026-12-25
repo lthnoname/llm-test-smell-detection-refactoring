@@ -1,0 +1,85 @@
+{
+  "cases": [
+    {
+      "case_id": "S07-152",
+      "status": "refactored",
+      "edits": [
+        {
+          "old_text": "abstract class AbstractClinicServiceTests {\n",
+          "new_text": "abstract class AbstractClinicServiceTests {\n\n    private static final int DAVIS_OWNER_COUNT = 2;\n    private static final int DOUGLAS_SPECIALTY_COUNT = 2;\n    private static final int PET_SEVEN_VISIT_COUNT = 2;\n    private static final int TOTAL_OWNER_COUNT = 10;\n    private static final int OWNER_PAGE_SIZE = 3;\n    private static final int OWNER_PAGE_COUNT = 4;\n    private static final int DAVIS_PAGE_SIZE = 1;\n    private static final int DAVIS_PAGE_COUNT = 2;\n",
+          "replace_all": false
+        },
+        {
+          "old_text": "Collection<Owner> owners = this.clinicService.findOwnerByLastName(\"Davis\");\n        assertThat(owners.size()).isEqualTo(2);",
+          "new_text": "Collection<Owner> owners = this.clinicService.findOwnerByLastName(\"Davis\");\n        assertThat(owners.size()).isEqualTo(DAVIS_OWNER_COUNT);",
+          "replace_all": false
+        },
+        {
+          "old_text": "assertThat(vet.getNrOfSpecialties()).isEqualTo(2);",
+          "new_text": "assertThat(vet.getNrOfSpecialties()).isEqualTo(DOUGLAS_SPECIALTY_COUNT);",
+          "replace_all": false
+        },
+        {
+          "old_text": "Collection<Visit> visits = this.clinicService.findVisitsByPetId(7);\n        assertThat(visits.size()).isEqualTo(2);",
+          "new_text": "Collection<Visit> visits = this.clinicService.findVisitsByPetId(7);\n        assertThat(visits.size()).isEqualTo(PET_SEVEN_VISIT_COUNT);",
+          "replace_all": false
+        },
+        {
+          "old_text": "Page<Owner> owners = this.clinicService.findOwners(null, PageRequest.of(0, 3, Sort.by(\"id\")));\n        assertThat(owners.getTotalElements()).isEqualTo(10);\n        assertThat(owners.getTotalPages()).isEqualTo(4);",
+          "new_text": "Page<Owner> owners = this.clinicService.findOwners(null, PageRequest.of(0, OWNER_PAGE_SIZE, Sort.by(\"id\")));\n        assertThat(owners.getTotalElements()).isEqualTo(TOTAL_OWNER_COUNT);\n        assertThat(owners.getTotalPages()).isEqualTo(OWNER_PAGE_COUNT);",
+          "replace_all": false
+        },
+        {
+          "old_text": "Page<Owner> owners = this.clinicService.findOwners(\"Davis\", PageRequest.of(0, 1, Sort.by(\"id\")));\n        assertThat(owners.getTotalElements()).isEqualTo(2);\n        assertThat(owners.getTotalPages()).isEqualTo(2);",
+          "new_text": "Page<Owner> owners = this.clinicService.findOwners(\"Davis\", PageRequest.of(0, DAVIS_PAGE_SIZE, Sort.by(\"id\")));\n        assertThat(owners.getTotalElements()).isEqualTo(DAVIS_OWNER_COUNT);\n        assertThat(owners.getTotalPages()).isEqualTo(DAVIS_PAGE_COUNT);",
+          "replace_all": false
+        }
+      ]
+     ,
+    "summary": "Named expected counts and page sizes while preserving fixture IDs, indices, and test behavior."
+  }
+  ,
+  {
+    "case_id": "S07-153",
+    "status": "refactored",
+    "edits": [
+      {
+        "old_text": "assertThat(user.getRoles().parallelStream().allMatch(role -> role.getName().startsWith(\"ROLE_\")), is(true));",
+        "new_text": "assertThat(\"Every role name should start with ROLE_\", user.getRoles().parallelStream().allMatch(role -> role.getName().startsWith(\"ROLE_\")), is(true));",
+        "replace_all": false
+      },
+      {
+        "old_text": "assertThat(user.getRoles().parallelStream().allMatch(role -> role.getUser() != null), is(true));",
+        "new_text": "assertThat(\"Every role should reference a user\", user.getRoles().parallelStream().allMatch(role -> role.getUser() != null), is(true));",
+        "replace_all": false
+      }
+    ]
+  ,
+    "summary": "Added individual Hamcrest failure messages to both assertions."
+  }
+  ,
+  {
+    "case_id": "S07-154",
+    "status": "refactored",
+    "edits": [
+      {
+        "old_text": "    private final PetAgeValidator validator = new PetAgeValidator();",
+        "new_text": "    private static final int TOO_OLD_AGE_YEARS = 51;\n    private static final int VALID_AGE_YEARS = 10;\n\n    private final PetAgeValidator validator = new PetAgeValidator();",
+        "replace_all": false
+      },
+      {
+        "old_text": "LocalDate tooOldDate = LocalDate.now().minusYears(51);",
+        "new_text": "LocalDate tooOldDate = LocalDate.now().minusYears(TOO_OLD_AGE_YEARS);",
+        "replace_all": false
+      },
+      {
+        "old_text": "LocalDate validDate = LocalDate.now().minusYears(10);",
+        "new_text": "LocalDate validDate = LocalDate.now().minusYears(VALID_AGE_YEARS);",
+        "replace_all": false
+      }
+    ]
+  ,
+    "summary": "Named the two age values in years."
+  }
+  ]
+}

@@ -1,0 +1,107 @@
+{
+  "cases": [
+    {
+      "case_id": "S01-035",
+      "status": "refactored",
+      "edits": [
+        {
+          "old_text": "        assertEquals(id, updated.id());\n        assertEquals(role, updated.role());\n        assertEquals(\"customer@example.com\", updated.email());",
+          "new_text": "        assertEquals(id, updated.id(), \"Account ID must remain unchanged\");\n        assertEquals(role, updated.role(), \"Account role must remain unchanged\");\n        assertEquals(\"customer@example.com\", updated.email(), \"Account email must remain unchanged\");",
+          "replace_all": false
+        },
+        {
+          "old_text": "        assertThrows(IdentityException.class, () -> identity.updateProfile(id, \" \", \"\"));\n        assertThrows(IdentityException.class, () -> identity.updateProfile(id, \"Customer\", \"not-a-phone\"));\n        assertThrows(IdentityException.class, () -> identity.updateProfile(id, \"x\".repeat(151), \"\"));",
+          "new_text": "        assertThrows(IdentityException.class, () -> identity.updateProfile(id, \" \", \"\"), \"Blank name must be rejected\");\n        assertThrows(IdentityException.class, () -> identity.updateProfile(id, \"Customer\", \"not-a-phone\"), \"Invalid phone must be rejected\");\n        assertThrows(IdentityException.class, () -> identity.updateProfile(id, \"x\".repeat(151), \"\"), \"Overlong name must be rejected\");",
+          "replace_all": false
+        }
+      ]
+    ,
+      "summary": ""
+    },
+    {
+      "case_id": "S01-036",
+      "status": "refactored",
+      "edits": [
+        {
+          "old_text": "        assertThrows(IdentityException.class, () -> identity.updateProfile(id, \"x\".repeat(151), \"\"));",
+          "new_text": "        final int overlongNameLength = 151;\n        assertThrows(IdentityException.class, () -> identity.updateProfile(id, \"x\".repeat(overlongNameLength), \"\"));",
+          "replace_all": false
+        }
+      ]
+    ,
+      "summary": ""
+    },
+    {
+      "case_id": "S01-037",
+      "status": "refactored",
+      "edits": [
+        {
+          "old_text": "        assertEquals(\"INVALID_VERIFICATION_CODE\", assertThrows(IdentityException.class, () -> identity.verify(challengeId, \"123456\")).code());\n        assertEquals(\"INVALID_VERIFICATION_CODE\", assertThrows(IdentityException.class, () -> identity.resend(challengeId)).code());",
+          "new_text": "        assertEquals(\"INVALID_VERIFICATION_CODE\", assertThrows(IdentityException.class, () -> identity.verify(challengeId, \"123456\")).code(), \"Provisioned roles cannot redeem registration challenges\");\n        assertEquals(\"INVALID_VERIFICATION_CODE\", assertThrows(IdentityException.class, () -> identity.resend(challengeId)).code(), \"Provisioned roles cannot resend registration challenges\");",
+          "replace_all": false
+        }
+      ]
+    ,
+      "summary": ""
+    },
+    {
+      "case_id": "S01-038",
+      "status": "refactored",
+      "edits": [
+        {
+          "old_text": "        var challenge = new IdentityRepository.Challenge(challengeId, id, account.email(), \"hash\", Instant.EPOCH.plusSeconds(600), Instant.EPOCH.minusSeconds(60), 0, false);",
+          "new_text": "        final long challengeLifetimeSeconds = 600;\n        final long timeSincePreviousChallengeSeconds = 60;\n        var challenge = new IdentityRepository.Challenge(challengeId, id, account.email(), \"hash\", Instant.EPOCH.plusSeconds(challengeLifetimeSeconds), Instant.EPOCH.minusSeconds(timeSincePreviousChallengeSeconds), 0, false);",
+          "replace_all": false
+        }
+      ]
+    ,
+      "summary": ""
+    },
+    {
+      "case_id": "S01-039",
+      "status": "refactored",
+      "edits": [
+        {
+          "old_text": "        assertEquals(1, requests.get());\n        assertEquals(\"Bearer test-key\", authorization.get());\n        assertEquals(\"application/json\", contentType.get());\n        assertEquals(\"Cinema <noreply@example.test>\", message.get().get(\"from\").asText());\n        assertEquals(\"customer@example.test\", message.get().get(\"to\").get(0).asText());\n        var template = message.get().path(\"template\");\n        assertEquals(\"email-verification\", template.path(\"id\").asText());\n        var code = template.path(\"variables\").path(\"VERIFICATION_CODE\");\n        assertTrue(code.isString());\n        assertEquals(\"012345\", code.asText());",
+          "new_text": "        assertEquals(1, requests.get(), \"Verification must send one request\");\n        assertEquals(\"Bearer test-key\", authorization.get(), \"Authorization must use the server credentials\");\n        assertEquals(\"application/json\", contentType.get(), \"Request must contain JSON\");\n        assertEquals(\"Cinema <noreply@example.test>\", message.get().get(\"from\").asText(), \"Sender must match configuration\");\n        assertEquals(\"customer@example.test\", message.get().get(\"to\").get(0).asText(), \"Recipient must match the customer\");\n        var template = message.get().path(\"template\");\n        assertEquals(\"email-verification\", template.path(\"id\").asText(), \"Verification must use the published template\");\n        var code = template.path(\"variables\").path(\"VERIFICATION_CODE\");\n        assertTrue(code.isString(), \"Verification code must be a JSON string\");\n        assertEquals(\"012345\", code.asText(), \"Verification code must retain leading zeroes\");",
+          "replace_all": false
+        },
+        {
+          "old_text": "        assertEquals(1, requests.get());\n        assertEquals(\"Bearer test-key\", authorization.get());\n        assertEquals(\"customer@example.test\", message.get().get(\"to\").get(0).asText());\n        assertTrue(message.get().get(\"subject\").asText().contains(\"Reset\"));\n        var template = message.get().get(\"template\");\n        assertEquals(\"password-reset\", template.get(\"id\").asText());\n        var variables = template.get(\"variables\");\n        assertEquals(\"https://cinema.example.test/reset-password#token=opaque-reset-token\", variables.get(\"RESET_URL\").asText());\n        assertEquals(\"Nguyễn An\", variables.get(\"USER_NAME\").asText());",
+          "new_text": "        assertEquals(1, requests.get(), \"Password reset must send one request\");\n        assertEquals(\"Bearer test-key\", authorization.get(), \"Authorization must use the server credentials\");\n        assertEquals(\"customer@example.test\", message.get().get(\"to\").get(0).asText(), \"Recipient must match the customer\");\n        assertTrue(message.get().get(\"subject\").asText().contains(\"Reset\"), \"Subject must identify the reset\");\n        var template = message.get().get(\"template\");\n        assertEquals(\"password-reset\", template.get(\"id\").asText(), \"Password reset must use the published template\");\n        var variables = template.get(\"variables\");\n        assertEquals(\"https://cinema.example.test/reset-password#token=opaque-reset-token\", variables.get(\"RESET_URL\").asText(), \"Reset URL must contain the token\");\n        assertEquals(\"Nguyễn An\", variables.get(\"USER_NAME\").asText(), \"Template must contain the customer name\");",
+          "replace_all": false
+        },
+        {
+          "old_text": "        assertFalse(message.get().has(\"text\"));\n        assertFalse(message.get().has(\"html\"));\n        assertFalse(message.get().has(\"react\"));",
+          "new_text": "        assertFalse(message.get().has(\"text\"), \"Template request must omit inline text\");\n        assertFalse(message.get().has(\"html\"), \"Template request must omit inline HTML\");\n        assertFalse(message.get().has(\"react\"), \"Template request must omit inline React content\");",
+          "replace_all": true
+        },
+        {
+          "old_text": "        assertFalse(error.getMessage().contains(\"private-template-details\"));\n        assertNull(error.getCause());\n        assertEquals(1, requests.get());",
+          "new_text": "        assertFalse(error.getMessage().contains(\"private-template-details\"), \"Template details must be sanitized\");\n        assertNull(error.getCause(), \"Provider exception must not be exposed\");\n        assertEquals(1, requests.get(), \"Rejected template must not be retried\");",
+          "replace_all": false
+        },
+        {
+          "old_text": "        assertFalse(error.getMessage().contains(\"private-provider-details\"));\n        assertNull(error.getCause());\n        assertEquals(1, requests.get());",
+          "new_text": "        assertFalse(error.getMessage().contains(\"private-provider-details\"), \"Provider details must be sanitized\");\n        assertNull(error.getCause(), \"Provider exception must not be exposed\");\n        assertEquals(1, requests.get(), \"Provider failure must not trigger a retry\");",
+          "replace_all": false
+        }
+      ]
+    ,
+      "summary": ""
+    },
+    {
+      "case_id": "S01-040",
+      "status": "refactored",
+      "edits": [
+        {
+          "old_text": "    @Test\n    void missingCredentialsOrSenderDoesNotContactProvider() {\n        for (var config : new String[][] {{\"\", \"cinema@example.test\"}, {\"test-key\", \"\"}}) {\n            var mail = new ResendIdentityMail(config[0], config[1], baseUrl, \"http://localhost:5173\");\n            assertThrows(IdentityMail.DeliveryUnavailable.class,\n                () -> mail.verification(\"customer@example.test\", \"012345\"));\n        }\n        assertEquals(0, requests.get());\n    }",
+          "new_text": "    @ParameterizedTest\n    @org.junit.jupiter.params.provider.CsvSource({\"'', 'cinema@example.test'\", \"'test-key', ''\"})\n    void missingCredentialsOrSenderDoesNotContactProvider(String key, String sender) {\n        var mail = new ResendIdentityMail(key, sender, baseUrl, \"http://localhost:5173\");\n        assertThrows(IdentityMail.DeliveryUnavailable.class,\n            () -> mail.verification(\"customer@example.test\", \"012345\"));\n        assertEquals(0, requests.get());\n    }",
+          "replace_all": false
+        }
+      ]
+    ,
+      "summary": ""
+    }
+  ]
+}

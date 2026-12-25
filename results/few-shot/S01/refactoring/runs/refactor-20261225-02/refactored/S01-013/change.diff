@@ -1,0 +1,20 @@
+--- original
++++ refactored
+@@ -34,12 +34,12 @@
+         var workbook = new ReportWorkbook(views).export(actor, id);
+         try (var result = new XSSFWorkbook(new ByteArrayInputStream(workbook))) {
+             var summary = result.getSheet("Summary");
+-            assertEquals(id.toString(), summary.getRow(0).getCell(1).getStringCellValue());
+-            assertEquals(cutoff.toString(), summary.getRow(2).getCell(1).getStringCellValue());
+-            assertEquals(-300.25, summary.getRow(8).getCell(1).getNumericCellValue());
++            assertEquals(id.toString(), summary.getRow(0).getCell(1).getStringCellValue(), "Summary should contain the report ID");
++            assertEquals(cutoff.toString(), summary.getRow(2).getCell(1).getStringCellValue(), "Summary should contain the cutoff");
++            assertEquals(-300.25, summary.getRow(8).getCell(1).getNumericCellValue(), "Summary should preserve the numeric amount");
+             var reference = result.getSheet("External inputs").getRow(1).getCell(7);
+-            assertEquals(CellType.STRING, reference.getCellType());
+-            assertEquals("=1+1", reference.getStringCellValue());
++            assertEquals(CellType.STRING, reference.getCellType(), "Formula-like reference should be stored as text");
++            assertEquals("=1+1", reference.getStringCellValue(), "Reference text should remain unchanged");
+         }
+         verify(views).retrieve(actor, id);
+     }

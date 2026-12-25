@@ -1,0 +1,24 @@
+--- original
++++ refactored
+@@ -65,8 +65,8 @@
+ 			.uri("/owners/1/pets/new?lang=es")
+ 			.retrieve()
+ 			.toEntity(String.class);
+-		assertThat(result.getStatusCode()).isEqualTo(HttpStatus.OK);
+-		assertThat(result.getBody()).contains("Nombre", "Fecha de nacimiento", "Tipo", "Agregar nueva mascota");
++		assertThat(result.getStatusCode()).as("Pet form response status").isEqualTo(HttpStatus.OK);
++		assertThat(result.getBody()).as("Spanish pet form labels").contains("Nombre", "Fecha de nacimiento", "Tipo", "Agregar nueva mascota");
+ 	}
+ 
+ 	@Test
+@@ -76,8 +76,8 @@
+ 			.uri("/owners/1/pets/1/visits/new?lang=es")
+ 			.retrieve()
+ 			.toEntity(String.class);
+-		assertThat(result.getStatusCode()).isEqualTo(HttpStatus.OK);
+-		assertThat(result.getBody()).contains("Fecha", "Descripción");
++		assertThat(result.getStatusCode()).as("Visit form response status").isEqualTo(HttpStatus.OK);
++		assertThat(result.getBody()).as("Spanish visit form labels").contains("Fecha", "Descripción");
+ 	}
+ 
+ 	public static void main(String[] args) {

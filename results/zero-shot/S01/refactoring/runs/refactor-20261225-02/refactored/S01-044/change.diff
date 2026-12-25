@@ -1,0 +1,64 @@
+--- original
++++ refactored
+@@ -40,24 +40,24 @@
+         stored(3);
+         when(repository.now()).thenReturn(starts.plusSeconds(15 * 60));
+         var ticket = service.forCustomer(customer).tickets().getFirst();
+-        assertEquals("PARTIALLY_USED", ticket.status());
+-        assertEquals(2, ticket.remainingAdmissions());
+-        assertEquals(starts.minusSeconds(30 * 60), ticket.checkInOpensAt());
++        assertEquals("PARTIALLY_USED", ticket.status(), "Partially admitted ticket status");
++        assertEquals(2, ticket.remainingAdmissions(), "Remaining admissions after partial check-in");
++        assertEquals(starts.minusSeconds(30 * 60), ticket.checkInOpensAt(), "Check-in opening time");
+         when(repository.now()).thenReturn(starts.plusSeconds(15 * 60 + 1));
+-        assertEquals("EXPIRED", service.forCustomer(customer).tickets().getFirst().status());
++        assertEquals("EXPIRED", service.forCustomer(customer).tickets().getFirst().status(), "Ticket expires after the closing boundary");
+     }
+     @Test void fullyAdmittedTicketIsUsed() {
+         stored(5);
+         var ticket = service.forCustomer(customer).tickets().getFirst();
+-        assertEquals("USED", ticket.status());
+-        assertEquals(0, ticket.remainingAdmissions());
++        assertEquals("USED", ticket.status(), "Fully admitted ticket status");
++        assertEquals(0, ticket.remainingAdmissions(), "Fully admitted ticket has no remaining admissions");
+     }
+     @Test void historyUsesInclusiveShowtimeCutoff() {
+         when(repository.now()).thenReturn(starts.minus(60, ChronoUnit.DAYS), starts.plus(30, ChronoUnit.DAYS),
+             starts.plus(30, ChronoUnit.DAYS).plusNanos(1));
+-        assertEquals(1, service.forCustomer(customer).tickets().size());
+-        assertEquals(1, service.forCustomer(customer).tickets().size());
+-        assertTrue(service.forCustomer(customer).tickets().isEmpty());
++        assertEquals(1, service.forCustomer(customer).tickets().size(), "Future showtime is included");
++        assertEquals(1, service.forCustomer(customer).tickets().size(), "Showtime at the history cutoff is included");
++        assertTrue(service.forCustomer(customer).tickets().isEmpty(), "Showtime beyond the history cutoff is excluded");
+     }
+     @Test void pendingRefundDoesNotTurnAZeroAllowanceIntoUsed() {
+         when(repository.forBooking(booking)).thenReturn(Optional.of(new CustomerTicketRepository.StoredTicket(
+@@ -65,20 +65,20 @@
+             new byte[0], "v1", "hash")));
+         when(qr.recover(any(), eq("v1"), eq("hash"))).thenReturn("original-qr");
+         var ticket = service.forCustomer(customer).tickets().getFirst();
+-        assertEquals("AWAITING_REFUND", ticket.status());
+-        assertEquals(2, ticket.blockedCount());
+-        assertEquals(0, ticket.remainingAdmissions());
+-        assertEquals("original-qr", ticket.qrToken());
++        assertEquals("AWAITING_REFUND", ticket.status(), "Pending refund status");
++        assertEquals(2, ticket.blockedCount(), "Blocked admissions");
++        assertEquals(0, ticket.remainingAdmissions(), "No admissions remain available");
++        assertEquals("original-qr", ticket.qrToken(), "Original QR token is retained");
+     }
+     @Test void openCinemaWindowCanExtendBeyondRecentHistoryCutoff() {
+         when(venues.forHall(hall)).thenReturn(new TicketVenues.AdmissionWindow(30, 31 * 24 * 60));
+         when(repository.now()).thenReturn(starts.plus(31, ChronoUnit.DAYS), starts.plus(31, ChronoUnit.DAYS).plusNanos(1));
+-        assertEquals(1, service.forCustomer(customer).tickets().size());
+-        assertTrue(service.forCustomer(customer).tickets().isEmpty());
++        assertEquals(1, service.forCustomer(customer).tickets().size(), "Ticket is included at the extended closing boundary");
++        assertTrue(service.forCustomer(customer).tickets().isEmpty(), "Ticket is excluded after the extended closing boundary");
+     }
+     @Test void emptyConfirmedBookingsDoNotReadOtherCustomersTickets() {
+         when(bookings.confirmed(customer)).thenReturn(List.of());
+-        assertTrue(service.forCustomer(customer).tickets().isEmpty());
++        assertTrue(service.forCustomer(customer).tickets().isEmpty(), "No tickets for an empty confirmed booking list");
+         verify(repository, never()).forBooking(any());
+     }
+ }

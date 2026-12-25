@@ -1,0 +1,13 @@
+--- original
++++ refactored
+@@ -63,8 +63,8 @@
+                                 .singleElement()
+                                 .satisfies( error -> {
+ 
+-                                    assertThat( error.getField() ).isEqualTo( "password" );
+-                                    assertThat( error.getMessage() ).contains( "at most 72" );
++                                    assertThat( error.getField() ).as( "Invalid field" ).isEqualTo( "password" );
++                                    assertThat( error.getMessage() ).as( "Password length validation message" ).contains( "at most 72" );
+                                 } ) );
+     }
+ 

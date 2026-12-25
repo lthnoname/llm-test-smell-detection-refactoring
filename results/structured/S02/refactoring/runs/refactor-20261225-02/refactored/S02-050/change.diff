@@ -1,0 +1,39 @@
+--- original
++++ refactored
+@@ -28,6 +28,10 @@
+ @RunWith(SpringRunner.class)
+ @SpringBootTest
+ public class AccountControllerTest {
++
++	private static final int SAVING_AMOUNT = 1500;
++	private static final int DAILY_GROCERY_AMOUNT = 10;
++	private static final int MONTHLY_SALARY_AMOUNT = 9100;
+ 
+ 	private static final ObjectMapper mapper = new ObjectMapper();
+ 
+@@ -75,7 +79,7 @@
+ 	public void shouldSaveCurrentAccount() throws Exception {
+ 
+ 		Saving saving = new Saving();
+-		saving.setAmount(new BigDecimal(1500));
++		saving.setAmount(new BigDecimal(SAVING_AMOUNT));
+ 		saving.setCurrency(Currency.USD);
+ 		saving.setInterest(new BigDecimal("3.32"));
+ 		saving.setDeposit(true);
+@@ -83,14 +87,14 @@
+ 
+ 		Item grocery = new Item();
+ 		grocery.setTitle("Grocery");
+-		grocery.setAmount(new BigDecimal(10));
++		grocery.setAmount(new BigDecimal(DAILY_GROCERY_AMOUNT));
+ 		grocery.setCurrency(Currency.USD);
+ 		grocery.setPeriod(TimePeriod.DAY);
+ 		grocery.setIcon("meal");
+ 
+ 		Item salary = new Item();
+ 		salary.setTitle("Salary");
+-		salary.setAmount(new BigDecimal(9100));
++		salary.setAmount(new BigDecimal(MONTHLY_SALARY_AMOUNT));
+ 		salary.setCurrency(Currency.USD);
+ 		salary.setPeriod(TimePeriod.MONTH);
+ 		salary.setIcon("wallet");

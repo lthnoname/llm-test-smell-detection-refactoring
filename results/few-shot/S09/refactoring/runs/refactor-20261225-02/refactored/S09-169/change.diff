@@ -1,0 +1,108 @@
+--- original
++++ refactored
+@@ -95,10 +95,10 @@
+ 		
+ 		List<ProductResponseDTO> result = proServ.getAllProducts();
+ 		
+-		assertNotNull(result);
+-		assertEquals(2, result.size());
+-		assertEquals("MacBook Pro", result.get(0).getProductName());
+-		assertEquals("iPhone 15", result.get(1).getProductName());
++		assertNotNull(result, "Result must not be null");
++		assertEquals(2, result.size(), "Product list size");
++		assertEquals("MacBook Pro", result.get(0).getProductName(), "First product name");
++		assertEquals("iPhone 15", result.get(1).getProductName(), "Second product name");
+ 		
+ 		verify(proRepo, times(1)).findAll();
+ 	}
+@@ -109,10 +109,10 @@
+ 		
+ 		ProductResponseDTO res = proServ.getProductById(1001L);
+ 		
+-		assertNotNull(res);
+-		assertEquals(1001L, res.getProductId());
+-		assertEquals("MacBook Pro", res.getProductName());
+-		assertEquals(new BigDecimal("2499.99"), res.getPrice());
++		assertNotNull(res, "Response must not be null");
++		assertEquals(1001L, res.getProductId(), "Product ID");
++		assertEquals("MacBook Pro", res.getProductName(), "Product name");
++		assertEquals(new BigDecimal("2499.99"), res.getPrice(), "Product price");
+ 		
+ 		verify(proRepo, times(1)).findById(1001L);
+ 	}
+@@ -142,9 +142,9 @@
+ 		
+ 		ProductResponseDTO res = proServ.createProduct(proReqDTO);
+ 		
+-		assertNotNull(res);
+-		assertEquals("iPad Pro", res.getProductName());
+-        assertEquals(1L, res.getCategoryId());
++		assertNotNull(res, "Response must not be null");
++		assertEquals("iPad Pro", res.getProductName(), "Created product name");
++        assertEquals(1L, res.getCategoryId(), "Created product category ID");
+         
+ 		verify(catRepo, times(1)).findById(1L);
+ 		verify(proRepo, times(1)).save(any(Product.class));
+@@ -210,9 +210,9 @@
+ 	    
+ 	    ProductResponseDTO res = proServ.updateProduct(1001L, updateDTO);
+ 	    
+-	    assertNotNull(res);
+-	    assertEquals("Updated MacBook Pro", res.getProductName());
+-	    assertEquals(new BigDecimal("2699.99"), res.getPrice());
++	    assertNotNull(res, "Response must not be null");
++	    assertEquals("Updated MacBook Pro", res.getProductName(), "Updated product name");
++	    assertEquals(new BigDecimal("2699.99"), res.getPrice(), "Updated product price");
+ 	    
+ 	    verify(proRepo, times(1)).findById(1001L);
+ 	    verify(catRepo, times(1)).findById(1L);
+@@ -237,9 +237,9 @@
+ 		
+ 		List<ProductResponseDTO> result = proServ.searchProducts("mac");
+ 		
+-		assertNotNull(result);
+-		assertEquals(1, result.size());
+-		assertEquals("MacBook Pro", result.get(0).getProductName());
++		assertNotNull(result, "Result must not be null");
++		assertEquals(1, result.size(), "Matching product count");
++		assertEquals("MacBook Pro", result.get(0).getProductName(), "First product name");
+ 		
+ 		verify(proRepo, times(1)).findByProductNameContainingIgnoreCase("mac");
+ 	}
+@@ -251,8 +251,8 @@
+ 		
+ 		List<ProductResponseDTO> res = proServ.getProductsByCategory(1L);
+ 		
+-		assertNotNull(res);
+-		assertEquals(2, res.size());
++		assertNotNull(res, "Response must not be null");
++		assertEquals(2, res.size(), "Products in category");
+ 		
+ 		verify(catRepo, times(1)).findById(1L);
+ 		verify(proRepo, times(1)).findByCategoryCategoryId(1L);
+@@ -268,9 +268,9 @@
+ 		
+ 		Page<ProductResponseDTO> result = proServ.getAllProducts(pageable);
+ 		
+-		assertNotNull(result);
+-		assertEquals(2, result.getTotalElements());
+-		assertEquals(2, result.getContent().size());
++		assertNotNull(result, "Result must not be null");
++		assertEquals(2, result.getTotalElements(), "Total product count");
++		assertEquals(2, result.getContent().size(), "Product page content size");
+ 		assertEquals("MacBook Pro", result.getContent().get(0).getProductName());
+ 		
+ 		verify(proRepo, times(1)).findAll(pageable);
+@@ -287,9 +287,9 @@
+ 		
+ 		Page<ProductResponseDTO> res = proServ.getProductsByCategory(1L, pageable);
+ 		
+-		assertNotNull(res);
+-		assertEquals(2, res.getTotalElements());
+-		assertEquals(2, res.getContent().size());
++		assertNotNull(res, "Response must not be null");
++		assertEquals(2, res.getTotalElements(), "Total products in category");
++		assertEquals(2, res.getContent().size(), "Category page content size");
+ 		
+ 		verify(catRepo, times(1)).findById(1L);
+ 		verify(proRepo, times(1)).findByCategoryCategoryId(1L, pageable);

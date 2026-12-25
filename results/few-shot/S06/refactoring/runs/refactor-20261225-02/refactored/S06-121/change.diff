@@ -1,0 +1,199 @@
+--- original
++++ refactored
+@@ -89,21 +89,21 @@
+ 	@Test
+ 	void shouldFindOwnersByLastName() {
+ 		Page<Owner> owners = this.owners.findByLastNameStartingWith("Davis", pageable);
+-		assertThat(owners).hasSize(2);
++		assertThat(owners).as("Owners matching Davis").hasSize(2);
+ 
+ 		owners = this.owners.findByLastNameStartingWith("Daviss", pageable);
+-		assertThat(owners).isEmpty();
++		assertThat(owners).as("Owners matching Daviss").isEmpty();
+ 	}
+ 
+ 	@Test
+ 	void shouldFindSingleOwnerWithPet() {
+ 		Optional<Owner> optionalOwner = this.owners.findById(1);
+-		assertThat(optionalOwner).isPresent();
++		assertThat(optionalOwner).as("Retrieved owner").isPresent();
+ 		Owner owner = optionalOwner.get();
+-		assertThat(owner.getLastName()).startsWith("Franklin");
+-		assertThat(owner.getPets()).hasSize(1);
+-		assertThat(owner.getPets().get(0).getType()).isNotNull();
+-		assertThat(owner.getPets().get(0).getType().getName()).isEqualTo("cat");
++		assertThat(owner.getLastName()).as("Owner last name").startsWith("Franklin");
++		assertThat(owner.getPets()).as("Owner pet count").hasSize(1);
++		assertThat(owner.getPets().get(0).getType()).as("Pet type").isNotNull();
++		assertThat(owner.getPets().get(0).getType().getName()).as("Pet type name").isEqualTo("cat");
+ 	}
+ 
+ 	@Test
+@@ -119,17 +119,17 @@
+ 		owner.setCity("Wollongong");
+ 		owner.setTelephone("4444444444");
+ 		this.owners.save(owner);
+-		assertThat(owner.getId()).isNotZero();
++		assertThat(owner.getId()).as("Saved owner ID").isNotZero();
+ 
+ 		owners = this.owners.findByLastNameStartingWith("Schultz", pageable);
+-		assertThat(owners.getTotalElements()).isEqualTo(found + 1);
++		assertThat(owners.getTotalElements()).as("Owner count after insertion").isEqualTo(found + 1);
+ 	}
+ 
+ 	@Test
+ 	@Transactional
+ 	void shouldUpdateOwner() {
+ 		Optional<Owner> optionalOwner = this.owners.findById(1);
+-		assertThat(optionalOwner).isPresent();
++		assertThat(optionalOwner).as("Retrieved owner").isPresent();
+ 		Owner owner = optionalOwner.get();
+ 		String oldLastName = owner.getLastName();
+ 		String newLastName = oldLastName + "X";
+@@ -139,9 +139,9 @@
+ 
+ 		// retrieving new name from database
+ 		optionalOwner = this.owners.findById(1);
+-		assertThat(optionalOwner).isPresent();
++		assertThat(optionalOwner).as("Retrieved owner").isPresent();
+ 		owner = optionalOwner.get();
+-		assertThat(owner.getLastName()).isEqualTo(newLastName);
++		assertThat(owner.getLastName()).as("Updated owner last name").isEqualTo(newLastName);
+ 	}
+ 
+ 	@Test
+@@ -149,16 +149,16 @@
+ 		Collection<PetType> petTypes = this.types.findPetTypes();
+ 
+ 		PetType petType1 = EntityUtils.getById(petTypes, PetType.class, 1);
+-		assertThat(petType1.getName()).isEqualTo("cat");
++		assertThat(petType1.getName()).as("Pet type 1 name").isEqualTo("cat");
+ 		PetType petType4 = EntityUtils.getById(petTypes, PetType.class, 4);
+-		assertThat(petType4.getName()).isEqualTo("snake");
++		assertThat(petType4.getName()).as("Pet type 4 name").isEqualTo("snake");
+ 	}
+ 
+ 	@Test
+ 	@Transactional
+ 	void shouldInsertPetIntoDatabaseAndGenerateId() {
+ 		Optional<Owner> optionalOwner = this.owners.findById(6);
+-		assertThat(optionalOwner).isPresent();
++		assertThat(optionalOwner).as("Retrieved owner").isPresent();
+ 		Owner owner6 = optionalOwner.get();
+ 
+ 		int found = owner6.getPets().size();
+@@ -169,24 +169,24 @@
+ 		pet.setType(EntityUtils.getById(types, PetType.class, 2));
+ 		pet.setBirthDate(LocalDate.now());
+ 		owner6.addPet(pet);
+-		assertThat(owner6.getPets()).hasSize(found + 1);
++		assertThat(owner6.getPets()).as("Owner pet count after insertion").hasSize(found + 1);
+ 
+ 		this.owners.save(owner6);
+ 
+ 		optionalOwner = this.owners.findById(6);
+-		assertThat(optionalOwner).isPresent();
++		assertThat(optionalOwner).as("Retrieved owner").isPresent();
+ 		owner6 = optionalOwner.get();
+-		assertThat(owner6.getPets()).hasSize(found + 1);
++		assertThat(owner6.getPets()).as("Owner pet count after insertion").hasSize(found + 1);
+ 		// checks that id has been generated
+ 		pet = owner6.getPet("bowser");
+-		assertThat(pet.getId()).isNotNull();
++		assertThat(pet.getId()).as("Generated pet ID").isNotNull();
+ 	}
+ 
+ 	@Test
+ 	@Transactional
+ 	void shouldUpdatePetName() {
+ 		Optional<Owner> optionalOwner = this.owners.findById(6);
+-		assertThat(optionalOwner).isPresent();
++		assertThat(optionalOwner).as("Retrieved owner").isPresent();
+ 		Owner owner6 = optionalOwner.get();
+ 
+ 		Pet pet7 = owner6.getPet(7);
+@@ -197,10 +197,10 @@
+ 		this.owners.save(owner6);
+ 
+ 		optionalOwner = this.owners.findById(6);
+-		assertThat(optionalOwner).isPresent();
++		assertThat(optionalOwner).as("Retrieved owner").isPresent();
+ 		owner6 = optionalOwner.get();
+ 		pet7 = owner6.getPet(7);
+-		assertThat(pet7.getName()).isEqualTo(newName);
++		assertThat(pet7.getName()).as("Updated pet name").isEqualTo(newName);
+ 	}
+ 
+ 	@Test
+@@ -208,17 +208,17 @@
+ 		Collection<Vet> vets = this.vets.findAll();
+ 
+ 		Vet vet = EntityUtils.getById(vets, Vet.class, 3);
+-		assertThat(vet.getLastName()).isEqualTo("Douglas");
+-		assertThat(vet.getNrOfSpecialties()).isEqualTo(2);
+-		assertThat(vet.getSpecialties().get(0).getName()).isEqualTo("dentistry");
+-		assertThat(vet.getSpecialties().get(1).getName()).isEqualTo("surgery");
++		assertThat(vet.getLastName()).as("Vet last name").isEqualTo("Douglas");
++		assertThat(vet.getNrOfSpecialties()).as("Vet specialty count").isEqualTo(2);
++		assertThat(vet.getSpecialties().get(0).getName()).as("First vet specialty").isEqualTo("dentistry");
++		assertThat(vet.getSpecialties().get(1).getName()).as("Second vet specialty").isEqualTo("surgery");
+ 	}
+ 
+ 	@Test
+ 	@Transactional
+ 	void shouldAddNewVisitForPet() {
+ 		Optional<Owner> optionalOwner = this.owners.findById(6);
+-		assertThat(optionalOwner).isPresent();
++		assertThat(optionalOwner).as("Retrieved owner").isPresent();
+ 		Owner owner6 = optionalOwner.get();
+ 
+ 		Pet pet7 = owner6.getPet(7);
+@@ -230,23 +230,27 @@
+ 		this.owners.save(owner6);
+ 
+ 		assertThat(pet7.getVisits()) //
++			.as("Visit count after insertion")
+ 			.hasSize(found + 1) //
++			.as("All visits have generated IDs")
+ 			.allMatch(value -> value.getId() != null);
+ 	}
+ 
+ 	@Test
+ 	void shouldFindVisitsByPetId() {
+ 		Optional<Owner> optionalOwner = this.owners.findById(6);
+-		assertThat(optionalOwner).isPresent();
++		assertThat(optionalOwner).as("Retrieved owner").isPresent();
+ 		Owner owner6 = optionalOwner.get();
+ 
+ 		Pet pet7 = owner6.getPet(7);
+ 		Collection<Visit> visits = pet7.getVisits();
+ 
+ 		assertThat(visits) //
++			.as("Visit count")
+ 			.hasSize(2) //
+ 			.element(0)
+ 			.extracting(Visit::getDate)
++			.as("First visit date")
+ 			.isNotNull();
+ 	}
+ 
+@@ -254,7 +258,7 @@
+ 	@Transactional
+ 	void shouldFailToInsertDuplicatePetNameForSameOwner() {
+ 		Optional<Owner> optionalOwner = this.owners.findById(1);
+-		assertThat(optionalOwner).isPresent();
++		assertThat(optionalOwner).as("Retrieved owner").isPresent();
+ 		Owner owner = optionalOwner.get();
+ 
+ 		Pet pet1 = new Pet();
+@@ -308,8 +312,8 @@
+ 		this.owners.saveAndFlush(owner2);
+ 
+ 		// Verify both exist
+-		assertThat(owner1.getPet("SamePetName")).isNotNull();
+-		assertThat(owner2.getPet("samepetname")).isNotNull();
++		assertThat(owner1.getPet("SamePetName")).as("First owner's pet").isNotNull();
++		assertThat(owner2.getPet("samepetname")).as("Second owner's pet").isNotNull();
+ 	}
+ 
+ }

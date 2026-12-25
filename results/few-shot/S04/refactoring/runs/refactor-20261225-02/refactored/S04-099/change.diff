@@ -1,0 +1,60 @@
+--- original
++++ refactored
+@@ -35,6 +35,9 @@
+   MyBatisArticleFavoriteRepository.class
+ })
+ public class ArticleQueryServiceTest extends DbTestBase {
++  private static final int EXPECTED_ARTICLE_COUNT = 2;
++  private static final int PAGE_SIZE = 10;
++  private static final int CURSOR_PAGE_SIZE = 20;
+   @Autowired private ArticleQueryService queryService;
+ 
+   @Autowired private ArticleRepository articleRepository;
+@@ -97,13 +100,13 @@
+ 
+     ArticleDataList recentArticles =
+         queryService.findRecentArticles(null, null, null, new Page(), user);
+-    Assertions.assertEquals(recentArticles.getCount(), 2);
+-    Assertions.assertEquals(recentArticles.getArticleDatas().size(), 2);
++    Assertions.assertEquals(recentArticles.getCount(), EXPECTED_ARTICLE_COUNT);
++    Assertions.assertEquals(recentArticles.getArticleDatas().size(), EXPECTED_ARTICLE_COUNT);
+     Assertions.assertEquals(recentArticles.getArticleDatas().get(0).getId(), article.getId());
+ 
+     ArticleDataList nodata =
+-        queryService.findRecentArticles(null, null, null, new Page(2, 10), user);
+-    Assertions.assertEquals(nodata.getCount(), 2);
++        queryService.findRecentArticles(null, null, null, new Page(2, PAGE_SIZE), user);
++    Assertions.assertEquals(nodata.getCount(), EXPECTED_ARTICLE_COUNT);
+     Assertions.assertEquals(nodata.getArticleDatas().size(), 0);
+   }
+ 
+@@ -121,8 +124,8 @@
+ 
+     CursorPager<ArticleData> recentArticles =
+         queryService.findRecentArticlesWithCursor(
+-            null, null, null, new CursorPageParameter<>(null, 20, Direction.NEXT), user);
+-    Assertions.assertEquals(recentArticles.getData().size(), 2);
++            null, null, null, new CursorPageParameter<>(null, CURSOR_PAGE_SIZE, Direction.NEXT), user);
++    Assertions.assertEquals(recentArticles.getData().size(), EXPECTED_ARTICLE_COUNT);
+     Assertions.assertEquals(recentArticles.getData().get(0).getId(), article.getId());
+ 
+     CursorPager<ArticleData> nodata =
+@@ -131,15 +134,15 @@
+             null,
+             null,
+             new CursorPageParameter<DateTime>(
+-                DateTimeCursor.parse(recentArticles.getEndCursor().toString()), 20, Direction.NEXT),
++                DateTimeCursor.parse(recentArticles.getEndCursor().toString()), CURSOR_PAGE_SIZE, Direction.NEXT),
+             user);
+     Assertions.assertEquals(nodata.getData().size(), 0);
+     Assertions.assertEquals(nodata.getStartCursor(), null);
+ 
+     CursorPager<ArticleData> prevArticles =
+         queryService.findRecentArticlesWithCursor(
+-            null, null, null, new CursorPageParameter<>(null, 20, Direction.PREV), user);
+-    Assertions.assertEquals(prevArticles.getData().size(), 2);
++            null, null, null, new CursorPageParameter<>(null, CURSOR_PAGE_SIZE, Direction.PREV), user);
++    Assertions.assertEquals(prevArticles.getData().size(), EXPECTED_ARTICLE_COUNT);
+   }
+ 
+   @Test

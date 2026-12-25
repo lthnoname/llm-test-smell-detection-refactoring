@@ -1,0 +1,43 @@
+--- original
++++ refactored
+@@ -6,6 +6,7 @@
+ import org.springframework.boot.test.context.SpringBootTest;
+ import org.springframework.http.MediaType;
+ import org.springframework.test.web.servlet.MockMvc;
++import org.springframework.test.web.servlet.ResultMatcher;
+ 
+ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
+ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
+@@ -13,6 +14,16 @@
+ @SpringBootTest
+ @AutoConfigureMockMvc
+ class AuthControllerIT {
++
++    private static ResultMatcher described(String message, ResultMatcher matcher) {
++        return result -> {
++            try {
++                matcher.match(result);
++            } catch (AssertionError error) {
++                throw new AssertionError(message, error);
++            }
++        };
++    }
+ 
+     @Autowired
+     private MockMvc mockMvc;
+@@ -30,10 +41,10 @@
+         mockMvc.perform(post("/api/auth/login")
+                         .contentType(MediaType.APPLICATION_JSON)
+                         .content(body))
+-                .andExpect(status().isOk())
+-                .andExpect(jsonPath("$.code").value(0))
+-                .andExpect(jsonPath("$.message").value("OK"))
+-                .andExpect(jsonPath("$.data.tokenType").value("Bearer"))
+-                .andExpect(jsonPath("$.data.accessToken").isNotEmpty());
++                .andExpect(described("Valid admin login must succeed", status().isOk()))
++                .andExpect(described("Login response must indicate success", jsonPath("$.code").value(0)))
++                .andExpect(described("Login response message must be OK", jsonPath("$.message").value("OK")))
++                .andExpect(described("Token type must be Bearer", jsonPath("$.data.tokenType").value("Bearer")))
++                .andExpect(described("Access token must be present", jsonPath("$.data.accessToken").isNotEmpty()));
+     }
+ }

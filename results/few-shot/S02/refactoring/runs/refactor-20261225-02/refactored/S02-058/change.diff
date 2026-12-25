@@ -1,0 +1,40 @@
+--- original
++++ refactored
+@@ -22,6 +22,10 @@
+ @RunWith(SpringRunner.class)
+ @DataMongoTest
+ public class RecipientRepositoryTest {
++
++	private static final int WEEKLY_READY_AGE_DAYS = 8;
++	private static final int INACTIVE_REMIND_AGE_DAYS = 30;
++	private static final int QUARTERLY_BACKUP_AGE_DAYS = 91;
+ 
+ 	@Autowired
+ 	private RecipientRepository repository;
+@@ -74,7 +78,7 @@
+ 		NotificationSettings remind = new NotificationSettings();
+ 		remind.setActive(true);
+ 		remind.setFrequency(Frequency.WEEKLY);
+-		remind.setLastNotified(DateUtils.addDays(new Date(), -8));
++		remind.setLastNotified(DateUtils.addDays(new Date(), -WEEKLY_READY_AGE_DAYS));
+ 
+ 		Recipient recipient = new Recipient();
+ 		recipient.setAccountName("test");
+@@ -116,7 +120,7 @@
+ 		NotificationSettings remind = new NotificationSettings();
+ 		remind.setActive(false);
+ 		remind.setFrequency(Frequency.WEEKLY);
+-		remind.setLastNotified(DateUtils.addDays(new Date(), -30));
++		remind.setLastNotified(DateUtils.addDays(new Date(), -INACTIVE_REMIND_AGE_DAYS));
+ 
+ 		Recipient recipient = new Recipient();
+ 		recipient.setAccountName("test");
+@@ -137,7 +141,7 @@
+ 		NotificationSettings remind = new NotificationSettings();
+ 		remind.setActive(true);
+ 		remind.setFrequency(Frequency.QUARTERLY);
+-		remind.setLastNotified(DateUtils.addDays(new Date(), -91));
++		remind.setLastNotified(DateUtils.addDays(new Date(), -QUARTERLY_BACKUP_AGE_DAYS));
+ 
+ 		Recipient recipient = new Recipient();
+ 		recipient.setAccountName("test");

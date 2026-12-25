@@ -1,0 +1,13 @@
+--- original
++++ refactored
+@@ -8,8 +8,8 @@
+ 
+ class GoogleReturnNavigationTests {
+     @Test void customerAccountCanRetainQuery() {
+-        assertEquals("/account", GoogleAuthorizationRequests.safeReturnTo("/account"));
+-        assertEquals("/account?from=login", GoogleAuthorizationRequests.safeReturnTo("/account?from=login"));
++        assertEquals("/account", GoogleAuthorizationRequests.safeReturnTo("/account"), "Account route must be retained");
++        assertEquals("/account?from=login", GoogleAuthorizationRequests.safeReturnTo("/account?from=login"), "Account query must be retained");
+     }
+     @ParameterizedTest @ValueSource(strings = {"https://evil.example/admin/settings", "//evil.example/admin/settings", "/setting", "/admin/settings", "/admin/settings#fragment", "/admin/settings/../users", "/admin/settings\\evil"})
+     void unsafeOrUnapprovedRoutesStayRejected(String path) {

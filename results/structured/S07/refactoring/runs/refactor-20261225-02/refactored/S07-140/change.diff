@@ -1,0 +1,19 @@
+--- original
++++ refactored
+@@ -99,14 +99,12 @@
+     }
+ 
+     @ParameterizedTest
+-    @ValueSource(strings = {"POST", "PUT"})
++    @org.junit.jupiter.params.provider.CsvSource({"POST, /api/specialties", "PUT, /api/specialties/1"})
+     @WithMockUser(roles = "VET_ADMIN")
+-    void testBlankSpecialtyNameShouldReturnBadRequest(String method) throws Exception {
++    void testBlankSpecialtyNameShouldReturnBadRequest(String method, String path) throws Exception {
+         given(this.clinicService.findSpecialtyById(1)).willReturn(specialties.get(0));
+         Specialty specialty = specialties.get(0);
+         specialty.setName("   ");
+-        String path = method.equals("POST") ? "/api/specialties" : "/api/specialties/1";
+-
+         this.mockMvc.perform(request(HttpMethod.valueOf(method), path)
+                 .contentType(MediaType.APPLICATION_JSON)
+                 .content(new ObjectMapper().writeValueAsString(specialtyMapper.toSpecialtyDto(specialty))))

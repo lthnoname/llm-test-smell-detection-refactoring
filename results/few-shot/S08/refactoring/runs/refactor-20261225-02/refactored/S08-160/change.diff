@@ -1,0 +1,42 @@
+--- original
++++ refactored
+@@ -9,6 +9,7 @@
+ import org.springframework.http.HttpHeaders;
+ import org.springframework.http.MediaType;
+ import org.springframework.test.web.servlet.MockMvc;
++import org.springframework.test.web.servlet.ResultMatcher;
+ import org.springframework.test.web.servlet.MvcResult;
+ 
+ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
+@@ -17,6 +18,16 @@
+ @SpringBootTest
+ @AutoConfigureMockMvc
+ class ProductSecurityIT {
++
++    private static ResultMatcher described(String message, ResultMatcher matcher) {
++        return result -> {
++            try {
++                matcher.match(result);
++            } catch (AssertionError error) {
++                throw new AssertionError(message, error);
++            }
++        };
++    }
+ 
+     @Autowired
+     private MockMvc mockMvc;
+@@ -42,10 +53,10 @@
+                         .header(HttpHeaders.AUTHORIZATION, "Bearer " + token)
+                         .contentType(MediaType.APPLICATION_JSON)
+                         .content("{}"))
+-                .andExpect(status().isBadRequest())
+-                .andExpect(jsonPath("$.code").value(1))
+-                .andExpect(jsonPath("$.message").value("Validation failed"))
+-                .andExpect(jsonPath("$.data").isMap());
++                .andExpect(described("Empty product must return a bad request", status().isBadRequest()))
++                .andExpect(described("Response code must indicate validation failure", jsonPath("$.code").value(1)))
++                .andExpect(described("Response must report validation failure", jsonPath("$.message").value("Validation failed")))
++                .andExpect(described("Validation details must be a map", jsonPath("$.data").isMap()));
+     }
+ 
+     private String loginAndGetToken(String username, String password) throws Exception {

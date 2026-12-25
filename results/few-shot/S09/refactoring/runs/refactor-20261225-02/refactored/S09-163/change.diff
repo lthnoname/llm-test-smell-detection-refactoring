@@ -1,0 +1,106 @@
+--- original
++++ refactored
+@@ -117,7 +117,7 @@
+ 		
+ 		CartResponseDTO result = cartServ.addToCart("U0001",addToCartReqDTO);
+ 		
+-		assertNotNull(result);
++		assertNotNull(result, "Cart response must be present");
+ 		
+ 		verify(userRepo, times(1)).findByUserId("U0001");
+ 		verify(prodRepo, times(1)).findById(1L);
+@@ -139,7 +139,7 @@
+         CartResponseDTO result = cartServ.addToCart("U0001", addToCartReqDTO);
+         
+         // Assert
+-        assertNotNull(result);
++        assertNotNull(result, "Cart response must be present");
+         
+         verify(cartItemRepo, times(1)).save(any(CartItem.class));
+         verify(cartRepo, times(1)).save(any(Cart.class));
+@@ -160,8 +160,8 @@
+ 		
+ 		CartResponseDTO res = cartServ.addToCart("U0001", addToCartReqDTO);
+ 		
+-		assertNotNull(res);
+-		assertEquals(4, cartItem.getQuantity());
++		assertNotNull(res, "Cart response must be present");
++		assertEquals(4, cartItem.getQuantity(), "Existing item quantity must include the added quantity");
+ 		verify(cartItemRepo, times(1)).save(any(CartItem.class));
+ 	}
+ 	
+@@ -205,7 +205,7 @@
+             () -> cartServ.addToCart("U0001", addToCartReqDTO)
+         );
+         
+-        assertTrue(exception.getMessage().contains("Insufficient stock"));
++        assertTrue(exception.getMessage().contains("Insufficient stock"), "Exception must report insufficient stock");
+         verify(cartItemRepo, never()).save(any(CartItem.class));
+     }
+     
+@@ -223,7 +223,7 @@
+             () -> cartServ.addToCart("U0001", addToCartReqDTO)
+         );
+         
+-        assertTrue(exception.getMessage().contains("not available"));
++        assertTrue(exception.getMessage().contains("not available"), "Exception must report product unavailability");
+     }
+ 	
+     @Test
+@@ -235,7 +235,7 @@
+     	BadRequestException ex = assertThrows(BadRequestException.class,
+     			() -> cartServ.addToCart("U0001", addToCartReqDTO));
+     	
+-    	assertTrue(ex.getMessage().contains("inactive"));
++    	assertTrue(ex.getMessage().contains("inactive"), "Exception must report that the user is inactive");
+     }
+     
+     @Test
+@@ -247,10 +247,10 @@
+     	
+     	CartResponseDTO result = cartServ.getCart("U0001");
+     	
+-    	assertNotNull(result);
+-    	assertEquals(101L, result.getCartId());
+-    	assertEquals("U0001", result.getUserId());
+-    	assertEquals(1, result.getItemCount());
++    	assertNotNull(result, "Cart response must be present");
++    	assertEquals(101L, result.getCartId(), "Response must contain the cart ID");
++    	assertEquals("U0001", result.getUserId(), "Response must identify the cart owner");
++    	assertEquals(1, result.getItemCount(), "Response must contain one cart item");
+     	
+     	verify(userRepo, times(1)).findByUserId("U0001");
+     }
+@@ -269,8 +269,8 @@
+         
+         CartResponseDTO result = cartServ.updateCartItem("U0001", 1L, updateReq);
+         
+-        assertNotNull(result);
+-        assertEquals(5, cartItem.getQuantity());
++        assertNotNull(result, "Cart response must be present");
++        assertEquals(5, cartItem.getQuantity(), "Item quantity must match the update request");
+         
+         verify(cartItemRepo, times(1)).save(any(CartItem.class));
+     }
+@@ -287,7 +287,7 @@
+         
+         CartResponseDTO res = cartServ.removeCartItem("U0001", 1L);
+         
+-        assertNotNull(res);
++        assertNotNull(res, "Cart response must be present");
+         verify(cartItemRepo, times(1)).delete(cartItem);
+         verify(cartRepo, times(1)).save(any(Cart.class));
+     }
+@@ -305,9 +305,9 @@
+         String result = cartServ.clearCart("U0001");
+         
+         // Assert
+-        assertTrue(result.contains("cleared successfully"));
+-        assertTrue(cart.getCartItems().isEmpty());
+-        assertEquals(BigDecimal.ZERO, cart.getTotalAmount());
++        assertTrue(result.contains("cleared successfully"), "Response must confirm that the cart was cleared");
++        assertTrue(cart.getCartItems().isEmpty(), "Cart must contain no items after clearing");
++        assertEquals(BigDecimal.ZERO, cart.getTotalAmount(), "Cleared cart total must be zero");
+         
+         verify(cartRepo, times(1)).save(any(Cart.class));
+     }

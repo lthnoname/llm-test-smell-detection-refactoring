@@ -1,0 +1,56 @@
+--- original
++++ refactored
+@@ -70,6 +70,12 @@
+ 
+ 	@Test
+ 	public void shouldSaveDataPoint() {
++		final int salaryAmount = 9100;
++		final int groceryAmount = 500;
++		final int vacationAmount = 3400;
++		final int savingAmount = 1000;
++		final double savingInterest = 3.2;
++		final int conversionScale = 4;
+ 
+ 		/**
+ 		 * Given
+@@ -77,26 +83,26 @@
+ 
+ 		Item salary = new Item();
+ 		salary.setTitle("Salary");
+-		salary.setAmount(new BigDecimal(9100));
++		salary.setAmount(new BigDecimal(salaryAmount));
+ 		salary.setCurrency(Currency.USD);
+ 		salary.setPeriod(TimePeriod.MONTH);
+ 
+ 		Item grocery = new Item();
+ 		grocery.setTitle("Grocery");
+-		grocery.setAmount(new BigDecimal(500));
++		grocery.setAmount(new BigDecimal(groceryAmount));
+ 		grocery.setCurrency(Currency.RUB);
+ 		grocery.setPeriod(TimePeriod.DAY);
+ 
+ 		Item vacation = new Item();
+ 		vacation.setTitle("Vacation");
+-		vacation.setAmount(new BigDecimal(3400));
++		vacation.setAmount(new BigDecimal(vacationAmount));
+ 		vacation.setCurrency(Currency.EUR);
+ 		vacation.setPeriod(TimePeriod.YEAR);
+ 
+ 		Saving saving = new Saving();
+-		saving.setAmount(new BigDecimal(1000));
++		saving.setAmount(new BigDecimal(savingAmount));
+ 		saving.setCurrency(Currency.EUR);
+-		saving.setInterest(new BigDecimal(3.2));
++		saving.setInterest(new BigDecimal(savingInterest));
+ 		saving.setDeposit(true);
+ 		saving.setCapitalization(false);
+ 
+@@ -117,7 +123,7 @@
+ 
+ 		when(ratesService.convert(any(Currency.class),any(Currency.class),any(BigDecimal.class)))
+ 				.then(i -> ((BigDecimal)i.getArgument(2))
+-						.divide(rates.get(i.getArgument(0)), 4, RoundingMode.HALF_UP));
++						.divide(rates.get(i.getArgument(0)), conversionScale, RoundingMode.HALF_UP));
+ 
+ 		when(ratesService.getCurrentRates()).thenReturn(rates);
+ 

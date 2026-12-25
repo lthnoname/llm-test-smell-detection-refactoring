@@ -1,0 +1,58 @@
+--- original
++++ refactored
+@@ -180,9 +180,11 @@
+     }
+ 
+     @Test void adminMovieCreationPersistsGenresAndRejectsDuplicateOrInvalidRequests() throws Exception {
++        final int durationMinutes = 125;
++        final double fractionalDurationMinutes = 1.5;
+         var customerSession = passwordSession();
+         String slug = "test-movie-" + UUID.randomUUID(), genre = "Drama " + UUID.randomUUID();
+-        var payload = Map.of("title", "Test movie", "slug", slug, "description", "A new film.", "durationMinutes", 125,
++        var payload = Map.of("title", "Test movie", "slug", slug, "description", "A new film.", "durationMinutes", durationMinutes,
+             "ageRating", "T13", "posterUrl", "https://cinema.example.test/poster.jpg", "releaseDate", "2026-10-24", "genres", List.of(genre, genre));
+         try {
+             var token = csrf(customerSession);
+@@ -195,7 +197,7 @@
+             token = csrf(session);
+             mvc.perform(post("/api/v1/admin/movies").session(token.session()).header("X-CSRF-TOKEN", token.value())
+                 .contentType("application/json").content(JSON.writeValueAsString(payload))).andExpect(status().isCreated())
+-                .andExpect(jsonPath("$.status").value("ACTIVE")).andExpect(jsonPath("$.durationMinutes").value(125))
++                .andExpect(jsonPath("$.status").value("ACTIVE")).andExpect(jsonPath("$.durationMinutes").value(durationMinutes))
+                 .andExpect(jsonPath("$.releaseDate").value("2026-10-24")).andExpect(jsonPath("$.genres.length()").value(1));
+             mvc.perform(get("/api/v1/admin/movies").session(session).param("q", slug)).andExpect(status().isOk())
+                 .andExpect(jsonPath("$.total").value(1)).andExpect(jsonPath("$.items[0].slug").value(slug));
+@@ -206,7 +208,7 @@
+             mvc.perform(post("/api/v1/admin/movies").session(token.session()).header("X-CSRF-TOKEN", token.value())
+                 .contentType("application/json").content(JSON.writeValueAsString(second))).andExpect(status().isCreated());
+             assertEquals(1, jdbc.queryForObject("select count(*) from movie_app.genres where name = ?", Integer.class, genre));
+-            second.put("slug", slug + "-invalid"); second.put("durationMinutes", 1.5);
++            second.put("slug", slug + "-invalid"); second.put("durationMinutes", fractionalDurationMinutes);
+             mvc.perform(post("/api/v1/admin/movies").session(token.session()).header("X-CSRF-TOKEN", token.value())
+                 .contentType("application/json").content(JSON.writeValueAsString(second))).andExpect(status().isBadRequest());
+             assertEquals(0, jdbc.queryForObject("select count(*) from movie_app.movies where slug = ?", Integer.class, slug + "-invalid"));
+@@ -348,10 +350,11 @@
+     }
+ 
+     @Test void codeFailuresCommitAndLockOutAndExpiredCodesDoNotActivate() {
++        final int maxFailedAttempts = 5;
+         UUID challenge = register();
+         String wrong = "000000".equals(sentCode) ? "111111" : "000000";
+-        for (int i = 0; i < 5; i++) assertThrows(RuntimeException.class, () -> identity.verify(challenge, wrong));
+-        assertEquals(5, jdbc.queryForObject("select failed_attempts from movie_app.email_verifications", Integer.class));
++        for (int i = 0; i < maxFailedAttempts; i++) assertThrows(RuntimeException.class, () -> identity.verify(challenge, wrong));
++        assertEquals(maxFailedAttempts, jdbc.queryForObject("select failed_attempts from movie_app.email_verifications", Integer.class));
+         assertThrows(RuntimeException.class, () -> identity.verify(challenge, sentCode));
+         assertEquals("PENDING_VERIFICATION", jdbc.queryForObject("select status from movie_app.users", String.class));
+         jdbc.update("update movie_app.email_verifications set created_at=now()-interval '20 minutes', expires_at=now()-interval '10 minutes'");
+@@ -499,8 +502,9 @@
+         assertEquals(400, wrong.getResponse().getStatus());
+         assertEquals("INCORRECT_CURRENT_PASSWORD", body(wrong).get("code").asText());
+         assertEquals(400, postJson("password-change", Map.of("newPassword", "Replacement123"), current).getResponse().getStatus());
++        final int bcryptBoundaryCharacterCount = 24;
+         assertEquals(400, postJson("password-change",
+-            Map.of("currentPassword", "Password123", "newPassword", "密".repeat(24) + "1"), current).getResponse().getStatus());
++            Map.of("currentPassword", "Password123", "newPassword", "密".repeat(bcryptBoundaryCharacterCount) + "1"), current).getResponse().getStatus());
+         assertEquals(original, identity.authenticate(email, "Password123"));
+         mvc.perform(get("/api/v1/identity/me").session(other)).andExpect(status().isOk());
+ 

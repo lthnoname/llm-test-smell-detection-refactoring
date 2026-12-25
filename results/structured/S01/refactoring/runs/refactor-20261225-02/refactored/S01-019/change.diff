@@ -1,0 +1,16 @@
+--- original
++++ refactored
+@@ -24,8 +24,11 @@
+         verify(storage).put(matches("[a-f0-9-]{36}\\.webp"), any(), eq("image/webp"));
+     }
+     @Test void rejectsEmptyOversizedSvgAndSpoofedImageContentWithoutUploading() {
+-        for (byte[] image : new byte[][] {null, {}, new byte[MoviePosters.MAX_BYTES + 1], "<svg onload='alert(1)'/>".getBytes(StandardCharsets.UTF_8)})
+-            assertThrows(MoviePosters.InvalidPoster.class, () -> posters.upload(image, "image/png"));
++        byte[][] images = {null, {}, new byte[MoviePosters.MAX_BYTES + 1], "<svg onload='alert(1)'/>".getBytes(StandardCharsets.UTF_8)};
++        assertThrows(MoviePosters.InvalidPoster.class, () -> posters.upload(images[0], "image/png"));
++        assertThrows(MoviePosters.InvalidPoster.class, () -> posters.upload(images[1], "image/png"));
++        assertThrows(MoviePosters.InvalidPoster.class, () -> posters.upload(images[2], "image/png"));
++        assertThrows(MoviePosters.InvalidPoster.class, () -> posters.upload(images[3], "image/png"));
+         assertThrows(MoviePosters.InvalidPoster.class, () -> posters.upload(png, "image/jpeg"));
+         verifyNoInteractions(storage);
+     }

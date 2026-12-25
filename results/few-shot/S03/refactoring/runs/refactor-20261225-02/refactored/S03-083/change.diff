@@ -1,0 +1,104 @@
+--- original
++++ refactored
+@@ -45,6 +45,14 @@
+     private static final Instant NOW = Instant.parse( "2026-09-10T09:00:00Z" );
+ 
+     private static final ReadingRules RULES = new ReadingRules( 200, 0.5, 90, 10, 15, 10, 90, 30 );
++    private static final long PREVIOUS_HEARTBEAT_AGE_SECONDS = 3_600;
++    private static final long HEARTBEAT_AGE_SECONDS = 12;
++    private static final long STALE_CHECK_AGE_SECONDS = 5;
++    private static final long EXPECTED_REQUIRED_SECONDS = 60;
++    private static final int EXPECTED_HEARTBEAT_INTERVAL_SECONDS = 15;
++    private static final int HEARTBEAT_SCROLL_PERCENT = 40;
++    private static final int FULL_SCROLL_PERCENT = 100;
++    private static final long EXPECTED_CHECK_SECONDS_REMAINING = 18;
+ 
+     @Mock
+     private BlogPostRepository blogPostRepository;
+@@ -99,7 +107,7 @@
+     @DisplayName( "opening resumes the clock from the server's now, crediting nothing" )
+     void openingResumesFromNow() {
+ 
+-        ReadingSession existing = sessionOf( reader, NOW.minusSeconds( 3_600 ) );
++        ReadingSession existing = sessionOf( reader, NOW.minusSeconds( PREVIOUS_HEARTBEAT_AGE_SECONDS ) );
+ 
+         when( blogPostRepository.existsById( 5L ) ).thenReturn( true );
+         when( readingSessionRepository.findByReaderAndPostForUpdate( 1L, 5L ) )
+@@ -112,8 +120,8 @@
+         verify( readingSessionRepository ).insertIfAbsent( 1L, 5L, NOW );
+         assertThat( existing.getLastHeartbeatAt() ).isEqualTo( NOW );
+         assertThat( response.getActiveSeconds() ).isZero();
+-        assertThat( response.getSecondsRequiredToComplete() ).isEqualTo( 60L );
+-        assertThat( response.getHeartbeatIntervalSeconds() ).isEqualTo( 15 );
++        assertThat( response.getSecondsRequiredToComplete() ).isEqualTo( EXPECTED_REQUIRED_SECONDS );
++        assertThat( response.getHeartbeatIntervalSeconds() ).isEqualTo( EXPECTED_HEARTBEAT_INTERVAL_SECONDS );
+     }
+ 
+ 
+@@ -121,17 +129,17 @@
+     @DisplayName( "a heartbeat is credited against the server clock" )
+     void heartbeatUsesTheServerClock() {
+ 
+-        ReadingSession session = sessionOf( reader, NOW.minusSeconds( 12 ) );
++        ReadingSession session = sessionOf( reader, NOW.minusSeconds( HEARTBEAT_AGE_SECONDS ) );
+ 
+         when( readingSessionRepository.findByIdForUpdate( 10L ) ).thenReturn( Optional.of( session ) );
+         when( readingSessionRepository.save( any( ReadingSession.class ) ) )
+                 .thenAnswer( invocation -> invocation.getArgument( 0 ) );
+ 
+         ReadingResponse response =
+-                readingService.heartbeat( reader, 10L, HeartbeatRequest.builder().scrollPercent( 40 ).build() );
++                readingService.heartbeat( reader, 10L, HeartbeatRequest.builder().scrollPercent( HEARTBEAT_SCROLL_PERCENT ).build() );
+ 
+-        assertThat( response.getActiveSeconds() ).isEqualTo( 12L );
+-        assertThat( response.getMaxScrollPercent() ).isEqualTo( 40 );
++        assertThat( response.getActiveSeconds() ).isEqualTo( HEARTBEAT_AGE_SECONDS );
++        assertThat( response.getMaxScrollPercent() ).isEqualTo( HEARTBEAT_SCROLL_PERCENT );
+     }
+ 
+ 
+@@ -139,12 +147,12 @@
+     @DisplayName( "another reader's session is reported missing, and is not touched" )
+     void somebodyElsesSession() {
+ 
+-        ReadingSession theirs = sessionOf( somebodyElse, NOW.minusSeconds( 12 ) );
++        ReadingSession theirs = sessionOf( somebodyElse, NOW.minusSeconds( HEARTBEAT_AGE_SECONDS ) );
+ 
+         when( readingSessionRepository.findByIdForUpdate( 10L ) ).thenReturn( Optional.of( theirs ) );
+ 
+         assertThatThrownBy( () -> readingService.heartbeat(
+-                reader, 10L, HeartbeatRequest.builder().scrollPercent( 100 ).build() ) )
++                reader, 10L, HeartbeatRequest.builder().scrollPercent( FULL_SCROLL_PERCENT ).build() ) )
+                 .isInstanceOf( NotFoundException.class );
+ 
+         assertThat( theirs.getActiveMillis() ).isZero();
+@@ -156,7 +164,7 @@
+     @DisplayName( "answering a check that is not waiting is a 409, and nothing is saved" )
+     void answeringAStaleCheck() {
+ 
+-        ReadingSession session = sessionOf( reader, NOW.minusSeconds( 5 ) );
++        ReadingSession session = sessionOf( reader, NOW.minusSeconds( STALE_CHECK_AGE_SECONDS ) );
+ 
+         when( readingSessionRepository.findByIdForUpdate( 10L ) ).thenReturn( Optional.of( session ) );
+ 
+@@ -172,9 +180,9 @@
+     @DisplayName( "a pending check is returned with the time left to answer it" )
+     void reportsThePendingCheck() {
+ 
+-        ReadingSession session = sessionOf( reader, NOW.minusSeconds( 5 ) );
++        ReadingSession session = sessionOf( reader, NOW.minusSeconds( STALE_CHECK_AGE_SECONDS ) );
+         session.setEngagementCheckToken( "token" );
+-        session.setEngagementCheckIssuedAt( NOW.minusSeconds( 12 ) );
++        session.setEngagementCheckIssuedAt( NOW.minusSeconds( HEARTBEAT_AGE_SECONDS ) );
+ 
+         when( readingSessionRepository.findByIdForUpdate( 10L ) ).thenReturn( Optional.of( session ) );
+         when( readingSessionRepository.save( any( ReadingSession.class ) ) )
+@@ -184,7 +192,7 @@
+                 readingService.heartbeat( reader, 10L, HeartbeatRequest.builder().build() );
+ 
+         assertThat( response.getEngagementCheck().getToken() ).isEqualTo( "token" );
+-        assertThat( response.getEngagementCheck().getSecondsRemaining() ).isEqualTo( 18L );
++        assertThat( response.getEngagementCheck().getSecondsRemaining() ).isEqualTo( EXPECTED_CHECK_SECONDS_REMAINING );
+         assertThat( response.getTimerPaused() ).isFalse();
+     }
+ }

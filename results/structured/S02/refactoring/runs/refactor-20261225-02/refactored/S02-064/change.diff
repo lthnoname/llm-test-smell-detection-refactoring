@@ -1,0 +1,48 @@
+--- original
++++ refactored
+@@ -28,10 +28,16 @@
+ 	@Test
+ 	public void shouldSaveDataPoint() {
+ 
+-		ItemMetric salary = new ItemMetric("salary", new BigDecimal(20_000));
++		final int salaryAmount = 20_000;
++		final int groceryAmount = 1_000;
++		final int vacationAmount = 2_000;
++		final int savingAmount = 400_000;
++		final int expensesAmount = 3_000;
+ 
+-		ItemMetric grocery = new ItemMetric("grocery", new BigDecimal(1_000));
+-		ItemMetric vacation = new ItemMetric("vacation", new BigDecimal(2_000));
++		ItemMetric salary = new ItemMetric("salary", new BigDecimal(salaryAmount));
++
++		ItemMetric grocery = new ItemMetric("grocery", new BigDecimal(groceryAmount));
++		ItemMetric vacation = new ItemMetric("vacation", new BigDecimal(vacationAmount));
+ 
+ 		DataPointId pointId = new DataPointId("test-account", new Date(0));
+ 
+@@ -40,9 +46,9 @@
+ 		point.setIncomes(Sets.newHashSet(salary));
+ 		point.setExpenses(Sets.newHashSet(grocery, vacation));
+ 		point.setStatistics(ImmutableMap.of(
+-				StatisticMetric.SAVING_AMOUNT, new BigDecimal(400_000),
+-				StatisticMetric.INCOMES_AMOUNT, new BigDecimal(20_000),
+-				StatisticMetric.EXPENSES_AMOUNT, new BigDecimal(3_000)
++				StatisticMetric.SAVING_AMOUNT, new BigDecimal(savingAmount),
++				StatisticMetric.INCOMES_AMOUNT, new BigDecimal(salaryAmount),
++				StatisticMetric.EXPENSES_AMOUNT, new BigDecimal(expensesAmount)
+ 		));
+ 
+ 		repository.save(point);
+@@ -58,8 +64,10 @@
+ 	@Test
+ 	public void shouldRewriteDataPointWithinADay() {
+ 
+-		final BigDecimal earlyAmount = new BigDecimal(100);
+-		final BigDecimal lateAmount = new BigDecimal(200);
++		final int earlySavingAmount = 100;
++		final int lateSavingAmount = 200;
++		final BigDecimal earlyAmount = new BigDecimal(earlySavingAmount);
++		final BigDecimal lateAmount = new BigDecimal(lateSavingAmount);
+ 
+ 		DataPointId pointId = new DataPointId("test-account", new Date(0));
+ 

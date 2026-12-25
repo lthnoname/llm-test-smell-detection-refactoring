@@ -1,0 +1,19 @@
+--- original
++++ refactored
+@@ -24,6 +24,7 @@
+ 
+     private static final int MINIMUM = 60;
+     private static final int MAXIMUM = 14400;
++    private static final int TYPICAL_WORK_DURATION_SECONDS = 1500;
+ 
+     private StartSessionRequestValidator validator;
+ 
+@@ -37,7 +38,7 @@
+ 
+ 
+     @ParameterizedTest
+-    @ValueSource( ints = { MINIMUM, 1500, MAXIMUM } )
++    @ValueSource( ints = { MINIMUM, TYPICAL_WORK_DURATION_SECONDS, MAXIMUM } )
+     @DisplayName( "accepts durations inside the bounds, boundaries included" )
+     void acceptsDurationsWithinBounds( int seconds ) {
+ 

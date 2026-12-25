@@ -1,0 +1,163 @@
+--- original
++++ refactored
+@@ -46,6 +46,19 @@
+     private static final Instant NOW = Instant.parse( "2026-09-08T09:00:00Z" );
+     private static final LocalDate TODAY = LocalDate.of( 2026, 9, 8 );
+     private static final ZoneId UTC = ZoneOffset.UTC;
++    private static final int WEEK_WINDOW_DAYS = 7;
++    private static final int TWO_WEEK_WINDOW_DAYS = 14;
++    private static final long TEN_MINUTES_SECONDS = 600L;
++    private static final long TWENTY_MINUTES_SECONDS = 1200L;
++    private static final long TWENTY_FIVE_MINUTES_SECONDS = 1500L;
++    private static final long THIRTY_MINUTES_SECONDS = 1800L;
++    private static final long FIFTY_MINUTES_SECONDS = 3000L;
++    private static final long ONE_HOUR_SECONDS = 3600L;
++    private static final int TWO_SESSIONS = 2;
++    private static final int THREE_SESSIONS = 3;
++    private static final int FOUR_SESSIONS = 4;
++    private static final int TWO_DAY_STREAK = 2;
++    private static final double THREE_OF_FOUR_COMPLETION_RATE = 0.75;
+ 
+     @Mock
+     private SessionRepository sessionRepository;
+@@ -111,12 +124,12 @@
+     @DisplayName( "quiet days are filled in with zeroes so the chart has no gaps" )
+     void fillsInDaysWithNoSessions() {
+ 
+-        givenDailyFocus( List.of( day( TODAY, 3000L, 2L ) ) );
+-        givenCounts( 2, 0 );
+-
+-        AnalyticsResponse response = analyticsService.summarise( user, UTC, 7 );
+-
+-        assertThat( response.getDaily() ).hasSize( 7 );
++        givenDailyFocus( List.of( day( TODAY, FIFTY_MINUTES_SECONDS, TWO_SESSIONS ) ) );
++        givenCounts( TWO_SESSIONS, 0 );
++
++        AnalyticsResponse response = analyticsService.summarise( user, UTC, WEEK_WINDOW_DAYS );
++
++        assertThat( response.getDaily() ).hasSize( WEEK_WINDOW_DAYS );
+         assertThat( response.getDaily() )
+                 .extracting( DailyTotal::getDate )
+                 .containsExactly(
+@@ -125,7 +138,7 @@
+                         TODAY );
+ 
+         assertThat( response.getDaily().get( 0 ).getFocusSeconds() ).isZero();
+-        assertThat( response.getDaily().get( 6 ).getFocusSeconds() ).isEqualTo( 3000L );
++        assertThat( response.getDaily().get( 6 ).getFocusSeconds() ).isEqualTo( FIFTY_MINUTES_SECONDS );
+     }
+ 
+ 
+@@ -135,16 +148,16 @@
+ 
+         // Monday the 7th and Tuesday the 8th are this week; Sunday the 6th is last week.
+         givenDailyFocus( List.of(
+-                day( TODAY.minusDays( 2 ), 600L, 1L ),
+-                day( TODAY.minusDays( 1 ), 1200L, 1L ),
+-                day( TODAY, 1800L, 2L ) ) );
+-        givenCounts( 4, 0 );
+-
+-        AnalyticsResponse response = analyticsService.summarise( user, UTC, 14 );
+-
+-        assertThat( response.getTodayFocusSeconds() ).isEqualTo( 1800L );
+-        assertThat( response.getWeekFocusSeconds() ).isEqualTo( 3000L );
+-        assertThat( response.getTotalFocusSeconds() ).isEqualTo( 3600L );
++                day( TODAY.minusDays( 2 ), TEN_MINUTES_SECONDS, 1L ),
++                day( TODAY.minusDays( 1 ), TWENTY_MINUTES_SECONDS, 1L ),
++                day( TODAY, THIRTY_MINUTES_SECONDS, TWO_SESSIONS ) ) );
++        givenCounts( FOUR_SESSIONS, 0 );
++
++        AnalyticsResponse response = analyticsService.summarise( user, UTC, TWO_WEEK_WINDOW_DAYS );
++
++        assertThat( response.getTodayFocusSeconds() ).isEqualTo( THIRTY_MINUTES_SECONDS );
++        assertThat( response.getWeekFocusSeconds() ).isEqualTo( FIFTY_MINUTES_SECONDS );
++        assertThat( response.getTotalFocusSeconds() ).isEqualTo( ONE_HOUR_SECONDS );
+     }
+ 
+ 
+@@ -153,11 +166,11 @@
+     void rollsUpIntoWeeks() {
+ 
+         givenDailyFocus( List.of(
+-                day( TODAY.minusDays( 2 ), 600L, 1L ),
+-                day( TODAY, 1800L, 2L ) ) );
+-        givenCounts( 3, 0 );
+-
+-        AnalyticsResponse response = analyticsService.summarise( user, UTC, 14 );
++                day( TODAY.minusDays( 2 ), TEN_MINUTES_SECONDS, 1L ),
++                day( TODAY, THIRTY_MINUTES_SECONDS, TWO_SESSIONS ) ) );
++        givenCounts( THREE_SESSIONS, 0 );
++
++        AnalyticsResponse response = analyticsService.summarise( user, UTC, TWO_WEEK_WINDOW_DAYS );
+ 
+         assertThat( response.getWeekly() )
+                 .allSatisfy( week -> assertThat( week.getWeekStart().getDayOfWeek() )
+@@ -166,7 +179,7 @@
+         assertThat( response.getWeekly() )
+                 .filteredOn( week -> week.getWeekStart().equals( LocalDate.of( 2026, 9, 7 ) ) )
+                 .singleElement()
+-                .satisfies( week -> assertThat( week.getFocusSeconds() ).isEqualTo( 1800L ) );
++                .satisfies( week -> assertThat( week.getFocusSeconds() ).isEqualTo( THIRTY_MINUTES_SECONDS ) );
+     }
+ 
+ 
+@@ -175,12 +188,12 @@
+     void computesCompletionRate() {
+ 
+         givenDailyFocus( List.of() );
+-        givenCounts( 3, 1 );
+-
+-        AnalyticsResponse response = analyticsService.summarise( user, UTC, 7 );
+-
+-        assertThat( response.getCompletionRate() ).isEqualTo( 0.75 );
+-        assertThat( response.getCompletedSessions() ).isEqualTo( 3L );
++        givenCounts( THREE_SESSIONS, 1 );
++
++        AnalyticsResponse response = analyticsService.summarise( user, UTC, WEEK_WINDOW_DAYS );
++
++        assertThat( response.getCompletionRate() ).isEqualTo( THREE_OF_FOUR_COMPLETION_RATE );
++        assertThat( response.getCompletedSessions() ).isEqualTo( (long) THREE_SESSIONS );
+         assertThat( response.getAbandonedSessions() ).isEqualTo( 1L );
+     }
+ 
+@@ -192,7 +205,7 @@
+         givenDailyFocus( List.of() );
+         givenCounts( 0, 0 );
+ 
+-        AnalyticsResponse response = analyticsService.summarise( user, UTC, 7 );
++        AnalyticsResponse response = analyticsService.summarise( user, UTC, WEEK_WINDOW_DAYS );
+ 
+         assertThat( response.getCompletionRate() ).isNull();
+         assertThat( response.getCurrentStreakDays() ).isZero();
+@@ -205,14 +218,14 @@
+     void reportsStreaks() {
+ 
+         givenDailyFocus( List.of(
+-                day( TODAY.minusDays( 1 ), 1500L, 1L ),
+-                day( TODAY, 1500L, 1L ) ) );
+-        givenCounts( 2, 0 );
+-
+-        AnalyticsResponse response = analyticsService.summarise( user, UTC, 14 );
+-
+-        assertThat( response.getCurrentStreakDays() ).isEqualTo( 2 );
+-        assertThat( response.getLongestStreakDays() ).isEqualTo( 2 );
++                day( TODAY.minusDays( 1 ), TWENTY_FIVE_MINUTES_SECONDS, 1L ),
++                day( TODAY, TWENTY_FIVE_MINUTES_SECONDS, 1L ) ) );
++        givenCounts( TWO_SESSIONS, 0 );
++
++        AnalyticsResponse response = analyticsService.summarise( user, UTC, TWO_WEEK_WINDOW_DAYS );
++
++        assertThat( response.getCurrentStreakDays() ).isEqualTo( TWO_DAY_STREAK );
++        assertThat( response.getLongestStreakDays() ).isEqualTo( TWO_DAY_STREAK );
+     }
+ 
+ 
+@@ -225,7 +238,7 @@
+ 
+         ZoneId nairobi = ZoneId.of( "Africa/Nairobi" );
+ 
+-        AnalyticsResponse response = analyticsService.summarise( user, nairobi, 7 );
++        AnalyticsResponse response = analyticsService.summarise( user, nairobi, WEEK_WINDOW_DAYS );
+ 
+         assertThat( response.getZoneId() ).isEqualTo( "Africa/Nairobi" );
+ 

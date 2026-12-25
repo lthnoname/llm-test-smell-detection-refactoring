@@ -1,0 +1,31 @@
+--- original
++++ refactored
+@@ -7,6 +7,7 @@
+ import org.springframework.boot.test.context.SpringBootTest;
+ import org.springframework.http.MediaType;
+ import org.springframework.test.web.servlet.MockMvc;
++import org.springframework.test.web.servlet.ResultMatcher;
+ 
+ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
+ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
+@@ -38,8 +39,18 @@
+                         .contentType(MediaType.APPLICATION_JSON)
+                         .content(invalidBody)
+                         .accept(MediaType.APPLICATION_JSON))
+-                .andExpect(status().isBadRequest())
+-                .andExpect(content().contentTypeCompatibleWith(MediaType.APPLICATION_JSON));
++                .andExpect(withMessage("Invalid product must return HTTP 400", status().isBadRequest()))
++                .andExpect(withMessage("Validation response must be JSON", content().contentTypeCompatibleWith(MediaType.APPLICATION_JSON)));
++    }
++
++    private static ResultMatcher withMessage(String message, ResultMatcher matcher) {
++        return result -> {
++            try {
++                matcher.match(result);
++            } catch (AssertionError error) {
++                throw new AssertionError(message, error);
++            }
++        };
+     }
+ 
+     private String loginAsAdminAndGetJwt() throws Exception {

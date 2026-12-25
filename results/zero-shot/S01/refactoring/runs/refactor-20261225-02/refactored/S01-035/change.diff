@@ -1,0 +1,28 @@
+--- original
++++ refactored
+@@ -24,9 +24,9 @@
+         when(repository.byId(id)).thenReturn(Optional.of(account(role)));
+         when(repository.updateProfile(id, "New name", "+84 901234567")).thenReturn(account(role));
+         var updated = identity.updateProfile(id, "  New name  ", "  +84 901234567  ");
+-        assertEquals(id, updated.id());
+-        assertEquals(role, updated.role());
+-        assertEquals("customer@example.com", updated.email());
++        assertEquals(id, updated.id(), "Profile update must preserve the account ID");
++        assertEquals(role, updated.role(), "Profile update must preserve the role");
++        assertEquals("customer@example.com", updated.email(), "Profile update must preserve the email");
+         verify(repository).updateProfile(id, "New name", "+84 901234567");
+         verify(repository, never()).changePassword(any(), any(), any());
+     }
+@@ -34,9 +34,9 @@
+     @ParameterizedTest @ValueSource(strings = {"CUSTOMER"})
+     void invalidNameOrPhoneDoesNotWrite(String role) {
+         when(repository.byId(id)).thenReturn(Optional.of(account(role)));
+-        assertThrows(IdentityException.class, () -> identity.updateProfile(id, " ", ""));
+-        assertThrows(IdentityException.class, () -> identity.updateProfile(id, "Customer", "not-a-phone"));
+-        assertThrows(IdentityException.class, () -> identity.updateProfile(id, "x".repeat(151), ""));
++        assertThrows(IdentityException.class, () -> identity.updateProfile(id, " ", ""), "Blank names must be rejected");
++        assertThrows(IdentityException.class, () -> identity.updateProfile(id, "Customer", "not-a-phone"), "Invalid phones must be rejected");
++        assertThrows(IdentityException.class, () -> identity.updateProfile(id, "x".repeat(151), ""), "Overlong names must be rejected");
+         verify(repository, never()).updateProfile(any(), any(), any());
+     }
+ 

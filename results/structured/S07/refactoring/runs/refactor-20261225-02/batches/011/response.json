@@ -1,0 +1,84 @@
+{
+  "cases": [
+    {
+      "case_id": "S07-148",
+      "status": "refactored",
+      "edits": [
+        {
+          "old_text": "import org.junit.jupiter.params.provider.ValueSource;",
+          "new_text": "import org.junit.jupiter.params.provider.ValueSource;\nimport org.junit.jupiter.params.provider.CsvSource;",
+          "replace_all": false
+        },
+        {
+          "old_text": "    @ParameterizedTest\n    @ValueSource(strings = {\"POST\", \"PUT\"})\n    @WithMockUser(roles = \"OWNER_ADMIN\")\n    void testBlankVisitDescriptionShouldReturnBadRequest(String method) throws Exception {\n        given(this.clinicService.findVisitById(2)).willReturn(visits.get(0));\n        Visit visit = visits.get(0);\n        visit.setDescription(\"   \");\n        String path = method.equals(\"POST\") ? \"/api/visits\" : \"/api/visits/2\";",
+          "new_text": "    @ParameterizedTest\n    @CsvSource({\"POST, /api/visits\", \"PUT, /api/visits/2\"})\n    @WithMockUser(roles = \"OWNER_ADMIN\")\n    void testBlankVisitDescriptionShouldReturnBadRequest(String method, String path) throws Exception {\n        given(this.clinicService.findVisitById(2)).willReturn(visits.get(0));\n        Visit visit = visits.get(0);\n        visit.setDescription(\"   \");",
+          "replace_all": false
+        }
+      ]
+    ,
+    "summary": "Moved request paths into parameterized test inputs, preserving both HTTP methods and all checks."
+  },
+  {
+    "case_id": "S07-149",
+    "status": "refactored",
+    "edits": [
+      {
+        "old_text": "class VisitRestControllerV1Tests {",
+        "new_text": "class VisitRestControllerV1Tests {\n\n    private static final int FIRST_VISIT_ID = 2;\n    private static final int SECOND_VISIT_ID = 3;\n    private static final int PET_TYPE_ID = 2;\n    private static final int PET_ID = 8;\n    private static final int MISSING_VISIT_ID = 999;\n    private static final int NEW_VISIT_ID = 999;",
+        "replace_all": false
+      },
+      {
+        "old_text": "petType.setId(2);",
+        "new_text": "petType.setId(PET_TYPE_ID);",
+        "replace_all": false
+      },
+      {
+        "old_text": "pet.setId(8);",
+        "new_text": "pet.setId(PET_ID);",
+        "replace_all": false
+      },
+      {
+        "old_text": "visit.setId(2);",
+        "new_text": "visit.setId(FIRST_VISIT_ID);",
+        "replace_all": false
+      },
+      {
+        "old_text": "visit.setId(3);",
+        "new_text": "visit.setId(SECOND_VISIT_ID);",
+        "replace_all": false
+      },
+      {
+        "old_text": "findVisitById(2)",
+        "new_text": "findVisitById(FIRST_VISIT_ID)",
+        "replace_all": true
+      },
+      {
+        "old_text": "findVisitById(999)",
+        "new_text": "findVisitById(MISSING_VISIT_ID)",
+        "replace_all": true
+      },
+      {
+        "old_text": "newVisit.setId(999);",
+        "new_text": "newVisit.setId(NEW_VISIT_ID);",
+        "replace_all": false
+      },
+      {
+        "old_text": "jsonPath(\"$.id\").value(2)",
+        "new_text": "jsonPath(\"$.id\").value(FIRST_VISIT_ID)",
+        "replace_all": true
+      },
+      {
+        "old_text": "jsonPath(\"$.[0].id\").value(2)",
+        "new_text": "jsonPath(\"$.[0].id\").value(FIRST_VISIT_ID)",
+        "replace_all": false
+      },
+      {
+        "old_text": "jsonPath(\"$.[1].id\").value(3)",
+        "new_text": "jsonPath(\"$.[1].id\").value(SECOND_VISIT_ID)",
+        "replace_all": false
+      }
+    ]
+  ,
+  "summary": "Named fixture and request IDs used as numeric literals. URL strings, indices, and excluded values remain unchanged."
+}
+]}

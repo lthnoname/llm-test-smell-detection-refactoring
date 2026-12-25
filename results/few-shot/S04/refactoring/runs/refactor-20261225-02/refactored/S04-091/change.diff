@@ -1,0 +1,38 @@
+--- original
++++ refactored
+@@ -1,6 +1,7 @@
+ package io.spring.api;
+ 
+ import static io.restassured.module.mockmvc.RestAssuredMockMvc.given;
++import static org.hamcrest.core.DescribedAs.describedAs;
+ import static org.hamcrest.core.IsEqual.equalTo;
+ import static org.mockito.ArgumentMatchers.any;
+ import static org.mockito.ArgumentMatchers.eq;
+@@ -80,10 +81,11 @@
+         .post("/articles/{slug}/favorite", article.getSlug())
+         .prettyPeek()
+         .then()
+-        .statusCode(200)
+-        .body("article.id", equalTo(article.getId()));
++        .statusCode(describedAs("Favorite operation should succeed", equalTo(200)))
++        .body("article.id", describedAs("Response should identify the article", equalTo(article.getId())));
+ 
+-    verify(articleFavoriteRepository).save(any());
++    verify(articleFavoriteRepository, org.mockito.Mockito.description("Favorite should be saved"))
++        .save(any());
+   }
+ 
+   @Test
+@@ -96,8 +98,9 @@
+         .delete("/articles/{slug}/favorite", article.getSlug())
+         .prettyPeek()
+         .then()
+-        .statusCode(200)
+-        .body("article.id", equalTo(article.getId()));
+-    verify(articleFavoriteRepository).remove(new ArticleFavorite(article.getId(), user.getId()));
++        .statusCode(describedAs("Favorite operation should succeed", equalTo(200)))
++        .body("article.id", describedAs("Response should identify the article", equalTo(article.getId())));
++    verify(articleFavoriteRepository, org.mockito.Mockito.description("Favorite should be removed"))
++        .remove(new ArticleFavorite(article.getId(), user.getId()));
+   }
+ }

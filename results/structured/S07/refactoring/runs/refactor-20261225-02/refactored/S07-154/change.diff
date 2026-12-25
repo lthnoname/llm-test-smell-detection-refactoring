@@ -1,0 +1,22 @@
+--- original
++++ refactored
+@@ -29,7 +29,8 @@
+ 
+     @Test
+     void shouldReturnFalseWhenBirthDateIsOlderThan50Years() {
+-        LocalDate tooOldDate = LocalDate.now().minusYears(51);
++        final int tooOldAgeYears = 51;
++        LocalDate tooOldDate = LocalDate.now().minusYears(tooOldAgeYears);
+ 
+         ConstraintValidatorContext context = mock(ConstraintValidatorContext.class);
+         when(context.buildConstraintViolationWithTemplate(anyString()))
+@@ -42,7 +43,8 @@
+ 
+     @Test
+     void shouldReturnTrueWhenBirthDateIsValid() {
+-        LocalDate validDate = LocalDate.now().minusYears(10);
++        final int validAgeYears = 10;
++        LocalDate validDate = LocalDate.now().minusYears(validAgeYears);
+ 
+         boolean result = validator.isValid(validDate, null);
+ 

@@ -1,0 +1,224 @@
+{
+  "cases": [
+    {
+      "case_id": "S09-170",
+      "status": "refactored",
+      "edits": [
+        {
+          "old_text": "public class ProductServiceImplTest {",
+          "new_text": "public class ProductServiceImplTest {\n\tprivate static final long MACBOOK_PRODUCT_ID = 1001L;\n\tprivate static final long IPHONE_PRODUCT_ID = 1002L;\n\tprivate static final long IPAD_PRODUCT_ID = 1003L;\n\tprivate static final long MISSING_PRODUCT_ID = 99L;\n\tprivate static final long MISSING_DELETE_PRODUCT_ID = 999L;\n\tprivate static final int MACBOOK_STOCK = 50;\n\tprivate static final int IPHONE_STOCK = 100;\n\tprivate static final int IPAD_STOCK = 30;\n\tprivate static final int UPDATED_PRODUCT_STOCK = 40;\n\tprivate static final int EXPECTED_PRODUCT_COUNT = 2;\n\tprivate static final int PAGE_SIZE = 10;"
+        ,
+          "replace_all": false
+        },
+        {
+          "old_text": "1001L",
+          "new_text": "MACBOOK_PRODUCT_ID",
+          "replace_all": true
+        },
+        {
+          "old_text": "1002L",
+          "new_text": "IPHONE_PRODUCT_ID",
+          "replace_all": true
+        },
+        {
+          "old_text": "1003L",
+          "new_text": "IPAD_PRODUCT_ID",
+          "replace_all": true
+        },
+        {
+          "old_text": "999L",
+          "new_text": "MISSING_DELETE_PRODUCT_ID",
+          "replace_all": true
+        },
+        {
+          "old_text": "99L",
+          "new_text": "MISSING_PRODUCT_ID",
+          "replace_all": true
+        },
+        {
+          "old_text": "pro1.setStockQuantity(50);",
+          "new_text": "pro1.setStockQuantity(MACBOOK_STOCK);",
+          "replace_all": false
+        },
+        {
+          "old_text": "pro2.setStockQuantity(100);",
+          "new_text": "pro2.setStockQuantity(IPHONE_STOCK);",
+          "replace_all": false
+        },
+        {
+          "old_text": "proReqDTO.setStockQuantity(30);",
+          "new_text": "proReqDTO.setStockQuantity(IPAD_STOCK);",
+          "replace_all": false
+        },
+        {
+          "old_text": "updateDTO.setStockQuantity(40);",
+          "new_text": "updateDTO.setStockQuantity(UPDATED_PRODUCT_STOCK);",
+          "replace_all": false
+        },
+        {
+          "old_text": "assertEquals(2, result.size());",
+          "new_text": "assertEquals(EXPECTED_PRODUCT_COUNT, result.size());",
+          "replace_all": true
+        },
+        {
+          "old_text": "assertEquals(2, res.size());",
+          "new_text": "assertEquals(EXPECTED_PRODUCT_COUNT, res.size());",
+          "replace_all": true
+        },
+        {
+          "old_text": "PageRequest.of(0,  10)",
+          "new_text": "PageRequest.of(0, PAGE_SIZE)",
+          "replace_all": false
+        },
+        {
+          "old_text": "PageRequest.of(0, 10)",
+          "new_text": "PageRequest.of(0, PAGE_SIZE)",
+          "replace_all": false
+        },
+        {
+          "old_text": "new PageImpl<>(prodList, pageable, 2)",
+          "new_text": "new PageImpl<>(prodList, pageable, EXPECTED_PRODUCT_COUNT)",
+          "replace_all": true
+        },
+        {
+          "old_text": "assertEquals(2, result.getTotalElements());",
+          "new_text": "assertEquals(EXPECTED_PRODUCT_COUNT, result.getTotalElements());",
+          "replace_all": false
+        },
+        {
+          "old_text": "assertEquals(2, result.getContent().size());",
+          "new_text": "assertEquals(EXPECTED_PRODUCT_COUNT, result.getContent().size());",
+          "replace_all": false
+        },
+        {
+          "old_text": "assertEquals(2, res.getTotalElements());",
+          "new_text": "assertEquals(EXPECTED_PRODUCT_COUNT, res.getTotalElements());",
+          "replace_all": false
+        },
+        {
+          "old_text": "assertEquals(2, res.getContent().size());",
+          "new_text": "assertEquals(EXPECTED_PRODUCT_COUNT, res.getContent().size());",
+          "replace_all": false
+        }
+      ]
+     ,
+    "summary": "Named product IDs, stock quantities, expected counts and page size. Preserved excluded numeric values and existing checks."
+  },
+  {
+    "case_id": "S09-171",
+    "status": "refactored",
+    "edits": [
+      {
+        "old_text": "assertNotNull(res);",
+        "new_text": "assertNotNull(res, \"Result must be present\");",
+        "replace_all": true
+      },
+      {
+        "old_text": "assertEquals(\"U0003\", res.getUserId());",
+        "new_text": "assertEquals(\"U0003\", res.getUserId(), \"Registered user ID\");",
+        "replace_all": false
+      },
+      {
+        "old_text": "assertEquals(\"alice@example.com\", res.getEmail());",
+        "new_text": "assertEquals(\"alice@example.com\", res.getEmail(), \"Registered user email\");",
+        "replace_all": false
+      },
+      {
+        "old_text": "assertEquals(\"Alice\", res.getFirstname());",
+        "new_text": "assertEquals(\"Alice\", res.getFirstname(), \"Registered user first name\");",
+        "replace_all": false
+      },
+      {
+        "old_text": "assertEquals(\"CUSTOMER\", res.getRole());",
+        "new_text": "assertEquals(\"CUSTOMER\", res.getRole(), \"Registered user role\");",
+        "replace_all": false
+      },
+      {
+        "old_text": "assertTrue(res.getActive());",
+        "new_text": "assertTrue(res.getActive(), \"Registered user must be active\");",
+        "replace_all": false
+      },
+      {
+        "old_text": "assertTrue(ex.getMessage().contains(\"already registered\"));",
+        "new_text": "assertTrue(ex.getMessage().contains(\"already registered\"), \"Duplicate registration must report the existing email\");",
+        "replace_all": false
+      },
+      {
+        "old_text": "assertEquals(2, res.size());",
+        "new_text": "assertEquals(2, res.size(), \"Expected both users\");",
+        "replace_all": false
+      },
+      {
+        "old_text": "assertEquals(\"U0001\", res.get(0).getUserId());",
+        "new_text": "assertEquals(\"U0001\", res.get(0).getUserId(), \"First user ID\");",
+        "replace_all": false
+      },
+      {
+        "old_text": "assertEquals(\"U0002\", res.get(1).getUserId());",
+        "new_text": "assertEquals(\"U0002\", res.get(1).getUserId(), \"Second user ID\");",
+        "replace_all": false
+      },
+      {
+        "old_text": "assertEquals(\"U0001\", res.getUserId());",
+        "new_text": "assertEquals(\"U0001\", res.getUserId(), \"Retrieved user ID\");",
+        "replace_all": false
+      },
+      {
+        "old_text": "assertEquals(\"john@example.com\", res.getEmail());",
+        "new_text": "assertEquals(\"john@example.com\", res.getEmail(), \"Retrieved user email\");",
+        "replace_all": false
+      },
+      {
+        "old_text": "assertEquals(\"John\", res.getFirstname());",
+        "new_text": "assertEquals(\"John\", res.getFirstname(), \"Retrieved user first name\");",
+        "replace_all": false
+      },
+      {
+        "old_text": "assertTrue(res.contains(\"deactivated\"));",
+        "new_text": "assertTrue(res.contains(\"deactivated\"), \"Deletion must report deactivation\");",
+        "replace_all": false
+      },
+      {
+        "old_text": "assertFalse(user1.getActive());",
+        "new_text": "assertFalse(user1.getActive(), \"Deleted user must be inactive\");",
+        "replace_all": false
+      },
+      {
+        "old_text": "assertEquals(!originalStatus, user1.getActive());",
+        "new_text": "assertEquals(!originalStatus, user1.getActive(), \"User status must toggle\");",
+        "replace_all": false
+      }
+    ]
+  ,
+  "summary": "Added individual diagnostic messages to assertions in tests with multiple checks. Existing syntax errors in two Mockito stubbing lines remain unchanged."
+  },
+  {
+    "case_id": "S09-172",
+    "status": "refactored",
+    "edits": [
+      {
+        "old_text": "public class UserServiceImplTest {",
+        "new_text": "public class UserServiceImplTest {\n\tprivate static final long SECOND_USER_ID = 2L;\n\tprivate static final long SAVED_USER_ID = 3L;\n\tprivate static final int EXPECTED_USER_COUNT = 2;",
+        "replace_all": false
+      },
+      {
+        "old_text": "user2.setId(2L);",
+        "new_text": "user2.setId(SECOND_USER_ID);",
+        "replace_all": false
+      },
+      {
+        "old_text": "savedUser.setId(3L);",
+        "new_text": "savedUser.setId(SAVED_USER_ID);",
+        "replace_all": false
+      },
+      {
+        "old_text": "assertEquals(2, res.size());",
+        "new_text": "assertEquals(EXPECTED_USER_COUNT, res.size());",
+        "replace_all": false
+      }
+    ]
+  ,
+  "summary": "Named the numeric user IDs and expected user count. Mockito verification counts and existing checks are preserved."
+  }
+  ]
+}

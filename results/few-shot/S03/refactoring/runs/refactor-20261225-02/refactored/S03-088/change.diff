@@ -1,0 +1,31 @@
+--- original
++++ refactored
+@@ -51,6 +51,7 @@
+     void rejectsDurationsUnderTheMinimum( int seconds ) {
+ 
+         assertThatThrownBy( () -> validator.validate( seconds ) )
++                .as( "Validation failure for duration %s below the minimum", seconds )
+                 .isInstanceOf( ValidationException.class )
+                 .hasMessageContaining( "at least 60 seconds" );
+     }
+@@ -61,6 +62,7 @@
+     void rejectsDurationsOverTheMaximum() {
+ 
+         assertThatThrownBy( () -> validator.validate( MAXIMUM + 1 ) )
++                .as( "Validation failure for duration above the maximum" )
+                 .isInstanceOf( ValidationException.class )
+                 .hasMessageContaining( "at most 14400 seconds" );
+     }
+@@ -71,10 +73,12 @@
+     void namesTheField() {
+ 
+         assertThatThrownBy( () -> validator.validate( 1 ) )
++                .as( "Field errors for an invalid duration" )
+                 .isInstanceOfSatisfying( ValidationException.class, exception ->
+                         assertThat( exception.getFieldErrors() )
+                                 .singleElement()
+                                 .satisfies( error -> assertThat( error.getField() )
++                                        .as( "Rejected field name" )
+                                         .isEqualTo( "plannedDurationSeconds" ) ) );
+     }
+ 

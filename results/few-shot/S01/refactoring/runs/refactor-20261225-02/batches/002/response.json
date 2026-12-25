@@ -1,0 +1,187 @@
+{
+  "cases": [
+    {
+      "case_id": "S01-007",
+      "status": "refactored",
+      "edits": [
+        {
+          "old_text": "        assertEquals(LocalDate.parse(\"2026-10-26\"), result.from());\n        assertEquals(LocalDate.parse(\"2026-11-01\"), result.through());\n        assertEquals(0, result.current().bookings());\n        assertTrue(result.topMovies().isEmpty());\n        assertTrue(result.genres().isEmpty());",
+          "new_text": "        assertEquals(LocalDate.parse(\"2026-10-26\"), result.from(), \"Overview should start on the Vietnam calendar week boundary\");\n        assertEquals(LocalDate.parse(\"2026-11-01\"), result.through(), \"Overview should end on the current Vietnam date\");\n        assertEquals(0, result.current().bookings(), \"Empty database should have no current bookings\");\n        assertTrue(result.topMovies().isEmpty(), \"Empty database should have no top movies\");\n        assertTrue(result.genres().isEmpty(), \"Empty database should have no genres\");",
+          "replace_all": false
+        },
+        {
+          "old_text": "        assertEquals(1, result.topMovies().size());\n        assertEquals(5, result.topMovies().getFirst().admissions());\n        assertEquals(5, result.genres().getFirst().admissions());\n        assertEquals(\"Historical movie\", result.recentBookings().getFirst().movie());\n        assertEquals(\"USD\", result.recentBookings().getFirst().currency());\n        assertEquals(\"HELD\", result.recentBookings().getFirst().status());\n        assertEquals(\"Alex\", result.recentBookings().getFirst().customer());",
+          "new_text": "        assertEquals(1, result.topMovies().size(), \"One movie should appear in the ranking\");\n        assertEquals(5, result.topMovies().getFirst().admissions(), \"Movie popularity should use accepted admissions\");\n        assertEquals(5, result.genres().getFirst().admissions(), \"Genre popularity should use accepted admissions\");\n        assertEquals(\"Historical movie\", result.recentBookings().getFirst().movie(), \"Recent booking should retain the movie title\");\n        assertEquals(\"USD\", result.recentBookings().getFirst().currency(), \"Recent booking should retain its original currency\");\n        assertEquals(\"HELD\", result.recentBookings().getFirst().status(), \"Recent booking should retain its original status\");\n        assertEquals(\"Alex\", result.recentBookings().getFirst().customer(), \"Recent booking should resolve the customer name\");",
+          "replace_all": false
+        },
+        {
+          "old_text": "        assertThrows(IllegalArgumentException.class, () -> dashboard.overview(365));",
+          "new_text": "        assertThrows(IllegalArgumentException.class, () -> dashboard.overview(365), \"Invalid overview period should be rejected\");",
+          "replace_all": false
+        }
+      ]
+    ,
+    "summary": "Added individual assertion diagnostics while preserving all checks and inputs."
+    },
+    {
+      "case_id": "S01-008",
+      "status": "refactored",
+      "edits": [
+        {
+          "old_text": "class AdminDashboardTests {\n",
+          "new_text": "class AdminDashboardTests {\n    private static final int WEEK_DAYS = 7;\n    private static final int MONTH_DAYS = 30;\n    private static final int INVALID_PERIOD_DAYS = 365;\n    private static final int ACCEPTED_ADMISSIONS = 5;\n    private static final long ACCEPTED_ADMISSIONS_COUNT = ACCEPTED_ADMISSIONS;\n    private static final int RECENT_BOOKING_QUANTITY = 3;\n",
+          "replace_all": false
+        },
+        {
+          "old_text": "dashboard.overview(7)",
+          "new_text": "dashboard.overview(WEEK_DAYS)",
+          "replace_all": false
+        },
+        {
+          "old_text": "Map.of(movie, 5L)",
+          "new_text": "Map.of(movie, ACCEPTED_ADMISSIONS_COUNT)",
+          "replace_all": false
+        },
+        {
+          "old_text": "            3, new BigDecimal(\"10.00\"), \"USD\", \"HELD\", null)));",
+          "new_text": "            RECENT_BOOKING_QUANTITY, new BigDecimal(\"10.00\"), \"USD\", \"HELD\", null)));",
+          "replace_all": false
+        },
+        {
+          "old_text": "dashboard.overview(30)",
+          "new_text": "dashboard.overview(MONTH_DAYS)",
+          "replace_all": false
+        },
+        {
+          "old_text": "assertEquals(5, result.topMovies().getFirst().admissions())",
+          "new_text": "assertEquals(ACCEPTED_ADMISSIONS, result.topMovies().getFirst().admissions())",
+          "replace_all": false
+        },
+        {
+          "old_text": "assertEquals(5, result.genres().getFirst().admissions())",
+          "new_text": "assertEquals(ACCEPTED_ADMISSIONS, result.genres().getFirst().admissions())",
+          "replace_all": false
+        },
+        {
+          "old_text": "dashboard.overview(365)",
+          "new_text": "dashboard.overview(INVALID_PERIOD_DAYS)",
+          "replace_all": false
+        }
+      ]
+    ,
+    "summary": "Named the numeric test inputs and admission count."
+    },
+    {
+      "case_id": "S01-009",
+      "status": "refactored",
+      "edits": [
+        {
+          "old_text": "        assertDoesNotThrow(() -> new BookingSettings.Values(51, 61, 181, Integer.MAX_VALUE));",
+          "new_text": "        assertDoesNotThrow(() -> new BookingSettings.Values(51, 61, 181, Integer.MAX_VALUE), \"Positive int32 settings should have no business ceiling\");",
+          "replace_all": false
+        },
+        {
+          "old_text": "        assertThrows(IllegalArgumentException.class, () -> new BookingSettings.Values(0, 10, 15, 180));",
+          "new_text": "        assertThrows(IllegalArgumentException.class, () -> new BookingSettings.Values(0, 10, 15, 180), \"Zero in the first setting should be rejected\");",
+          "replace_all": false
+        },
+        {
+          "old_text": "        assertThrows(IllegalArgumentException.class, () -> new BookingSettings.Values(10, -1, 15, 180));",
+          "new_text": "        assertThrows(IllegalArgumentException.class, () -> new BookingSettings.Values(10, -1, 15, 180), \"Negative second setting should be rejected\");",
+          "replace_all": false
+        },
+        {
+          "old_text": "        assertEquals(now.plusSeconds(128849018820L), BookingSettings.addMinutes(now, Integer.MAX_VALUE));",
+          "new_text": "        assertEquals(now.plusSeconds(128849018820L), BookingSettings.addMinutes(now, Integer.MAX_VALUE), \"Maximum int minutes should be converted using long seconds\");",
+          "replace_all": false
+        },
+        {
+          "old_text": "        assertThrows(IllegalArgumentException.class, () -> BookingSettings.addMinutes(Instant.MAX, 1));",
+          "new_text": "        assertThrows(IllegalArgumentException.class, () -> BookingSettings.addMinutes(Instant.MAX, 1), \"Adding a minute to Instant.MAX should be rejected\");",
+          "replace_all": false
+        },
+        {
+          "old_text": "        assertThrows(IllegalArgumentException.class, () -> BookingSettings.addMinutes(Instant.parse(\"+294276-12-31T23:59:00Z\"), 1));",
+          "new_text": "        assertThrows(IllegalArgumentException.class, () -> BookingSettings.addMinutes(Instant.parse(\"+294276-12-31T23:59:00Z\"), 1), \"Adding a minute past the timestamp limit should be rejected\");",
+          "replace_all": false
+        }
+      ]
+    ,
+    "summary": "Added individual diagnostics to the existing assertions."
+    },
+    {
+      "case_id": "S01-010",
+      "status": "refactored",
+      "edits": [
+        {
+          "old_text": "class BookingSettingsTests {\n",
+          "new_text": "class BookingSettingsTests {\n    private static final int LARGE_FIRST_SETTING = 51;\n    private static final int LARGE_SECOND_SETTING = 61;\n    private static final int LARGE_THIRD_SETTING = 181;\n    private static final int VALID_FIRST_SETTING = 10;\n    private static final int VALID_THIRD_SETTING = 15;\n    private static final int VALID_FOURTH_SETTING = 180;\n    private static final long MAX_INT_MINUTES_IN_SECONDS = 128849018820L;\n",
+          "replace_all": false
+        },
+        {
+          "old_text": "new BookingSettings.Values(51, 61, 181, Integer.MAX_VALUE)",
+          "new_text": "new BookingSettings.Values(LARGE_FIRST_SETTING, LARGE_SECOND_SETTING, LARGE_THIRD_SETTING, Integer.MAX_VALUE)",
+          "replace_all": false
+        },
+        {
+          "old_text": "new BookingSettings.Values(0, 10, 15, 180)",
+          "new_text": "new BookingSettings.Values(0, VALID_FIRST_SETTING, VALID_THIRD_SETTING, VALID_FOURTH_SETTING)",
+          "replace_all": false
+        },
+        {
+          "old_text": "new BookingSettings.Values(10, -1, 15, 180)",
+          "new_text": "new BookingSettings.Values(VALID_FIRST_SETTING, -1, VALID_THIRD_SETTING, VALID_FOURTH_SETTING)",
+          "replace_all": false
+        },
+        {
+          "old_text": "now.plusSeconds(128849018820L)",
+          "new_text": "now.plusSeconds(MAX_INT_MINUTES_IN_SECONDS)",
+          "replace_all": false
+        }
+      ]
+    ,
+    "summary": "Named the numeric settings and expected duration while retaining the original values."
+    },
+    {
+      "case_id": "S01-011",
+      "status": "refactored",
+      "edits": [
+        {
+          "old_text": "        assertEquals(json.readTree(created), json.readTree(replay));",
+          "new_text": "        assertEquals(json.readTree(created), json.readTree(replay), \"Idempotent replay should return the original response\");",
+          "replace_all": false
+        },
+        {
+          "old_text": "        assertEquals(Duration.ofHours(24), Duration.between(Instant.parse(data.path(\"requestedAt\").asText()),\n            Instant.parse(data.path(\"dueAt\").asText())));",
+          "new_text": "        assertEquals(Duration.ofHours(24), Duration.between(Instant.parse(data.path(\"requestedAt\").asText()),\n            Instant.parse(data.path(\"dueAt\").asText())), \"Retrieval should be due 24 hours after the request\");",
+          "replace_all": false
+        },
+        {
+          "old_text": "        assertEquals(1, jdbc.queryForObject(\"select count(*) from movie_app.archive_retrieval_requests where id=?\", Integer.class, key));",
+          "new_text": "        assertEquals(1, jdbc.queryForObject(\"select count(*) from movie_app.archive_retrieval_requests where id=?\", Integer.class, key), \"Replay should leave exactly one retrieval request\");",
+          "replace_all": false
+        }
+      ]
+    ,
+    "summary": "Added diagnostics for replay equality, the retrieval deadline, and the persisted request count."
+    },
+    {
+      "case_id": "S01-012",
+      "status": "refactored",
+      "edits": [
+        {
+          "old_text": "class G11ArchiveLookupTests {\n",
+          "new_text": "class G11ArchiveLookupTests {\n    private static final long RETRIEVAL_DEADLINE_HOURS = 24;\n",
+          "replace_all": false
+        },
+        {
+          "old_text": "Duration.ofHours(24)",
+          "new_text": "Duration.ofHours(RETRIEVAL_DEADLINE_HOURS)",
+          "replace_all": false
+        }
+      ]
+    ,
+    "summary": "Named the expected retrieval deadline in hours."
+    }
+  ]
+}

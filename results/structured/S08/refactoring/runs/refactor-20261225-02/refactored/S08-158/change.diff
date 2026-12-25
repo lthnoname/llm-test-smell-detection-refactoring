@@ -1,0 +1,62 @@
+--- original
++++ refactored
+@@ -18,17 +18,22 @@
+     @Autowired
+     private MockMvc mockMvc;
+ 
++    private static org.springframework.test.web.servlet.ResultMatcher checked(
++            String message, org.springframework.test.web.servlet.ResultMatcher matcher) {
++        return result -> org.junit.jupiter.api.Assertions.assertDoesNotThrow(() -> matcher.match(result), message);
++    }
++
+     @Test
+     void listCategories_withoutToken_isPublic_andReturnsSeededData() throws Exception {
+         mockMvc.perform(get("/api/categories")
+                         .accept(MediaType.APPLICATION_JSON))
+-                .andExpect(status().isOk())
+-                .andExpect(jsonPath("$.code").value(0))
+-                .andExpect(jsonPath("$.message").value("OK"))
+-                .andExpect(jsonPath("$.data").isArray())
+-                .andExpect(jsonPath("$.data.length()", greaterThanOrEqualTo(3)))
+-                .andExpect(jsonPath("$.data[0].code").isNotEmpty())
+-                .andExpect(jsonPath("$.data[0].name").isNotEmpty());
++                .andExpect(checked("Category listing should succeed", status().isOk()))
++                .andExpect(checked("Response code should be 0", jsonPath("$.code").value(0)))
++                .andExpect(checked("Response message should be OK", jsonPath("$.message").value("OK")))
++                .andExpect(checked("Categories should be an array", jsonPath("$.data").isArray()))
++                .andExpect(checked("At least three categories should be seeded", jsonPath("$.data.length()", greaterThanOrEqualTo(3))))
++                .andExpect(checked("First category should have a code", jsonPath("$.data[0].code").isNotEmpty()))
++                .andExpect(checked("First category should have a name", jsonPath("$.data[0].name").isNotEmpty()));
+     }
+ 
+     @Test
+@@ -39,17 +44,17 @@
+                         .param("size", "2")
+                         .param("sort", "price,desc")
+                         .accept(MediaType.APPLICATION_JSON))
+-                .andExpect(status().isOk())
+-                .andExpect(jsonPath("$.code").value(0))
+-                .andExpect(jsonPath("$.message").value("OK"))
+-                .andExpect(jsonPath("$.data.items").isArray())
+-                .andExpect(jsonPath("$.data.items.length()", is(2)))
+-                .andExpect(jsonPath("$.data.page").value(0))
+-                .andExpect(jsonPath("$.data.size").value(2))
+-                .andExpect(jsonPath("$.data.totalItems").value(4))
+-                .andExpect(jsonPath("$.data.totalPages").value(2))
+-                .andExpect(jsonPath("$.data.hasNext").value(true))
+-                .andExpect(jsonPath("$.data.hasPrevious").value(false))
+-                .andExpect(jsonPath("$.data.sort", containsString("price: DESC")));
++                .andExpect(checked("Product listing should succeed", status().isOk()))
++                .andExpect(checked("Response code should be 0", jsonPath("$.code").value(0)))
++                .andExpect(checked("Response message should be OK", jsonPath("$.message").value("OK")))
++                .andExpect(checked("Items should be an array", jsonPath("$.data.items").isArray()))
++                .andExpect(checked("Page should contain two items", jsonPath("$.data.items.length()", is(2))))
++                .andExpect(checked("Page should be 0", jsonPath("$.data.page").value(0)))
++                .andExpect(checked("Page size should be 2", jsonPath("$.data.size").value(2)))
++                .andExpect(checked("Total items should be 4", jsonPath("$.data.totalItems").value(4)))
++                .andExpect(checked("Total pages should be 2", jsonPath("$.data.totalPages").value(2)))
++                .andExpect(checked("A next page should exist", jsonPath("$.data.hasNext").value(true)))
++                .andExpect(checked("No previous page should exist", jsonPath("$.data.hasPrevious").value(false)))
++                .andExpect(checked("Sort should be descending by price", jsonPath("$.data.sort", containsString("price: DESC"))));
+     }
+ }

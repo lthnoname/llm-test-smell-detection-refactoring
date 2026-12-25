@@ -1,0 +1,252 @@
+{
+  "cases": [
+    {
+      "case_id": "S04-098",
+      "status": "refactored",
+      "edits": [
+        {
+          "old_text": "Assertions.assertTrue(optional.isPresent());",
+          "new_text": "Assertions.assertTrue(optional.isPresent(), \"Article must be present\");",
+          "replace_all": true
+        },
+        {
+          "old_text": "Assertions.assertEquals(fetched.getFavoritesCount(), 0);",
+          "new_text": "Assertions.assertEquals(fetched.getFavoritesCount(), 0, \"Article must have no favorites\");",
+          "replace_all": false
+        },
+        {
+          "old_text": "Assertions.assertFalse(fetched.isFavorited());",
+          "new_text": "Assertions.assertFalse(fetched.isFavorited(), \"Article must not be favorited\");",
+          "replace_all": false
+        },
+        {
+          "old_text": "Assertions.assertNotNull(fetched.getCreatedAt());",
+          "new_text": "Assertions.assertNotNull(fetched.getCreatedAt(), \"Creation timestamp must exist\");",
+          "replace_all": false
+        },
+        {
+          "old_text": "Assertions.assertNotNull(fetched.getUpdatedAt());",
+          "new_text": "Assertions.assertNotNull(fetched.getUpdatedAt(), \"Update timestamp must exist\");",
+          "replace_all": false
+        },
+        {
+          "old_text": "Assertions.assertTrue(fetched.getTagList().contains(\"java\"));",
+          "new_text": "Assertions.assertTrue(fetched.getTagList().contains(\"java\"), \"Article must contain the java tag\");",
+          "replace_all": false
+        },
+        {
+          "old_text": "Assertions.assertEquals(articleData.getFavoritesCount(), 1);",
+          "new_text": "Assertions.assertEquals(articleData.getFavoritesCount(), 1, \"Article must have one favorite\");",
+          "replace_all": true
+        },
+        {
+          "old_text": "Assertions.assertTrue(articleData.isFavorited());",
+          "new_text": "Assertions.assertTrue(articleData.isFavorited(), \"Article must be favorited by the user\");",
+          "replace_all": true
+        },
+        {
+          "old_text": "Assertions.assertEquals(recentArticles.getCount(), 2);",
+          "new_text": "Assertions.assertEquals(recentArticles.getCount(), 2, \"Total article count must be two\");",
+          "replace_all": false
+        },
+        {
+          "old_text": "Assertions.assertEquals(recentArticles.getArticleDatas().size(), 2);",
+          "new_text": "Assertions.assertEquals(recentArticles.getArticleDatas().size(), 2, \"Page must contain two articles\");",
+          "replace_all": false
+        },
+        {
+          "old_text": "Assertions.assertEquals(recentArticles.getArticleDatas().get(0).getId(), article.getId());",
+          "new_text": "Assertions.assertEquals(recentArticles.getArticleDatas().get(0).getId(), article.getId(), \"First article must match the expected article\");",
+          "replace_all": true
+        },
+        {
+          "old_text": "Assertions.assertEquals(nodata.getCount(), 2);",
+          "new_text": "Assertions.assertEquals(nodata.getCount(), 2, \"Empty page must retain the total article count\");",
+          "replace_all": false
+        },
+        {
+          "old_text": "Assertions.assertEquals(nodata.getArticleDatas().size(), 0);",
+          "new_text": "Assertions.assertEquals(nodata.getArticleDatas().size(), 0, \"Page must contain no articles\");",
+          "replace_all": false
+        },
+        {
+          "old_text": "Assertions.assertEquals(recentArticles.getData().size(), 2);",
+          "new_text": "Assertions.assertEquals(recentArticles.getData().size(), 2, \"Cursor page must contain two articles\");",
+          "replace_all": false
+        },
+        {
+          "old_text": "Assertions.assertEquals(recentArticles.getData().get(0).getId(), article.getId());",
+          "new_text": "Assertions.assertEquals(recentArticles.getData().get(0).getId(), article.getId(), \"First cursor result must match the expected article\");",
+          "replace_all": false
+        },
+        {
+          "old_text": "Assertions.assertEquals(nodata.getData().size(), 0);",
+          "new_text": "Assertions.assertEquals(nodata.getData().size(), 0, \"Cursor page must contain no articles\");",
+          "replace_all": false
+        },
+        {
+          "old_text": "Assertions.assertEquals(nodata.getStartCursor(), null);",
+          "new_text": "Assertions.assertEquals(nodata.getStartCursor(), null, \"Empty cursor page must have no start cursor\");",
+          "replace_all": false
+        },
+        {
+          "old_text": "Assertions.assertEquals(prevArticles.getData().size(), 2);",
+          "new_text": "Assertions.assertEquals(prevArticles.getData().size(), 2, \"Previous cursor page must contain two articles\");",
+          "replace_all": false
+        },
+        {
+          "old_text": "Assertions.assertEquals(recentArticles.getArticleDatas().size(), 1);",
+          "new_text": "Assertions.assertEquals(recentArticles.getArticleDatas().size(), 1, \"Filtered page must contain one article\");",
+          "replace_all": true
+        },
+        {
+          "old_text": "Assertions.assertEquals(recentArticles.getCount(), 1);",
+          "new_text": "Assertions.assertEquals(recentArticles.getCount(), 1, \"Filtered article count must be one\");",
+          "replace_all": true
+        },
+        {
+          "old_text": "Assertions.assertEquals(articleData.getId(), article.getId());",
+          "new_text": "Assertions.assertEquals(articleData.getId(), article.getId(), \"Article ID must match the expected article\");",
+          "replace_all": false
+        },
+        {
+          "old_text": "Assertions.assertEquals(notag.getCount(), 0);",
+          "new_text": "Assertions.assertEquals(notag.getCount(), 0, \"Unknown tag must return no articles\");",
+          "replace_all": false
+        },
+        {
+          "old_text": "Assertions.assertTrue(articleData.getProfileData().isFollowing());",
+          "new_text": "Assertions.assertTrue(articleData.getProfileData().isFollowing(), \"User must follow the article author\");",
+          "replace_all": true
+        },
+        {
+          "old_text": "Assertions.assertEquals(userFeed.getCount(), 0);",
+          "new_text": "Assertions.assertEquals(userFeed.getCount(), 0, \"User feed must be empty\");",
+          "replace_all": false
+        },
+        {
+          "old_text": "Assertions.assertEquals(anotherUserFeed.getCount(), 1);",
+          "new_text": "Assertions.assertEquals(anotherUserFeed.getCount(), 1, \"Following user's feed must contain one article\");",
+          "replace_all": false
+        }
+      ]
+   ,
+    "summary": "Added individual diagnostic messages while preserving assertion expressions and order."
+  },
+  {
+    "case_id": "S04-099",
+    "status": "refactored",
+    "edits": [
+      {
+        "old_text": "public class ArticleQueryServiceTest extends DbTestBase {\n",
+        "new_text": "public class ArticleQueryServiceTest extends DbTestBase {\n  private static final int EXPECTED_ARTICLE_COUNT = 2;\n  private static final int PAGE_SIZE = 10;\n  private static final int CURSOR_PAGE_SIZE = 20;\n",
+        "replace_all": false
+      },
+      {
+        "old_text": "Assertions.assertEquals(recentArticles.getCount(), 2);",
+        "new_text": "Assertions.assertEquals(recentArticles.getCount(), EXPECTED_ARTICLE_COUNT);",
+        "replace_all": false
+      },
+      {
+        "old_text": "Assertions.assertEquals(recentArticles.getArticleDatas().size(), 2);",
+        "new_text": "Assertions.assertEquals(recentArticles.getArticleDatas().size(), EXPECTED_ARTICLE_COUNT);",
+        "replace_all": false
+      },
+      {
+        "old_text": "Assertions.assertEquals(nodata.getCount(), 2);",
+        "new_text": "Assertions.assertEquals(nodata.getCount(), EXPECTED_ARTICLE_COUNT);",
+        "replace_all": false
+      },
+      {
+        "old_text": "new Page(2, 10)",
+        "new_text": "new Page(2, PAGE_SIZE)",
+        "replace_all": false
+      },
+      {
+        "old_text": "new CursorPageParameter<>(null, 20, Direction.",
+        "new_text": "new CursorPageParameter<>(null, CURSOR_PAGE_SIZE, Direction.",
+        "replace_all": true
+      },
+      {
+        "old_text": "DateTimeCursor.parse(recentArticles.getEndCursor().toString()), 20, Direction.NEXT",
+        "new_text": "DateTimeCursor.parse(recentArticles.getEndCursor().toString()), CURSOR_PAGE_SIZE, Direction.NEXT",
+        "replace_all": false
+      },
+      {
+        "old_text": "Assertions.assertEquals(recentArticles.getData().size(), 2);",
+        "new_text": "Assertions.assertEquals(recentArticles.getData().size(), EXPECTED_ARTICLE_COUNT);",
+        "replace_all": false
+      },
+      {
+        "old_text": "Assertions.assertEquals(prevArticles.getData().size(), 2);",
+        "new_text": "Assertions.assertEquals(prevArticles.getData().size(), EXPECTED_ARTICLE_COUNT);",
+        "replace_all": false
+      }
+    ]
+   ,"summary": "Named the expected article count and pagination sizes."
+  },
+  {
+    "case_id": "S04-100",
+    "status": "refactored",
+    "edits": [
+      {
+        "old_text": "Assertions.assertTrue(optional.isPresent());",
+        "new_text": "Assertions.assertTrue(optional.isPresent(), \"Comment must be present\");",
+        "replace_all": false
+      },
+      {
+        "old_text": "Assertions.assertEquals(commentData.getProfileData().getUsername(), user.getUsername());",
+        "new_text": "Assertions.assertEquals(commentData.getProfileData().getUsername(), user.getUsername(), \"Comment author username must match the user\");",
+        "replace_all": false
+      }
+    ]
+  ,"summary": "Added diagnostic messages to the two assertions in the comment lookup test."
+  },
+  {
+    "case_id": "S04-101",
+    "status": "refactored",
+    "edits": [
+      {
+        "old_text": "public class CommentQueryServiceTest extends DbTestBase {\n",
+        "new_text": "public class CommentQueryServiceTest extends DbTestBase {\n  private static final int EXPECTED_COMMENT_COUNT = 2;\n",
+        "replace_all": false
+      },
+      {
+        "old_text": "Assertions.assertEquals(comments.size(), 2);",
+        "new_text": "Assertions.assertEquals(comments.size(), EXPECTED_COMMENT_COUNT);",
+        "replace_all": false
+      }
+    ]
+  ,"summary": "Named the expected comment count."
+  },
+  {
+    "case_id": "S04-102",
+    "status": "refactored",
+    "edits": [
+      {
+        "old_text": "Assertions.assertTrue(optional.isPresent());\n    Assertions.assertEquals(optional.get(), article);\n    Assertions.assertTrue(optional.get().getTags().contains(new Tag(\"java\")));\n    Assertions.assertTrue(optional.get().getTags().contains(new Tag(\"spring\")));",
+        "new_text": "Assertions.assertTrue(optional.isPresent(), \"Created article must be present\");\n    Assertions.assertEquals(optional.get(), article, \"Fetched article must match the saved article\");\n    Assertions.assertTrue(optional.get().getTags().contains(new Tag(\"java\")), \"Article must contain the java tag\");\n    Assertions.assertTrue(optional.get().getTags().contains(new Tag(\"spring\")), \"Article must contain the spring tag\");",
+        "replace_all": false
+      },
+      {
+        "old_text": "Assertions.assertTrue(optional.isPresent());\n    Article fetched = optional.get();\n    Assertions.assertEquals(fetched.getTitle(), newTitle);\n    Assertions.assertNotEquals(fetched.getBody(), \"\");",
+        "new_text": "Assertions.assertTrue(optional.isPresent(), \"Updated article must be present\");\n    Article fetched = optional.get();\n    Assertions.assertEquals(fetched.getTitle(), newTitle, \"Article title must match the updated title\");\n    Assertions.assertNotEquals(fetched.getBody(), \"\", \"Article body must not be empty\");",
+        "replace_all": false
+      }
+    ]
+  ,"summary": "Added diagnostic messages to assertions in the creation and update tests."
+  },
+  {
+    "case_id": "S04-103",
+    "status": "refactored",
+    "edits": [
+      {
+        "old_text": "Assertions.assertTrue(optional.isPresent());\n    Assertions.assertEquals(optional.get(), comment);",
+        "new_text": "Assertions.assertTrue(optional.isPresent(), \"Saved comment must be present\");\n    Assertions.assertEquals(optional.get(), comment, \"Fetched comment must match the saved comment\");",
+        "replace_all": false
+      }
+    ]
+  ,"summary": "Added individual diagnostic messages to the comment assertions."
+  }
+]
+}

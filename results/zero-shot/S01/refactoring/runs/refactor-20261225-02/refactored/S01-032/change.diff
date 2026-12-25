@@ -1,0 +1,29 @@
+--- original
++++ refactored
+@@ -35,9 +35,9 @@
+ 
+         var error = assertThrows(IdentityException.class, () -> identity.requestPasswordReset(EMAIL));
+ 
+-        assertEquals(404, error.status());
+-        assertEquals("ACCOUNT_NOT_FOUND", error.code());
+-        assertEquals("This account does not exist.", error.getMessage());
++        assertEquals(404, error.status(), "Missing account should return HTTP 404");
++        assertEquals("ACCOUNT_NOT_FOUND", error.code(), "Missing account should report ACCOUNT_NOT_FOUND");
++        assertEquals("This account does not exist.", error.getMessage(), "Missing account should explain the error");
+         verifyNoReset();
+     }
+ 
+@@ -48,9 +48,10 @@
+ 
+         var error = assertThrows(IdentityException.class, () -> identity.requestPasswordReset(EMAIL));
+ 
+-        assertEquals(403, error.status());
+-        assertEquals("ACCOUNT_UNAVAILABLE", error.code());
+-        assertEquals("This account is not active. Please contact an administrator.", error.getMessage());
++        assertEquals(403, error.status(), "Inactive account should return HTTP 403");
++        assertEquals("ACCOUNT_UNAVAILABLE", error.code(), "Inactive account should report ACCOUNT_UNAVAILABLE");
++        assertEquals("This account is not active. Please contact an administrator.", error.getMessage(),
++            "Inactive account should direct the user to an administrator");
+         verifyNoReset();
+     }
+ 

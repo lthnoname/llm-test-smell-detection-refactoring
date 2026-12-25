@@ -1,0 +1,33 @@
+--- original
++++ refactored
+@@ -10,6 +10,7 @@
+ import org.springframework.http.MediaType;
+ import org.springframework.test.web.servlet.MockMvc;
+ import org.springframework.test.web.servlet.MvcResult;
++import org.springframework.test.web.servlet.ResultMatcher;
+ 
+ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
+ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
+@@ -59,9 +60,19 @@
+                                   "active": true
+                                 }
+                                 """))
+-                .andExpect(status().isNotFound())
+-                .andExpect(jsonPath("$.code").value(1))
+-                .andExpect(jsonPath("$.message").value("Category not found: 999"));
++                .andExpect(withMessage("Missing category must return HTTP 404", status().isNotFound()))
++                .andExpect(withMessage("Missing category must return error code 1", jsonPath("$.code").value(1)))
++                .andExpect(withMessage("Error message must identify category 999", jsonPath("$.message").value("Category not found: 999")));
++    }
++
++    private static ResultMatcher withMessage(String message, ResultMatcher matcher) {
++        return result -> {
++            try {
++                matcher.match(result);
++            } catch (AssertionError error) {
++                throw new AssertionError(message, error);
++            }
++        };
+     }
+ 
+     private String loginAndGetToken(String username, String password) throws Exception {

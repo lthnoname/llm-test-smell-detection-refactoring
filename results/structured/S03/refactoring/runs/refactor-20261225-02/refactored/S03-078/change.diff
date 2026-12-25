@@ -1,0 +1,86 @@
+--- original
++++ refactored
+@@ -116,16 +116,17 @@
+ 
+         AnalyticsResponse response = analyticsService.summarise( user, UTC, 7 );
+ 
+-        assertThat( response.getDaily() ).hasSize( 7 );
++        assertThat( response.getDaily() ).as( "daily entry count" ).hasSize( 7 );
+         assertThat( response.getDaily() )
++                .as( "daily dates in chronological order" )
+                 .extracting( DailyTotal::getDate )
+                 .containsExactly(
+                         TODAY.minusDays( 6 ), TODAY.minusDays( 5 ), TODAY.minusDays( 4 ),
+                         TODAY.minusDays( 3 ), TODAY.minusDays( 2 ), TODAY.minusDays( 1 ),
+                         TODAY );
+ 
+-        assertThat( response.getDaily().get( 0 ).getFocusSeconds() ).isZero();
+-        assertThat( response.getDaily().get( 6 ).getFocusSeconds() ).isEqualTo( 3000L );
++        assertThat( response.getDaily().get( 0 ).getFocusSeconds() ).as( "quiet day focus seconds" ).isZero();
++        assertThat( response.getDaily().get( 6 ).getFocusSeconds() ).as( "today's focus seconds" ).isEqualTo( 3000L );
+     }
+ 
+ 
+@@ -142,9 +143,9 @@
+ 
+         AnalyticsResponse response = analyticsService.summarise( user, UTC, 14 );
+ 
+-        assertThat( response.getTodayFocusSeconds() ).isEqualTo( 1800L );
+-        assertThat( response.getWeekFocusSeconds() ).isEqualTo( 3000L );
+-        assertThat( response.getTotalFocusSeconds() ).isEqualTo( 3600L );
++        assertThat( response.getTodayFocusSeconds() ).as( "today's focus seconds" ).isEqualTo( 1800L );
++        assertThat( response.getWeekFocusSeconds() ).as( "current week focus seconds" ).isEqualTo( 3000L );
++        assertThat( response.getTotalFocusSeconds() ).as( "window total focus seconds" ).isEqualTo( 3600L );
+     }
+ 
+ 
+@@ -160,10 +161,12 @@
+         AnalyticsResponse response = analyticsService.summarise( user, UTC, 14 );
+ 
+         assertThat( response.getWeekly() )
++                .as( "ISO week start days" )
+                 .allSatisfy( week -> assertThat( week.getWeekStart().getDayOfWeek() )
+                         .isEqualTo( java.time.DayOfWeek.MONDAY ) );
+ 
+         assertThat( response.getWeekly() )
++                .as( "week starting September 7" )
+                 .filteredOn( week -> week.getWeekStart().equals( LocalDate.of( 2026, 9, 7 ) ) )
+                 .singleElement()
+                 .satisfies( week -> assertThat( week.getFocusSeconds() ).isEqualTo( 1800L ) );
+@@ -179,9 +182,9 @@
+ 
+         AnalyticsResponse response = analyticsService.summarise( user, UTC, 7 );
+ 
+-        assertThat( response.getCompletionRate() ).isEqualTo( 0.75 );
+-        assertThat( response.getCompletedSessions() ).isEqualTo( 3L );
+-        assertThat( response.getAbandonedSessions() ).isEqualTo( 1L );
++        assertThat( response.getCompletionRate() ).as( "completion rate" ).isEqualTo( 0.75 );
++        assertThat( response.getCompletedSessions() ).as( "completed sessions" ).isEqualTo( 3L );
++        assertThat( response.getAbandonedSessions() ).as( "abandoned sessions" ).isEqualTo( 1L );
+     }
+ 
+ 
+@@ -194,9 +197,9 @@
+ 
+         AnalyticsResponse response = analyticsService.summarise( user, UTC, 7 );
+ 
+-        assertThat( response.getCompletionRate() ).isNull();
+-        assertThat( response.getCurrentStreakDays() ).isZero();
+-        assertThat( response.getLongestStreakDays() ).isZero();
++        assertThat( response.getCompletionRate() ).as( "completion rate without history" ).isNull();
++        assertThat( response.getCurrentStreakDays() ).as( "current streak without history" ).isZero();
++        assertThat( response.getLongestStreakDays() ).as( "longest streak without history" ).isZero();
+     }
+ 
+ 
+@@ -211,8 +214,8 @@
+ 
+         AnalyticsResponse response = analyticsService.summarise( user, UTC, 14 );
+ 
+-        assertThat( response.getCurrentStreakDays() ).isEqualTo( 2 );
+-        assertThat( response.getLongestStreakDays() ).isEqualTo( 2 );
++        assertThat( response.getCurrentStreakDays() ).as( "current streak days" ).isEqualTo( 2 );
++        assertThat( response.getLongestStreakDays() ).as( "longest streak days" ).isEqualTo( 2 );
+     }
+ 
+ 

@@ -1,0 +1,13 @@
+--- original
++++ refactored
+@@ -30,8 +30,8 @@
+         when(accounts.byId(id)).thenReturn(Optional.of(account));
+         when(accounts.now()).thenReturn(Instant.EPOCH);
+         when(passwords.matches("123456", "hash")).thenReturn(true);
+-        assertEquals("INVALID_VERIFICATION_CODE", assertThrows(IdentityException.class, () -> identity.verify(challengeId, "123456")).code());
+-        assertEquals("INVALID_VERIFICATION_CODE", assertThrows(IdentityException.class, () -> identity.resend(challengeId)).code());
++        assertEquals("INVALID_VERIFICATION_CODE", assertThrows(IdentityException.class, () -> identity.verify(challengeId, "123456")).code(), "Provisioned roles cannot redeem registration challenges");
++        assertEquals("INVALID_VERIFICATION_CODE", assertThrows(IdentityException.class, () -> identity.resend(challengeId)).code(), "Provisioned roles cannot resend registration challenges");
+         verify(accounts, never()).activate(any(), any());
+         verify(accounts, never()).challenge(any(), any(), any(), any());
+         verifyNoInteractions(mail);

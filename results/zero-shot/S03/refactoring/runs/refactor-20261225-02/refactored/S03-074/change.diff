@@ -1,0 +1,150 @@
+--- original
++++ refactored
+@@ -1,5 +1,6 @@
+ package org.pomodoro.session;
+ 
++import static org.hamcrest.Matchers.describedAs;
+ import static org.hamcrest.Matchers.containsStringIgnoringCase;
+ import static org.hamcrest.Matchers.equalTo;
+ import static org.hamcrest.Matchers.greaterThanOrEqualTo;
+@@ -32,12 +33,12 @@
+                 .post( SESSIONS_URL )
+                 .then()
+                 .statusCode( 201 )
+-                .body( "id", notNullValue() )
+-                .body( "status", equalTo( "ACTIVE" ) )
+-                .body( "type", equalTo( "WORK" ) )
+-                .body( "startedAt", notNullValue() )
+-                .body( "endedAt", nullValue() )
+-                .body( "elapsedSeconds", nullValue() );
++                .body( "id", describedAs( "session id is present", notNullValue() ) )
++                .body( "status", describedAs( "new session is active", equalTo( "ACTIVE" ) ) )
++                .body( "type", describedAs( "session type is work", equalTo( "WORK" ) ) )
++                .body( "startedAt", describedAs( "start time is present", notNullValue() ) )
++                .body( "endedAt", describedAs( "new session has no end time", nullValue() ) )
++                .body( "elapsedSeconds", describedAs( "new session has no elapsed time", nullValue() ) );
+     }
+ 
+ 
+@@ -82,9 +83,9 @@
+                 .post( SESSIONS_URL + "/" + sessionId + "/complete" )
+                 .then()
+                 .statusCode( 200 )
+-                .body( "status", equalTo( "COMPLETED" ) )
+-                .body( "endedAt", notNullValue() )
+-                .body( "elapsedSeconds", greaterThanOrEqualTo( 0 ) );
++                .body( "status", describedAs( "session is completed", equalTo( "COMPLETED" ) ) )
++                .body( "endedAt", describedAs( "completion stamps the end time", notNullValue() ) )
++                .body( "elapsedSeconds", describedAs( "elapsed time is nonnegative", greaterThanOrEqualTo( 0 ) ) );
+     }
+ 
+ 
+@@ -151,9 +152,9 @@
+                 .post( SESSIONS_URL )
+                 .then()
+                 .statusCode( 422 )
+-                .body( "fieldErrors[0].field", equalTo( "plannedDurationSeconds" ) )
+-                .body( "fieldErrors[0].message", equalTo(
+-                        "A session must be at least 60 seconds long." ) );
++                .body( "fieldErrors[0].field", describedAs( "duration is the invalid field", equalTo( "plannedDurationSeconds" ) ) )
++                .body( "fieldErrors[0].message", describedAs( "validation reports the minimum duration", equalTo(
++                        "A session must be at least 60 seconds long." ) ) );
+     }
+ 
+ 
+@@ -218,9 +219,9 @@
+                 .get( SESSIONS_URL )
+                 .then()
+                 .statusCode( 200 )
+-                .body( "totalElements", equalTo( 2 ) )
+-                .body( "content[0].id", equalTo( ( int ) secondSession ) )
+-                .body( "content[1].id", equalTo( ( int ) firstSession ) );
++                .body( "totalElements", describedAs( "history contains only the caller's two sessions", equalTo( 2 ) ) )
++                .body( "content[0].id", describedAs( "newest session appears first", equalTo( ( int ) secondSession ) ) )
++                .body( "content[1].id", describedAs( "older session appears second", equalTo( ( int ) firstSession ) ) );
+     }
+ 
+ 
+@@ -261,10 +262,10 @@
+                 .post( SESSIONS_URL + "/" + sessionId + "/pause" )
+                 .then()
+                 .statusCode( 200 )
+-                .body( "status", equalTo( "PAUSED" ) )
+-                .body( "pausedAt", notNullValue() )
+-                .body( "endedAt", nullValue() )
+-                .body( "elapsedSeconds", nullValue() );
++                .body( "status", describedAs( "session is paused", equalTo( "PAUSED" ) ) )
++                .body( "pausedAt", describedAs( "pause time is present", notNullValue() ) )
++                .body( "endedAt", describedAs( "paused session has no end time", nullValue() ) )
++                .body( "elapsedSeconds", describedAs( "paused session has no final elapsed time", nullValue() ) );
+     }
+ 
+ 
+@@ -290,8 +291,8 @@
+                 .get( ACTIVE_SESSION_URL )
+                 .then()
+                 .statusCode( 200 )
+-                .body( "id", equalTo( ( int ) sessionId ) )
+-                .body( "status", equalTo( "PAUSED" ) );
++                .body( "id", describedAs( "active endpoint returns the paused session", equalTo( ( int ) sessionId ) ) )
++                .body( "status", describedAs( "returned session remains paused", equalTo( "PAUSED" ) ) );
+ 
+         api( user.getToken() )
+                 .body( """
+@@ -301,7 +302,7 @@
+                 .post( SESSIONS_URL )
+                 .then()
+                 .statusCode( 409 )
+-                .body( "message", containsStringIgnoringCase( "paused" ) );
++                .body( "message", describedAs( "conflict explains the paused slot", containsStringIgnoringCase( "paused" ) ) );
+     }
+ 
+ 
+@@ -323,9 +324,9 @@
+                 .post( SESSIONS_URL + "/" + sessionId + "/resume" )
+                 .then()
+                 .statusCode( 200 )
+-                .body( "status", equalTo( "ACTIVE" ) )
+-                .body( "pausedAt", nullValue() )
+-                .body( "accumulatedPausedSeconds", greaterThanOrEqualTo( 0 ) );
++                .body( "status", describedAs( "resumed session is active", equalTo( "ACTIVE" ) ) )
++                .body( "pausedAt", describedAs( "resuming clears the open pause", nullValue() ) )
++                .body( "accumulatedPausedSeconds", describedAs( "banked pause time is nonnegative", greaterThanOrEqualTo( 0 ) ) );
+     }
+ 
+ 
+@@ -347,12 +348,12 @@
+                 .post( SESSIONS_URL + "/" + sessionId + "/complete" )
+                 .then()
+                 .statusCode( 200 )
+-                .body( "status", equalTo( "COMPLETED" ) )
++                .body( "status", describedAs( "paused session completes", equalTo( "COMPLETED" ) ) )
+                 // The database rejects a finished row that still claims an open pause, so this
+                 // being null is the schema agreeing, not just the DTO.
+-                .body( "pausedAt", nullValue() )
+-                .body( "endedAt", notNullValue() )
+-                .body( "elapsedSeconds", greaterThanOrEqualTo( 0 ) );
++                .body( "pausedAt", describedAs( "completion clears the open pause", nullValue() ) )
++                .body( "endedAt", describedAs( "completion stamps the end time", notNullValue() ) )
++                .body( "elapsedSeconds", describedAs( "elapsed time is nonnegative", greaterThanOrEqualTo( 0 ) ) );
+     }
+ 
+ 
+@@ -368,7 +369,7 @@
+                 .post( SESSIONS_URL + "/" + sessionId + "/resume" )
+                 .then()
+                 .statusCode( 409 )
+-                .body( "message", containsStringIgnoringCase( "already running" ) );
++                .body( "message", describedAs( "resume conflict explains the session is running", containsStringIgnoringCase( "already running" ) ) );
+ 
+         api( user.getToken() )
+                 .when()
+@@ -381,7 +382,7 @@
+                 .post( SESSIONS_URL + "/" + sessionId + "/pause" )
+                 .then()
+                 .statusCode( 409 )
+-                .body( "message", containsStringIgnoringCase( "already paused" ) );
++                .body( "message", describedAs( "pause conflict explains the session is paused", containsStringIgnoringCase( "already paused" ) ) );
+     }
+ 
+ 

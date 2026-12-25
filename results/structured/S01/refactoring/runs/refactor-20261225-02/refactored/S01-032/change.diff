@@ -1,0 +1,37 @@
+--- original
++++ refactored
+@@ -33,11 +33,12 @@
+     void missingAccountReportsNotFoundWithoutIssuingReset() {
+         when(accounts.byEmail(EMAIL)).thenReturn(Optional.empty());
+ 
+-        var error = assertThrows(IdentityException.class, () -> identity.requestPasswordReset(EMAIL));
++        var error = assertThrows(IdentityException.class, () -> identity.requestPasswordReset(EMAIL),
++            "Missing accounts must be rejected");
+ 
+-        assertEquals(404, error.status());
+-        assertEquals("ACCOUNT_NOT_FOUND", error.code());
+-        assertEquals("This account does not exist.", error.getMessage());
++        assertEquals(404, error.status(), "Missing account status");
++        assertEquals("ACCOUNT_NOT_FOUND", error.code(), "Missing account error code");
++        assertEquals("This account does not exist.", error.getMessage(), "Missing account message");
+         verifyNoReset();
+     }
+ 
+@@ -46,11 +47,13 @@
+     void inactiveAccountMustContactAdministrator(String status) {
+         when(accounts.byEmail(EMAIL)).thenReturn(Optional.of(account(status)));
+ 
+-        var error = assertThrows(IdentityException.class, () -> identity.requestPasswordReset(EMAIL));
++        var error = assertThrows(IdentityException.class, () -> identity.requestPasswordReset(EMAIL),
++            "Inactive accounts must be rejected");
+ 
+-        assertEquals(403, error.status());
+-        assertEquals("ACCOUNT_UNAVAILABLE", error.code());
+-        assertEquals("This account is not active. Please contact an administrator.", error.getMessage());
++        assertEquals(403, error.status(), "Inactive account status");
++        assertEquals("ACCOUNT_UNAVAILABLE", error.code(), "Inactive account error code");
++        assertEquals("This account is not active. Please contact an administrator.", error.getMessage(),
++            "Inactive account message");
+         verifyNoReset();
+     }
+ 

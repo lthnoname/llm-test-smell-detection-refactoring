@@ -1,0 +1,49 @@
+--- original
++++ refactored
+@@ -110,10 +110,10 @@
+         ReadingResponse response = readingService.open( reader, 5L );
+ 
+         verify( readingSessionRepository ).insertIfAbsent( 1L, 5L, NOW );
+-        assertThat( existing.getLastHeartbeatAt() ).isEqualTo( NOW );
+-        assertThat( response.getActiveSeconds() ).isZero();
+-        assertThat( response.getSecondsRequiredToComplete() ).isEqualTo( 60L );
+-        assertThat( response.getHeartbeatIntervalSeconds() ).isEqualTo( 15 );
++        assertThat( existing.getLastHeartbeatAt() ).as( "resumed heartbeat timestamp" ).isEqualTo( NOW );
++        assertThat( response.getActiveSeconds() ).as( "credited seconds on resume" ).isZero();
++        assertThat( response.getSecondsRequiredToComplete() ).as( "required reading seconds" ).isEqualTo( 60L );
++        assertThat( response.getHeartbeatIntervalSeconds() ).as( "heartbeat interval" ).isEqualTo( 15 );
+     }
+ 
+ 
+@@ -130,8 +130,8 @@
+         ReadingResponse response =
+                 readingService.heartbeat( reader, 10L, HeartbeatRequest.builder().scrollPercent( 40 ).build() );
+ 
+-        assertThat( response.getActiveSeconds() ).isEqualTo( 12L );
+-        assertThat( response.getMaxScrollPercent() ).isEqualTo( 40 );
++        assertThat( response.getActiveSeconds() ).as( "server-credited seconds" ).isEqualTo( 12L );
++        assertThat( response.getMaxScrollPercent() ).as( "recorded scroll percentage" ).isEqualTo( 40 );
+     }
+ 
+ 
+@@ -147,7 +147,7 @@
+                 reader, 10L, HeartbeatRequest.builder().scrollPercent( 100 ).build() ) )
+                 .isInstanceOf( NotFoundException.class );
+ 
+-        assertThat( theirs.getActiveMillis() ).isZero();
++        assertThat( theirs.getActiveMillis() ).as( "another reader's session remains uncredited" ).isZero();
+         verify( readingSessionRepository, never() ).save( any() );
+     }
+ 
+@@ -183,8 +183,8 @@
+         ReadingResponse response =
+                 readingService.heartbeat( reader, 10L, HeartbeatRequest.builder().build() );
+ 
+-        assertThat( response.getEngagementCheck().getToken() ).isEqualTo( "token" );
+-        assertThat( response.getEngagementCheck().getSecondsRemaining() ).isEqualTo( 18L );
+-        assertThat( response.getTimerPaused() ).isFalse();
++        assertThat( response.getEngagementCheck().getToken() ).as( "pending check token" ).isEqualTo( "token" );
++        assertThat( response.getEngagementCheck().getSecondsRemaining() ).as( "time left to answer" ).isEqualTo( 18L );
++        assertThat( response.getTimerPaused() ).as( "timer while check is pending" ).isFalse();
+     }
+ }

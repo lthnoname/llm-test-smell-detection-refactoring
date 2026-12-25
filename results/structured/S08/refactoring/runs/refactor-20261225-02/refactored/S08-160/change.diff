@@ -1,0 +1,22 @@
+--- original
++++ refactored
+@@ -42,10 +42,15 @@
+                         .header(HttpHeaders.AUTHORIZATION, "Bearer " + token)
+                         .contentType(MediaType.APPLICATION_JSON)
+                         .content("{}"))
+-                .andExpect(status().isBadRequest())
+-                .andExpect(jsonPath("$.code").value(1))
+-                .andExpect(jsonPath("$.message").value("Validation failed"))
+-                .andExpect(jsonPath("$.data").isMap());
++                .andExpect(checked("Invalid product should return bad request", status().isBadRequest()))
++                .andExpect(checked("Validation response code should be 1", jsonPath("$.code").value(1)))
++                .andExpect(checked("Response should report validation failure", jsonPath("$.message").value("Validation failed")))
++                .andExpect(checked("Validation details should be a map", jsonPath("$.data").isMap()));
++    }
++
++    private static org.springframework.test.web.servlet.ResultMatcher checked(
++            String message, org.springframework.test.web.servlet.ResultMatcher matcher) {
++        return result -> org.junit.jupiter.api.Assertions.assertDoesNotThrow(() -> matcher.match(result), message);
+     }
+ 
+     private String loginAndGetToken(String username, String password) throws Exception {

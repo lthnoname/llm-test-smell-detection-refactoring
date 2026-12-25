@@ -1,0 +1,59 @@
+--- original
++++ refactored
+@@ -108,8 +108,10 @@
+ 
+         AuthResponse user = registerAndLogIn( "blogkeyword" );
+ 
+-        assertThat( slugsFor( user.getToken(), "?keyword=BREAKS" ) ).containsExactly( BREAKS_POST );
+-        assertThat( slugsFor( user.getToken(), "?keyword=100%25" ) ).isEmpty();
++        assertThat( slugsFor( user.getToken(), "?keyword=BREAKS" ) )
++                .as( "BREAKS keyword matches the breaks post" ).containsExactly( BREAKS_POST );
++        assertThat( slugsFor( user.getToken(), "?keyword=100%25" ) )
++                .as( "literal percentage keyword has no matches" ).isEmpty();
+     }
+ 
+ 
+@@ -168,22 +170,27 @@
+         String token = user.getToken();
+ 
+         JsonPath finished = readFor( token, BREAKS_POST, 100 );
+-        assertThat( finished.getBoolean( "completed" ) ).isTrue();
++        assertThat( finished.getBoolean( "completed" ) )
++                .as( "breaks post is completed" ).isTrue();
+ 
+         // Opened and credited, but scrolled only a little way down.
+         long started = open( token, postIdOf( token, NEWEST_POST ) ).getLong( "id" );
+         Thread.sleep( ONE_SECOND_AND_A_BIT );
+         heartbeat( token, started, 10 );
+ 
+-        assertThat( slugsFor( token, "?progress=FINISHED" ) ).containsExactly( BREAKS_POST );
+-        assertThat( slugsFor( token, "?progress=IN_PROGRESS" ) ).containsExactly( NEWEST_POST );
++        assertThat( slugsFor( token, "?progress=FINISHED" ) )
++                .as( "finished posts" ).containsExactly( BREAKS_POST );
++        assertThat( slugsFor( token, "?progress=IN_PROGRESS" ) )
++                .as( "in-progress posts" ).containsExactly( NEWEST_POST );
+         assertThat( slugsFor( token, "?progress=UNREAD" ) )
++                .as( "unread posts for the current reader" )
+                 .hasSize( 2 )
+                 .doesNotContain( BREAKS_POST, NEWEST_POST );
+ 
+         // And somebody else's reading does not leak into a new reader's filter.
+         AuthResponse newcomer = registerAndLogIn( "blogfilternew" );
+-        assertThat( slugsFor( newcomer.getToken(), "?progress=UNREAD" ) ).hasSize( 4 );
++        assertThat( slugsFor( newcomer.getToken(), "?progress=UNREAD" ) )
++                .as( "all posts are unread for a new reader" ).hasSize( 4 );
+     }
+ 
+ 
+@@ -247,8 +254,9 @@
+         long readingId = afterReading.getLong( "id" );
+         String checkToken = afterReading.getString( "engagementCheck.token" );
+ 
+-        assertThat( checkToken ).isNotBlank();
+-        assertThat( afterReading.getInt( "engagementCheck.secondsRemaining" ) ).isPositive();
++        assertThat( checkToken ).as( "issued engagement check token" ).isNotBlank();
++        assertThat( afterReading.getInt( "engagementCheck.secondsRemaining" ) )
++                .as( "engagement check time remaining" ).isPositive();
+ 
+         api( user.getToken() )
+                 .body( "{ \"token\": \"not-the-token\" }" )

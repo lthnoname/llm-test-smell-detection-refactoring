@@ -1,0 +1,33 @@
+--- original
++++ refactored
+@@ -51,6 +51,17 @@
+             .setControllerAdvice(new ExceptionControllerAdvice()).build();
+     }
+ 
++    private static org.springframework.test.web.servlet.ResultMatcher withMessage(
++            String message, org.springframework.test.web.servlet.ResultMatcher matcher) {
++        return result -> {
++            try {
++                matcher.match(result);
++            } catch (AssertionError error) {
++                throw new AssertionError(message, error);
++            }
++        };
++    }
++
+     private ResultActions postUser(User user) throws Exception {
+         ObjectMapper mapper = new ObjectMapper();
+         String newUserAsJSON = mapper.writeValueAsString(userMapper.toUserDto(user));
+@@ -79,9 +90,9 @@
+         user.setPassword("password");
+         user.setEnabled(true);
+         user.addRole(name);
+-        postUser(user).andExpect(status().isBadRequest())
+-            .andExpect(jsonPath("$.title").value("MethodArgumentNotValidException"))
+-            .andExpect(jsonPath("$.schemaValidationErrors[0].field").value("roles[0].name"));
++        postUser(user).andExpect(withMessage("Invalid role should return 400", status().isBadRequest()))
++            .andExpect(withMessage("Validation exception title", jsonPath("$.title").value("MethodArgumentNotValidException")))
++            .andExpect(withMessage("Invalid role field", jsonPath("$.schemaValidationErrors[0].field").value("roles[0].name")));
+     }
+ 
+     @Test

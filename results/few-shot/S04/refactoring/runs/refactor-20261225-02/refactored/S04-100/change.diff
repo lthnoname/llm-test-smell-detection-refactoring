@@ -1,0 +1,14 @@
+--- original
++++ refactored
+@@ -51,9 +51,9 @@
+     commentRepository.save(comment);
+ 
+     Optional<CommentData> optional = commentQueryService.findById(comment.getId(), user);
+-    Assertions.assertTrue(optional.isPresent());
++    Assertions.assertTrue(optional.isPresent(), "Comment must be present");
+     CommentData commentData = optional.get();
+-    Assertions.assertEquals(commentData.getProfileData().getUsername(), user.getUsername());
++    Assertions.assertEquals(commentData.getProfileData().getUsername(), user.getUsername(), "Comment author username must match the user");
+   }
+ 
+   @Test

@@ -1,0 +1,80 @@
+--- original
++++ refactored
+@@ -2,6 +2,7 @@
+ 
+ import static io.restassured.module.mockmvc.RestAssuredMockMvc.given;
+ import static org.hamcrest.core.IsEqual.equalTo;
++import static org.junit.jupiter.api.Assertions.assertEquals;
+ import static org.mockito.ArgumentMatchers.any;
+ import static org.mockito.ArgumentMatchers.eq;
+ import static org.mockito.Mockito.verify;
+@@ -75,18 +76,22 @@
+ 
+     Map<String, Object> param = prepareRegisterParameter(email, username);
+ 
+-    given()
+-        .contentType("application/json")
+-        .body(param)
+-        .when()
+-        .post("/users")
+-        .then()
+-        .statusCode(201)
+-        .body("user.email", equalTo(email))
+-        .body("user.username", equalTo(username))
+-        .body("user.bio", equalTo(""))
+-        .body("user.image", equalTo(defaultAvatar))
+-        .body("user.token", equalTo("123"));
++    io.restassured.path.json.JsonPath response =
++        given()
++            .contentType("application/json")
++            .body(param)
++            .when()
++            .post("/users")
++            .then()
++            .statusCode(201)
++            .extract()
++            .response()
++            .jsonPath();
++    assertEquals(email, response.getString("user.email"), "User email");
++    assertEquals(username, response.getString("user.username"), "User username");
++    assertEquals("", response.getString("user.bio"), "User bio");
++    assertEquals(defaultAvatar, response.getString("user.image"), "User image");
++    assertEquals("123", response.getString("user.token"), "User token");
+ 
+     verify(userService).createUser(any());
+   }
+@@ -217,18 +222,22 @@
+           }
+         };
+ 
+-    given()
+-        .contentType("application/json")
+-        .body(param)
+-        .when()
+-        .post("/users/login")
+-        .then()
+-        .statusCode(200)
+-        .body("user.email", equalTo(email))
+-        .body("user.username", equalTo(username))
+-        .body("user.bio", equalTo(""))
+-        .body("user.image", equalTo(defaultAvatar))
+-        .body("user.token", equalTo("123"));
++    io.restassured.path.json.JsonPath response =
++        given()
++            .contentType("application/json")
++            .body(param)
++            .when()
++            .post("/users/login")
++            .then()
++            .statusCode(200)
++            .extract()
++            .response()
++            .jsonPath();
++    assertEquals(email, response.getString("user.email"), "User email");
++    assertEquals(username, response.getString("user.username"), "User username");
++    assertEquals("", response.getString("user.bio"), "User bio");
++    assertEquals(defaultAvatar, response.getString("user.image"), "User image");
++    assertEquals("123", response.getString("user.token"), "User token");
+     ;
+   }
+ 

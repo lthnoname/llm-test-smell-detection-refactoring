@@ -1,0 +1,88 @@
+{
+  "cases": [
+    {
+      "case_id": "S03-072",
+      "status": "refactored",
+      "edits": [
+        {
+          "old_text": "        assertThat( slugsFor( user.getToken(), \"?keyword=BREAKS\" ) ).containsExactly( BREAKS_POST );\n        assertThat( slugsFor( user.getToken(), \"?keyword=100%25\" ) ).isEmpty();",
+          "new_text": "        assertThat( slugsFor( user.getToken(), \"?keyword=BREAKS\" ) )\n                .as( \"BREAKS keyword matches the breaks post\" ).containsExactly( BREAKS_POST );\n        assertThat( slugsFor( user.getToken(), \"?keyword=100%25\" ) )\n                .as( \"literal percentage keyword has no matches\" ).isEmpty();",
+          "replace_all": false
+        },
+        {
+          "old_text": "        assertThat( finished.getBoolean( \"completed\" ) ).isTrue();",
+          "new_text": "        assertThat( finished.getBoolean( \"completed\" ) )\n                .as( \"breaks post is completed\" ).isTrue();",
+          "replace_all": false
+        },
+        {
+          "old_text": "        assertThat( slugsFor( token, \"?progress=FINISHED\" ) ).containsExactly( BREAKS_POST );\n        assertThat( slugsFor( token, \"?progress=IN_PROGRESS\" ) ).containsExactly( NEWEST_POST );\n        assertThat( slugsFor( token, \"?progress=UNREAD\" ) )\n                .hasSize( 2 )",
+          "new_text": "        assertThat( slugsFor( token, \"?progress=FINISHED\" ) )\n                .as( \"finished posts\" ).containsExactly( BREAKS_POST );\n        assertThat( slugsFor( token, \"?progress=IN_PROGRESS\" ) )\n                .as( \"in-progress posts\" ).containsExactly( NEWEST_POST );\n        assertThat( slugsFor( token, \"?progress=UNREAD\" ) )\n                .as( \"unread posts for the current reader\" )\n                .hasSize( 2 )",
+          "replace_all": false
+        },
+        {
+          "old_text": "        assertThat( slugsFor( newcomer.getToken(), \"?progress=UNREAD\" ) ).hasSize( 4 );",
+          "new_text": "        assertThat( slugsFor( newcomer.getToken(), \"?progress=UNREAD\" ) )\n                .as( \"all posts are unread for a new reader\" ).hasSize( 4 );",
+          "replace_all": false
+        },
+        {
+          "old_text": "        assertThat( checkToken ).isNotBlank();\n        assertThat( afterReading.getInt( \"engagementCheck.secondsRemaining\" ) ).isPositive();",
+          "new_text": "        assertThat( checkToken ).as( \"issued engagement check token\" ).isNotBlank();\n        assertThat( afterReading.getInt( \"engagementCheck.secondsRemaining\" ) )\n                .as( \"engagement check time remaining\" ).isPositive();",
+          "replace_all": false
+        }
+      ]
+    ,
+    "summary": "Added individual AssertJ diagnostics. REST assertions retain their existing response-field and status diagnostics."
+  },
+  {
+    "case_id": "S03-073",
+    "status": "refactored",
+    "edits": [
+      {
+        "old_text": "    private static final String BREAKS_POST = \"taking-breaks-seriously\";",
+        "new_text": "    private static final String BREAKS_POST = \"taking-breaks-seriously\";\n\n    private static final int SEEDED_POST_COUNT = 4;\n    private static final int UNREAD_POST_COUNT_AFTER_TWO_READS = 2;\n    private static final int MINIMUM_POST_WORD_COUNT = 100;\n    private static final int FULL_SCROLL_PERCENT = 100;\n    private static final int PARTIAL_SCROLL_PERCENT = 10;\n    private static final int ENGAGEMENT_SCROLL_PERCENT = 30;",
+        "replace_all": false
+      },
+      {
+        "old_text": ".body( \"totalElements\", equalTo( 4 ) )",
+        "new_text": ".body( \"totalElements\", equalTo( SEEDED_POST_COUNT ) )",
+        "replace_all": false
+      },
+      {
+        "old_text": ".body( \"wordCount\", greaterThanOrEqualTo( 100 ) );",
+        "new_text": ".body( \"wordCount\", greaterThanOrEqualTo( MINIMUM_POST_WORD_COUNT ) );",
+        "replace_all": false
+      },
+      {
+        "old_text": "readFor( token, BREAKS_POST, 100 )",
+        "new_text": "readFor( token, BREAKS_POST, FULL_SCROLL_PERCENT )",
+        "replace_all": false
+      },
+      {
+        "old_text": "heartbeat( token, started, 10 );",
+        "new_text": "heartbeat( token, started, PARTIAL_SCROLL_PERCENT );",
+        "replace_all": false
+      },
+      {
+        "old_text": "                .hasSize( 2 )\n                .doesNotContain( BREAKS_POST, NEWEST_POST );",
+        "new_text": "                .hasSize( UNREAD_POST_COUNT_AFTER_TWO_READS )\n                .doesNotContain( BREAKS_POST, NEWEST_POST );",
+        "replace_all": false
+      },
+      {
+        "old_text": "assertThat( slugsFor( newcomer.getToken(), \"?progress=UNREAD\" ) ).hasSize( 4 );",
+        "new_text": "assertThat( slugsFor( newcomer.getToken(), \"?progress=UNREAD\" ) ).hasSize( SEEDED_POST_COUNT );",
+        "replace_all": false
+      },
+      {
+        "old_text": "readFor( user.getToken(), NEWEST_POST, 30 )",
+        "new_text": "readFor( user.getToken(), NEWEST_POST, ENGAGEMENT_SCROLL_PERCENT )",
+        "replace_all": false
+      },
+      {
+        "old_text": "readFor( user.getToken(), BREAKS_POST, 100 )",
+        "new_text": "readFor( user.getToken(), BREAKS_POST, FULL_SCROLL_PERCENT )",
+        "replace_all": false
+      }
+    ],
+    "summary": "Named numeric test values outside strings. String payloads, standard statuses and excluded literals remain unchanged."
+  }
+]}

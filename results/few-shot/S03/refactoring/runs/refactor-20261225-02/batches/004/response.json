@@ -1,0 +1,97 @@
+{
+  "cases": [
+    {
+      "case_id": "S03-075",
+      "status": "refactored",
+      "edits": [
+        {
+          "old_text": "class SessionIT extends BaseIT {",
+          "new_text": "class SessionIT extends BaseIT {\n\n    private static final int WORK_DURATION_SECONDS = 1500;\n    private static final int SHORT_BREAK_DURATION_SECONDS = 300;",
+          "replace_all": false
+        },
+        {
+          "old_text": "\"WORK\", 1500",
+          "new_text": "\"WORK\", WORK_DURATION_SECONDS",
+          "replace_all": true
+        },
+        {
+          "old_text": "\"SHORT_BREAK\", 300",
+          "new_text": "\"SHORT_BREAK\", SHORT_BREAK_DURATION_SECONDS",
+          "replace_all": true
+        }
+      ]
+   ,
+      "summary": "Named Java duration arguments. Numeric values inside JSON text blocks remain unchanged because they are string contents."
+    },
+    {
+      "case_id": "S03-076",
+      "status": "refactored",
+      "edits": [
+        {
+          "old_text": "assertThat( calculator.calculate( Set.of(), TODAY ) ).isEqualTo( Streaks.none() );",
+          "new_text": "assertThat( calculator.calculate( Set.of(), TODAY ) ).as( \"Empty input streak\" ).isEqualTo( Streaks.none() );",
+          "replace_all": false
+        },
+        {
+          "old_text": "assertThat( calculator.calculate( null, TODAY ) ).isEqualTo( Streaks.none() );",
+          "new_text": "assertThat( calculator.calculate( null, TODAY ) ).as( \"Null input streak\" ).isEqualTo( Streaks.none() );",
+          "replace_all": false
+        },
+        {
+          "old_text": "assertThat( streaks.currentDays() )",
+          "new_text": "assertThat( streaks.currentDays() ).as( \"Current streak days\" )",
+          "replace_all": true
+        },
+        {
+          "old_text": "assertThat( streaks.longestDays() )",
+          "new_text": "assertThat( streaks.longestDays() ).as( \"Longest streak days\" )",
+          "replace_all": true
+        }
+      ]
+    ,
+      "summary": "Added AssertJ diagnostics while preserving every assertion."
+    },
+    {
+      "case_id": "S03-077",
+      "status": "refactored",
+      "edits": [
+        {
+          "old_text": "TODAY.minusDays( 2 )",
+          "new_text": "TWO_DAYS_AGO",
+          "replace_all": true
+        },
+        {
+          "old_text": "TODAY.minusDays( 3 )",
+          "new_text": "THREE_DAYS_AGO",
+          "replace_all": true
+        },
+        {
+          "old_text": ".isEqualTo( 2 )",
+          "new_text": ".isEqualTo( TWO_DAY_STREAK )",
+          "replace_all": true
+        },
+        {
+          "old_text": ".isEqualTo( 3 )",
+          "new_text": ".isEqualTo( THREE_DAY_STREAK )",
+          "replace_all": true
+        },
+        {
+          "old_text": ".isEqualTo( 4 )",
+          "new_text": ".isEqualTo( FOUR_DAY_STREAK )",
+          "replace_all": true
+        },
+        {
+          "old_text": "    private static final LocalDate TODAY = LocalDate.of( 2026, 9, 8 );",
+          "new_text": "    private static final LocalDate TODAY = LocalDate.of( 2026, 9, 8 );\n    private static final LocalDate TWO_DAYS_AGO = TODAY.minusDays( 2 );\n    private static final LocalDate THREE_DAYS_AGO = TODAY.minusDays( 3 );\n    private static final int TWO_DAY_STREAK = 2;\n    private static final int THREE_DAY_STREAK = 3;\n    private static final int FOUR_DAY_STREAK = 4;",
+          "replace_all": false
+        },
+        {
+          "old_text": "        List<LocalDate> days = List.of(\n                TODAY.minusDays( 10 ),\n                TODAY.minusDays( 9 ),\n                TODAY.minusDays( 8 ),\n                TODAY.minusDays( 7 ),",
+          "new_text": "        int olderRunStartDaysAgo = 10;\n        LocalDate olderRunStart = TODAY.minusDays( olderRunStartDaysAgo );\n        LocalDate olderRunSecondDay = olderRunStart.plusDays( 1 );\n        LocalDate olderRunThirdDay = olderRunSecondDay.plusDays( 1 );\n        LocalDate olderRunLastDay = olderRunThirdDay.plusDays( 1 );\n\n        List<LocalDate> days = List.of(\n                olderRunStart,\n                olderRunSecondDay,\n                olderRunThirdDay,\n                olderRunLastDay,",
+          "replace_all": false
+        }
+      ],
+      "summary": "Named streak lengths and relative date fixtures. The fixed calendar dates remain unchanged."
+    }
+  ]
+}

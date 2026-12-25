@@ -1,0 +1,39 @@
+--- original
++++ refactored
+@@ -32,6 +32,9 @@
+ 
+ @ExtendWith(MockitoExtension.class)
+ public class UserServiceImplTest {
++	private static final long SECOND_USER_ID = 2L;
++	private static final long SAVED_USER_ID = 3L;
++	private static final int EXPECTED_USER_COUNT = 2;
+ 	@Mock
+ 	private UserRepository userRepo;
+ 	
+@@ -60,7 +63,7 @@
+         user1.setActive(true);
+ 		
+         user2 = new User();
+-        user2.setId(2L);
++        user2.setId(SECOND_USER_ID);
+ 		user2.setUserId("U0002");
+ 		user2.setEmail("peter@example.com");
+ 		user2.setPassword("$2a$10$encryptedPassword");
+@@ -84,7 +87,7 @@
+ 	@Test
+ 	public void registerUser_ShouldSuccess() {
+ 		User savedUser = new User();
+-		savedUser.setId(3L);
++		savedUser.setId(SAVED_USER_ID);
+ 		savedUser.setUserId("U0003");
+ 		savedUser.setEmail("alice@example.com");
+ 		savedUser.setPassword("$2a$10$encryptedPassword");
+@@ -134,7 +137,7 @@
+ 		List<UserResponseDTO> res = userServ.getAllUsers();
+ 		
+ 		assertNotNull(res);
+-		assertEquals(2, res.size());
++		assertEquals(EXPECTED_USER_COUNT, res.size());
+ 		assertEquals("U0001", res.get(0).getUserId());
+ 		assertEquals("U0002", res.get(1).getUserId());
+ 		

@@ -1,0 +1,52 @@
+--- original
++++ refactored
+@@ -110,10 +110,10 @@
+         ReadingResponse response = readingService.open( reader, 5L );
+ 
+         verify( readingSessionRepository ).insertIfAbsent( 1L, 5L, NOW );
+-        assertThat( existing.getLastHeartbeatAt() ).isEqualTo( NOW );
+-        assertThat( response.getActiveSeconds() ).isZero();
+-        assertThat( response.getSecondsRequiredToComplete() ).isEqualTo( 60L );
+-        assertThat( response.getHeartbeatIntervalSeconds() ).isEqualTo( 15 );
++        assertThat( existing.getLastHeartbeatAt() ).as( "Resumed heartbeat timestamp" ).isEqualTo( NOW );
++        assertThat( response.getActiveSeconds() ).as( "Opening credits no reading time" ).isZero();
++        assertThat( response.getSecondsRequiredToComplete() ).as( "Required reading time in seconds" ).isEqualTo( 60L );
++        assertThat( response.getHeartbeatIntervalSeconds() ).as( "Heartbeat interval in seconds" ).isEqualTo( 15 );
+     }
+ 
+ 
+@@ -130,8 +130,8 @@
+         ReadingResponse response =
+                 readingService.heartbeat( reader, 10L, HeartbeatRequest.builder().scrollPercent( 40 ).build() );
+ 
+-        assertThat( response.getActiveSeconds() ).isEqualTo( 12L );
+-        assertThat( response.getMaxScrollPercent() ).isEqualTo( 40 );
++        assertThat( response.getActiveSeconds() ).as( "Server-clock reading credit" ).isEqualTo( 12L );
++        assertThat( response.getMaxScrollPercent() ).as( "Recorded scroll percentage" ).isEqualTo( 40 );
+     }
+ 
+ 
+@@ -145,9 +145,10 @@
+ 
+         assertThatThrownBy( () -> readingService.heartbeat(
+                 reader, 10L, HeartbeatRequest.builder().scrollPercent( 100 ).build() ) )
++                .as( "Another reader's session is reported missing" )
+                 .isInstanceOf( NotFoundException.class );
+ 
+-        assertThat( theirs.getActiveMillis() ).isZero();
++        assertThat( theirs.getActiveMillis() ).as( "Another reader's session receives no credit" ).isZero();
+         verify( readingSessionRepository, never() ).save( any() );
+     }
+ 
+@@ -183,8 +184,8 @@
+         ReadingResponse response =
+                 readingService.heartbeat( reader, 10L, HeartbeatRequest.builder().build() );
+ 
+-        assertThat( response.getEngagementCheck().getToken() ).isEqualTo( "token" );
+-        assertThat( response.getEngagementCheck().getSecondsRemaining() ).isEqualTo( 18L );
+-        assertThat( response.getTimerPaused() ).isFalse();
++        assertThat( response.getEngagementCheck().getToken() ).as( "Pending check token" ).isEqualTo( "token" );
++        assertThat( response.getEngagementCheck().getSecondsRemaining() ).as( "Time left to answer the check" ).isEqualTo( 18L );
++        assertThat( response.getTimerPaused() ).as( "Timer remains running while the check is pending" ).isFalse();
+     }
+ }

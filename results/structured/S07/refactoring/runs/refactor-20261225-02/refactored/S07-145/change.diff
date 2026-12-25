@@ -1,0 +1,85 @@
+--- original
++++ refactored
+@@ -65,6 +65,17 @@
+ 
+     private List<Vet> vets;
+ 
++    private static org.springframework.test.web.servlet.ResultMatcher expectWithMessage(
++            String message, org.springframework.test.web.servlet.ResultMatcher matcher) {
++        return result -> {
++            try {
++                matcher.match(result);
++            } catch (AssertionError error) {
++                throw new AssertionError(message, error);
++            }
++        };
++    }
++
+     @BeforeEach
+     void initVets(){
+         this.mockMvc = MockMvcBuilders.standaloneSetup(vetRestControllerV1)
+@@ -98,10 +109,10 @@
+     	given(this.clinicService.findVetById(1)).willReturn(vets.get(0));
+         this.mockMvc.perform(get("/api/vets/1")
+         	.accept(MediaType.APPLICATION_JSON_VALUE))
+-            .andExpect(status().isOk())
+-            .andExpect(content().contentType("application/json"))
+-            .andExpect(jsonPath("$.id").value(1))
+-            .andExpect(jsonPath("$.firstName").value("James"));
++            .andExpect(expectWithMessage("Vet response status should be OK", status().isOk()))
++            .andExpect(expectWithMessage("Vet response content type should be JSON", content().contentType("application/json")))
++            .andExpect(expectWithMessage("Vet ID should match", jsonPath("$.id").value(1)))
++            .andExpect(expectWithMessage("Vet first name should match", jsonPath("$.firstName").value("James")));
+     }
+ 
+     @Test
+@@ -119,12 +130,12 @@
+     	given(this.clinicService.findAllVets()).willReturn(vets);
+         this.mockMvc.perform(get("/api/vets")
+         	.accept(MediaType.APPLICATION_JSON))
+-            .andExpect(status().isOk())
+-            .andExpect(content().contentType("application/json"))
+-            .andExpect(jsonPath("$.[0].id").value(1))
+-            .andExpect(jsonPath("$.[0].firstName").value("James"))
+-            .andExpect(jsonPath("$.[1].id").value(2))
+-            .andExpect(jsonPath("$.[1].firstName").value("Helen"));
++            .andExpect(expectWithMessage("Vet response status should be OK", status().isOk()))
++            .andExpect(expectWithMessage("Vet response content type should be JSON", content().contentType("application/json")))
++            .andExpect(expectWithMessage("First vet ID", jsonPath("$.[0].id").value(1)))
++            .andExpect(expectWithMessage("First vet name", jsonPath("$.[0].firstName").value("James")))
++            .andExpect(expectWithMessage("Second vet ID", jsonPath("$.[1].id").value(2)))
++            .andExpect(expectWithMessage("Second vet name", jsonPath("$.[1].firstName").value("Helen")));
+     }
+ 
+     @Test
+@@ -172,15 +183,15 @@
+         String newVetAsJSON = mapper.writeValueAsString(vetMapper.toVetDto(newVet));
+     	this.mockMvc.perform(put("/api/vets/1")
+     		.content(newVetAsJSON).accept(MediaType.APPLICATION_JSON_VALUE).contentType(MediaType.APPLICATION_JSON_VALUE))
+-        	.andExpect(content().contentType("application/json"))
+-        	.andExpect(status().isNoContent());
++        	.andExpect(expectWithMessage("Vet response content type should be JSON", content().contentType("application/json")))
++        	.andExpect(expectWithMessage("Vet update should return no content", status().isNoContent()));
+ 
+     	this.mockMvc.perform(get("/api/vets/1")
+            	.accept(MediaType.APPLICATION_JSON).contentType(MediaType.APPLICATION_JSON_VALUE))
+-            .andExpect(status().isOk())
+-            .andExpect(content().contentType("application/json"))
+-            .andExpect(jsonPath("$.id").value(1))
+-            .andExpect(jsonPath("$.firstName").value("James"));
++            .andExpect(expectWithMessage("Vet response status should be OK", status().isOk()))
++            .andExpect(expectWithMessage("Vet response content type should be JSON", content().contentType("application/json")))
++            .andExpect(expectWithMessage("Vet ID should match", jsonPath("$.id").value(1)))
++            .andExpect(expectWithMessage("Vet first name should match", jsonPath("$.firstName").value("James")));
+ 
+     }
+ 
+@@ -205,7 +216,7 @@
+     	given(this.clinicService.findVetById(1)).willReturn(vets.get(0));
+     	this.mockMvc.perform(delete("/api/vets/1")
+     		.content(newVetAsJSON).accept(MediaType.APPLICATION_JSON_VALUE).contentType(MediaType.APPLICATION_JSON_VALUE))
+-        	.andExpect(status().isNoContent());
++        	.andExpect(expectWithMessage("Vet update should return no content", status().isNoContent()));
+     }
+ 
+     @Test

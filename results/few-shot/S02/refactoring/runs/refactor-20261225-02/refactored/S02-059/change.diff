@@ -1,0 +1,13 @@
+--- original
++++ refactored
+@@ -73,8 +73,8 @@
+ 		Recipient saved = recipientService.save("test", recipient);
+ 
+ 		verify(repository).save(recipient);
+-		assertNotNull(saved.getScheduledNotifications().get(NotificationType.REMIND).getLastNotified());
+-		assertEquals("test", saved.getAccountName());
++		assertNotNull("Saved reminder should have a notification date", saved.getScheduledNotifications().get(NotificationType.REMIND).getLastNotified());
++		assertEquals("Saved account name should match", "test", saved.getAccountName());
+ 	}
+ 
+ 	@Test

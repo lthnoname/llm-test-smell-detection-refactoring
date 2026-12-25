@@ -1,0 +1,32 @@
+--- original
++++ refactored
+@@ -76,22 +76,26 @@
+ 	@Test
+ 	public void shouldSaveChangesWhenUpdatedAccountGiven() {
+ 
++		final int groceryAmount = 10;
++		final int salaryAmount = 9100;
++		final int savingAmount = 1500;
++
+ 		Item grocery = new Item();
+ 		grocery.setTitle("Grocery");
+-		grocery.setAmount(new BigDecimal(10));
++		grocery.setAmount(new BigDecimal(groceryAmount));
+ 		grocery.setCurrency(Currency.USD);
+ 		grocery.setPeriod(TimePeriod.DAY);
+ 		grocery.setIcon("meal");
+ 
+ 		Item salary = new Item();
+ 		salary.setTitle("Salary");
+-		salary.setAmount(new BigDecimal(9100));
++		salary.setAmount(new BigDecimal(salaryAmount));
+ 		salary.setCurrency(Currency.USD);
+ 		salary.setPeriod(TimePeriod.MONTH);
+ 		salary.setIcon("wallet");
+ 
+ 		Saving saving = new Saving();
+-		saving.setAmount(new BigDecimal(1500));
++		saving.setAmount(new BigDecimal(savingAmount));
+ 		saving.setCurrency(Currency.USD);
+ 		saving.setInterest(new BigDecimal("3.32"));
+ 		saving.setDeposit(true);

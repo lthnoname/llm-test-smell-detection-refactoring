@@ -1,0 +1,22 @@
+--- original
++++ refactored
+@@ -14,7 +14,7 @@
+ 
+     @Test void uploadUsesGeneratedObjectNameAndReturnsStoredPublicUrl() {
+         when(storage.put(anyString(), same(png), eq("image/png"))).thenReturn("https://project.example/poster.png");
+-        assertEquals("https://project.example/poster.png", posters.upload(png, "image/png").posterUrl());
++        assertEquals("https://project.example/poster.png", posters.upload(png, "image/png").posterUrl(), "Upload returns the stored public URL");
+         verify(storage).put(matches("[a-f0-9-]{36}\\.png"), same(png), eq("image/png"));
+     }
+     @Test void supportsJpegAndWebpBySignatureWithoutTrustingTheFilename() {
+@@ -25,8 +25,8 @@
+     }
+     @Test void rejectsEmptyOversizedSvgAndSpoofedImageContentWithoutUploading() {
+         for (byte[] image : new byte[][] {null, {}, new byte[MoviePosters.MAX_BYTES + 1], "<svg onload='alert(1)'/>".getBytes(StandardCharsets.UTF_8)})
+-            assertThrows(MoviePosters.InvalidPoster.class, () -> posters.upload(image, "image/png"));
+-        assertThrows(MoviePosters.InvalidPoster.class, () -> posters.upload(png, "image/jpeg"));
++            assertThrows(MoviePosters.InvalidPoster.class, () -> posters.upload(image, "image/png"), "Invalid PNG content must be rejected");
++        assertThrows(MoviePosters.InvalidPoster.class, () -> posters.upload(png, "image/jpeg"), "Mismatched image type must be rejected");
+         verifyNoInteractions(storage);
+     }
+ }

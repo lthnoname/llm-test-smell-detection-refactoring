@@ -1,0 +1,85 @@
+--- original
++++ refactored
+@@ -2,6 +2,7 @@
+ 
+ import static org.assertj.core.api.Assertions.assertThat;
+ import static org.hamcrest.Matchers.containsInAnyOrder;
++import static org.hamcrest.Matchers.describedAs;
+ import static org.hamcrest.Matchers.equalTo;
+ import static org.hamcrest.Matchers.notNullValue;
+ import static org.hamcrest.Matchers.nullValue;
+@@ -23,9 +24,9 @@
+ 
+         AuthResponse response = registerAndLogIn( "register" );
+ 
+-        assertThat( response.getToken() ).isNotBlank();
+-        assertThat( response.getUserId() ).isNotNull();
+-        assertThat( response.getExpiresInSeconds() ).isPositive();
++        assertThat( response.getToken() ).as( "Registration token" ).isNotBlank();
++        assertThat( response.getUserId() ).as( "Registered user ID" ).isNotNull();
++        assertThat( response.getExpiresInSeconds() ).as( "Token lifetime in seconds" ).isPositive();
+ 
+         // The token works on a protected endpoint straight away - no activation step.
+         api( response.getToken() )
+@@ -50,8 +51,8 @@
+                 .post( REGISTER_URL )
+                 .then()
+                 .statusCode( 201 )
+-                .body( "passwordHash", nullValue() )
+-                .body( "password", nullValue() );
++                .body( "passwordHash", describedAs( "Password hash must not be returned", nullValue() ) )
++                .body( "password", describedAs( "Password must not be returned", nullValue() ) );
+     }
+ 
+ 
+@@ -98,8 +99,8 @@
+                 .post( REGISTER_URL )
+                 .then()
+                 .statusCode( 400 )
+-                .body( "fieldErrors.field", containsInAnyOrder(
+-                        "email", "password", "displayName" ) );
++                .body( "fieldErrors.field", describedAs( "Malformed body should identify all invalid fields",
++                        containsInAnyOrder( "email", "password", "displayName" ) ) );
+     }
+ 
+ 
+@@ -117,7 +118,7 @@
+                 .post( REGISTER_URL )
+                 .then()
+                 .statusCode( 422 )
+-                .body( "fieldErrors[0].field", equalTo( "password" ) );
++                .body( "fieldErrors[0].field", describedAs( "Short password error should identify password", equalTo( "password" ) ) );
+     }
+ 
+ 
+@@ -129,8 +130,8 @@
+ 
+         AuthResponse loggedIn = logIn( registered.getEmail(), VALID_PASSWORD );
+ 
+-        assertThat( loggedIn.getToken() ).isNotBlank();
+-        assertThat( loggedIn.getUserId() ).isEqualTo( registered.getUserId() );
++        assertThat( loggedIn.getToken() ).as( "Login token" ).isNotBlank();
++        assertThat( loggedIn.getUserId() ).as( "Login user ID should match registration" ).isEqualTo( registered.getUserId() );
+     }
+ 
+ 
+@@ -166,7 +167,7 @@
+                         .jsonPath()
+                         .getString( "message" );
+ 
+-        assertThat( wrongPassword ).isEqualTo( unknownAccount );
++        assertThat( wrongPassword ).as( "Login errors should not reveal account existence" ).isEqualTo( unknownAccount );
+     }
+ 
+ 
+@@ -179,8 +180,8 @@
+                 .get( SESSIONS_URL )
+                 .then()
+                 .statusCode( 401 )
+-                .body( "message", notNullValue() )
+-                .body( "path", equalTo( SESSIONS_URL ) );
++                .body( "message", describedAs( "Unauthorized response should include a message", notNullValue() ) )
++                .body( "path", describedAs( "Unauthorized response should identify the requested path", equalTo( SESSIONS_URL ) ) );
+     }
+ 
+ 

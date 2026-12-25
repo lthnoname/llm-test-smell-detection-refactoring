@@ -1,0 +1,36 @@
+--- original
++++ refactored
+@@ -137,12 +137,12 @@
+ 		final BigDecimal expectedNormalizedVacationAmount = new BigDecimal("11.6361");
+ 		final BigDecimal expectedNormalizedGroceryAmount = new BigDecimal("6.25");
+ 
+-		assertEquals(dataPoint.getId().getAccount(), "test");
+-		assertEquals(dataPoint.getId().getDate(), Date.from(LocalDate.now().atStartOfDay().atZone(ZoneId.systemDefault()).toInstant()));
++		assertEquals("Saved account name must match", dataPoint.getId().getAccount(), "test");
++		assertEquals("Saved date must be the start of today", dataPoint.getId().getDate(), Date.from(LocalDate.now().atStartOfDay().atZone(ZoneId.systemDefault()).toInstant()));
+ 
+-		assertTrue(expectedExpensesAmount.compareTo(dataPoint.getStatistics().get(StatisticMetric.EXPENSES_AMOUNT)) == 0);
+-		assertTrue(expectedIncomesAmount.compareTo(dataPoint.getStatistics().get(StatisticMetric.INCOMES_AMOUNT)) == 0);
+-		assertTrue(expectedSavingAmount.compareTo(dataPoint.getStatistics().get(StatisticMetric.SAVING_AMOUNT)) == 0);
++		assertTrue("Total expenses must match", expectedExpensesAmount.compareTo(dataPoint.getStatistics().get(StatisticMetric.EXPENSES_AMOUNT)) == 0);
++		assertTrue("Total incomes must match", expectedIncomesAmount.compareTo(dataPoint.getStatistics().get(StatisticMetric.INCOMES_AMOUNT)) == 0);
++		assertTrue("Total savings must match", expectedSavingAmount.compareTo(dataPoint.getStatistics().get(StatisticMetric.SAVING_AMOUNT)) == 0);
+ 
+ 		ItemMetric salaryItemMetric = dataPoint.getIncomes().stream()
+ 				.filter(i -> i.getTitle().equals(salary.getTitle()))
+@@ -156,11 +156,11 @@
+ 				.filter(i -> i.getTitle().equals(grocery.getTitle()))
+ 				.findFirst().get();
+ 
+-		assertTrue(expectedNormalizedSalaryAmount.compareTo(salaryItemMetric.getAmount()) == 0);
+-		assertTrue(expectedNormalizedVacationAmount.compareTo(vacationItemMetric.getAmount()) == 0);
+-		assertTrue(expectedNormalizedGroceryAmount.compareTo(groceryItemMetric.getAmount()) == 0);
++		assertTrue("Normalized salary must match", expectedNormalizedSalaryAmount.compareTo(salaryItemMetric.getAmount()) == 0);
++		assertTrue("Normalized vacation expense must match", expectedNormalizedVacationAmount.compareTo(vacationItemMetric.getAmount()) == 0);
++		assertTrue("Normalized grocery expense must match", expectedNormalizedGroceryAmount.compareTo(groceryItemMetric.getAmount()) == 0);
+ 
+-		assertEquals(rates, dataPoint.getRates());
++		assertEquals("Saved exchange rates must match", rates, dataPoint.getRates());
+ 
+ 		verify(repository, times(1)).save(dataPoint);
+ 	}

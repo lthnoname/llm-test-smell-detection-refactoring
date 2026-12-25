@@ -1,0 +1,65 @@
+--- original
++++ refactored
+@@ -350,7 +350,11 @@
+     @Test void codeFailuresCommitAndLockOutAndExpiredCodesDoNotActivate() {
+         UUID challenge = register();
+         String wrong = "000000".equals(sentCode) ? "111111" : "000000";
+-        for (int i = 0; i < 5; i++) assertThrows(RuntimeException.class, () -> identity.verify(challenge, wrong));
++        assertThrows(RuntimeException.class, () -> identity.verify(challenge, wrong));
++        assertThrows(RuntimeException.class, () -> identity.verify(challenge, wrong));
++        assertThrows(RuntimeException.class, () -> identity.verify(challenge, wrong));
++        assertThrows(RuntimeException.class, () -> identity.verify(challenge, wrong));
++        assertThrows(RuntimeException.class, () -> identity.verify(challenge, wrong));
+         assertEquals(5, jdbc.queryForObject("select failed_attempts from movie_app.email_verifications", Integer.class));
+         assertThrows(RuntimeException.class, () -> identity.verify(challenge, sentCode));
+         assertEquals("PENDING_VERIFICATION", jdbc.queryForObject("select status from movie_app.users", String.class));
+@@ -434,14 +438,18 @@
+     void invalidIdTokensNeverProvisionCustomer(String invalid) throws Exception {
+         var start = startGoogle(null, "login", "/");
+         var params = query(start.getResponse().getRedirectedUrl());
++        configureInvalidToken(invalid, params);
++        mvc.perform(get("/login/oauth2/code/google").session((MockHttpSession) start.getRequest().getSession())
++            .param("code", "test-code").param("state", params.get("state")))
++            .andExpect(status().is3xxRedirection()).andExpect(redirectedUrl("http://localhost:5173/login?oauthError=GOOGLE_LOGIN_FAILED"));
++        assertEquals(0, jdbc.queryForObject("select count(*) from movie_app.users", Integer.class));
++    }
++
++    private void configureInvalidToken(String invalid, Map<String, String> params) {
+         nonce = "nonce".equals(invalid) ? "wrong-nonce" : params.get("nonce");
+         if ("audience".equals(invalid)) audience = "wrong-client";
+         if ("issuer".equals(invalid)) issuer = "https://evil.example";
+         if ("signature".equals(invalid)) wrongSignature = true;
+-        mvc.perform(get("/login/oauth2/code/google").session((MockHttpSession) start.getRequest().getSession())
+-            .param("code", "test-code").param("state", params.get("state")))
+-            .andExpect(status().is3xxRedirection()).andExpect(redirectedUrl("http://localhost:5173/login?oauthError=GOOGLE_LOGIN_FAILED"));
+-        assertEquals(0, jdbc.queryForObject("select count(*) from movie_app.users", Integer.class));
+     }
+ 
+     @Test void concurrentGoogleCallbacksCreateOneCustomerAndOneLink() throws Exception {
+@@ -531,8 +539,9 @@
+             int firstStatus = responses.get(0).get();
+             int secondStatus = responses.get(1).get();
+             assertEquals(List.of(200, 401), Stream.of(firstStatus, secondStatus).sorted().toList());
+-            identity.authenticate(email, firstStatus == 200 ? "First123" : "Second123");
+-            assertThrows(RuntimeException.class, () -> identity.authenticate(email, firstStatus == 200 ? "Second123" : "First123"));
++            var passwordsByStatus = Map.of(200, "First123", 401, "Second123");
++            identity.authenticate(email, passwordsByStatus.get(firstStatus));
++            assertThrows(RuntimeException.class, () -> identity.authenticate(email, passwordsByStatus.get(secondStatus)));
+         }
+     }
+ 
+@@ -622,9 +631,13 @@
+         assertNull(jdbc.queryForObject("select phone from movie_app.users", String.class));
+         mvc.perform(post("/api/v1/identity/profile").session(session).contentType("application/json")
+             .content("{\"fullName\":\"Forged\"}")).andExpect(status().isForbidden());
++        assertStaffCannotManageMovies(role, session);
++        mvc.perform(get("/api/v1/tickets/mine").session(session)).andExpect(status().isForbidden());
++    }
++
++    private void assertStaffCannotManageMovies(String role, MockHttpSession session) throws Exception {
+         if ("CINEMA_STAFF".equals(role))
+             mvc.perform(get("/api/v1/admin/movies").session(session)).andExpect(status().isForbidden());
+-        mvc.perform(get("/api/v1/tickets/mine").session(session)).andExpect(status().isForbidden());
+     }
+ 
+     @ParameterizedTest @ValueSource(strings = {"CUSTOMER"})

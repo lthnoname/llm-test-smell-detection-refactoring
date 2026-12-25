@@ -1,0 +1,171 @@
+--- original
++++ refactored
+@@ -24,13 +24,23 @@
+ class ReadingTimeTrackerTest {
+ 
+     private static final Instant T0 = Instant.parse( "2026-09-10T09:00:00Z" );
++    private static final int WORDS_PER_MINUTE = 200;
++    private static final int POST_WORD_COUNT = 400;
++    private static final int HEARTBEAT_INTERVAL_SECONDS = 15;
++    private static final int CHECK_INTERVAL_SECONDS = 90;
++    private static final int CHECK_TIMEOUT_SECONDS = 30;
++    private static final int COMPLETION_PERCENT = 95;
++    private static final int REQUIRED_READING_SECONDS = 60;
++    private static final int CHECK_DEADLINE_SECONDS = 120;
+ 
+     /**
+      * 200 words a minute, so a 400 word post is estimated at 120 seconds and counts as read after
+      * half of that: 60 seconds. One heartbeat gap is worth at most 15 + 10 = 25 seconds. A check is
+      * issued after 90 seconds of reading and must be answered within 30.
+      */
+-    private static final ReadingRules RULES = new ReadingRules( 200, 0.5, 90, 10, 15, 10, 90, 30 );
++    private static final ReadingRules RULES = new ReadingRules(
++            WORDS_PER_MINUTE, 0.5, CHECK_INTERVAL_SECONDS, 10,
++            HEARTBEAT_INTERVAL_SECONDS, 10, COMPLETION_PERCENT, CHECK_TIMEOUT_SECONDS );
+ 
+     private ReadingTimeTracker tracker;
+     private ReadingSession session;
+@@ -41,7 +51,7 @@
+         tracker = new ReadingTimeTrackerImpl( RULES );
+ 
+         session = ReadingSession.builder()
+-                .post( BlogPost.builder().id( 1L ).wordCount( 400 ).build() )
++                .post( BlogPost.builder().id( 1L ).wordCount( POST_WORD_COUNT ).build() )
+                 .lastHeartbeatAt( T0 )
+                 .build();
+     }
+@@ -56,7 +66,7 @@
+     /** Heartbeats every 15 seconds from `fromSecond` up to and including `toSecond`. */
+     private void readSteadily( long fromSecond, long toSecond, int scrollPercent ) {
+ 
+-        for ( long second = fromSecond; second <= toSecond; second += 15 ) {
++        for ( long second = fromSecond; second <= toSecond; second += HEARTBEAT_INTERVAL_SECONDS ) {
+ 
+             tracker.recordHeartbeat( session, scrollPercent, at( second ) );
+         }
+@@ -151,13 +161,13 @@
+     @DisplayName( "time and scroll together finish the post, stamped with when it happened" )
+     void timeAndScrollFinishThePost() {
+ 
+-        readSteadily( 15, 45, 95 );
++        readSteadily( HEARTBEAT_INTERVAL_SECONDS, REQUIRED_READING_SECONDS - HEARTBEAT_INTERVAL_SECONDS, COMPLETION_PERCENT );
+         assertThat( session.getCompleted() ).isFalse();
+ 
+-        tracker.recordHeartbeat( session, 95, at( 60 ) );
++        tracker.recordHeartbeat( session, COMPLETION_PERCENT, at( REQUIRED_READING_SECONDS ) );
+ 
+         assertThat( session.getCompleted() ).isTrue();
+-        assertThat( session.getCompletedAt() ).isEqualTo( at( 60 ) );
++        assertThat( session.getCompletedAt() ).isEqualTo( at( REQUIRED_READING_SECONDS ) );
+     }
+ 
+ 
+@@ -165,7 +175,7 @@
+     @DisplayName( "a finished post stays finished, with its original completion time" )
+     void finishedStaysFinished() {
+ 
+-        readSteadily( 15, 60, 100 );
++        readSteadily( HEARTBEAT_INTERVAL_SECONDS, REQUIRED_READING_SECONDS, 100 );
+         Instant finishedAt = session.getCompletedAt();
+ 
+         tracker.recordHeartbeat( session, 0, at( 75 ) );
+@@ -179,14 +189,14 @@
+     @DisplayName( "an engagement check is issued once 90 seconds of reading have been credited" )
+     void issuesAnEngagementCheck() {
+ 
+-        readSteadily( 15, 75, 0 );
++        readSteadily( HEARTBEAT_INTERVAL_SECONDS, CHECK_INTERVAL_SECONDS - HEARTBEAT_INTERVAL_SECONDS, 0 );
+         assertThat( session.hasPendingEngagementCheck() ).isFalse();
+ 
+-        tracker.recordHeartbeat( session, 0, at( 90 ) );
++        tracker.recordHeartbeat( session, 0, at( CHECK_INTERVAL_SECONDS ) );
+ 
+         assertThat( session.hasPendingEngagementCheck() ).isTrue();
+-        assertThat( session.getEngagementCheckIssuedAt() ).isEqualTo( at( 90 ) );
+-        assertThat( tracker.engagementCheckSecondsRemaining( session, at( 90 ) ) ).isEqualTo( 30 );
++        assertThat( session.getEngagementCheckIssuedAt() ).isEqualTo( at( CHECK_INTERVAL_SECONDS ) );
++        assertThat( tracker.engagementCheckSecondsRemaining( session, at( CHECK_INTERVAL_SECONDS ) ) ).isEqualTo( CHECK_TIMEOUT_SECONDS );
+     }
+ 
+ 
+@@ -194,7 +204,7 @@
+     @DisplayName( "answering in time counts as passed, keeps the clock running and resets the interval" )
+     void answeringInTime() {
+ 
+-        readSteadily( 15, 90, 0 );
++        readSteadily( HEARTBEAT_INTERVAL_SECONDS, CHECK_INTERVAL_SECONDS, 0 );
+         String token = session.getEngagementCheckToken();
+ 
+         boolean accepted = tracker.confirmEngagement( session, token, at( 100 ) );
+@@ -213,7 +223,7 @@
+     @DisplayName( "a wrong token changes nothing" )
+     void wrongTokenIsRefused() {
+ 
+-        readSteadily( 15, 90, 0 );
++        readSteadily( HEARTBEAT_INTERVAL_SECONDS, CHECK_INTERVAL_SECONDS, 0 );
+         String token = session.getEngagementCheckToken();
+ 
+         assertThat( tracker.confirmEngagement( session, "not-the-token", at( 95 ) ) ).isFalse();
+@@ -240,13 +250,13 @@
+     @DisplayName( "an unanswered check stops the clock at its deadline and counts as missed, once" )
+     void missedCheckStopsTheClock() {
+ 
+-        readSteadily( 15, 90, 0 );
++        readSteadily( HEARTBEAT_INTERVAL_SECONDS, CHECK_INTERVAL_SECONDS, 0 );
+ 
+         // Heartbeats keep arriving - the page is open - but nobody presses the button.
+-        readSteadily( 105, 300, 0 );
++        readSteadily( CHECK_INTERVAL_SECONDS + HEARTBEAT_INTERVAL_SECONDS, 300, 0 );
+ 
+         // Credited up to the deadline at 120 seconds, and not a millisecond after.
+-        assertThat( session.getActiveMillis() ).isEqualTo( 120_000L );
++        assertThat( session.getActiveMillis() ).isEqualTo( CHECK_DEADLINE_SECONDS * 1_000L );
+         assertThat( session.getEngagementChecksMissed() ).isEqualTo( 1 );
+         assertThat( tracker.isPaused( session, at( 300 ) ) ).isTrue();
+         assertThat( tracker.engagementCheckSecondsRemaining( session, at( 300 ) ) ).isZero();
+@@ -259,13 +269,13 @@
+ 
+         // The check is issued at 90 seconds; one more heartbeat lands at 105, then the reader
+         // walks away and the deadline passes at 120.
+-        readSteadily( 15, 105, 0 );
++        readSteadily( HEARTBEAT_INTERVAL_SECONDS, CHECK_INTERVAL_SECONDS + HEARTBEAT_INTERVAL_SECONDS, 0 );
+         String token = session.getEngagementCheckToken();
+ 
+         // Back at the desk five minutes later.
+         assertThat( tracker.confirmEngagement( session, token, at( 390 ) ) ).isTrue();
+ 
+-        assertThat( session.getActiveMillis() ).isEqualTo( 120_000L );
++        assertThat( session.getActiveMillis() ).isEqualTo( CHECK_DEADLINE_SECONDS * 1_000L );
+         assertThat( session.getEngagementChecksPassed() ).isZero();
+         assertThat( session.getEngagementChecksMissed() ).isEqualTo( 1 );
+         assertThat( tracker.isPaused( session, at( 390 ) ) ).isFalse();
+@@ -280,9 +290,9 @@
+     @DisplayName( "the countdown rounds up, so it never shows 0 while there is still time" )
+     void countdownRoundsUp() {
+ 
+-        readSteadily( 15, 90, 0 );
+-
+-        Instant justBeforeTheDeadline = at( 119 ).plusMillis( 1 );
++        readSteadily( HEARTBEAT_INTERVAL_SECONDS, CHECK_INTERVAL_SECONDS, 0 );
++
++        Instant justBeforeTheDeadline = at( CHECK_DEADLINE_SECONDS - 1 ).plusMillis( 1 );
+ 
+         assertThat( tracker.engagementCheckSecondsRemaining( session, justBeforeTheDeadline ) )
+                 .isEqualTo( 1 );
+@@ -293,12 +303,12 @@
+     @DisplayName( "the reading estimates follow the configured speed" )
+     void estimates() {
+ 
+-        assertThat( RULES.estimatedReadingMinutes( 400 ) ).isEqualTo( 2 );
+-        assertThat( RULES.estimatedReadingMinutes( 401 ) ).isEqualTo( 3 );
++        assertThat( RULES.estimatedReadingMinutes( POST_WORD_COUNT ) ).isEqualTo( 2 );
++        assertThat( RULES.estimatedReadingMinutes( POST_WORD_COUNT + 1 ) ).isEqualTo( 3 );
+         assertThat( RULES.estimatedReadingMinutes( 1 ) ).isEqualTo( 1 );
+-        assertThat( RULES.secondsRequiredToComplete( 400 ) ).isEqualTo( 60 );
++        assertThat( RULES.secondsRequiredToComplete( POST_WORD_COUNT ) ).isEqualTo( REQUIRED_READING_SECONDS );
+         // A very short post still needs the configured minimum.
+         assertThat( RULES.secondsRequiredToComplete( 10 ) ).isEqualTo( 10 );
+-        assertThat( RULES.maximumWordCountFor( 3 ) ).isEqualTo( 600 );
++        assertThat( RULES.maximumWordCountFor( 3 ) ).isEqualTo( WORDS_PER_MINUTE * 3 );
+     }
+ }

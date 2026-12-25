@@ -1,0 +1,106 @@
+{
+  "cases": [
+    {
+      "case_id": "S04-094",
+      "status": "refactored",
+      "edits": [
+        {
+          "old_text": ".statusCode(200)\n        .body(\"user.email\", equalTo(email))\n        .body(\"user.username\", equalTo(username))\n        .body(\"user.bio\", equalTo(\"\"))\n        .body(\"user.image\", equalTo(defaultAvatar))\n        .body(\"user.token\", equalTo(token));",
+          "new_text": ".statusCode(org.hamcrest.core.DescribedAs.describedAs(\"Current user response status\", equalTo(200)))\n        .body(\"user.email\", org.hamcrest.core.DescribedAs.describedAs(\"Current user email\", equalTo(email)))\n        .body(\"user.username\", org.hamcrest.core.DescribedAs.describedAs(\"Current user username\", equalTo(username)))\n        .body(\"user.bio\", org.hamcrest.core.DescribedAs.describedAs(\"Current user bio\", equalTo(\"\")))\n        .body(\"user.image\", org.hamcrest.core.DescribedAs.describedAs(\"Current user image\", equalTo(defaultAvatar)))\n        .body(\"user.token\", org.hamcrest.core.DescribedAs.describedAs(\"Current user token\", equalTo(token)));",
+          "replace_all": false
+        },
+        {
+          "old_text": ".statusCode(422)\n        .body(\"errors.email[0]\", equalTo(\"email already exist\"));",
+          "new_text": ".statusCode(org.hamcrest.core.DescribedAs.describedAs(\"Duplicate email response status\", equalTo(422)))\n        .body(\"errors.email[0]\", org.hamcrest.core.DescribedAs.describedAs(\"Duplicate email validation error\", equalTo(\"email already exist\")));",
+          "replace_all": false
+        }
+      ]
+            ,
+       	"summary": "Added individual Hamcrest diagnostic descriptions to checks in tests with multiple response assertions."
+    },
+    {
+      "case_id": "S04-095",
+      "status": "refactored",
+      "edits": [
+        {
+          "old_text": "public class ListArticleApiTest extends TestWithCurrentUser {",
+          "new_text": "public class ListArticleApiTest extends TestWithCurrentUser {\n  private static final int DEFAULT_PAGE_SIZE = 20;\n  private static final int FIXTURE_ARTICLE_COUNT = 2;\n",
+          "replace_all": false
+        },
+        {
+          "old_text": "asList(articleDataFixture(\"1\", user), articleDataFixture(\"2\", user)), 2);",
+          "new_text": "asList(articleDataFixture(\"1\", user), articleDataFixture(\"2\", user)), FIXTURE_ARTICLE_COUNT);",
+          "replace_all": true
+        },
+        {
+          "old_text": "new Page(0, 20)",
+          "new_text": "new Page(0, DEFAULT_PAGE_SIZE)",
+          "replace_all": true
+        }
+      ]
+   	,
+   	 	"summary": "Named the default page size and fixture article count."
+    },
+    {
+      "case_id": "S04-096",
+      "status": "refactored",
+      "edits": [
+        {
+          "old_text": ".statusCode(200)\n        .body(\"profile.username\", equalTo(profileData.getUsername()));",
+          "new_text": ".statusCode(org.hamcrest.core.DescribedAs.describedAs(\"Profile response status\", equalTo(200)))\n        .body(\"profile.username\", org.hamcrest.core.DescribedAs.describedAs(\"Profile username\", equalTo(profileData.getUsername())));",
+          "replace_all": false
+        }
+      ]
+   	,
+   	"summary": "Added diagnostic descriptions to the profile response assertions. Mockito verification calls remain unchanged."
+    },
+    {
+      "case_id": "S04-097",
+      "status": "refactored",
+      "edits": [
+        {
+          "old_text": ".statusCode(201)\n        .body(\"user.email\", equalTo(email))\n        .body(\"user.username\", equalTo(username))\n        .body(\"user.bio\", equalTo(\"\"))\n        .body(\"user.image\", equalTo(defaultAvatar))\n        .body(\"user.token\", equalTo(\"123\"));",
+          "new_text": ".statusCode(org.hamcrest.core.DescribedAs.describedAs(\"Create user response status\", equalTo(201)))\n        .body(\"user.email\", org.hamcrest.core.DescribedAs.describedAs(\"Created user email\", equalTo(email)))\n        .body(\"user.username\", org.hamcrest.core.DescribedAs.describedAs(\"Created user username\", equalTo(username)))\n        .body(\"user.bio\", org.hamcrest.core.DescribedAs.describedAs(\"Created user bio\", equalTo(\"\")))\n        .body(\"user.image\", org.hamcrest.core.DescribedAs.describedAs(\"Created user image\", equalTo(defaultAvatar)))\n        .body(\"user.token\", org.hamcrest.core.DescribedAs.describedAs(\"Created user token\", equalTo(\"123\")));",
+          "replace_all": false
+        },
+        {
+          "old_text": ".statusCode(422)",
+          "new_text": ".statusCode(org.hamcrest.core.DescribedAs.describedAs(\"Validation response status\", equalTo(422)))",
+          "replace_all": true
+        },
+        {
+          "old_text": ".body(\"errors.username[0]\", equalTo(\"can't be empty\"))",
+          "new_text": ".body(\"errors.username[0]\", org.hamcrest.core.DescribedAs.describedAs(\"Blank username validation error\", equalTo(\"can't be empty\")))",
+          "replace_all": false
+        },
+        {
+          "old_text": ".body(\"errors.email[0]\", equalTo(\"should be an email\"))",
+          "new_text": ".body(\"errors.email[0]\", org.hamcrest.core.DescribedAs.describedAs(\"Invalid email validation error\", equalTo(\"should be an email\")))",
+          "replace_all": false
+        },
+        {
+          "old_text": ".body(\"errors.username[0]\", equalTo(\"duplicated username\"))",
+          "new_text": ".body(\"errors.username[0]\", org.hamcrest.core.DescribedAs.describedAs(\"Duplicate username validation error\", equalTo(\"duplicated username\")))",
+          "replace_all": false
+        },
+        {
+          "old_text": ".body(\"errors.email[0]\", equalTo(\"duplicated email\"))",
+          "new_text": ".body(\"errors.email[0]\", org.hamcrest.core.DescribedAs.describedAs(\"Duplicate email validation error\", equalTo(\"duplicated email\")))",
+          "replace_all": false
+        },
+        {
+          "old_text": ".statusCode(200)\n        .body(\"user.email\", equalTo(email))\n        .body(\"user.username\", equalTo(username))\n        .body(\"user.bio\", equalTo(\"\"))\n        .body(\"user.image\", equalTo(defaultAvatar))\n        .body(\"user.token\", equalTo(\"123\"));",
+          "new_text": ".statusCode(org.hamcrest.core.DescribedAs.describedAs(\"Login response status\", equalTo(200)))\n        .body(\"user.email\", org.hamcrest.core.DescribedAs.describedAs(\"Logged-in user email\", equalTo(email)))\n        .body(\"user.username\", org.hamcrest.core.DescribedAs.describedAs(\"Logged-in user username\", equalTo(username)))\n        .body(\"user.bio\", org.hamcrest.core.DescribedAs.describedAs(\"Logged-in user bio\", equalTo(\"\")))\n        .body(\"user.image\", org.hamcrest.core.DescribedAs.describedAs(\"Logged-in user image\", equalTo(defaultAvatar)))\n        .body(\"user.token\", org.hamcrest.core.DescribedAs.describedAs(\"Logged-in user token\", equalTo(\"123\")));",
+          "replace_all": false
+        },
+        {
+          "old_text": ".body(\"message\", equalTo(\"invalid email or password\"))",
+          "new_text": ".body(\"message\", org.hamcrest.core.DescribedAs.describedAs(\"Invalid login credentials error\", equalTo(\"invalid email or password\")))",
+          "replace_all": false
+        }
+      ]
+   	 	,
+      "summary": "Added individual diagnostic descriptions to response assertions."
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+--- original
++++ refactored
+@@ -517,12 +517,11 @@
+         Collection<Specialty> actualSpecialties = this.clinicService.findSpecialtiesByNameIn(specialtyNames);
+         assertThat(actualSpecialties).isNotNull();
+         assertThat(actualSpecialties.size()).isEqualTo(expectedSpecialties.size());
+-        for (Specialty expected : expectedSpecialties) {
++        assertThat(expectedSpecialties).allSatisfy(expected ->
+             assertThat(actualSpecialties.stream()
+                 .anyMatch(
+                     actual -> actual.getName().equals(expected.getName())
+-                    && actual.getId().equals(expected.getId()))).isTrue();
+-        }
++                    && actual.getId().equals(expected.getId()))).isTrue());
+     }
+ 
+     void clearCache() {}

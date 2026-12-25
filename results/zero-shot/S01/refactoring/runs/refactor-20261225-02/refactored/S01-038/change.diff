@@ -1,0 +1,13 @@
+--- original
++++ refactored
+@@ -25,7 +25,9 @@
+         var identity = new IdentityService(accounts, passwords, mail);
+         UUID id = UUID.randomUUID(), challengeId = UUID.randomUUID();
+         var account = new Account(id, "provisioned@example.test", "hash", "Provisioned", role, status, null, Instant.EPOCH);
+-        var challenge = new IdentityRepository.Challenge(challengeId, id, account.email(), "hash", Instant.EPOCH.plusSeconds(600), Instant.EPOCH.minusSeconds(60), 0, false);
++        final long challengeLifetimeSeconds = 600;
++        final long challengeAgeSeconds = 60;
++        var challenge = new IdentityRepository.Challenge(challengeId, id, account.email(), "hash", Instant.EPOCH.plusSeconds(challengeLifetimeSeconds), Instant.EPOCH.minusSeconds(challengeAgeSeconds), 0, false);
+         when(accounts.challenge(challengeId)).thenReturn(Optional.of(challenge));
+         when(accounts.byId(id)).thenReturn(Optional.of(account));
+         when(accounts.now()).thenReturn(Instant.EPOCH);

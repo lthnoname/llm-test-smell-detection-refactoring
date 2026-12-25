@@ -1,0 +1,395 @@
+--- original
++++ refactored
+@@ -45,6 +45,23 @@
+ 
+     private static final Instant NOW = Instant.parse( "2026-09-08T09:00:00Z" );
+ 
++    private static final long OTHER_USER_ID = 2L;
++    private static final long SESSION_ID = 10L;
++    private static final long UNKNOWN_SESSION_ID = 99L;
++    private static final int WORK_DURATION_SECONDS = 1500;
++    private static final int FIVE_MINUTES_SECONDS = 300;
++    private static final int TEN_MINUTES_SECONDS = 600;
++    private static final long FOCUS_SECONDS_AFTER_FIVE_MINUTE_PAUSE = 1200L;
++    private static final long FOCUS_SECONDS_AFTER_TEN_MINUTE_PAUSE = 900L;
++    private static final int WORK_DURATION_MINUTES = 25;
++    private static final int FIVE_MINUTES = 5;
++    private static final int TEN_MINUTES = 10;
++    private static final int THREE_MINUTES = 3;
++    private static final int TWENTY_MINUTES = 20;
++    private static final int EIGHTEEN_MINUTES = 18;
++    private static final int NINE_MINUTES = 9;
++    private static final int SIX_MINUTES = 6;
++
+     @Mock
+     private SessionRepository sessionRepository;
+ 
+@@ -64,7 +81,7 @@
+                 Clock.fixed( NOW, ZoneOffset.UTC ) );
+ 
+         user = User.builder().id( 1L ).email( "a@b.com" ).displayName( "A" ).build();
+-        otherUser = User.builder().id( 2L ).email( "c@d.com" ).displayName( "C" ).build();
++        otherUser = User.builder().id( OTHER_USER_ID ).email( "c@d.com" ).displayName( "C" ).build();
+     }
+ 
+ 
+@@ -75,8 +92,8 @@
+                 .user( owner )
+                 .type( SessionType.WORK )
+                 .status( SessionStatus.ACTIVE )
+-                .plannedDurationSeconds( 1500 )
+-                .startedAt( NOW.minus( Duration.ofMinutes( 25 ) ) )
++                .plannedDurationSeconds( WORK_DURATION_SECONDS )
++                .startedAt( NOW.minus( Duration.ofMinutes( WORK_DURATION_MINUTES ) ) )
+                 .build();
+     }
+ 
+@@ -94,7 +111,7 @@
+                 user,
+                 StartSessionRequest.builder()
+                         .type( SessionType.WORK )
+-                        .plannedDurationSeconds( 1500 )
++                        .plannedDurationSeconds( WORK_DURATION_SECONDS )
+                         .build() );
+ 
+         assertThat( response.getStartedAt() ).isEqualTo( NOW );
+@@ -115,10 +132,10 @@
+                 user,
+                 StartSessionRequest.builder()
+                         .type( SessionType.WORK )
+-                        .plannedDurationSeconds( 1500 )
++                        .plannedDurationSeconds( WORK_DURATION_SECONDS )
+                         .build() );
+ 
+-        verify( startSessionRequestValidator ).validate( 1500 );
++        verify( startSessionRequestValidator ).validate( WORK_DURATION_SECONDS );
+     }
+ 
+ 
+@@ -127,13 +144,13 @@
+     void refusesASecondActiveSession() {
+ 
+         when( sessionRepository.findByUserIdAndStatusIn( 1L, SessionStatus.UNFINISHED ) )
+-                .thenReturn( Optional.of( runningSession( user, 10L ) ) );
++                .thenReturn( Optional.of( runningSession( user, SESSION_ID ) ) );
+ 
+         assertThatThrownBy( () -> sessionService.start(
+                 user,
+                 StartSessionRequest.builder()
+                         .type( SessionType.WORK )
+-                        .plannedDurationSeconds( 1500 )
++                        .plannedDurationSeconds( WORK_DURATION_SECONDS )
+                         .build() ) )
+                 .isInstanceOf( ConflictException.class )
+                 .hasMessageContaining( "already running" );
+@@ -146,17 +163,17 @@
+     @DisplayName( "complete stamps endedAt and elapsed is the difference the server measured" )
+     void completeStampsTheEnd() {
+ 
+-        PomodoroSession session = runningSession( user, 10L );
+-
+-        when( sessionRepository.findById( 10L ) ).thenReturn( Optional.of( session ) );
+-        when( sessionRepository.save( any( PomodoroSession.class ) ) )
+-                .thenAnswer( invocation -> invocation.getArgument( 0 ) );
+-
+-        SessionResponse response = sessionService.complete( user, 10L );
++        PomodoroSession session = runningSession( user, SESSION_ID );
++
++        when( sessionRepository.findById( SESSION_ID ) ).thenReturn( Optional.of( session ) );
++        when( sessionRepository.save( any( PomodoroSession.class ) ) )
++                .thenAnswer( invocation -> invocation.getArgument( 0 ) );
++
++        SessionResponse response = sessionService.complete( user, SESSION_ID );
+ 
+         assertThat( response.getStatus() ).isEqualTo( SessionStatus.COMPLETED );
+         assertThat( response.getEndedAt() ).isEqualTo( NOW );
+-        assertThat( response.getElapsedSeconds() ).isEqualTo( 1500L );
++        assertThat( response.getElapsedSeconds() ).isEqualTo( WORK_DURATION_SECONDSL );
+     }
+ 
+ 
+@@ -164,13 +181,13 @@
+     @DisplayName( "abandon closes the session too, with the other status" )
+     void abandonStampsTheEnd() {
+ 
+-        PomodoroSession session = runningSession( user, 10L );
+-
+-        when( sessionRepository.findById( 10L ) ).thenReturn( Optional.of( session ) );
+-        when( sessionRepository.save( any( PomodoroSession.class ) ) )
+-                .thenAnswer( invocation -> invocation.getArgument( 0 ) );
+-
+-        SessionResponse response = sessionService.abandon( user, 10L );
++        PomodoroSession session = runningSession( user, SESSION_ID );
++
++        when( sessionRepository.findById( SESSION_ID ) ).thenReturn( Optional.of( session ) );
++        when( sessionRepository.save( any( PomodoroSession.class ) ) )
++                .thenAnswer( invocation -> invocation.getArgument( 0 ) );
++
++        SessionResponse response = sessionService.abandon( user, SESSION_ID );
+ 
+         assertThat( response.getStatus() ).isEqualTo( SessionStatus.ABANDONED );
+         assertThat( response.getEndedAt() ).isEqualTo( NOW );
+@@ -181,13 +198,13 @@
+     @DisplayName( "finishing an already finished session is a 409, and does not move endedAt" )
+     void refusesToFinishTwice() {
+ 
+-        PomodoroSession session = runningSession( user, 10L );
++        PomodoroSession session = runningSession( user, SESSION_ID );
+         Instant firstEnd = NOW.minus( Duration.ofMinutes( 1 ) );
+         session.finish( SessionStatus.COMPLETED, firstEnd );
+ 
+-        when( sessionRepository.findById( 10L ) ).thenReturn( Optional.of( session ) );
+-
+-        assertThatThrownBy( () -> sessionService.complete( user, 10L ) )
++        when( sessionRepository.findById( SESSION_ID ) ).thenReturn( Optional.of( session ) );
++
++        assertThatThrownBy( () -> sessionService.complete( user, SESSION_ID ) )
+                 .isInstanceOf( ConflictException.class )
+                 .hasMessageContaining( "already been completed" );
+ 
+@@ -200,10 +217,10 @@
+     @DisplayName( "another user's session is reported missing, not forbidden" )
+     void doesNotLeakSomebodyElsesSession() {
+ 
+-        when( sessionRepository.findById( 10L ) )
+-                .thenReturn( Optional.of( runningSession( otherUser, 10L ) ) );
+-
+-        assertThatThrownBy( () -> sessionService.complete( user, 10L ) )
++        when( sessionRepository.findById( SESSION_ID ) )
++                .thenReturn( Optional.of( runningSession( otherUser, SESSION_ID ) ) );
++
++        assertThatThrownBy( () -> sessionService.complete( user, SESSION_ID ) )
+                 .isInstanceOf( NotFoundException.class );
+ 
+         verify( sessionRepository, never() ).save( any() );
+@@ -214,9 +231,9 @@
+     @DisplayName( "an id that does not exist is a 404" )
+     void unknownSessionIsNotFound() {
+ 
+-        when( sessionRepository.findById( 99L ) ).thenReturn( Optional.empty() );
+-
+-        assertThatThrownBy( () -> sessionService.complete( user, 99L ) )
++        when( sessionRepository.findById( UNKNOWN_SESSION_ID ) ).thenReturn( Optional.empty() );
++
++        assertThatThrownBy( () -> sessionService.complete( user, UNKNOWN_SESSION_ID ) )
+                 .isInstanceOf( NotFoundException.class );
+     }
+ 
+@@ -234,7 +251,7 @@
+                 user,
+                 StartSessionRequest.builder()
+                         .type( SessionType.SHORT_BREAK )
+-                        .plannedDurationSeconds( 300 )
++                        .plannedDurationSeconds( FIVE_MINUTES_SECONDS )
+                         .build() );
+ 
+         ArgumentCaptor<PomodoroSession> captor =
+@@ -243,7 +260,7 @@
+ 
+         PomodoroSession saved = captor.getValue();
+         assertThat( saved.getType() ).isEqualTo( SessionType.SHORT_BREAK );
+-        assertThat( saved.getPlannedDurationSeconds() ).isEqualTo( 300 );
++        assertThat( saved.getPlannedDurationSeconds() ).isEqualTo( FIVE_MINUTES_SECONDS );
+         assertThat( saved.getUser() ).isEqualTo( user );
+     }
+ 
+@@ -252,13 +269,13 @@
+     @DisplayName( "pause stamps when the pause began and banks nothing yet" )
+     void pauseStampsTheServerTime() {
+ 
+-        PomodoroSession session = runningSession( user, 10L );
+-
+-        when( sessionRepository.findById( 10L ) ).thenReturn( Optional.of( session ) );
+-        when( sessionRepository.save( any( PomodoroSession.class ) ) )
+-                .thenAnswer( invocation -> invocation.getArgument( 0 ) );
+-
+-        SessionResponse response = sessionService.pause( user, 10L );
++        PomodoroSession session = runningSession( user, SESSION_ID );
++
++        when( sessionRepository.findById( SESSION_ID ) ).thenReturn( Optional.of( session ) );
++        when( sessionRepository.save( any( PomodoroSession.class ) ) )
++                .thenAnswer( invocation -> invocation.getArgument( 0 ) );
++
++        SessionResponse response = sessionService.pause( user, SESSION_ID );
+ 
+         assertThat( response.getStatus() ).isEqualTo( SessionStatus.PAUSED );
+         assertThat( response.getPausedAt() ).isEqualTo( NOW );
+@@ -275,23 +292,23 @@
+     @DisplayName( "resume banks the pause, and the paused time is not counted as focus" )
+     void resumeBanksThePause() {
+ 
+-        PomodoroSession session = runningSession( user, 10L );
+-        session.pause( NOW.minus( Duration.ofMinutes( 5 ) ) );
+-
+-        when( sessionRepository.findById( 10L ) ).thenReturn( Optional.of( session ) );
+-        when( sessionRepository.save( any( PomodoroSession.class ) ) )
+-                .thenAnswer( invocation -> invocation.getArgument( 0 ) );
+-
+-        SessionResponse resumed = sessionService.resume( user, 10L );
++        PomodoroSession session = runningSession( user, SESSION_ID );
++        session.pause( NOW.minus( Duration.ofMinutes( FIVE_MINUTES ) ) );
++
++        when( sessionRepository.findById( SESSION_ID ) ).thenReturn( Optional.of( session ) );
++        when( sessionRepository.save( any( PomodoroSession.class ) ) )
++                .thenAnswer( invocation -> invocation.getArgument( 0 ) );
++
++        SessionResponse resumed = sessionService.resume( user, SESSION_ID );
+ 
+         assertThat( resumed.getStatus() ).isEqualTo( SessionStatus.ACTIVE );
+         assertThat( resumed.getPausedAt() ).isNull();
+-        assertThat( resumed.getAccumulatedPausedSeconds() ).isEqualTo( 300 );
+-
+-        SessionResponse completed = sessionService.complete( user, 10L );
++        assertThat( resumed.getAccumulatedPausedSeconds() ).isEqualTo( FIVE_MINUTES_SECONDS );
++
++        SessionResponse completed = sessionService.complete( user, SESSION_ID );
+ 
+         // Started 25 minutes ago, 5 of them paused.
+-        assertThat( completed.getElapsedSeconds() ).isEqualTo( 1200L );
++        assertThat( completed.getElapsedSeconds() ).isEqualTo( FOCUS_SECONDS_AFTER_FIVE_MINUTE_PAUSE );
+     }
+ 
+ 
+@@ -299,19 +316,19 @@
+     @DisplayName( "completing straight from a pause still banks that pause" )
+     void completingFromAPauseBanksIt() {
+ 
+-        PomodoroSession session = runningSession( user, 10L );
+-        session.pause( NOW.minus( Duration.ofMinutes( 10 ) ) );
+-
+-        when( sessionRepository.findById( 10L ) ).thenReturn( Optional.of( session ) );
+-        when( sessionRepository.save( any( PomodoroSession.class ) ) )
+-                .thenAnswer( invocation -> invocation.getArgument( 0 ) );
+-
+-        SessionResponse response = sessionService.complete( user, 10L );
++        PomodoroSession session = runningSession( user, SESSION_ID );
++        session.pause( NOW.minus( Duration.ofMinutes( TEN_MINUTES ) ) );
++
++        when( sessionRepository.findById( SESSION_ID ) ).thenReturn( Optional.of( session ) );
++        when( sessionRepository.save( any( PomodoroSession.class ) ) )
++                .thenAnswer( invocation -> invocation.getArgument( 0 ) );
++
++        SessionResponse response = sessionService.complete( user, SESSION_ID );
+ 
+         assertThat( response.getStatus() ).isEqualTo( SessionStatus.COMPLETED );
+         assertThat( response.getPausedAt() ).isNull();
+-        assertThat( response.getAccumulatedPausedSeconds() ).isEqualTo( 600 );
+-        assertThat( response.getElapsedSeconds() ).isEqualTo( 900L );
++        assertThat( response.getAccumulatedPausedSeconds() ).isEqualTo( TEN_MINUTES_SECONDS );
++        assertThat( response.getElapsedSeconds() ).isEqualTo( FOCUS_SECONDS_AFTER_TEN_MINUTE_PAUSE );
+     }
+ 
+ 
+@@ -319,21 +336,21 @@
+     @DisplayName( "pauses accumulate across several stops" )
+     void pausesAccumulate() {
+ 
+-        PomodoroSession session = runningSession( user, 10L );
+-        session.pause( NOW.minus( Duration.ofMinutes( 20 ) ) );
+-        session.resume( NOW.minus( Duration.ofMinutes( 18 ) ) );
+-        session.pause( NOW.minus( Duration.ofMinutes( 9 ) ) );
+-        session.resume( NOW.minus( Duration.ofMinutes( 6 ) ) );
+-
+-        when( sessionRepository.findById( 10L ) ).thenReturn( Optional.of( session ) );
+-        when( sessionRepository.save( any( PomodoroSession.class ) ) )
+-                .thenAnswer( invocation -> invocation.getArgument( 0 ) );
+-
+-        SessionResponse response = sessionService.complete( user, 10L );
++        PomodoroSession session = runningSession( user, SESSION_ID );
++        session.pause( NOW.minus( Duration.ofMinutes( TWENTY_MINUTES ) ) );
++        session.resume( NOW.minus( Duration.ofMinutes( EIGHTEEN_MINUTES ) ) );
++        session.pause( NOW.minus( Duration.ofMinutes( NINE_MINUTES ) ) );
++        session.resume( NOW.minus( Duration.ofMinutes( SIX_MINUTES ) ) );
++
++        when( sessionRepository.findById( SESSION_ID ) ).thenReturn( Optional.of( session ) );
++        when( sessionRepository.save( any( PomodoroSession.class ) ) )
++                .thenAnswer( invocation -> invocation.getArgument( 0 ) );
++
++        SessionResponse response = sessionService.complete( user, SESSION_ID );
+ 
+         // Two pauses, of 2 and 3 minutes, inside a 25 minute session.
+-        assertThat( response.getAccumulatedPausedSeconds() ).isEqualTo( 300 );
+-        assertThat( response.getElapsedSeconds() ).isEqualTo( 1200L );
++        assertThat( response.getAccumulatedPausedSeconds() ).isEqualTo( FIVE_MINUTES_SECONDS );
++        assertThat( response.getElapsedSeconds() ).isEqualTo( FOCUS_SECONDS_AFTER_FIVE_MINUTE_PAUSE );
+     }
+ 
+ 
+@@ -341,13 +358,13 @@
+     @DisplayName( "pausing twice is a 409, and does not move the pause start" )
+     void refusesToPauseTwice() {
+ 
+-        PomodoroSession session = runningSession( user, 10L );
+-        Instant firstPause = NOW.minus( Duration.ofMinutes( 3 ) );
++        PomodoroSession session = runningSession( user, SESSION_ID );
++        Instant firstPause = NOW.minus( Duration.ofMinutes( THREE_MINUTES ) );
+         session.pause( firstPause );
+ 
+-        when( sessionRepository.findById( 10L ) ).thenReturn( Optional.of( session ) );
+-
+-        assertThatThrownBy( () -> sessionService.pause( user, 10L ) )
++        when( sessionRepository.findById( SESSION_ID ) ).thenReturn( Optional.of( session ) );
++
++        assertThatThrownBy( () -> sessionService.pause( user, SESSION_ID ) )
+                 .isInstanceOf( ConflictException.class )
+                 .hasMessageContaining( "already paused" );
+ 
+@@ -360,10 +377,10 @@
+     @DisplayName( "resuming a session that was never paused is a 409" )
+     void refusesToResumeARunningSession() {
+ 
+-        when( sessionRepository.findById( 10L ) )
+-                .thenReturn( Optional.of( runningSession( user, 10L ) ) );
+-
+-        assertThatThrownBy( () -> sessionService.resume( user, 10L ) )
++        when( sessionRepository.findById( SESSION_ID ) )
++                .thenReturn( Optional.of( runningSession( user, SESSION_ID ) ) );
++
++        assertThatThrownBy( () -> sessionService.resume( user, SESSION_ID ) )
+                 .isInstanceOf( ConflictException.class )
+                 .hasMessageContaining( "already running" );
+ 
+@@ -375,12 +392,12 @@
+     @DisplayName( "a finished session can no longer be paused" )
+     void refusesToPauseAFinishedSession() {
+ 
+-        PomodoroSession session = runningSession( user, 10L );
++        PomodoroSession session = runningSession( user, SESSION_ID );
+         session.finish( SessionStatus.COMPLETED, NOW );
+ 
+-        when( sessionRepository.findById( 10L ) ).thenReturn( Optional.of( session ) );
+-
+-        assertThatThrownBy( () -> sessionService.pause( user, 10L ) )
++        when( sessionRepository.findById( SESSION_ID ) ).thenReturn( Optional.of( session ) );
++
++        assertThatThrownBy( () -> sessionService.pause( user, SESSION_ID ) )
+                 .isInstanceOf( ConflictException.class )
+                 .hasMessageContaining( "already been completed" );
+ 
+@@ -392,7 +409,7 @@
+     @DisplayName( "a paused session still holds the one active slot" )
+     void aPausedSessionBlocksASecondTimer() {
+ 
+-        PomodoroSession paused = runningSession( user, 10L );
++        PomodoroSession paused = runningSession( user, SESSION_ID );
+         paused.pause( NOW.minus( Duration.ofMinutes( 1 ) ) );
+ 
+         when( sessionRepository.findByUserIdAndStatusIn( 1L, SessionStatus.UNFINISHED ) )
+@@ -402,7 +419,7 @@
+                 user,
+                 StartSessionRequest.builder()
+                         .type( SessionType.WORK )
+-                        .plannedDurationSeconds( 1500 )
++                        .plannedDurationSeconds( WORK_DURATION_SECONDS )
+                         .build() ) )
+                 .isInstanceOf( ConflictException.class )
+                 .hasMessageContaining( "paused" );
+@@ -415,7 +432,7 @@
+     @DisplayName( "findActive returns a paused session too - it is still the one being held" )
+     void findActiveIncludesAPausedSession() {
+ 
+-        PomodoroSession paused = runningSession( user, 10L );
++        PomodoroSession paused = runningSession( user, SESSION_ID );
+         paused.pause( NOW.minus( Duration.ofMinutes( 1 ) ) );
+ 
+         when( sessionRepository.findByUserIdAndStatusIn( 1L, SessionStatus.UNFINISHED ) )

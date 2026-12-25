@@ -1,0 +1,43 @@
+--- original
++++ refactored
+@@ -1,6 +1,7 @@
+ package io.spring.api;
+ 
+ import static io.restassured.module.mockmvc.RestAssuredMockMvc.given;
++import static org.hamcrest.core.DescribedAs.describedAs;
+ import static org.hamcrest.core.IsEqual.equalTo;
+ import static org.mockito.ArgumentMatchers.any;
+ import static org.mockito.ArgumentMatchers.anyString;
+@@ -86,8 +87,8 @@
+         .when()
+         .post("/articles/{slug}/comments", article.getSlug())
+         .then()
+-        .statusCode(201)
+-        .body("comment.body", equalTo(commentData.getBody()));
++        .statusCode(describedAs("Create comment response status", equalTo(201)))
++        .body("comment.body", describedAs("Created comment body", equalTo(commentData.getBody())));
+   }
+ 
+   @Test
+@@ -112,8 +113,8 @@
+         .when()
+         .post("/articles/{slug}/comments", article.getSlug())
+         .then()
+-        .statusCode(422)
+-        .body("errors.body[0]", equalTo("can't be empty"));
++        .statusCode(describedAs("Empty comment body response status", equalTo(422)))
++        .body("errors.body[0]", describedAs("Empty comment body error", equalTo("can't be empty")));
+   }
+ 
+   @Test
+@@ -124,8 +125,8 @@
+         .get("/articles/{slug}/comments", article.getSlug())
+         .prettyPeek()
+         .then()
+-        .statusCode(200)
+-        .body("comments[0].id", equalTo(commentData.getId()));
++        .statusCode(describedAs("Get article comments response status", equalTo(200)))
++        .body("comments[0].id", describedAs("First comment ID", equalTo(commentData.getId())));
+   }
+ 
+   @Test

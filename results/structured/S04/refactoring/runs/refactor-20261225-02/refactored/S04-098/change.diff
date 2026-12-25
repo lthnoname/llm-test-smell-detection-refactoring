@@ -1,0 +1,159 @@
+--- original
++++ refactored
+@@ -59,14 +59,14 @@
+   @Test
+   public void should_fetch_article_success() {
+     Optional<ArticleData> optional = queryService.findById(article.getId(), user);
+-    Assertions.assertTrue(optional.isPresent());
++    Assertions.assertTrue(optional.isPresent(), "The requested article should exist");
+ 
+     ArticleData fetched = optional.get();
+-    Assertions.assertEquals(fetched.getFavoritesCount(), 0);
+-    Assertions.assertFalse(fetched.isFavorited());
+-    Assertions.assertNotNull(fetched.getCreatedAt());
+-    Assertions.assertNotNull(fetched.getUpdatedAt());
+-    Assertions.assertTrue(fetched.getTagList().contains("java"));
++    Assertions.assertEquals(fetched.getFavoritesCount(), 0, "A new article should have no favorites");
++    Assertions.assertFalse(fetched.isFavorited(), "The author has not favorited the article");
++    Assertions.assertNotNull(fetched.getCreatedAt(), "The article should have a creation time");
++    Assertions.assertNotNull(fetched.getUpdatedAt(), "The article should have an update time");
++    Assertions.assertTrue(fetched.getTagList().contains("java"), "The article should retain its java tag");
+   }
+ 
+   @Test
+@@ -76,11 +76,11 @@
+     articleFavoriteRepository.save(new ArticleFavorite(article.getId(), anotherUser.getId()));
+ 
+     Optional<ArticleData> optional = queryService.findById(article.getId(), anotherUser);
+-    Assertions.assertTrue(optional.isPresent());
++    Assertions.assertTrue(optional.isPresent(), "The requested article should exist");
+ 
+     ArticleData articleData = optional.get();
+-    Assertions.assertEquals(articleData.getFavoritesCount(), 1);
+-    Assertions.assertTrue(articleData.isFavorited());
++    Assertions.assertEquals(articleData.getFavoritesCount(), 1, "The article should have one favorite");
++    Assertions.assertTrue(articleData.isFavorited(), "The article should be favorited by the viewer");
+   }
+ 
+   @Test
+@@ -97,14 +97,14 @@
+ 
+     ArticleDataList recentArticles =
+         queryService.findRecentArticles(null, null, null, new Page(), user);
+-    Assertions.assertEquals(recentArticles.getCount(), 2);
+-    Assertions.assertEquals(recentArticles.getArticleDatas().size(), 2);
+-    Assertions.assertEquals(recentArticles.getArticleDatas().get(0).getId(), article.getId());
++    Assertions.assertEquals(recentArticles.getCount(), 2, "The total article count should include both articles");
++    Assertions.assertEquals(recentArticles.getArticleDatas().size(), 2, "The default page should contain both articles");
++    Assertions.assertEquals(recentArticles.getArticleDatas().get(0).getId(), article.getId(), "The first article should be the expected article");
+ 
+     ArticleDataList nodata =
+         queryService.findRecentArticles(null, null, null, new Page(2, 10), user);
+-    Assertions.assertEquals(nodata.getCount(), 2);
+-    Assertions.assertEquals(nodata.getArticleDatas().size(), 0);
++    Assertions.assertEquals(nodata.getCount(), 2, "The total count should remain two on an empty page");
++    Assertions.assertEquals(nodata.getArticleDatas().size(), 0, "The second page should be empty");
+   }
+ 
+   @Test
+@@ -122,8 +122,8 @@
+     CursorPager<ArticleData> recentArticles =
+         queryService.findRecentArticlesWithCursor(
+             null, null, null, new CursorPageParameter<>(null, 20, Direction.NEXT), user);
+-    Assertions.assertEquals(recentArticles.getData().size(), 2);
+-    Assertions.assertEquals(recentArticles.getData().get(0).getId(), article.getId());
++    Assertions.assertEquals(recentArticles.getData().size(), 2, "The next cursor page should contain both articles");
++    Assertions.assertEquals(recentArticles.getData().get(0).getId(), article.getId(), "The first cursor result should be the expected article");
+ 
+     CursorPager<ArticleData> nodata =
+         queryService.findRecentArticlesWithCursor(
+@@ -133,13 +133,13 @@
+             new CursorPageParameter<DateTime>(
+                 DateTimeCursor.parse(recentArticles.getEndCursor().toString()), 20, Direction.NEXT),
+             user);
+-    Assertions.assertEquals(nodata.getData().size(), 0);
+-    Assertions.assertEquals(nodata.getStartCursor(), null);
++    Assertions.assertEquals(nodata.getData().size(), 0, "There should be no articles after the end cursor");
++    Assertions.assertEquals(nodata.getStartCursor(), null, "An empty cursor page should have no start cursor");
+ 
+     CursorPager<ArticleData> prevArticles =
+         queryService.findRecentArticlesWithCursor(
+             null, null, null, new CursorPageParameter<>(null, 20, Direction.PREV), user);
+-    Assertions.assertEquals(prevArticles.getData().size(), 2);
++    Assertions.assertEquals(prevArticles.getData().size(), 2, "The previous cursor page should contain both articles");
+   }
+ 
+   @Test
+@@ -153,8 +153,8 @@
+ 
+     ArticleDataList recentArticles =
+         queryService.findRecentArticles(null, user.getUsername(), null, new Page(), user);
+-    Assertions.assertEquals(recentArticles.getArticleDatas().size(), 1);
+-    Assertions.assertEquals(recentArticles.getCount(), 1);
++    Assertions.assertEquals(recentArticles.getArticleDatas().size(), 1, "The filtered page should contain one article");
++    Assertions.assertEquals(recentArticles.getCount(), 1, "The filtered total should be one article");
+   }
+ 
+   @Test
+@@ -172,12 +172,12 @@
+     ArticleDataList recentArticles =
+         queryService.findRecentArticles(
+             null, null, anotherUser.getUsername(), new Page(), anotherUser);
+-    Assertions.assertEquals(recentArticles.getArticleDatas().size(), 1);
+-    Assertions.assertEquals(recentArticles.getCount(), 1);
++    Assertions.assertEquals(recentArticles.getArticleDatas().size(), 1, "The filtered page should contain one article");
++    Assertions.assertEquals(recentArticles.getCount(), 1, "The filtered total should be one article");
+     ArticleData articleData = recentArticles.getArticleDatas().get(0);
+-    Assertions.assertEquals(articleData.getId(), article.getId());
+-    Assertions.assertEquals(articleData.getFavoritesCount(), 1);
+-    Assertions.assertTrue(articleData.isFavorited());
++    Assertions.assertEquals(articleData.getId(), article.getId(), "The favorited article should have the expected ID");
++    Assertions.assertEquals(articleData.getFavoritesCount(), 1, "The article should have one favorite");
++    Assertions.assertTrue(articleData.isFavorited(), "The article should be favorited by the viewer");
+   }
+ 
+   @Test
+@@ -188,12 +188,12 @@
+ 
+     ArticleDataList recentArticles =
+         queryService.findRecentArticles("spring", null, null, new Page(), user);
+-    Assertions.assertEquals(recentArticles.getArticleDatas().size(), 1);
+-    Assertions.assertEquals(recentArticles.getCount(), 1);
+-    Assertions.assertEquals(recentArticles.getArticleDatas().get(0).getId(), article.getId());
++    Assertions.assertEquals(recentArticles.getArticleDatas().size(), 1, "The filtered page should contain one article");
++    Assertions.assertEquals(recentArticles.getCount(), 1, "The filtered total should be one article");
++    Assertions.assertEquals(recentArticles.getArticleDatas().get(0).getId(), article.getId(), "The first article should be the expected article");
+ 
+     ArticleDataList notag = queryService.findRecentArticles("notag", null, null, new Page(), user);
+-    Assertions.assertEquals(notag.getCount(), 0);
++    Assertions.assertEquals(notag.getCount(), 0, "An unknown tag should match no articles");
+   }
+ 
+   @Test
+@@ -206,9 +206,9 @@
+ 
+     ArticleDataList recentArticles =
+         queryService.findRecentArticles(null, null, null, new Page(), anotherUser);
+-    Assertions.assertEquals(recentArticles.getCount(), 1);
++    Assertions.assertEquals(recentArticles.getCount(), 1, "The filtered total should be one article");
+     ArticleData articleData = recentArticles.getArticleDatas().get(0);
+-    Assertions.assertTrue(articleData.getProfileData().isFollowing());
++    Assertions.assertTrue(articleData.getProfileData().isFollowing(), "The viewer should follow the article author");
+   }
+ 
+   @Test
+@@ -220,11 +220,11 @@
+     userRepository.saveRelation(followRelation);
+ 
+     ArticleDataList userFeed = queryService.findUserFeed(user, new Page());
+-    Assertions.assertEquals(userFeed.getCount(), 0);
++    Assertions.assertEquals(userFeed.getCount(), 0, "The user following nobody should have an empty feed");
+ 
+     ArticleDataList anotherUserFeed = queryService.findUserFeed(anotherUser, new Page());
+-    Assertions.assertEquals(anotherUserFeed.getCount(), 1);
++    Assertions.assertEquals(anotherUserFeed.getCount(), 1, "The follower feed should contain one article");
+     ArticleData articleData = anotherUserFeed.getArticleDatas().get(0);
+-    Assertions.assertTrue(articleData.getProfileData().isFollowing());
++    Assertions.assertTrue(articleData.getProfileData().isFollowing(), "The viewer should follow the article author");
+   }
+ }

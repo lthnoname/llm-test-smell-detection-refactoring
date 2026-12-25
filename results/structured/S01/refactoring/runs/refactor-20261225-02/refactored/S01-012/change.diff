@@ -1,0 +1,12 @@
+--- original
++++ refactored
+@@ -47,7 +47,8 @@
+             .andExpect(status().isCreated()).andReturn().getResponse().getContentAsString();
+         assertEquals(json.readTree(created), json.readTree(replay));
+         var data = json.readTree(created);
+-        assertEquals(Duration.ofHours(24), Duration.between(Instant.parse(data.path("requestedAt").asText()),
++        final long retrievalDeadlineHours = 24;
++        assertEquals(Duration.ofHours(retrievalDeadlineHours), Duration.between(Instant.parse(data.path("requestedAt").asText()),
+             Instant.parse(data.path("dueAt").asText())));
+         assertEquals(1, jdbc.queryForObject("select count(*) from movie_app.archive_retrieval_requests where id=?", Integer.class, key));
+     }

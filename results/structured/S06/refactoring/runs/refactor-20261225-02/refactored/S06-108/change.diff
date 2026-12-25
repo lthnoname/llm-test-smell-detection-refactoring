@@ -1,0 +1,55 @@
+--- original
++++ refactored
+@@ -56,8 +56,7 @@
+ 		AtomicInteger successCount = new AtomicInteger(0);
+ 		AtomicInteger failureCount = new AtomicInteger(0);
+ 
+-		for (int i = 0; i < threadCount; i++) {
+-			executorService.submit(() -> {
++		java.util.Collections.nCopies(threadCount, (Runnable) () -> {
+ 				readyLatch.countDown();
+ 				try {
+ 					startLatch.await(); // Wait to start simultaneously
+@@ -82,14 +81,7 @@
+ 					// Successful form POST redirects to owner page (3xx) or returns owner
+ 					// page (2xx).
+ 					// Validation failures re-render the form with "is already in use".
+-					boolean validationFailure = body != null && body.contains("is already in use");
+-					if (!validationFailure && (response.getStatusCode().is2xxSuccessful()
+-							|| response.getStatusCode().is3xxRedirection())) {
+-						successCount.incrementAndGet();
+-					}
+-					else {
+-						failureCount.incrementAndGet();
+-					}
++					recordRequestResult(response, body, successCount, failureCount);
+ 				}
+ 				catch (Exception e) {
+ 					failureCount.incrementAndGet();
+@@ -97,8 +89,7 @@
+ 				finally {
+ 					doneLatch.countDown();
+ 				}
+-			});
+-		}
++		}).forEach(executorService::submit);
+ 
+ 		try {
+ 			boolean ready = readyLatch.await(10, TimeUnit.SECONDS);
+@@ -131,4 +122,16 @@
+ 		assertThat(countWithDuplicateName).isEqualTo(1);
+ 	}
+ 
++	private void recordRequestResult(ResponseEntity<String> response, String body, AtomicInteger successCount,
++			AtomicInteger failureCount) {
++		boolean validationFailure = body != null && body.contains("is already in use");
++		if (!validationFailure && (response.getStatusCode().is2xxSuccessful()
++				|| response.getStatusCode().is3xxRedirection())) {
++			successCount.incrementAndGet();
++		}
++		else {
++			failureCount.incrementAndGet();
++		}
++	}
++
+ }

@@ -1,0 +1,77 @@
+--- original
++++ refactored
+@@ -1,5 +1,6 @@
+ package org.pomodoro.analytics;
+ 
++import static org.hamcrest.core.DescribedAs.describedAs;
+ import static org.hamcrest.Matchers.equalTo;
+ import static org.hamcrest.Matchers.greaterThanOrEqualTo;
+ import static org.hamcrest.Matchers.hasSize;
+@@ -43,12 +44,12 @@
+                 .get( ANALYTICS_URL )
+                 .then()
+                 .statusCode( 200 )
+-                .body( "todayFocusSeconds", equalTo( 0 ) )
+-                .body( "currentStreakDays", equalTo( 0 ) )
+-                .body( "longestStreakDays", equalTo( 0 ) )
+-                .body( "completedSessions", equalTo( 0 ) )
+-                .body( "completionRate", nullValue() )
+-                .body( "daily", hasSize( 14 ) );
++                .body( "todayFocusSeconds", describedAs( "Today's focus seconds", equalTo( 0 ) ) )
++                .body( "currentStreakDays", describedAs( "Current streak", equalTo( 0 ) ) )
++                .body( "longestStreakDays", describedAs( "Longest streak", equalTo( 0 ) ) )
++                .body( "completedSessions", describedAs( "Completed sessions", equalTo( 0 ) ) )
++                .body( "completionRate", describedAs( "Empty account completion rate", nullValue() ) )
++                .body( "daily", describedAs( "Default daily window", hasSize( 14 ) ) );
+     }
+ 
+ 
+@@ -65,13 +66,13 @@
+                 .get( ANALYTICS_URL )
+                 .then()
+                 .statusCode( 200 )
+-                .body( "completedSessions", equalTo( 1 ) )
+-                .body( "abandonedSessions", equalTo( 0 ) )
+-                .body( "completionRate", equalTo( 1.0f ) )
+-                .body( "currentStreakDays", equalTo( 1 ) )
+-                .body( "longestStreakDays", equalTo( 1 ) )
+-                .body( "todayFocusSeconds", greaterThanOrEqualTo( 0 ) )
+-                .body( "daily[-1].completedSessions", equalTo( 1 ) );
++                .body( "completedSessions", describedAs( "Completed sessions", equalTo( 1 ) ) )
++                .body( "abandonedSessions", describedAs( "Abandoned sessions", equalTo( 0 ) ) )
++                .body( "completionRate", describedAs( "Completion rate", equalTo( 1.0f ) ) )
++                .body( "currentStreakDays", describedAs( "Current streak", equalTo( 1 ) ) )
++                .body( "longestStreakDays", describedAs( "Longest streak", equalTo( 1 ) ) )
++                .body( "todayFocusSeconds", describedAs( "Today's focus seconds", greaterThanOrEqualTo( 0 ) ) )
++                .body( "daily[-1].completedSessions", describedAs( "Today's completed sessions", equalTo( 1 ) ) );
+     }
+ 
+ 
+@@ -92,10 +93,10 @@
+                 .get( ANALYTICS_URL )
+                 .then()
+                 .statusCode( 200 )
+-                .body( "completedSessions", equalTo( 1 ) )
+-                .body( "abandonedSessions", equalTo( 1 ) )
+-                .body( "completionRate", equalTo( 0.5f ) )
+-                .body( "currentStreakDays", equalTo( 1 ) );
++                .body( "completedSessions", describedAs( "Completed sessions", equalTo( 1 ) ) )
++                .body( "abandonedSessions", describedAs( "Abandoned sessions", equalTo( 1 ) ) )
++                .body( "completionRate", describedAs( "Completion rate after abandonment", equalTo( 0.5f ) ) )
++                .body( "currentStreakDays", describedAs( "Current streak after abandonment", equalTo( 1 ) ) );
+     }
+ 
+ 
+@@ -112,9 +113,9 @@
+                 .get( ANALYTICS_URL )
+                 .then()
+                 .statusCode( 200 )
+-                .body( "completedSessions", equalTo( 0 ) )
+-                .body( "currentStreakDays", equalTo( 0 ) )
+-                .body( "todayFocusSeconds", equalTo( 0 ) );
++                .body( "completedSessions", describedAs( "Completed work sessions after a break", equalTo( 0 ) ) )
++                .body( "currentStreakDays", describedAs( "Current streak after a break", equalTo( 0 ) ) )
++                .body( "todayFocusSeconds", describedAs( "Focus seconds after a break", equalTo( 0 ) ) );
+     }
+ 
+ 

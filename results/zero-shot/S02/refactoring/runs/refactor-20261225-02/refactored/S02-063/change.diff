@@ -1,0 +1,30 @@
+--- original
++++ refactored
+@@ -48,11 +48,11 @@
+ 		repository.save(point);
+ 
+ 		List<DataPoint> points = repository.findByIdAccount(pointId.getAccount());
+-		assertEquals(1, points.size());
+-		assertEquals(pointId.getDate(), points.get(0).getId().getDate());
+-		assertEquals(point.getStatistics().size(), points.get(0).getStatistics().size());
+-		assertEquals(point.getIncomes().size(), points.get(0).getIncomes().size());
+-		assertEquals(point.getExpenses().size(), points.get(0).getExpenses().size());
++		assertEquals("One data point should be saved", 1, points.size());
++		assertEquals("Saved data point date", pointId.getDate(), points.get(0).getId().getDate());
++		assertEquals("Saved statistics count", point.getStatistics().size(), points.get(0).getStatistics().size());
++		assertEquals("Saved incomes count", point.getIncomes().size(), points.get(0).getIncomes().size());
++		assertEquals("Saved expenses count", point.getExpenses().size(), points.get(0).getExpenses().size());
+ 	}
+ 
+ 	@Test
+@@ -81,7 +81,8 @@
+ 
+ 		List<DataPoint> points = repository.findByIdAccount(pointId.getAccount());
+ 
+-		assertEquals(1, points.size());
+-		assertEquals(lateAmount, points.get(0).getStatistics().get(StatisticMetric.SAVING_AMOUNT));
++		assertEquals("Rewriting should leave one data point", 1, points.size());
++		assertEquals("Later saving amount should replace the earlier amount",
++				lateAmount, points.get(0).getStatistics().get(StatisticMetric.SAVING_AMOUNT));
+ 	}
+ }

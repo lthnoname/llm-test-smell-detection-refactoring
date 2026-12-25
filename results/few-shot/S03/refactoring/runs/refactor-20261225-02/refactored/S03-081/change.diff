@@ -1,0 +1,37 @@
+--- original
++++ refactored
+@@ -19,6 +19,10 @@
+ 
+     private static final String VALID_PASSWORD = "correct-horse";
+     private static final String VALID_DISPLAY_NAME = "Elijah";
++    private static final int PASSWORD_MINIMUM_LENGTH = 8;
++    private static final int PASSWORD_MAXIMUM_LENGTH = 72;
++    private static final int DISPLAY_NAME_MINIMUM_LENGTH = 2;
++    private static final int DISPLAY_NAME_MAXIMUM_LENGTH = 64;
+ 
+     private RegisterRequestValidator validator;
+ 
+@@ -26,10 +30,10 @@
+     void setUp() {
+ 
+         validator = new RegisterRequestValidatorImpl();
+-        ReflectionTestUtils.setField( validator, "passwordMinimumLength", 8 );
+-        ReflectionTestUtils.setField( validator, "passwordMaximumLength", 72 );
+-        ReflectionTestUtils.setField( validator, "displayNameMinimumLength", 2 );
+-        ReflectionTestUtils.setField( validator, "displayNameMaximumLength", 64 );
++        ReflectionTestUtils.setField( validator, "passwordMinimumLength", PASSWORD_MINIMUM_LENGTH );
++        ReflectionTestUtils.setField( validator, "passwordMaximumLength", PASSWORD_MAXIMUM_LENGTH );
++        ReflectionTestUtils.setField( validator, "displayNameMinimumLength", DISPLAY_NAME_MINIMUM_LENGTH );
++        ReflectionTestUtils.setField( validator, "displayNameMaximumLength", DISPLAY_NAME_MAXIMUM_LENGTH );
+     }
+ 
+ 
+@@ -57,7 +61,7 @@
+     void rejectsPasswordBCryptWouldTruncate() {
+ 
+         assertThatThrownBy( () -> validator.validate(
+-                "a@b.com", "x".repeat( 73 ), VALID_DISPLAY_NAME ) )
++                "a@b.com", "x".repeat( PASSWORD_MAXIMUM_LENGTH + 1 ), VALID_DISPLAY_NAME ) )
+                 .isInstanceOfSatisfying( ValidationException.class, exception ->
+                         assertThat( exception.getFieldErrors() )
+                                 .singleElement()

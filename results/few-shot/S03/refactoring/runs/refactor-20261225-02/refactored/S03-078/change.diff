@@ -1,0 +1,100 @@
+--- original
++++ refactored
+@@ -116,16 +116,17 @@
+ 
+         AnalyticsResponse response = analyticsService.summarise( user, UTC, 7 );
+ 
+-        assertThat( response.getDaily() ).hasSize( 7 );
++        assertThat( response.getDaily() ).as( "Number of daily totals" ).hasSize( 7 );
+         assertThat( response.getDaily() )
++                .as( "Daily dates in order" )
+                 .extracting( DailyTotal::getDate )
+                 .containsExactly(
+                         TODAY.minusDays( 6 ), TODAY.minusDays( 5 ), TODAY.minusDays( 4 ),
+                         TODAY.minusDays( 3 ), TODAY.minusDays( 2 ), TODAY.minusDays( 1 ),
+                         TODAY );
+ 
+-        assertThat( response.getDaily().get( 0 ).getFocusSeconds() ).isZero();
+-        assertThat( response.getDaily().get( 6 ).getFocusSeconds() ).isEqualTo( 3000L );
++        assertThat( response.getDaily().get( 0 ).getFocusSeconds() ).as( "First quiet day focus seconds" ).isZero();
++        assertThat( response.getDaily().get( 6 ).getFocusSeconds() ).as( "Today focus seconds" ).isEqualTo( 3000L );
+     }
+ 
+ 
+@@ -142,9 +143,9 @@
+ 
+         AnalyticsResponse response = analyticsService.summarise( user, UTC, 14 );
+ 
+-        assertThat( response.getTodayFocusSeconds() ).isEqualTo( 1800L );
+-        assertThat( response.getWeekFocusSeconds() ).isEqualTo( 3000L );
+-        assertThat( response.getTotalFocusSeconds() ).isEqualTo( 3600L );
++        assertThat( response.getTodayFocusSeconds() ).as( "Today focus seconds" ).isEqualTo( 1800L );
++        assertThat( response.getWeekFocusSeconds() ).as( "Current week focus seconds" ).isEqualTo( 3000L );
++        assertThat( response.getTotalFocusSeconds() ).as( "Window total focus seconds" ).isEqualTo( 3600L );
+     }
+ 
+ 
+@@ -160,13 +161,16 @@
+         AnalyticsResponse response = analyticsService.summarise( user, UTC, 14 );
+ 
+         assertThat( response.getWeekly() )
++                .as( "Weekly totals" )
+                 .allSatisfy( week -> assertThat( week.getWeekStart().getDayOfWeek() )
++                        .as( "Week start day of week" )
+                         .isEqualTo( java.time.DayOfWeek.MONDAY ) );
+ 
+         assertThat( response.getWeekly() )
++                .as( "Weekly total for September 7" )
+                 .filteredOn( week -> week.getWeekStart().equals( LocalDate.of( 2026, 9, 7 ) ) )
+                 .singleElement()
+-                .satisfies( week -> assertThat( week.getFocusSeconds() ).isEqualTo( 1800L ) );
++                .satisfies( week -> assertThat( week.getFocusSeconds() ).as( "Week focus seconds" ).isEqualTo( 1800L ) );
+     }
+ 
+ 
+@@ -179,9 +183,9 @@
+ 
+         AnalyticsResponse response = analyticsService.summarise( user, UTC, 7 );
+ 
+-        assertThat( response.getCompletionRate() ).isEqualTo( 0.75 );
+-        assertThat( response.getCompletedSessions() ).isEqualTo( 3L );
+-        assertThat( response.getAbandonedSessions() ).isEqualTo( 1L );
++        assertThat( response.getCompletionRate() ).as( "Completion rate" ).isEqualTo( 0.75 );
++        assertThat( response.getCompletedSessions() ).as( "Completed sessions" ).isEqualTo( 3L );
++        assertThat( response.getAbandonedSessions() ).as( "Abandoned sessions" ).isEqualTo( 1L );
+     }
+ 
+ 
+@@ -194,9 +198,9 @@
+ 
+         AnalyticsResponse response = analyticsService.summarise( user, UTC, 7 );
+ 
+-        assertThat( response.getCompletionRate() ).isNull();
+-        assertThat( response.getCurrentStreakDays() ).isZero();
+-        assertThat( response.getLongestStreakDays() ).isZero();
++        assertThat( response.getCompletionRate() ).as( "Completion rate without history" ).isNull();
++        assertThat( response.getCurrentStreakDays() ).as( "Current streak without history" ).isZero();
++        assertThat( response.getLongestStreakDays() ).as( "Longest streak without history" ).isZero();
+     }
+ 
+ 
+@@ -211,8 +215,8 @@
+ 
+         AnalyticsResponse response = analyticsService.summarise( user, UTC, 14 );
+ 
+-        assertThat( response.getCurrentStreakDays() ).isEqualTo( 2 );
+-        assertThat( response.getLongestStreakDays() ).isEqualTo( 2 );
++        assertThat( response.getCurrentStreakDays() ).as( "Current streak days" ).isEqualTo( 2 );
++        assertThat( response.getLongestStreakDays() ).as( "Longest streak days" ).isEqualTo( 2 );
+     }
+ 
+ 
+@@ -227,7 +231,7 @@
+ 
+         AnalyticsResponse response = analyticsService.summarise( user, nairobi, 7 );
+ 
+-        assertThat( response.getZoneId() ).isEqualTo( "Africa/Nairobi" );
++        assertThat( response.getZoneId() ).as( "Returned zone ID" ).isEqualTo( "Africa/Nairobi" );
+ 
+         org.mockito.Mockito.verify( sessionRepository )
+                 .findDailyFocus( eq( 1L ), eq( "Africa/Nairobi" ), any() );

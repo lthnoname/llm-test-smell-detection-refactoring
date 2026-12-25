@@ -1,0 +1,93 @@
+--- original
++++ refactored
+@@ -31,6 +31,7 @@
+ import org.springframework.test.context.aot.DisabledInAotMode;
+ import org.springframework.test.context.bean.override.mockito.MockitoBean;
+ import org.springframework.test.web.servlet.MockMvc;
++import org.springframework.test.web.servlet.ResultMatcher;
+ 
+ import java.time.LocalDate;
+ import java.util.Optional;
+@@ -56,6 +57,17 @@
+ 	@MockitoBean
+ 	private OwnerRepository owners;
+ 
++	private static ResultMatcher described(String message, ResultMatcher matcher) {
++		return result -> {
++			try {
++				matcher.match(result);
++			}
++			catch (AssertionError ex) {
++				throw new AssertionError(message, ex);
++			}
++		};
++	}
++
+ 	@BeforeEach
+ 	void init() {
+ 		Owner owner = new Owner();
+@@ -68,8 +80,8 @@
+ 	@Test
+ 	void initNewVisitForm() throws Exception {
+ 		mockMvc.perform(get("/owners/{ownerId}/pets/{petId}/visits/new", TEST_OWNER_ID, TEST_PET_ID))
+-			.andExpect(status().isOk())
+-			.andExpect(view().name("pets/createOrUpdateVisitForm"));
++			.andExpect(described("Visit form should return OK", status().isOk()))
++			.andExpect(described("Visit form should be rendered", view().name("pets/createOrUpdateVisitForm")));
+ 	}
+ 
+ 	@Test
+@@ -79,8 +91,8 @@
+ 				.param("name", "George")
+ 				.param("date", LocalDate.now().plusDays(1).toString())
+ 				.param("description", "Visit Description"))
+-			.andExpect(status().is3xxRedirection())
+-			.andExpect(view().name("redirect:/owners/{ownerId}"));
++			.andExpect(described("Successful submission should redirect", status().is3xxRedirection()))
++			.andExpect(described("Submission should redirect to the owner", view().name("redirect:/owners/{ownerId}")));
+ 	}
+ 
+ 	@Test
+@@ -88,9 +100,9 @@
+ 		mockMvc
+ 			.perform(post("/owners/{ownerId}/pets/{petId}/visits/new", TEST_OWNER_ID, TEST_PET_ID).param("name",
+ 					"George"))
+-			.andExpect(model().attributeHasErrors("visit"))
+-			.andExpect(status().isOk())
+-			.andExpect(view().name("pets/createOrUpdateVisitForm"));
++			.andExpect(described("Visit should have validation errors", model().attributeHasErrors("visit")))
++			.andExpect(described("Visit form should return OK", status().isOk()))
++			.andExpect(described("Visit form should be rendered", view().name("pets/createOrUpdateVisitForm")));
+ 	}
+ 
+ 	@Test
+@@ -100,10 +112,11 @@
+ 				.param("name", "George")
+ 				.param("date", LocalDate.now().toString())
+ 				.param("description", "Visit Description"))
+-			.andExpect(model().attributeHasFieldErrors("visit", "date"))
+-			.andExpect(model().attributeHasFieldErrorCode("visit", "date", "typeMismatch.visitDate"))
+-			.andExpect(status().isOk())
+-			.andExpect(view().name("pets/createOrUpdateVisitForm"));
++			.andExpect(described("Visit date should have a field error", model().attributeHasFieldErrors("visit", "date")))
++			.andExpect(described("Visit date should have the expected error code",
++					model().attributeHasFieldErrorCode("visit", "date", "typeMismatch.visitDate")))
++			.andExpect(described("Visit form should return OK", status().isOk()))
++			.andExpect(described("Visit form should be rendered", view().name("pets/createOrUpdateVisitForm")));
+ 	}
+ 
+ 	@Test
+@@ -113,9 +126,10 @@
+ 				.param("name", "George")
+ 				.param("date", LocalDate.now().plusDays(1).toString())
+ 				.param("description", "a".repeat(256)))
+-			.andExpect(model().attributeHasFieldErrors("visit", "description"))
+-			.andExpect(status().isOk())
+-			.andExpect(view().name("pets/createOrUpdateVisitForm"));
++			.andExpect(described("Visit description should have a field error",
++					model().attributeHasFieldErrors("visit", "description")))
++			.andExpect(described("Visit form should return OK", status().isOk()))
++			.andExpect(described("Visit form should be rendered", view().name("pets/createOrUpdateVisitForm")));
+ 	}
+ 
+ }

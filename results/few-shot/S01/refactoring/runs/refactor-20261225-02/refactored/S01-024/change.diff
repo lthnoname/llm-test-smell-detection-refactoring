@@ -1,0 +1,28 @@
+--- original
++++ refactored
+@@ -71,13 +71,18 @@
+         verify(identities, never()).create(anyString(), any(), anyString(), anyBoolean(), any());
+     }
+     @Test void userListUsesBoundedPagesAndNormalizedServerSearch() {
++        final int pageSize = 25;
++        final int expectedOffset = 25;
++        final long matchingAccountCount = 51L;
++        final int invalidPageIndex = -1;
++        final int excessivePageSize = 101;
+         var reads = new AdminAccounts(accounts);
+-        when(accounts.list("customer", 25, 25)).thenReturn(List.of());
+-        when(accounts.matchingCount("customer")).thenReturn(51L);
+-        var result = reads.list(1, 25, " CUSTOMER ");
+-        assertEquals(51, result.total());
+-        verify(accounts).list("customer", 25, 25);
+-        assertThrows(IdentityException.class, () -> reads.list(-1, 25, ""));
+-        assertThrows(IdentityException.class, () -> reads.list(0, 101, ""));
++        when(accounts.list("customer", expectedOffset, pageSize)).thenReturn(List.of());
++        when(accounts.matchingCount("customer")).thenReturn(matchingAccountCount);
++        var result = reads.list(1, pageSize, " CUSTOMER ");
++        assertEquals(matchingAccountCount, result.total());
++        verify(accounts).list("customer", expectedOffset, pageSize);
++        assertThrows(IdentityException.class, () -> reads.list(invalidPageIndex, pageSize, ""));
++        assertThrows(IdentityException.class, () -> reads.list(0, excessivePageSize, ""));
+     }
+ }

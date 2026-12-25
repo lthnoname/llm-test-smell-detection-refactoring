@@ -1,0 +1,30 @@
+--- original
++++ refactored
+@@ -35,6 +35,17 @@
+ 
+ 	private MockMvc mockMvc;
+ 
++	private static org.springframework.test.web.servlet.ResultMatcher namedExpectation(
++			String message, org.springframework.test.web.servlet.ResultMatcher matcher) {
++		return result -> {
++			try {
++				matcher.match(result);
++			} catch (AssertionError e) {
++				throw new AssertionError(message, e);
++			}
++		};
++	}
++
+ 	@Before
+ 	public void setup() {
+ 		initMocks(this);
+@@ -68,7 +79,7 @@
+ 	@Test
+ 	public void shouldReturnCurrentUser() throws Exception {
+ 		mockMvc.perform(get("/users/current").principal(new UserPrincipal("test")))
+-				.andExpect(jsonPath("$.name").value("test"))
+-				.andExpect(status().isOk());
++				.andExpect(namedExpectation("Current user name", jsonPath("$.name").value("test")))
++				.andExpect(namedExpectation("Current user response status", status().isOk()));
+ 	}
+ }

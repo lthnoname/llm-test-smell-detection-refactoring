@@ -1,0 +1,166 @@
+{
+  "cases": [
+    {
+      "case_id": "S04-094",
+      "status": "refactored",
+      "edits": [
+        {
+          "old_text": "import static org.hamcrest.core.IsEqual.equalTo;",
+          "new_text": "import static org.hamcrest.core.DescribedAs.describedAs;\nimport static org.hamcrest.core.IsEqual.equalTo;",
+          "replace_all": false
+        },
+        {
+          "old_text": ".statusCode(200)\n        .body(\"user.email\", equalTo(email))\n        .body(\"user.username\", equalTo(username))\n        .body(\"user.bio\", equalTo(\"\"))\n        .body(\"user.image\", equalTo(defaultAvatar))\n        .body(\"user.token\", equalTo(token))",
+          "new_text": ".statusCode(describedAs(\"Current user response status\", equalTo(200)))\n        .body(\"user.email\", describedAs(\"Current user email\", equalTo(email)))\n        .body(\"user.username\", describedAs(\"Current user username\", equalTo(username)))\n        .body(\"user.bio\", describedAs(\"Current user bio\", equalTo(\"\")))\n        .body(\"user.image\", describedAs(\"Current user image\", equalTo(defaultAvatar)))\n        .body(\"user.token\", describedAs(\"Current user token\", equalTo(token)))",
+          "replace_all": false
+        },
+        {
+          "old_text": ".statusCode(422)\n        .body(\"errors.email[0]\", equalTo(\"email already exist\"))",
+          "new_text": ".statusCode(describedAs(\"Duplicate email response status\", equalTo(422)))\n        .body(\"errors.email[0]\", describedAs(\"Duplicate email error\", equalTo(\"email already exist\")))",
+          "replace_all": false
+        }
+      ]
+      , 
+      "summary": ""
+    },
+    {
+      "case_id": "S04-095",
+      "status": "refactored",
+      "edits": [
+        {
+          "old_text": "public class ListArticleApiTest extends TestWithCurrentUser {",
+          "new_text": "public class ListArticleApiTest extends TestWithCurrentUser {\n  private static final int DEFAULT_PAGE_SIZE = 20;",
+          "replace_all": false
+        },
+        {
+          "old_text": "new Page(0, 20)",
+          "new_text": "new Page(0, DEFAULT_PAGE_SIZE)",
+          "replace_all": true
+        },
+        {
+          "old_text": "private static final int DEFAULT_PAGE_SIZE = 20;",
+          "new_text": "private static final int DEFAULT_PAGE_SIZE = 20;\n  private static final int FIXTURE_ARTICLE_COUNT = 2;",
+          "replace_all": false
+        },
+        {
+          "old_text": "asList(articleDataFixture(\"1\", user), articleDataFixture(\"2\", user)), 2)",
+          "new_text": "asList(articleDataFixture(\"1\", user), articleDataFixture(\"2\", user)), FIXTURE_ARTICLE_COUNT)",
+          "replace_all": true
+        }
+      ]
+   	,
+      "summary": ""
+    },
+    {
+      "case_id": "S04-096",
+      "status": "refactored",
+      "edits": [
+        {
+          "old_text": "import static org.hamcrest.core.IsEqual.equalTo;",
+          "new_text": "import static org.hamcrest.core.DescribedAs.describedAs;\nimport static org.hamcrest.core.IsEqual.equalTo;",
+          "replace_all": false
+        },
+        {
+          "old_text": ".statusCode(200)\n        .body(\"profile.username\", equalTo(profileData.getUsername()))",
+          "new_text": ".statusCode(describedAs(\"Profile response status\", equalTo(200)))\n        .body(\"profile.username\", describedAs(\"Profile username\", equalTo(profileData.getUsername())))",
+          "replace_all": false
+        },
+        {
+          "old_text": ".statusCode(200);\n    verify(userRepository).saveRelation(new FollowRelation(user.getId(), anotherUser.getId()));",
+          "new_text": ".statusCode(org.hamcrest.core.DescribedAs.describedAs(\"Follow response status\", org.hamcrest.core.IsEqual.equalTo(200)));\n    verify(userRepository, org.mockito.Mockito.description(\"Following saves the relation\"))\n        .saveRelation(new FollowRelation(user.getId(), anotherUser.getId()));",
+          "replace_all": false
+        },
+        {
+          "old_text": ".statusCode(200);\n\n    verify(userRepository).removeRelation(eq(followRelation));",
+          "new_text": ".statusCode(describedAs(\"Unfollow response status\", equalTo(200)));\n\n    verify(userRepository, org.mockito.Mockito.description(\"Unfollowing removes the relation\"))\n        .removeRelation(eq(followRelation));",
+          "replace_all": false
+        }
+      ]
+   	,
+      "summary": ""
+    },
+    {
+      "case_id": "S04-097",
+      "status": "refactored",
+      "edits": [
+        {
+          "old_text": "import static org.hamcrest.core.IsEqual.equalTo;",
+          "new_text": "import static org.hamcrest.core.DescribedAs.describedAs;\nimport static org.hamcrest.core.IsEqual.equalTo;",
+          "replace_all": false
+        },
+        {
+          "old_text": ".statusCode(201)",
+          "new_text": ".statusCode(describedAs(\"Create user response status\", equalTo(201)))",
+          "replace_all": false
+        },
+        {
+          "old_text": ".statusCode(200)",
+          "new_text": ".statusCode(describedAs(\"Login response status\", equalTo(200)))",
+          "replace_all": false
+        },
+        {
+          "old_text": ".statusCode(422)",
+          "new_text": ".statusCode(describedAs(\"Validation or authentication error response status\", equalTo(422)))",
+          "replace_all": true
+        },
+        {
+          "old_text": ".body(\"user.email\", equalTo(email))",
+          "new_text": ".body(\"user.email\", describedAs(\"Returned user email\", equalTo(email)))",
+          "replace_all": true
+        },
+        {
+          "old_text": ".body(\"user.username\", equalTo(username))",
+          "new_text": ".body(\"user.username\", describedAs(\"Returned username\", equalTo(username)))",
+          "replace_all": true
+        },
+        {
+          "old_text": ".body(\"user.bio\", equalTo(\"\"))",
+          "new_text": ".body(\"user.bio\", describedAs(\"Returned user bio\", equalTo(\"\")))",
+          "replace_all": true
+        },
+        {
+          "old_text": ".body(\"user.image\", equalTo(defaultAvatar))",
+          "new_text": ".body(\"user.image\", describedAs(\"Returned user image\", equalTo(defaultAvatar)))",
+          "replace_all": true
+        },
+        {
+          "old_text": ".body(\"user.token\", equalTo(\"123\"))",
+          "new_text": ".body(\"user.token\", describedAs(\"Returned user token\", equalTo(\"123\")))",
+          "replace_all": true
+        },
+        {
+          "old_text": "verify(userService).createUser(any());",
+          "new_text": "verify(userService, org.mockito.Mockito.description(\"Registration creates the user\"))\n        .createUser(any());",
+          "replace_all": false
+        },
+        {
+          "old_text": ".body(\"errors.username[0]\", equalTo(\"can't be empty\"))",
+          "new_text": ".body(\"errors.username[0]\", describedAs(\"Blank username error\", equalTo(\"can't be empty\")))",
+          "replace_all": false
+        },
+        {
+          "old_text": ".body(\"errors.email[0]\", equalTo(\"should be an email\"))",
+          "new_text": ".body(\"errors.email[0]\", describedAs(\"Invalid email error\", equalTo(\"should be an email\")))",
+          "replace_all": false
+        },
+        {
+          "old_text": ".body(\"errors.username[0]\", equalTo(\"duplicated username\"))",
+          "new_text": ".body(\"errors.username[0]\", describedAs(\"Duplicate username error\", equalTo(\"duplicated username\")))",
+          "replace_all": false
+        },
+        {
+          "old_text": ".body(\"errors.email[0]\", equalTo(\"duplicated email\"))",
+          "new_text": ".body(\"errors.email[0]\", describedAs(\"Duplicate email error\", equalTo(\"duplicated email\")))",
+          "replace_all": false
+        },
+        {
+          "old_text": ".body(\"message\", equalTo(\"invalid email or password\"))",
+          "new_text": ".body(\"message\", describedAs(\"Invalid login credentials error\", equalTo(\"invalid email or password\")))",
+          "replace_all": false
+        }
+      ]
+   	,
+      "summary": ""
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+--- original
++++ refactored
+@@ -28,6 +28,7 @@
+ @ActiveProfiles("test")
+ @EnabledIfEnvironmentVariable(named="TEST_DB_URL", matches="jdbc:postgresql://127\\.0\\.0\\.1:15433/g11_[a-f0-9]{12}_source")
+ class G11ArchiveLookupTests {
++    private static final long RETRIEVAL_DEADLINE_HOURS = 24;
+     @Autowired JdbcTemplate jdbc;
+     @Autowired MockMvc mvc;
+     final JsonMapper json = JsonMapper.builder().build();
+@@ -47,7 +48,7 @@
+             .andExpect(status().isCreated()).andReturn().getResponse().getContentAsString();
+         assertEquals(json.readTree(created), json.readTree(replay));
+         var data = json.readTree(created);
+-        assertEquals(Duration.ofHours(24), Duration.between(Instant.parse(data.path("requestedAt").asText()),
++        assertEquals(Duration.ofHours(RETRIEVAL_DEADLINE_HOURS), Duration.between(Instant.parse(data.path("requestedAt").asText()),
+             Instant.parse(data.path("dueAt").asText())));
+         assertEquals(1, jdbc.queryForObject("select count(*) from movie_app.archive_retrieval_requests where id=?", Integer.class, key));
+     }

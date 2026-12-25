@@ -1,0 +1,173 @@
+--- original
++++ refactored
+@@ -69,8 +69,8 @@
+ 
+         tracker.recordHeartbeat( session, 0, at( 10 ) );
+ 
+-        assertThat( session.getActiveMillis() ).isEqualTo( 10_000L );
+-        assertThat( session.getLastHeartbeatAt() ).isEqualTo( at( 10 ) );
++        assertThat( session.getActiveMillis() ).as( "credited heartbeat milliseconds" ).isEqualTo( 10_000L );
++        assertThat( session.getLastHeartbeatAt() ).as( "last heartbeat timestamp" ).isEqualTo( at( 10 ) );
+     }
+ 
+ 
+@@ -118,11 +118,11 @@
+         tracker.recordHeartbeat( session, 60, at( 1 ) );
+         tracker.recordHeartbeat( session, 20, at( 2 ) );
+ 
+-        assertThat( session.getMaxScrollPercent() ).isEqualTo( 60 );
++        assertThat( session.getMaxScrollPercent() ).as( "furthest scroll survives a smaller heartbeat" ).isEqualTo( 60 );
+ 
+         tracker.recordHeartbeat( session, 250, at( 3 ) );
+ 
+-        assertThat( session.getMaxScrollPercent() ).isEqualTo( 100 );
++        assertThat( session.getMaxScrollPercent() ).as( "scroll is clamped to 100 percent" ).isEqualTo( 100 );
+     }
+ 
+ 
+@@ -132,8 +132,8 @@
+ 
+         readSteadily( 15, 75, 50 );
+ 
+-        assertThat( session.getActiveMillis() ).isEqualTo( 75_000L );
+-        assertThat( session.getCompleted() ).isFalse();
++        assertThat( session.getActiveMillis() ).as( "credited reading time" ).isEqualTo( 75_000L );
++        assertThat( session.getCompleted() ).as( "reading remains incomplete without sufficient scroll" ).isFalse();
+     }
+ 
+ 
+@@ -156,8 +156,8 @@
+ 
+         tracker.recordHeartbeat( session, 95, at( 60 ) );
+ 
+-        assertThat( session.getCompleted() ).isTrue();
+-        assertThat( session.getCompletedAt() ).isEqualTo( at( 60 ) );
++        assertThat( session.getCompleted() ).as( "reading completes after sufficient time and scroll" ).isTrue();
++        assertThat( session.getCompletedAt() ).as( "completion timestamp" ).isEqualTo( at( 60 ) );
+     }
+ 
+ 
+@@ -170,8 +170,8 @@
+ 
+         tracker.recordHeartbeat( session, 0, at( 75 ) );
+ 
+-        assertThat( session.getCompleted() ).isTrue();
+-        assertThat( session.getCompletedAt() ).isEqualTo( finishedAt );
++        assertThat( session.getCompleted() ).as( "reading stays completed" ).isTrue();
++        assertThat( session.getCompletedAt() ).as( "original completion timestamp is retained" ).isEqualTo( finishedAt );
+     }
+ 
+ 
+@@ -180,13 +180,13 @@
+     void issuesAnEngagementCheck() {
+ 
+         readSteadily( 15, 75, 0 );
+-        assertThat( session.hasPendingEngagementCheck() ).isFalse();
++        assertThat( session.hasPendingEngagementCheck() ).as( "no check before the interval" ).isFalse();
+ 
+         tracker.recordHeartbeat( session, 0, at( 90 ) );
+ 
+-        assertThat( session.hasPendingEngagementCheck() ).isTrue();
+-        assertThat( session.getEngagementCheckIssuedAt() ).isEqualTo( at( 90 ) );
+-        assertThat( tracker.engagementCheckSecondsRemaining( session, at( 90 ) ) ).isEqualTo( 30 );
++        assertThat( session.hasPendingEngagementCheck() ).as( "check is pending at the interval" ).isTrue();
++        assertThat( session.getEngagementCheckIssuedAt() ).as( "check issuance timestamp" ).isEqualTo( at( 90 ) );
++        assertThat( tracker.engagementCheckSecondsRemaining( session, at( 90 ) ) ).as( "initial response window" ).isEqualTo( 30 );
+     }
+ 
+ 
+@@ -199,13 +199,13 @@
+ 
+         boolean accepted = tracker.confirmEngagement( session, token, at( 100 ) );
+ 
+-        assertThat( accepted ).isTrue();
+-        assertThat( session.getEngagementChecksPassed() ).isEqualTo( 1 );
+-        assertThat( session.getEngagementChecksMissed() ).isZero();
+-        assertThat( session.hasPendingEngagementCheck() ).isFalse();
+-        assertThat( session.getMillisSinceEngagementCheck() ).isZero();
++        assertThat( accepted ).as( "timely confirmation is accepted" ).isTrue();
++        assertThat( session.getEngagementChecksPassed() ).as( "passed checks" ).isEqualTo( 1 );
++        assertThat( session.getEngagementChecksMissed() ).as( "missed checks" ).isZero();
++        assertThat( session.hasPendingEngagementCheck() ).as( "pending check is cleared" ).isFalse();
++        assertThat( session.getMillisSinceEngagementCheck() ).as( "check interval is reset" ).isZero();
+         // The ten seconds spent reading the prompt are reading too.
+-        assertThat( session.getActiveMillis() ).isEqualTo( 100_000L );
++        assertThat( session.getActiveMillis() ).as( "reading time includes the prompt" ).isEqualTo( 100_000L );
+     }
+ 
+ 
+@@ -216,11 +216,11 @@
+         readSteadily( 15, 90, 0 );
+         String token = session.getEngagementCheckToken();
+ 
+-        assertThat( tracker.confirmEngagement( session, "not-the-token", at( 95 ) ) ).isFalse();
+-
+-        assertThat( session.getEngagementCheckToken() ).isEqualTo( token );
+-        assertThat( session.getEngagementChecksPassed() ).isZero();
+-        assertThat( session.getActiveMillis() ).isEqualTo( 90_000L );
++        assertThat( tracker.confirmEngagement( session, "not-the-token", at( 95 ) ) ).as( "wrong token is refused" ).isFalse();
++
++        assertThat( session.getEngagementCheckToken() ).as( "pending token is unchanged" ).isEqualTo( token );
++        assertThat( session.getEngagementChecksPassed() ).as( "wrong token earns no pass" ).isZero();
++        assertThat( session.getActiveMillis() ).as( "reading time is unchanged" ).isEqualTo( 90_000L );
+     }
+ 
+ 
+@@ -246,10 +246,10 @@
+         readSteadily( 105, 300, 0 );
+ 
+         // Credited up to the deadline at 120 seconds, and not a millisecond after.
+-        assertThat( session.getActiveMillis() ).isEqualTo( 120_000L );
+-        assertThat( session.getEngagementChecksMissed() ).isEqualTo( 1 );
+-        assertThat( tracker.isPaused( session, at( 300 ) ) ).isTrue();
+-        assertThat( tracker.engagementCheckSecondsRemaining( session, at( 300 ) ) ).isZero();
++        assertThat( session.getActiveMillis() ).as( "reading time stops at the deadline" ).isEqualTo( 120_000L );
++        assertThat( session.getEngagementChecksMissed() ).as( "check is missed once" ).isEqualTo( 1 );
++        assertThat( tracker.isPaused( session, at( 300 ) ) ).as( "timer is paused" ).isTrue();
++        assertThat( tracker.engagementCheckSecondsRemaining( session, at( 300 ) ) ).as( "response window has expired" ).isZero();
+     }
+ 
+ 
+@@ -263,16 +263,16 @@
+         String token = session.getEngagementCheckToken();
+ 
+         // Back at the desk five minutes later.
+-        assertThat( tracker.confirmEngagement( session, token, at( 390 ) ) ).isTrue();
+-
+-        assertThat( session.getActiveMillis() ).isEqualTo( 120_000L );
+-        assertThat( session.getEngagementChecksPassed() ).isZero();
+-        assertThat( session.getEngagementChecksMissed() ).isEqualTo( 1 );
+-        assertThat( tracker.isPaused( session, at( 390 ) ) ).isFalse();
++        assertThat( tracker.confirmEngagement( session, token, at( 390 ) ) ).as( "late confirmation is accepted" ).isTrue();
++
++        assertThat( session.getActiveMillis() ).as( "paused time is not credited" ).isEqualTo( 120_000L );
++        assertThat( session.getEngagementChecksPassed() ).as( "late confirmation earns no pass" ).isZero();
++        assertThat( session.getEngagementChecksMissed() ).as( "late check counts as missed" ).isEqualTo( 1 );
++        assertThat( tracker.isPaused( session, at( 390 ) ) ).as( "timer resumes" ).isFalse();
+ 
+         tracker.recordHeartbeat( session, 0, at( 400 ) );
+ 
+-        assertThat( session.getActiveMillis() ).isEqualTo( 130_000L );
++        assertThat( session.getActiveMillis() ).as( "reading time after resuming" ).isEqualTo( 130_000L );
+     }
+ 
+ 
+@@ -293,12 +293,12 @@
+     @DisplayName( "the reading estimates follow the configured speed" )
+     void estimates() {
+ 
+-        assertThat( RULES.estimatedReadingMinutes( 400 ) ).isEqualTo( 2 );
+-        assertThat( RULES.estimatedReadingMinutes( 401 ) ).isEqualTo( 3 );
+-        assertThat( RULES.estimatedReadingMinutes( 1 ) ).isEqualTo( 1 );
+-        assertThat( RULES.secondsRequiredToComplete( 400 ) ).isEqualTo( 60 );
++        assertThat( RULES.estimatedReadingMinutes( 400 ) ).as( "estimate for an exact two minutes" ).isEqualTo( 2 );
++        assertThat( RULES.estimatedReadingMinutes( 401 ) ).as( "estimate rounds up to three minutes" ).isEqualTo( 3 );
++        assertThat( RULES.estimatedReadingMinutes( 1 ) ).as( "minimum reading estimate" ).isEqualTo( 1 );
++        assertThat( RULES.secondsRequiredToComplete( 400 ) ).as( "required seconds for 400 words" ).isEqualTo( 60 );
+         // A very short post still needs the configured minimum.
+-        assertThat( RULES.secondsRequiredToComplete( 10 ) ).isEqualTo( 10 );
+-        assertThat( RULES.maximumWordCountFor( 3 ) ).isEqualTo( 600 );
++        assertThat( RULES.secondsRequiredToComplete( 10 ) ).as( "minimum completion time" ).isEqualTo( 10 );
++        assertThat( RULES.maximumWordCountFor( 3 ) ).as( "maximum words in three minutes" ).isEqualTo( 600 );
+     }
+ }

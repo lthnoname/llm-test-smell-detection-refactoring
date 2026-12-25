@@ -1,0 +1,12 @@
+--- original
++++ refactored
+@@ -125,7 +125,8 @@
+ 		@Test
+ 		void validateWithLongPetName() {
+ 			petType.setName(petTypeName);
+-			pet.setName("A".repeat(31));
++			final int longPetNameLength = 31;
++			pet.setName("A".repeat(longPetNameLength));
+ 			pet.setType(petType);
+ 			pet.setBirthDate(petBirthDate);
+ 

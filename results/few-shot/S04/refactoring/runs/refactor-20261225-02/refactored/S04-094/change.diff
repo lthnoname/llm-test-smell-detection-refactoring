@@ -1,0 +1,32 @@
+--- original
++++ refactored
+@@ -56,12 +56,12 @@
+         .when()
+         .get("/user")
+         .then()
+-        .statusCode(200)
+-        .body("user.email", equalTo(email))
+-        .body("user.username", equalTo(username))
+-        .body("user.bio", equalTo(""))
+-        .body("user.image", equalTo(defaultAvatar))
+-        .body("user.token", equalTo(token));
++        .statusCode(org.hamcrest.core.DescribedAs.describedAs("Current user response status", equalTo(200)))
++        .body("user.email", org.hamcrest.core.DescribedAs.describedAs("Current user email", equalTo(email)))
++        .body("user.username", org.hamcrest.core.DescribedAs.describedAs("Current user username", equalTo(username)))
++        .body("user.bio", org.hamcrest.core.DescribedAs.describedAs("Current user bio", equalTo("")))
++        .body("user.image", org.hamcrest.core.DescribedAs.describedAs("Current user image", equalTo(defaultAvatar)))
++        .body("user.token", org.hamcrest.core.DescribedAs.describedAs("Current user token", equalTo(token)));
+   }
+ 
+   @Test
+@@ -140,8 +140,8 @@
+         .put("/user")
+         .prettyPeek()
+         .then()
+-        .statusCode(422)
+-        .body("errors.email[0]", equalTo("email already exist"));
++        .statusCode(org.hamcrest.core.DescribedAs.describedAs("Duplicate email response status", equalTo(422)))
++        .body("errors.email[0]", org.hamcrest.core.DescribedAs.describedAs("Duplicate email validation error", equalTo("email already exist")));
+   }
+ 
+   private HashMap<String, Object> prepareUpdateParam(

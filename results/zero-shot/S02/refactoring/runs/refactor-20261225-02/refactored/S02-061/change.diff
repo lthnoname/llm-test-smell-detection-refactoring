@@ -1,0 +1,44 @@
+--- original
++++ refactored
+@@ -40,6 +40,17 @@
+ @SpringBootTest
+ public class StatisticsControllerTest {
+ 
++	private static org.springframework.test.web.servlet.ResultMatcher withMessage(
++			String message, org.springframework.test.web.servlet.ResultMatcher matcher) {
++		return result -> {
++			try {
++				matcher.match(result);
++			} catch (AssertionError error) {
++				throw new AssertionError(message, error);
++			}
++		};
++	}
++
+ 	private static final ObjectMapper mapper = new ObjectMapper();
+ 
+ 	@InjectMocks
+@@ -66,8 +77,9 @@
+ 				.thenReturn(ImmutableList.of(dataPoint));
+ 
+ 		mockMvc.perform(get("/test").principal(new UserPrincipal(dataPoint.getId().getAccount())))
+-				.andExpect(jsonPath("$[0].id.account").value(dataPoint.getId().getAccount()))
+-				.andExpect(status().isOk());
++				.andExpect(withMessage("Returned data point should belong to the requested account",
++						jsonPath("$[0].id.account").value(dataPoint.getId().getAccount())))
++				.andExpect(withMessage("Statistics request should return HTTP 200", status().isOk()));
+ 	}
+ 
+ 	@Test
+@@ -80,8 +92,9 @@
+ 				.thenReturn(ImmutableList.of(dataPoint));
+ 
+ 		mockMvc.perform(get("/current").principal(new UserPrincipal(dataPoint.getId().getAccount())))
+-				.andExpect(jsonPath("$[0].id.account").value(dataPoint.getId().getAccount()))
+-				.andExpect(status().isOk());
++				.andExpect(withMessage("Returned data point should belong to the requested account",
++						jsonPath("$[0].id.account").value(dataPoint.getId().getAccount())))
++				.andExpect(withMessage("Statistics request should return HTTP 200", status().isOk()));
+ 	}
+ 
+ 	@Test

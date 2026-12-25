@@ -1,0 +1,39 @@
+--- original
++++ refactored
+@@ -41,6 +41,10 @@
+ public class StatisticsControllerTest {
+ 
+ 	private static final ObjectMapper mapper = new ObjectMapper();
++	private static final BigDecimal SAVING_AMOUNT = new BigDecimal(1500);
++	private static final BigDecimal SAVING_INTEREST = new BigDecimal("3.32");
++	private static final BigDecimal GROCERY_AMOUNT = new BigDecimal(10);
++	private static final BigDecimal SALARY_AMOUNT = new BigDecimal(9100);
+ 
+ 	@InjectMocks
+ 	private StatisticsController statisticsController;
+@@ -88,21 +92,21 @@
+ 	public void shouldSaveAccountStatistics() throws Exception {
+ 
+ 		Saving saving = new Saving();
+-		saving.setAmount(new BigDecimal(1500));
++		saving.setAmount(SAVING_AMOUNT);
+ 		saving.setCurrency(Currency.USD);
+-		saving.setInterest(new BigDecimal("3.32"));
++		saving.setInterest(SAVING_INTEREST);
+ 		saving.setDeposit(true);
+ 		saving.setCapitalization(false);
+ 
+ 		Item grocery = new Item();
+ 		grocery.setTitle("Grocery");
+-		grocery.setAmount(new BigDecimal(10));
++		grocery.setAmount(GROCERY_AMOUNT);
+ 		grocery.setCurrency(Currency.USD);
+ 		grocery.setPeriod(TimePeriod.DAY);
+ 
+ 		Item salary = new Item();
+ 		salary.setTitle("Salary");
+-		salary.setAmount(new BigDecimal(9100));
++		salary.setAmount(SALARY_AMOUNT);
+ 		salary.setCurrency(Currency.USD);
+ 		salary.setPeriod(TimePeriod.MONTH);
+ 

@@ -1,0 +1,35 @@
+--- original
++++ refactored
+@@ -26,6 +26,10 @@
+ @SpringBootTest(webEnvironment = WebEnvironment.RANDOM_PORT)
+ public class PetClinicConcurrencyTests {
+ 
++	private static final int CONCURRENT_REQUEST_COUNT = 2;
++
++	private static final int LATCH_TIMEOUT_SECONDS = 10;
++
+ 	@LocalServerPort
+ 	private int port;
+ 
+@@ -47,7 +51,7 @@
+ 
+ 		RestClient restClient = RestClient.builder().baseUrl("http://localhost:" + port).build();
+ 
+-		int threadCount = 2;
++		int threadCount = CONCURRENT_REQUEST_COUNT;
+ 		ExecutorService executorService = Executors.newFixedThreadPool(threadCount);
+ 		CountDownLatch readyLatch = new CountDownLatch(threadCount);
+ 		CountDownLatch startLatch = new CountDownLatch(1);
+@@ -101,10 +105,10 @@
+ 		}
+ 
+ 		try {
+-			boolean ready = readyLatch.await(10, TimeUnit.SECONDS);
++			boolean ready = readyLatch.await(LATCH_TIMEOUT_SECONDS, TimeUnit.SECONDS);
+ 			assertThat(ready).isTrue();
+ 			startLatch.countDown();
+-			boolean completed = doneLatch.await(10, TimeUnit.SECONDS);
++			boolean completed = doneLatch.await(LATCH_TIMEOUT_SECONDS, TimeUnit.SECONDS);
+ 			assertThat(completed).isTrue();
+ 		}
+ 		finally {

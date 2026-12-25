@@ -1,0 +1,16 @@
+{
+  "cases": [
+    {
+      "case_id": "S07-151",
+      "status": "refactored",
+      "edits": [
+        {
+          "old_text": "        for (Specialty expected : expectedSpecialties) {\n            assertThat(actualSpecialties.stream()\n                .anyMatch(\n                    actual -> actual.getName().equals(expected.getName())\n                    && actual.getId().equals(expected.getId()))).isTrue();\n        }",
+          "new_text": "        assertThat(actualSpecialties)\n            .extracting(Specialty::getName, Specialty::getId)\n            .containsExactlyInAnyOrder(\n                org.assertj.core.groups.Tuple.tuple(specialty1.getName(), specialty1.getId()),\n                org.assertj.core.groups.Tuple.tuple(specialty2.getName(), specialty2.getId()),\n                org.assertj.core.groups.Tuple.tuple(specialty3.getName(), specialty3.getId()));",
+          "replace_all": false
+        }
+      ]
+   	 		
+ 	,
+  "summary": "Replaced the test loop with an order-independent assertion checking each specialty’s name and ID."
+}	]}

@@ -1,0 +1,41 @@
+--- original
++++ refactored
+@@ -22,16 +22,22 @@
+ @DataMongoTest
+ public class DataPointRepositoryTest {
+ 
++	private static final BigDecimal SALARY_AMOUNT = SALARY_AMOUNT;
++	private static final BigDecimal GROCERY_AMOUNT = GROCERY_AMOUNT;
++	private static final BigDecimal VACATION_AMOUNT = VACATION_AMOUNT;
++	private static final BigDecimal SAVING_STATISTIC = SAVING_STATISTIC;
++	private static final BigDecimal EXPENSES_STATISTIC = EXPENSES_STATISTIC;
++
+ 	@Autowired
+ 	private DataPointRepository repository;
+ 
+ 	@Test
+ 	public void shouldSaveDataPoint() {
+ 
+-		ItemMetric salary = new ItemMetric("salary", new BigDecimal(20_000));
++		ItemMetric salary = new ItemMetric("salary", SALARY_AMOUNT);
+ 
+-		ItemMetric grocery = new ItemMetric("grocery", new BigDecimal(1_000));
+-		ItemMetric vacation = new ItemMetric("vacation", new BigDecimal(2_000));
++		ItemMetric grocery = new ItemMetric("grocery", GROCERY_AMOUNT);
++		ItemMetric vacation = new ItemMetric("vacation", VACATION_AMOUNT);
+ 
+ 		DataPointId pointId = new DataPointId("test-account", new Date(0));
+ 
+@@ -40,9 +46,9 @@
+ 		point.setIncomes(Sets.newHashSet(salary));
+ 		point.setExpenses(Sets.newHashSet(grocery, vacation));
+ 		point.setStatistics(ImmutableMap.of(
+-				StatisticMetric.SAVING_AMOUNT, new BigDecimal(400_000),
+-				StatisticMetric.INCOMES_AMOUNT, new BigDecimal(20_000),
+-				StatisticMetric.EXPENSES_AMOUNT, new BigDecimal(3_000)
++				StatisticMetric.SAVING_AMOUNT, SAVING_STATISTIC,
++				StatisticMetric.INCOMES_AMOUNT, SALARY_AMOUNT,
++				StatisticMetric.EXPENSES_AMOUNT, EXPENSES_STATISTIC
+ 		));
+ 
+ 		repository.save(point);

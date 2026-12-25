@@ -1,0 +1,508 @@
+--- original
++++ refactored
+@@ -159,8 +159,8 @@
+         this.mockMvc.perform(request(HttpMethod.valueOf(method), path)
+                 .contentType(MediaType.APPLICATION_JSON)
+                 .content(new ObjectMapper().writeValueAsString(body)))
+-            .andExpect(status().isBadRequest())
+-            .andExpect(jsonPath("$.schemaValidationErrors[0].field").value(field));
++            .andExpect(withDiagnostic("Expected HTTP 400 Bad Request", status().isBadRequest()))
++            .andExpect(withDiagnostic("Expected validation error for " + field, jsonPath("$.schemaValidationErrors[0].field").value(field)));
+         verify(this.clinicService, never()).saveOwner(any());
+     }
+ 
+@@ -177,8 +177,8 @@
+         this.mockMvc.perform(request(HttpMethod.valueOf(method), path)
+                 .contentType(MediaType.APPLICATION_JSON)
+                 .content(new ObjectMapper().writeValueAsString(pet)))
+-            .andExpect(status().isBadRequest())
+-            .andExpect(jsonPath("$.schemaValidationErrors[0].field").value("name"));
++            .andExpect(withDiagnostic("Expected HTTP 400 Bad Request", status().isBadRequest()))
++            .andExpect(withDiagnostic("Expected name validation error", jsonPath("$.schemaValidationErrors[0].field").value("name")));
+         verify(this.clinicService, never()).savePet(any());
+     }
+ 
+@@ -191,8 +191,8 @@
+         this.mockMvc.perform(post("/api/owners/1/pets/3/visits")
+                 .contentType(MediaType.APPLICATION_JSON)
+                 .content(new ObjectMapper().writeValueAsString(visit)))
+-            .andExpect(status().isBadRequest())
+-            .andExpect(jsonPath("$.schemaValidationErrors[0].field").value("description"));
++            .andExpect(withDiagnostic("Expected HTTP 400 Bad Request", status().isBadRequest()))
++            .andExpect(withDiagnostic("Expected description validation error", jsonPath("$.schemaValidationErrors[0].field").value("description")));
+         verify(this.clinicService, never()).saveVisit(any());
+     }
+ 
+@@ -214,10 +214,10 @@
+         given(this.clinicService.findOwnerById(1)).willReturn(ownerMapper.toOwner(owners.get(0)));
+         this.mockMvc.perform(get("/api/owners/1")
+                 .accept(MediaType.APPLICATION_JSON_VALUE))
+-            .andExpect(status().isOk())
+-            .andExpect(content().contentType("application/json"))
+-            .andExpect(jsonPath("$.id").value(1))
+-            .andExpect(jsonPath("$.firstName").value("George"));
++            .andExpect(withDiagnostic("Expected HTTP 200 OK", status().isOk()))
++            .andExpect(withDiagnostic("Expected JSON response content type", content().contentType("application/json")))
++            .andExpect(withDiagnostic("Expected owner ID 1", jsonPath("$.id").value(1)))
++            .andExpect(withDiagnostic("Expected owner first name George", jsonPath("$.firstName").value("George")));
+     }
+ 
+     @Test
+@@ -226,7 +226,7 @@
+         given(this.clinicService.findOwnerById(2)).willReturn(null);
+         this.mockMvc.perform(get("/api/owners/2")
+                 .accept(MediaType.APPLICATION_JSON))
+-            .andExpect(status().isNotFound());
++            .andExpect(withDiagnostic("Expected HTTP 404 Not Found", status().isNotFound()));
+     }
+ 
+     @Test
+@@ -237,12 +237,12 @@
+         given(this.clinicService.findOwnerByLastName("Davis")).willReturn(ownerMapper.toOwners(owners));
+         this.mockMvc.perform(get("/api/owners?lastName=Davis")
+                 .accept(MediaType.APPLICATION_JSON))
+-            .andExpect(status().isOk())
+-            .andExpect(content().contentType("application/json"))
+-            .andExpect(jsonPath("$.[0].id").value(2))
+-            .andExpect(jsonPath("$.[0].firstName").value("Betty"))
+-            .andExpect(jsonPath("$.[1].id").value(4))
+-            .andExpect(jsonPath("$.[1].firstName").value("Harold"));
++            .andExpect(withDiagnostic("Expected HTTP 200 OK", status().isOk()))
++            .andExpect(withDiagnostic("Expected JSON response content type", content().contentType("application/json")))
++            .andExpect(withDiagnostic("Expected first owner ID 2", jsonPath("$.[0].id").value(2)))
++            .andExpect(withDiagnostic("Expected first owner name Betty", jsonPath("$.[0].firstName").value("Betty")))
++            .andExpect(withDiagnostic("Expected second owner ID 4", jsonPath("$.[1].id").value(4)))
++            .andExpect(withDiagnostic("Expected second owner name Harold", jsonPath("$.[1].firstName").value("Harold")));
+     }
+ 
+     @Test
+@@ -252,7 +252,7 @@
+         given(this.clinicService.findOwnerByLastName("0")).willReturn(ownerMapper.toOwners(owners));
+         this.mockMvc.perform(get("/api/owners?lastName=0")
+                 .accept(MediaType.APPLICATION_JSON))
+-            .andExpect(status().isNotFound());
++            .andExpect(withDiagnostic("Expected HTTP 404 Not Found", status().isNotFound()));
+     }
+ 
+     @Test
+@@ -263,12 +263,12 @@
+         given(this.clinicService.findAllOwners()).willReturn(ownerMapper.toOwners(owners));
+         this.mockMvc.perform(get("/api/owners")
+                 .accept(MediaType.APPLICATION_JSON))
+-            .andExpect(status().isOk())
+-            .andExpect(content().contentType("application/json"))
+-            .andExpect(jsonPath("$.[0].id").value(2))
+-            .andExpect(jsonPath("$.[0].firstName").value("Betty"))
+-            .andExpect(jsonPath("$.[1].id").value(4))
+-            .andExpect(jsonPath("$.[1].firstName").value("Harold"));
++            .andExpect(withDiagnostic("Expected HTTP 200 OK", status().isOk()))
++            .andExpect(withDiagnostic("Expected JSON response content type", content().contentType("application/json")))
++            .andExpect(withDiagnostic("Expected first owner ID 2", jsonPath("$.[0].id").value(2)))
++            .andExpect(withDiagnostic("Expected first owner name Betty", jsonPath("$.[0].firstName").value("Betty")))
++            .andExpect(withDiagnostic("Expected second owner ID 4", jsonPath("$.[1].id").value(4)))
++            .andExpect(withDiagnostic("Expected second owner name Harold", jsonPath("$.[1].firstName").value("Harold")));
+     }
+ 
+     @Test
+@@ -278,7 +278,7 @@
+         given(this.clinicService.findAllOwners()).willReturn(ownerMapper.toOwners(owners));
+         this.mockMvc.perform(get("/api/owners")
+                 .accept(MediaType.APPLICATION_JSON))
+-            .andExpect(status().isNotFound());
++            .andExpect(withDiagnostic("Expected HTTP 404 Not Found", status().isNotFound()));
+     }
+ 
+     @Test
+@@ -290,7 +290,7 @@
+         String newOwnerAsJSON = mapper.writeValueAsString(newOwnerDto);
+         this.mockMvc.perform(post("/api/owners")
+                 .content(newOwnerAsJSON).accept(MediaType.APPLICATION_JSON_VALUE).contentType(MediaType.APPLICATION_JSON_VALUE))
+-            .andExpect(status().isCreated());
++            .andExpect(withDiagnostic("Expected HTTP 201 Created", status().isCreated()));
+     }
+ 
+     @Test
+@@ -303,7 +303,7 @@
+         String newOwnerAsJSON = mapper.writeValueAsString(newOwnerDto);
+         this.mockMvc.perform(post("/api/owners")
+                 .content(newOwnerAsJSON).accept(MediaType.APPLICATION_JSON_VALUE).contentType(MediaType.APPLICATION_JSON_VALUE))
+-            .andExpect(status().isBadRequest());
++            .andExpect(withDiagnostic("Expected HTTP 400 Bad Request", status().isBadRequest()));
+     }
+ 
+     @Test
+@@ -323,15 +323,15 @@
+         String newOwnerAsJSON = mapper.writeValueAsString(updatedOwnerDto);
+         this.mockMvc.perform(put("/api/owners/" + ownerId)
+                 .content(newOwnerAsJSON).accept(MediaType.APPLICATION_JSON_VALUE).contentType(MediaType.APPLICATION_JSON_VALUE))
+-            .andExpect(content().contentType("application/json"))
+-            .andExpect(status().isNoContent());
++            .andExpect(withDiagnostic("Expected JSON response content type", content().contentType("application/json")))
++            .andExpect(withDiagnostic("Expected HTTP 204 No Content", status().isNoContent()));
+ 
+         this.mockMvc.perform(get("/api/owners/" + ownerId)
+                 .accept(MediaType.APPLICATION_JSON).contentType(MediaType.APPLICATION_JSON_VALUE))
+-            .andExpect(status().isOk())
+-            .andExpect(content().contentType("application/json"))
+-            .andExpect(jsonPath("$.id").value(ownerId))
+-            .andExpect(jsonPath("$.firstName").value("GeorgeI"));
++            .andExpect(withDiagnostic("Expected HTTP 200 OK", status().isOk()))
++            .andExpect(withDiagnostic("Expected JSON response content type", content().contentType("application/json")))
++            .andExpect(withDiagnostic("Expected requested owner ID", jsonPath("$.id").value(ownerId)))
++            .andExpect(withDiagnostic("Expected updated first name GeorgeI", jsonPath("$.firstName").value("GeorgeI")));
+ 
+     }
+ 
+@@ -351,15 +351,15 @@
+         String newOwnerAsJSON = mapper.writeValueAsString(updatedOwnerDto);
+         this.mockMvc.perform(put("/api/owners/" + ownerId)
+                 .content(newOwnerAsJSON).accept(MediaType.APPLICATION_JSON_VALUE).contentType(MediaType.APPLICATION_JSON_VALUE))
+-            .andExpect(content().contentType("application/json"))
+-            .andExpect(status().isNoContent());
++            .andExpect(withDiagnostic("Expected JSON response content type", content().contentType("application/json")))
++            .andExpect(withDiagnostic("Expected HTTP 204 No Content", status().isNoContent()));
+ 
+         this.mockMvc.perform(get("/api/owners/" + ownerId)
+                 .accept(MediaType.APPLICATION_JSON).contentType(MediaType.APPLICATION_JSON_VALUE))
+-            .andExpect(status().isOk())
+-            .andExpect(content().contentType("application/json"))
+-            .andExpect(jsonPath("$.id").value(ownerId))
+-            .andExpect(jsonPath("$.firstName").value("GeorgeI"));
++            .andExpect(withDiagnostic("Expected HTTP 200 OK", status().isOk()))
++            .andExpect(withDiagnostic("Expected JSON response content type", content().contentType("application/json")))
++            .andExpect(withDiagnostic("Expected requested owner ID", jsonPath("$.id").value(ownerId)))
++            .andExpect(withDiagnostic("Expected updated first name GeorgeI", jsonPath("$.firstName").value("GeorgeI")));
+ 
+     }
+ 
+@@ -372,7 +372,7 @@
+         String newOwnerAsJSON = mapper.writeValueAsString(newOwnerDto);
+         this.mockMvc.perform(put("/api/owners/1")
+                 .content(newOwnerAsJSON).accept(MediaType.APPLICATION_JSON_VALUE).contentType(MediaType.APPLICATION_JSON_VALUE))
+-            .andExpect(status().isBadRequest());
++            .andExpect(withDiagnostic("Expected HTTP 400 Bad Request", status().isBadRequest()));
+     }
+ 
+     @Test
+@@ -385,7 +385,7 @@
+         given(this.clinicService.findOwnerById(1)).willReturn(owner);
+         this.mockMvc.perform(delete("/api/owners/1")
+                 .content(newOwnerAsJSON).accept(MediaType.APPLICATION_JSON_VALUE).contentType(MediaType.APPLICATION_JSON_VALUE))
+-            .andExpect(status().isNoContent());
++            .andExpect(withDiagnostic("Expected HTTP 204 No Content", status().isNoContent()));
+     }
+ 
+     @Test
+@@ -397,7 +397,7 @@
+         given(this.clinicService.findOwnerById(999)).willReturn(null);
+         this.mockMvc.perform(delete("/api/owners/999")
+                 .content(newOwnerAsJSON).accept(MediaType.APPLICATION_JSON_VALUE).contentType(MediaType.APPLICATION_JSON_VALUE))
+-            .andExpect(status().isNotFound());
++            .andExpect(withDiagnostic("Expected HTTP 404 Not Found", status().isNotFound()));
+     }
+ 
+     @Test
+@@ -412,7 +412,7 @@
+         System.err.println("--> newPetAsJSON=" + newPetAsJSON);
+         this.mockMvc.perform(post("/api/owners/1/pets")
+                 .content(newPetAsJSON).accept(MediaType.APPLICATION_JSON_VALUE).contentType(MediaType.APPLICATION_JSON_VALUE))
+-            .andExpect(status().isCreated());
++            .andExpect(withDiagnostic("Expected HTTP 201 Created", status().isCreated()));
+     }
+ 
+     @Test
+@@ -425,7 +425,7 @@
+         String newPetAsJSON = mapper.writeValueAsString(newPet);
+         this.mockMvc.perform(post("/api/owners/1/pets")
+                 .content(newPetAsJSON).accept(MediaType.APPLICATION_JSON_VALUE).contentType(MediaType.APPLICATION_JSON_VALUE))
+-            .andExpect(status().isBadRequest()).andDo(MockMvcResultHandlers.print());
++            .andExpect(withDiagnostic("Expected HTTP 400 Bad Request", status().isBadRequest())).andDo(MockMvcResultHandlers.print());
+     }
+ 
+     @ParameterizedTest
+@@ -446,9 +446,9 @@
+                 .content(newPetAsJSON)
+                 .accept(MediaType.APPLICATION_JSON_VALUE)
+                 .contentType(MediaType.APPLICATION_JSON_VALUE))
+-            .andExpect(status().isBadRequest())
+-            .andExpect(jsonPath("$.title").value("MethodArgumentNotValidException"))
+-            .andExpect(jsonPath("$.schemaValidationErrors[0].field").value("name"));
++            .andExpect(withDiagnostic("Expected HTTP 400 Bad Request", status().isBadRequest()))
++            .andExpect(withDiagnostic("Expected validation exception title", jsonPath("$.title").value("MethodArgumentNotValidException")))
++            .andExpect(withDiagnostic("Expected name validation error", jsonPath("$.schemaValidationErrors[0].field").value("name")));
+     }
+ 
+     @Test
+@@ -461,9 +461,9 @@
+         String newPetAsJSON = mapper.writeValueAsString(newPet);
+         this.mockMvc.perform(post("/api/owners/1/pets")
+                 .content(newPetAsJSON).accept(MediaType.APPLICATION_JSON_VALUE).contentType(MediaType.APPLICATION_JSON_VALUE))
+-            .andExpect(status().isBadRequest())
+-            .andExpect(jsonPath("$.title").value("MethodArgumentNotValidException"))
+-            .andExpect(jsonPath("$.schemaValidationErrors[0].field").value("birthDate"));
++            .andExpect(withDiagnostic("Expected HTTP 400 Bad Request", status().isBadRequest()))
++            .andExpect(withDiagnostic("Expected validation exception title", jsonPath("$.title").value("MethodArgumentNotValidException")))
++            .andExpect(withDiagnostic("Expected birthDate validation error", jsonPath("$.schemaValidationErrors[0].field").value("birthDate")));
+     }
+ 
+     @Test
+@@ -479,8 +479,8 @@
+         this.mockMvc.perform(post("/api/owners/1/pets")
+                 .content(newPetAsJSON).accept(MediaType.APPLICATION_JSON_VALUE).contentType(MediaType.APPLICATION_JSON_VALUE))
+             .andDo(MockMvcResultHandlers.print())
+-            .andExpect(status().isNotFound())
+-            .andExpect(jsonPath("$.detail").value("The requested resource could not be processed due to a data constraint violation"));
++            .andExpect(withDiagnostic("Expected HTTP 404 Not Found", status().isNotFound()))
++            .andExpect(withDiagnostic("Expected generic data constraint detail", jsonPath("$.detail").value("The requested resource could not be processed due to a data constraint violation")));
+     }
+ 
+     @Test
+@@ -493,7 +493,7 @@
+         given(this.clinicService.findOwnerById(1000000)).willReturn(null);
+         this.mockMvc.perform(post("/api/owners/1000000/pets")
+                 .content(newPetAsJSON).accept(MediaType.APPLICATION_JSON_VALUE).contentType(MediaType.APPLICATION_JSON_VALUE))
+-            .andExpect(status().isNotFound());
++            .andExpect(withDiagnostic("Expected HTTP 404 Not Found", status().isNotFound()));
+     }
+ 
+     @Test
+@@ -507,14 +507,14 @@
+         this.mockMvc.perform(post("/api/owners/1/pets")
+                 .content(newPetAsJSON).accept(MediaType.APPLICATION_JSON_VALUE).contentType(MediaType.APPLICATION_JSON_VALUE))
+             .andDo(MockMvcResultHandlers.print())
+-            .andExpect(status().isBadRequest())
+-            .andExpect(jsonPath("$.detail").value("The request contains invalid or missing parameters"))
+-            .andExpect(jsonPath("$.title").value("MethodArgumentNotValidException"))
+-            .andExpect(jsonPath("$.schemaValidationErrors").isArray())
+-            .andExpect(jsonPath("$.schemaValidationErrors[0].message").exists())
+-            .andExpect(jsonPath("$.schemaValidationErrors[0].field").exists())
+-            .andExpect(jsonPath("$.schemaValidationErrors[0].rejectedValue").exists())
+-            .andExpect(jsonPath("$.schemaValidationErrors[0].defaultMessage").exists());
++            .andExpect(withDiagnostic("Expected HTTP 400 Bad Request", status().isBadRequest()))
++            .andExpect(withDiagnostic("Expected generic validation detail", jsonPath("$.detail").value("The request contains invalid or missing parameters")))
++            .andExpect(withDiagnostic("Expected validation exception title", jsonPath("$.title").value("MethodArgumentNotValidException")))
++            .andExpect(withDiagnostic("Expected validation errors array", jsonPath("$.schemaValidationErrors").isArray()))
++            .andExpect(withDiagnostic("Expected validation error message", jsonPath("$.schemaValidationErrors[0].message").exists()))
++            .andExpect(withDiagnostic("Expected validation error field", jsonPath("$.schemaValidationErrors[0].field").exists()))
++            .andExpect(withDiagnostic("Expected rejected value in validation error", jsonPath("$.schemaValidationErrors[0].rejectedValue").exists()))
++            .andExpect(withDiagnostic("Expected default validation message", jsonPath("$.schemaValidationErrors[0].defaultMessage").exists()));
+     }
+ 
+     @Test
+@@ -528,14 +528,14 @@
+         this.mockMvc.perform(post("/api/owners/1/pets")
+                 .content(newPetAsJSON).accept(MediaType.APPLICATION_JSON_VALUE).contentType(MediaType.APPLICATION_JSON_VALUE))
+             .andDo(MockMvcResultHandlers.print())
+-            .andExpect(status().isBadRequest())
+-            .andExpect(jsonPath("$.detail").value("The request contains invalid or missing parameters"))
+-            .andExpect(jsonPath("$.title").value("MethodArgumentNotValidException"))
+-            .andExpect(jsonPath("$.schemaValidationErrors").isArray())
+-            .andExpect(jsonPath("$.schemaValidationErrors[0].message").exists())
+-            .andExpect(jsonPath("$.schemaValidationErrors[0].field").exists())
+-            .andExpect(jsonPath("$.schemaValidationErrors[0].rejectedValue").exists())
+-            .andExpect(jsonPath("$.schemaValidationErrors[0].defaultMessage").exists());
++            .andExpect(withDiagnostic("Expected HTTP 400 Bad Request", status().isBadRequest()))
++            .andExpect(withDiagnostic("Expected generic validation detail", jsonPath("$.detail").value("The request contains invalid or missing parameters")))
++            .andExpect(withDiagnostic("Expected validation exception title", jsonPath("$.title").value("MethodArgumentNotValidException")))
++            .andExpect(withDiagnostic("Expected validation errors array", jsonPath("$.schemaValidationErrors").isArray()))
++            .andExpect(withDiagnostic("Expected validation error message", jsonPath("$.schemaValidationErrors[0].message").exists()))
++            .andExpect(withDiagnostic("Expected validation error field", jsonPath("$.schemaValidationErrors[0].field").exists()))
++            .andExpect(withDiagnostic("Expected rejected value in validation error", jsonPath("$.schemaValidationErrors[0].rejectedValue").exists()))
++            .andExpect(withDiagnostic("Expected default validation message", jsonPath("$.schemaValidationErrors[0].defaultMessage").exists()));
+     }
+ 
+     @Test
+@@ -549,14 +549,14 @@
+         this.mockMvc.perform(post("/api/owners/1/pets")
+                 .content(newPetAsJSON).accept(MediaType.APPLICATION_JSON_VALUE).contentType(MediaType.APPLICATION_JSON_VALUE))
+             .andDo(MockMvcResultHandlers.print())
+-            .andExpect(status().isBadRequest())
+-            .andExpect(jsonPath("$.detail").value("The request contains invalid or missing parameters"))
+-            .andExpect(jsonPath("$.title").value("MethodArgumentNotValidException"))
+-            .andExpect(jsonPath("$.schemaValidationErrors").isArray())
+-            .andExpect(jsonPath("$.schemaValidationErrors[0].message").exists())
+-            .andExpect(jsonPath("$.schemaValidationErrors[0].field").exists())
+-            .andExpect(jsonPath("$.schemaValidationErrors[0].rejectedValue").exists())
+-            .andExpect(jsonPath("$.schemaValidationErrors[0].defaultMessage").exists());
++            .andExpect(withDiagnostic("Expected HTTP 400 Bad Request", status().isBadRequest()))
++            .andExpect(withDiagnostic("Expected generic validation detail", jsonPath("$.detail").value("The request contains invalid or missing parameters")))
++            .andExpect(withDiagnostic("Expected validation exception title", jsonPath("$.title").value("MethodArgumentNotValidException")))
++            .andExpect(withDiagnostic("Expected validation errors array", jsonPath("$.schemaValidationErrors").isArray()))
++            .andExpect(withDiagnostic("Expected validation error message", jsonPath("$.schemaValidationErrors[0].message").exists()))
++            .andExpect(withDiagnostic("Expected validation error field", jsonPath("$.schemaValidationErrors[0].field").exists()))
++            .andExpect(withDiagnostic("Expected rejected value in validation error", jsonPath("$.schemaValidationErrors[0].rejectedValue").exists()))
++            .andExpect(withDiagnostic("Expected default validation message", jsonPath("$.schemaValidationErrors[0].defaultMessage").exists()));
+     }
+ 
+     @Test
+@@ -572,10 +572,10 @@
+         this.mockMvc.perform(post("/api/owners/1/pets")
+                 .content(newPetAsJSON).accept(MediaType.APPLICATION_JSON_VALUE).contentType(MediaType.APPLICATION_JSON_VALUE))
+             .andDo(MockMvcResultHandlers.print())
+-            .andExpect(status().isInternalServerError())
+-            .andExpect(jsonPath("$.detail").value("An unexpected error occurred while processing your request"))
+-            .andExpect(jsonPath("$.title").value("IllegalStateException"))
+-            .andExpect(jsonPath("$.timestamp").exists());
++            .andExpect(withDiagnostic("Expected HTTP 500 Internal Server Error", status().isInternalServerError()))
++            .andExpect(withDiagnostic("Expected generic unexpected-error detail", jsonPath("$.detail").value("An unexpected error occurred while processing your request")))
++            .andExpect(withDiagnostic("Expected IllegalStateException title", jsonPath("$.title").value("IllegalStateException")))
++            .andExpect(withDiagnostic("Expected error response timestamp", jsonPath("$.timestamp").exists()));
+     }
+ 
+     @Test
+@@ -590,10 +590,10 @@
+         this.mockMvc.perform(post("/api/owners")
+                 .content(newOwnerAsJSON).accept(MediaType.APPLICATION_JSON_VALUE).contentType(MediaType.APPLICATION_JSON_VALUE))
+             .andDo(MockMvcResultHandlers.print())
+-            .andExpect(status().isInternalServerError())
+-            .andExpect(jsonPath("$.detail").value("An unexpected error occurred while processing your request"))
+-            .andExpect(jsonPath("$.title").value("RuntimeException"))
+-            .andExpect(jsonPath("$.timestamp").exists());
++            .andExpect(withDiagnostic("Expected HTTP 500 Internal Server Error", status().isInternalServerError()))
++            .andExpect(withDiagnostic("Expected generic unexpected-error detail", jsonPath("$.detail").value("An unexpected error occurred while processing your request")))
++            .andExpect(withDiagnostic("Expected RuntimeException title", jsonPath("$.title").value("RuntimeException")))
++            .andExpect(withDiagnostic("Expected error response timestamp", jsonPath("$.timestamp").exists()));
+     }
+ 
+     @Test
+@@ -606,7 +606,7 @@
+         System.out.println("newVisitAsJSON " + newVisitAsJSON);
+         this.mockMvc.perform(post("/api/owners/1/pets/1/visits")
+                 .content(newVisitAsJSON).accept(MediaType.APPLICATION_JSON_VALUE).contentType(MediaType.APPLICATION_JSON_VALUE))
+-            .andExpect(status().isCreated());
++            .andExpect(withDiagnostic("Expected HTTP 201 Created", status().isCreated()));
+     }
+ 
+     @Test
+@@ -619,9 +619,9 @@
+         String newVisitAsJSON = mapper.writeValueAsString(newVisit);
+         this.mockMvc.perform(post("/api/owners/1/pets/1/visits")
+                 .content(newVisitAsJSON).accept(MediaType.APPLICATION_JSON_VALUE).contentType(MediaType.APPLICATION_JSON_VALUE))
+-            .andExpect(status().isBadRequest())
+-            .andExpect(jsonPath("$.title").value("MethodArgumentNotValidException"))
+-            .andExpect(jsonPath("$.schemaValidationErrors[0].field").value("date"));
++            .andExpect(withDiagnostic("Expected HTTP 400 Bad Request", status().isBadRequest()))
++            .andExpect(withDiagnostic("Expected validation exception title", jsonPath("$.title").value("MethodArgumentNotValidException")))
++            .andExpect(withDiagnostic("Expected date validation error", jsonPath("$.schemaValidationErrors[0].field").value("date")));
+     }
+ 
+     @Test
+@@ -634,8 +634,8 @@
+         given(this.clinicService.findPetById(1)).willReturn(pet);
+         this.mockMvc.perform(get("/api/owners/2/pets/1")
+                 .accept(MediaType.APPLICATION_JSON))
+-            .andExpect(status().isOk())
+-            .andExpect(content().contentType("application/json"));
++            .andExpect(withDiagnostic("Expected HTTP 200 OK", status().isOk()))
++            .andExpect(withDiagnostic("Expected JSON response content type", content().contentType("application/json")));
+     }
+ 
+     @Test
+@@ -645,7 +645,7 @@
+         given(this.clinicService.findAllOwners()).willReturn(ownerMapper.toOwners(owners));
+         this.mockMvc.perform(get("/api/owners/1/pets/1")
+                 .accept(MediaType.APPLICATION_JSON))
+-            .andExpect(status().isNotFound());
++            .andExpect(withDiagnostic("Expected HTTP 404 Not Found", status().isNotFound()));
+     }
+ 
+     @Test
+@@ -655,7 +655,7 @@
+         given(this.clinicService.findOwnerById(1)).willReturn(owner1);
+         this.mockMvc.perform(get("/api/owners/1/pets/2")
+                 .accept(MediaType.APPLICATION_JSON))
+-            .andExpect(status().isNotFound());
++            .andExpect(withDiagnostic("Expected HTTP 404 Not Found", status().isNotFound()));
+     }
+ 
+ 
+@@ -675,7 +675,7 @@
+                 .content(updatedPetAsJSON)
+                 .accept(MediaType.APPLICATION_JSON_VALUE)
+                 .contentType(MediaType.APPLICATION_JSON_VALUE))
+-            .andExpect(status().isNoContent());
++            .andExpect(withDiagnostic("Expected HTTP 204 No Content", status().isNoContent()));
+     }
+ 
+     @Test
+@@ -691,7 +691,7 @@
+         this.mockMvc.perform(put("/api/owners/" + ownerId + "/pets/" + petId)
+                 .contentType(MediaType.APPLICATION_JSON)
+                 .content(updatedPetAsJSON))
+-            .andExpect(status().isNotFound());
++            .andExpect(withDiagnostic("Expected HTTP 404 Not Found", status().isNotFound()));
+     }
+ 
+     @Test
+@@ -709,7 +709,7 @@
+         this.mockMvc.perform(put("/api/owners/" + ownerId + "/pets/" + petId)
+                 .contentType(MediaType.APPLICATION_JSON)
+                 .content(updatedPetAsJSON))
+-            .andExpect(status().isNotFound());
++            .andExpect(withDiagnostic("Expected HTTP 404 Not Found", status().isNotFound()));
+     }
+     @ParameterizedTest
+     @ValueSource(strings = {
+@@ -732,9 +732,9 @@
+         this.mockMvc.perform(put("/api/owners/" + ownerId + "/pets/" + petId)
+                 .contentType(MediaType.APPLICATION_JSON)
+                 .content(updatedPetAsJSON))
+-            .andExpect(status().isBadRequest())
+-            .andExpect(jsonPath("$.title").value("MethodArgumentNotValidException"))
+-            .andExpect(jsonPath("$.schemaValidationErrors[0].field").value("name"));
++            .andExpect(withDiagnostic("Expected HTTP 400 Bad Request", status().isBadRequest()))
++            .andExpect(withDiagnostic("Expected validation exception title", jsonPath("$.title").value("MethodArgumentNotValidException")))
++            .andExpect(withDiagnostic("Expected name validation error", jsonPath("$.schemaValidationErrors[0].field").value("name")));
+     }
+     @Test
+     @WithMockUser(roles = "OWNER_ADMIN")
+@@ -748,9 +748,20 @@
+         this.mockMvc.perform(put("/api/owners/" + ownerId + "/pets/" + petId)
+                 .contentType(MediaType.APPLICATION_JSON)
+                 .content(updatedPetAsJSON))
+-            .andExpect(status().isBadRequest())
+-            .andExpect(jsonPath("$.title").value("MethodArgumentNotValidException"))
+-            .andExpect(jsonPath("$.schemaValidationErrors[0].field").value("birthDate"));
++            .andExpect(withDiagnostic("Expected HTTP 400 Bad Request", status().isBadRequest()))
++            .andExpect(withDiagnostic("Expected validation exception title", jsonPath("$.title").value("MethodArgumentNotValidException")))
++            .andExpect(withDiagnostic("Expected birthDate validation error", jsonPath("$.schemaValidationErrors[0].field").value("birthDate")));
++    }
++
++    private static org.springframework.test.web.servlet.ResultMatcher withDiagnostic(
++            String message, org.springframework.test.web.servlet.ResultMatcher matcher) {
++        return result -> {
++            try {
++                matcher.match(result);
++            } catch (AssertionError error) {
++                throw new AssertionError(message, error);
++            }
++        };
+     }
+ 
+     private String ownerJson(String telephone) {
+@@ -776,9 +787,9 @@
+         mockMvc.perform(post("/api/owners")
+                 .contentType(MediaType.APPLICATION_JSON)
+                 .content(ownerJson(telephone)))
+-            .andExpect(status().isBadRequest())
+-            .andExpect(jsonPath("$.title").value("MethodArgumentNotValidException"))
+-            .andExpect(jsonPath("$.schemaValidationErrors[0].field").value("telephone"));
++            .andExpect(withDiagnostic("Expected HTTP 400 Bad Request", status().isBadRequest()))
++            .andExpect(withDiagnostic("Expected validation exception title", jsonPath("$.title").value("MethodArgumentNotValidException")))
++            .andExpect(withDiagnostic("Expected telephone validation error", jsonPath("$.schemaValidationErrors[0].field").value("telephone")));
+     }
+ 
+     @ParameterizedTest
+@@ -792,9 +803,9 @@
+         mockMvc.perform(put("/api/owners/1")
+                 .contentType(MediaType.APPLICATION_JSON)
+                 .content(ownerJson(telephone)))
+-            .andExpect(status().isBadRequest())
+-            .andExpect(jsonPath("$.title").value("MethodArgumentNotValidException"))
+-            .andExpect(jsonPath("$.schemaValidationErrors[0].field").value("telephone"));
++            .andExpect(withDiagnostic("Expected HTTP 400 Bad Request", status().isBadRequest()))
++            .andExpect(withDiagnostic("Expected validation exception title", jsonPath("$.title").value("MethodArgumentNotValidException")))
++            .andExpect(withDiagnostic("Expected telephone validation error", jsonPath("$.schemaValidationErrors[0].field").value("telephone")));
+     }
+ 
+ }

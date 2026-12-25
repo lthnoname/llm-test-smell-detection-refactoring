@@ -1,0 +1,20 @@
+--- original
++++ refactored
+@@ -17,6 +17,8 @@
+ import static org.mockito.Mockito.*;
+ 
+ class IdentityVerificationRoleTests {
++    private static final long CHALLENGE_LIFETIME_SECONDS = 600;
++    private static final long CHALLENGE_AGE_SECONDS = 60;
+     @ParameterizedTest @CsvSource({"ADMIN,ACTIVE", "ADMIN,PENDING_VERIFICATION", "CINEMA_STAFF,ACTIVE", "CINEMA_STAFF,PENDING_VERIFICATION"})
+     void provisionedRolesCannotRedeemOrResendRegistrationChallenges(String role, String status) {
+         var accounts = mock(IdentityRepository.class);
+@@ -25,7 +27,7 @@
+         var identity = new IdentityService(accounts, passwords, mail);
+         UUID id = UUID.randomUUID(), challengeId = UUID.randomUUID();
+         var account = new Account(id, "provisioned@example.test", "hash", "Provisioned", role, status, null, Instant.EPOCH);
+-        var challenge = new IdentityRepository.Challenge(challengeId, id, account.email(), "hash", Instant.EPOCH.plusSeconds(600), Instant.EPOCH.minusSeconds(60), 0, false);
++        var challenge = new IdentityRepository.Challenge(challengeId, id, account.email(), "hash", Instant.EPOCH.plusSeconds(CHALLENGE_LIFETIME_SECONDS), Instant.EPOCH.minusSeconds(CHALLENGE_AGE_SECONDS), 0, false);
+         when(accounts.challenge(challengeId)).thenReturn(Optional.of(challenge));
+         when(accounts.byId(id)).thenReturn(Optional.of(account));
+         when(accounts.now()).thenReturn(Instant.EPOCH);

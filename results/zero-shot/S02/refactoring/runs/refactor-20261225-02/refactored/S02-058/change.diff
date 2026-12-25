@@ -1,0 +1,32 @@
+--- original
++++ refactored
+@@ -74,7 +74,8 @@
+ 		NotificationSettings remind = new NotificationSettings();
+ 		remind.setActive(true);
+ 		remind.setFrequency(Frequency.WEEKLY);
+-		remind.setLastNotified(DateUtils.addDays(new Date(), -8));
++		final int daysAgo = 8;
++		remind.setLastNotified(DateUtils.addDays(new Date(), -daysAgo));
+ 
+ 		Recipient recipient = new Recipient();
+ 		recipient.setAccountName("test");
+@@ -116,7 +117,8 @@
+ 		NotificationSettings remind = new NotificationSettings();
+ 		remind.setActive(false);
+ 		remind.setFrequency(Frequency.WEEKLY);
+-		remind.setLastNotified(DateUtils.addDays(new Date(), -30));
++		final int daysAgo = 30;
++		remind.setLastNotified(DateUtils.addDays(new Date(), -daysAgo));
+ 
+ 		Recipient recipient = new Recipient();
+ 		recipient.setAccountName("test");
+@@ -137,7 +139,8 @@
+ 		NotificationSettings remind = new NotificationSettings();
+ 		remind.setActive(true);
+ 		remind.setFrequency(Frequency.QUARTERLY);
+-		remind.setLastNotified(DateUtils.addDays(new Date(), -91));
++		final int daysAgo = 91;
++		remind.setLastNotified(DateUtils.addDays(new Date(), -daysAgo));
+ 
+ 		Recipient recipient = new Recipient();
+ 		recipient.setAccountName("test");

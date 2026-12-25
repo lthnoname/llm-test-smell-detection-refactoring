@@ -1,0 +1,97 @@
+--- original
++++ refactored
+@@ -56,36 +56,36 @@
+     @Test
+     void verificationUsesServerCredentialsAndPreservesLeadingZeroes() {
+         mail().verification("customer@example.test", "012345");
+-        assertEquals(1, requests.get());
+-        assertEquals("Bearer test-key", authorization.get());
+-        assertEquals("application/json", contentType.get());
+-        assertEquals("Cinema <noreply@example.test>", message.get().get("from").asText());
+-        assertEquals("customer@example.test", message.get().get("to").get(0).asText());
++        assertEquals(1, requests.get(), "Exactly one provider request is expected");
++        assertEquals("Bearer test-key", authorization.get(), "Provider authorization must use the server key");
++        assertEquals("application/json", contentType.get(), "Provider requests must use JSON");
++        assertEquals("Cinema <noreply@example.test>", message.get().get("from").asText(), "Sender must match the configured address");
++        assertEquals("customer@example.test", message.get().get("to").get(0).asText(), "Recipient must match the customer");
+         var template = message.get().path("template");
+-        assertEquals("email-verification", template.path("id").asText());
++        assertEquals("email-verification", template.path("id").asText(), "Verification must use the verification template");
+         var code = template.path("variables").path("VERIFICATION_CODE");
+-        assertTrue(code.isString());
+-        assertEquals("012345", code.asText());
+-        assertFalse(message.get().has("text"));
+-        assertFalse(message.get().has("html"));
+-        assertFalse(message.get().has("react"));
++        assertTrue(code.isString(), "Verification code must be encoded as a string");
++        assertEquals("012345", code.asText(), "Verification code must retain leading zeroes");
++        assertFalse(message.get().has("text"), "Template requests must omit text");
++        assertFalse(message.get().has("html"), "Template requests must omit html");
++        assertFalse(message.get().has("react"), "Template requests must omit react");
+     }
+ 
+     @Test
+     void passwordResetUsesPublishedTemplateWithCustomerNameAndResetUrl() {
+         mail().passwordReset("customer@example.test", "opaque-reset-token", "Nguyễn An");
+-        assertEquals(1, requests.get());
+-        assertEquals("Bearer test-key", authorization.get());
+-        assertEquals("customer@example.test", message.get().get("to").get(0).asText());
+-        assertTrue(message.get().get("subject").asText().contains("Reset"));
++        assertEquals(1, requests.get(), "Exactly one provider request is expected");
++        assertEquals("Bearer test-key", authorization.get(), "Provider authorization must use the server key");
++        assertEquals("customer@example.test", message.get().get("to").get(0).asText(), "Recipient must match the customer");
++        assertTrue(message.get().get("subject").asText().contains("Reset"), "Password reset subject must identify the reset");
+         var template = message.get().get("template");
+-        assertEquals("password-reset", template.get("id").asText());
++        assertEquals("password-reset", template.get("id").asText(), "Password reset must use the published reset template");
+         var variables = template.get("variables");
+-        assertEquals("https://cinema.example.test/reset-password#token=opaque-reset-token", variables.get("RESET_URL").asText());
+-        assertEquals("Nguyễn An", variables.get("USER_NAME").asText());
+-        assertFalse(message.get().has("text"));
+-        assertFalse(message.get().has("html"));
+-        assertFalse(message.get().has("react"));
++        assertEquals("https://cinema.example.test/reset-password#token=opaque-reset-token", variables.get("RESET_URL").asText(), "Reset URL must contain the supplied token");
++        assertEquals("Nguyễn An", variables.get("USER_NAME").asText(), "Template must contain the customer name");
++        assertFalse(message.get().has("text"), "Template requests must omit text");
++        assertFalse(message.get().has("html"), "Template requests must omit html");
++        assertFalse(message.get().has("react"), "Template requests must omit react");
+     }
+ 
+     @Test
+@@ -94,9 +94,9 @@
+         response = "{\"message\":\"private-template-details\"}";
+         var error = assertThrows(IdentityMail.DeliveryUnavailable.class,
+             () -> mail().passwordReset("customer@example.test", "opaque-reset-token", "Customer"));
+-        assertFalse(error.getMessage().contains("private-template-details"));
+-        assertNull(error.getCause());
+-        assertEquals(1, requests.get());
++        assertFalse(error.getMessage().contains("private-template-details"), "Error must hide private template details");
++        assertNull(error.getCause(), "Error must not expose the provider cause");
++        assertEquals(1, requests.get(), "Exactly one provider request is expected");
+     }
+ 
+     @ParameterizedTest
+@@ -106,9 +106,9 @@
+         response = "{\"message\":\"private-provider-details\"}";
+         var error = assertThrows(IdentityMail.DeliveryUnavailable.class,
+             () -> mail().verification("customer@example.test", "012345"));
+-        assertFalse(error.getMessage().contains("private-provider-details"));
+-        assertNull(error.getCause());
+-        assertEquals(1, requests.get());
++        assertFalse(error.getMessage().contains("private-provider-details"), "Error must hide private provider details");
++        assertNull(error.getCause(), "Error must not expose the provider cause");
++        assertEquals(1, requests.get(), "Exactly one provider request is expected");
+     }
+ 
+     @ParameterizedTest
+@@ -139,8 +139,8 @@
+     @Test
+     void configurationSelectsExactlyOneMailAdapter() {
+         var context = new ApplicationContextRunner().withUserConfiguration(ResendIdentityMail.class, SmtpIdentityMail.class);
+-        context.run(application -> assertInstanceOf(ResendIdentityMail.class, application.getBean(IdentityMail.class)));
++        context.run(application -> assertInstanceOf(ResendIdentityMail.class, application.getBean(IdentityMail.class), "Default provider must be Resend"));
+         context.withPropertyValues("identity.mail-provider=smtp")
+-            .run(application -> assertInstanceOf(SmtpIdentityMail.class, application.getBean(IdentityMail.class)));
++            .run(application -> assertInstanceOf(SmtpIdentityMail.class, application.getBean(IdentityMail.class), "Configured provider must be SMTP"));
+     }
+ }

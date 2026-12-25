@@ -1,0 +1,22 @@
+--- original
++++ refactored
+@@ -11,6 +11,8 @@
+ 
+ class DatabasePoolConfigurationTests {
+     @Test void documentedDeploymentVariablesOverridePoolSettingsWithoutOpeningConnections() {
++        final int expectedMaximumPoolSize = 4;
++        final long expectedIdleTimeoutMillis = 60000;
+         var environment = new StandardEnvironment();
+         environment.getPropertySources().addFirst(new SystemEnvironmentPropertySource("deployment", Map.of(
+             "SPRING_DATASOURCE_HIKARI_MAXIMUM_POOL_SIZE", "4",
+@@ -18,8 +20,8 @@
+             "SPRING_DATASOURCE_HIKARI_IDLE_TIMEOUT", "60000")));
+         var config = new HikariConfig();
+         Binder.get(environment).bind("spring.datasource.hikari", Bindable.ofInstance(config));
+-        assertEquals(4, config.getMaximumPoolSize());
++        assertEquals(expectedMaximumPoolSize, config.getMaximumPoolSize());
+         assertEquals(0, config.getMinimumIdle());
+-        assertEquals(60000, config.getIdleTimeout());
++        assertEquals(expectedIdleTimeoutMillis, config.getIdleTimeout());
+     }
+ }

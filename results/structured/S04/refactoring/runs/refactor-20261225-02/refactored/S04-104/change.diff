@@ -1,0 +1,16 @@
+--- original
++++ refactored
+@@ -20,10 +20,10 @@
+   public void should_generate_and_parse_token() {
+     User user = new User("email@email.com", "username", "123", "", "");
+     String token = jwtService.toToken(user);
+-    Assertions.assertNotNull(token);
++    Assertions.assertNotNull(token, "Generated token should not be null");
+     Optional<String> optional = jwtService.getSubFromToken(token);
+-    Assertions.assertTrue(optional.isPresent());
+-    Assertions.assertEquals(optional.get(), user.getId());
++    Assertions.assertTrue(optional.isPresent(), "Token should contain a subject");
++    Assertions.assertEquals(optional.get(), user.getId(), "Token subject should match the user ID");
+   }
+ 
+   @Test

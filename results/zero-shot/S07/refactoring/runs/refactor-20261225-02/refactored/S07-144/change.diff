@@ -1,0 +1,103 @@
+--- original
++++ refactored
+@@ -38,6 +38,18 @@
+ @ContextConfiguration(classes = ApplicationTestConfig.class)
+ @WebAppConfiguration
+ public class V2RestControllersTests {
++    private static final int BETTY_OWNER_ID = 2;
++    private static final int EDUARDO_OWNER_ID = 3;
++    private static final int HAROLD_OWNER_ID = 4;
++    private static final int DOG_TYPE_ID = 2;
++    private static final int ROSY_PET_ID = 3;
++    private static final int JEWEL_PET_ID = 4;
++    private static final int OWNER_PAGE_SIZE = 2;
++    private static final int PET_PAGE_SIZE = 5;
++    private static final int TOTAL_OWNERS = 4;
++    private static final int TOTAL_PETS = 2;
++    private static final int TOTAL_OWNER_PAGES = 2;
++
+     @Autowired
+     private OwnerRestControllerV2 ownerRestControllerV2;
+ 
+@@ -69,25 +81,25 @@
+         OwnerDto ownerWithPet = new OwnerDto();
+         owners.add(ownerWithPet.id(1).firstName("George").lastName("Franklin").address("110 W. Liberty St.").city("Madison").telephone("6085551023"));
+         OwnerDto owner = new OwnerDto();
+-        owners.add(owner.id(2).firstName("Betty").lastName("Davis").address("638 Cardinal Ave.").city("Sun Prairie").telephone("6085551749"));
++        owners.add(owner.id(BETTY_OWNER_ID).firstName("Betty").lastName("Davis").address("638 Cardinal Ave.").city("Sun Prairie").telephone("6085551749"));
+         owner = new OwnerDto();
+-        owners.add(owner.id(3).firstName("Eduardo").lastName("Rodriquez").address("2693 Commerce St.").city("McFarland").telephone("6085558763"));
++        owners.add(owner.id(EDUARDO_OWNER_ID).firstName("Eduardo").lastName("Rodriquez").address("2693 Commerce St.").city("McFarland").telephone("6085558763"));
+         owner = new OwnerDto();
+-        owners.add(owner.id(4).firstName("Harold").lastName("Davis").address("563 Friendly St.").city("Windsor").telephone("6085553198"));
++        owners.add(owner.id(HAROLD_OWNER_ID).firstName("Harold").lastName("Davis").address("563 Friendly St.").city("Windsor").telephone("6085553198"));
+ 
+         PetTypeDto petType = new PetTypeDto();
+-        petType.id(2)
++        petType.id(DOG_TYPE_ID)
+             .name("dog");
+ 
+         pets = new ArrayList<>();
+         PetDto pet = new PetDto();
+-        pets.add(pet.id(3)
++        pets.add(pet.id(ROSY_PET_ID)
+             .name("Rosy")
+             .birthDate(LocalDate.now())
+             .type(petType));
+ 
+         pet = new PetDto();
+-        pets.add(pet.id(4)
++        pets.add(pet.id(JEWEL_PET_ID)
+             .name("Jewel")
+             .birthDate(LocalDate.now())
+             .type(petType));
+@@ -96,8 +108,8 @@
+     @Test
+     @WithMockUser(roles = "OWNER_ADMIN")
+     void testGetOwnersPageSuccess() throws Exception {
+-        var pageRequest = PageRequest.of(0, 2, Sort.by("id"));
+-        var pageOwners = ownerMapper.toOwners(owners.subList(0, 2)).stream().toList();
++        var pageRequest = PageRequest.of(0, OWNER_PAGE_SIZE, Sort.by("id"));
++        var pageOwners = ownerMapper.toOwners(owners.subList(0, OWNER_PAGE_SIZE)).stream().toList();
+         given(this.clinicService.findOwners(null, pageRequest))
+             .willReturn(new PageImpl<>(pageOwners, pageRequest, owners.size()));
+         this.mockMvc.perform(get("/api/v2/owners?page=0&size=2")
+@@ -106,18 +118,18 @@
+             .andExpect(content().contentType("application/json"))
+             .andExpect(jsonPath("$.content[0].id").value(1))
+             .andExpect(jsonPath("$.content[0].firstName").value("George"))
+-            .andExpect(jsonPath("$.content[1].id").value(2))
++            .andExpect(jsonPath("$.content[1].id").value(BETTY_OWNER_ID))
+             .andExpect(jsonPath("$.content[1].firstName").value("Betty"))
+             .andExpect(jsonPath("$.page").value(0))
+-            .andExpect(jsonPath("$.size").value(2))
+-            .andExpect(jsonPath("$.totalElements").value(4))
+-            .andExpect(jsonPath("$.totalPages").value(2));
++            .andExpect(jsonPath("$.size").value(OWNER_PAGE_SIZE))
++            .andExpect(jsonPath("$.totalElements").value(TOTAL_OWNERS))
++            .andExpect(jsonPath("$.totalPages").value(TOTAL_OWNER_PAGES));
+     }
+ 
+     @Test
+     @WithMockUser(roles = "OWNER_ADMIN")
+     void testGetPetsPageSuccess() throws Exception {
+-        var pageRequest = PageRequest.of(0, 5, Sort.by("id"));
++        var pageRequest = PageRequest.of(0, PET_PAGE_SIZE, Sort.by("id"));
+         var pagePets = petMapper.toPets(pets).stream().toList();
+         given(this.clinicService.findPets(pageRequest))
+             .willReturn(new PageImpl<>(pagePets, pageRequest, pets.size()));
+@@ -125,11 +137,11 @@
+                 .accept(MediaType.APPLICATION_JSON))
+             .andExpect(status().isOk())
+             .andExpect(content().contentType("application/json"))
+-            .andExpect(jsonPath("$.content[0].id").value(3))
++            .andExpect(jsonPath("$.content[0].id").value(ROSY_PET_ID))
+             .andExpect(jsonPath("$.content[0].name").value("Rosy"))
+             .andExpect(jsonPath("$.page").value(0))
+-            .andExpect(jsonPath("$.size").value(5))
+-            .andExpect(jsonPath("$.totalElements").value(2))
++            .andExpect(jsonPath("$.size").value(PET_PAGE_SIZE))
++            .andExpect(jsonPath("$.totalElements").value(TOTAL_PETS))
+             .andExpect(jsonPath("$.totalPages").value(1));
+     }
+ }

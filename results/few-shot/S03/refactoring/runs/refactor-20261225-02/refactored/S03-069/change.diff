@@ -1,0 +1,122 @@
+--- original
++++ refactored
+@@ -1,5 +1,6 @@
+ package org.pomodoro.analytics;
+ 
++import static org.hamcrest.Matchers.describedAs;
+ import static org.hamcrest.Matchers.equalTo;
+ import static org.hamcrest.Matchers.greaterThanOrEqualTo;
+ import static org.hamcrest.Matchers.hasSize;
+@@ -43,12 +44,12 @@
+                 .get( ANALYTICS_URL )
+                 .then()
+                 .statusCode( 200 )
+-                .body( "todayFocusSeconds", equalTo( 0 ) )
+-                .body( "currentStreakDays", equalTo( 0 ) )
+-                .body( "longestStreakDays", equalTo( 0 ) )
+-                .body( "completedSessions", equalTo( 0 ) )
+-                .body( "completionRate", nullValue() )
+-                .body( "daily", hasSize( 14 ) );
++                .body( "todayFocusSeconds", describedAs( "Focus seconds should be zero", equalTo( 0 ) ) )
++                .body( "currentStreakDays", describedAs( "Current streak should be zero", equalTo( 0 ) ) )
++                .body( "longestStreakDays", describedAs( "Longest streak should be zero", equalTo( 0 ) ) )
++                .body( "completedSessions", describedAs( "Completed sessions should be zero", equalTo( 0 ) ) )
++                .body( "completionRate", describedAs( "Completion rate should be null without sessions", nullValue() ) )
++                .body( "daily", describedAs( "Default daily window should contain 14 days", hasSize( 14 ) ) );
+     }
+ 
+ 
+@@ -65,13 +66,13 @@
+                 .get( ANALYTICS_URL )
+                 .then()
+                 .statusCode( 200 )
+-                .body( "completedSessions", equalTo( 1 ) )
+-                .body( "abandonedSessions", equalTo( 0 ) )
+-                .body( "completionRate", equalTo( 1.0f ) )
+-                .body( "currentStreakDays", equalTo( 1 ) )
+-                .body( "longestStreakDays", equalTo( 1 ) )
+-                .body( "todayFocusSeconds", greaterThanOrEqualTo( 0 ) )
+-                .body( "daily[-1].completedSessions", equalTo( 1 ) );
++                .body( "completedSessions", describedAs( "One session should be completed", equalTo( 1 ) ) )
++                .body( "abandonedSessions", describedAs( "No sessions should be abandoned", equalTo( 0 ) ) )
++                .body( "completionRate", describedAs( "Completion rate should be 1", equalTo( 1.0f ) ) )
++                .body( "currentStreakDays", describedAs( "Current streak should be one day", equalTo( 1 ) ) )
++                .body( "longestStreakDays", describedAs( "Longest streak should be one day", equalTo( 1 ) ) )
++                .body( "todayFocusSeconds", describedAs( "Focus seconds should be nonnegative", greaterThanOrEqualTo( 0 ) ) )
++                .body( "daily[-1].completedSessions", describedAs( "Today's bucket should contain one completed session", equalTo( 1 ) ) );
+     }
+ 
+ 
+@@ -92,10 +93,10 @@
+                 .get( ANALYTICS_URL )
+                 .then()
+                 .statusCode( 200 )
+-                .body( "completedSessions", equalTo( 1 ) )
+-                .body( "abandonedSessions", equalTo( 1 ) )
+-                .body( "completionRate", equalTo( 0.5f ) )
+-                .body( "currentStreakDays", equalTo( 1 ) );
++                .body( "completedSessions", describedAs( "One session should be completed", equalTo( 1 ) ) )
++                .body( "abandonedSessions", describedAs( "One session should be abandoned", equalTo( 1 ) ) )
++                .body( "completionRate", describedAs( "Completion rate should be one half", equalTo( 0.5f ) ) )
++                .body( "currentStreakDays", describedAs( "Current streak should be one day", equalTo( 1 ) ) );
+     }
+ 
+ 
+@@ -112,9 +113,9 @@
+                 .get( ANALYTICS_URL )
+                 .then()
+                 .statusCode( 200 )
+-                .body( "completedSessions", equalTo( 0 ) )
+-                .body( "currentStreakDays", equalTo( 0 ) )
+-                .body( "todayFocusSeconds", equalTo( 0 ) );
++                .body( "completedSessions", describedAs( "Completed sessions should be zero", equalTo( 0 ) ) )
++                .body( "currentStreakDays", describedAs( "Current streak should be zero", equalTo( 0 ) ) )
++                .body( "todayFocusSeconds", describedAs( "Focus seconds should be zero", equalTo( 0 ) ) );
+     }
+ 
+ 
+@@ -132,7 +133,7 @@
+                 .get( ANALYTICS_URL )
+                 .then()
+                 .statusCode( 200 )
+-                .body( "completedSessions", equalTo( 0 ) );
++                .body( "completedSessions", describedAs( "Completed sessions should be zero", equalTo( 0 ) ) );
+     }
+ 
+ 
+@@ -148,7 +149,7 @@
+                 .get( ANALYTICS_URL )
+                 .then()
+                 .statusCode( 200 )
+-                .body( "daily", hasSize( 7 ) );
++                .body( "daily", describedAs( "Requested window should contain 7 days", hasSize( 7 ) ) );
+ 
+         api( user.getToken() )
+                 .queryParam( "days", 100000 )
+@@ -156,7 +157,7 @@
+                 .get( ANALYTICS_URL )
+                 .then()
+                 .statusCode( 200 )
+-                .body( "daily", hasSize( 365 ) );
++                .body( "daily", describedAs( "Daily window should be clamped to 365 days", hasSize( 365 ) ) );
+     }
+ 
+ 
+@@ -172,7 +173,7 @@
+                 .get( ANALYTICS_URL )
+                 .then()
+                 .statusCode( 200 )
+-                .body( "zoneId", equalTo( "Africa/Nairobi" ) );
++                .body( "zoneId", describedAs( "Response should echo the caller's zone", equalTo( "Africa/Nairobi" ) ) );
+     }
+ 
+ 
+@@ -188,7 +189,7 @@
+                 .get( ANALYTICS_URL )
+                 .then()
+                 .statusCode( 422 )
+-                .body( "fieldErrors[0].field", equalTo( "zoneId" ) );
++                .body( "fieldErrors[0].field", describedAs( "Invalid zone error should identify zoneId", equalTo( "zoneId" ) ) );
+     }
+ 
+ 

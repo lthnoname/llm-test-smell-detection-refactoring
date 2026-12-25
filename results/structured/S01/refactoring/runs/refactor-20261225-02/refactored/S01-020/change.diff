@@ -1,0 +1,12 @@
+--- original
++++ refactored
+@@ -18,7 +18,8 @@
+         verify(storage).put(matches("[a-f0-9-]{36}\\.png"), same(png), eq("image/png"));
+     }
+     @Test void supportsJpegAndWebpBySignatureWithoutTrustingTheFilename() {
+-        posters.upload(new byte[] {(byte) 255, (byte) 216, (byte) 255, 0}, "image/jpeg");
++        byte[] jpegSignature = {(byte) 255, (byte) 216, (byte) 255, 0};
++        posters.upload(jpegSignature, "image/jpeg");
+         posters.upload("RIFF0000WEBPVP8 0000".getBytes(StandardCharsets.US_ASCII), "image/webp");
+         verify(storage).put(matches("[a-f0-9-]{36}\\.jpg"), any(), eq("image/jpeg"));
+         verify(storage).put(matches("[a-f0-9-]{36}\\.webp"), any(), eq("image/webp"));

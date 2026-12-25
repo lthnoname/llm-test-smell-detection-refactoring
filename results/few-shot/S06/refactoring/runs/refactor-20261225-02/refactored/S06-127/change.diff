@@ -1,0 +1,26 @@
+--- original
++++ refactored
+@@ -93,11 +93,18 @@
+ 
+ 	@Test
+ 	void showVetListRedirectsOutOfBoundsPageToFirstPage() throws Exception {
+-		for (int page : List.of(0, 2)) {
+-			mockMvc.perform(get("/vets.html").param("page", Integer.toString(page)))
+-				.andExpect(status().is3xxRedirection())
+-				.andExpect(redirectedUrl("/vets.html?page=1"));
+-		}
++		assertOutOfBoundsPageRedirects(0);
++	}
++
++	@Test
++	void showVetListRedirectsPageBeyondLastPageToFirstPage() throws Exception {
++		assertOutOfBoundsPageRedirects(2);
++	}
++
++	private void assertOutOfBoundsPageRedirects(int page) throws Exception {
++		mockMvc.perform(get("/vets.html").param("page", Integer.toString(page)))
++			.andExpect(status().is3xxRedirection())
++			.andExpect(redirectedUrl("/vets.html?page=1"));
+ 	}
+ 
+ 	@Test

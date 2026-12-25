@@ -1,0 +1,42 @@
+--- original
++++ refactored
+@@ -39,6 +39,17 @@
+ 
+ 	private MockMvc mockMvc;
+ 
++	private static org.springframework.test.web.servlet.ResultMatcher withMessage(
++			String message, org.springframework.test.web.servlet.ResultMatcher matcher) {
++		return result -> {
++			try {
++				matcher.match(result);
++			} catch (AssertionError error) {
++				throw new AssertionError(message, error);
++			}
++		};
++	}
++
+ 	@Before
+ 	public void setup() {
+ 		initMocks(this);
+@@ -54,8 +65,8 @@
+ 		when(accountService.findByName(account.getName())).thenReturn(account);
+ 
+ 		mockMvc.perform(get("/" + account.getName()))
+-				.andExpect(jsonPath("$.name").value(account.getName()))
+-				.andExpect(status().isOk());
++				.andExpect(withMessage("Account name must match", jsonPath("$.name").value(account.getName())))
++				.andExpect(withMessage("Account request must succeed", status().isOk()));
+ 	}
+ 
+ 	@Test
+@@ -67,8 +78,8 @@
+ 		when(accountService.findByName(account.getName())).thenReturn(account);
+ 
+ 		mockMvc.perform(get("/current").principal(new UserPrincipal(account.getName())))
+-				.andExpect(jsonPath("$.name").value(account.getName()))
+-				.andExpect(status().isOk());
++				.andExpect(withMessage("Account name must match", jsonPath("$.name").value(account.getName())))
++				.andExpect(withMessage("Account request must succeed", status().isOk()));
+ 	}
+ 
+ 	@Test

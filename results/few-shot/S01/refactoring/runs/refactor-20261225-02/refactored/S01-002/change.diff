@@ -1,0 +1,22 @@
+--- original
++++ refactored
+@@ -10,6 +10,8 @@
+ import static org.junit.jupiter.api.Assertions.*;
+ 
+ class DatabasePoolConfigurationTests {
++    private static final int EXPECTED_MAXIMUM_POOL_SIZE = 4;
++    private static final long EXPECTED_IDLE_TIMEOUT_MS = 60000;
+     @Test void documentedDeploymentVariablesOverridePoolSettingsWithoutOpeningConnections() {
+         var environment = new StandardEnvironment();
+         environment.getPropertySources().addFirst(new SystemEnvironmentPropertySource("deployment", Map.of(
+@@ -18,8 +20,8 @@
+             "SPRING_DATASOURCE_HIKARI_IDLE_TIMEOUT", "60000")));
+         var config = new HikariConfig();
+         Binder.get(environment).bind("spring.datasource.hikari", Bindable.ofInstance(config));
+-        assertEquals(4, config.getMaximumPoolSize());
++        assertEquals(EXPECTED_MAXIMUM_POOL_SIZE, config.getMaximumPoolSize());
+         assertEquals(0, config.getMinimumIdle());
+-        assertEquals(60000, config.getIdleTimeout());
++        assertEquals(EXPECTED_IDLE_TIMEOUT_MS, config.getIdleTimeout());
+     }
+ }

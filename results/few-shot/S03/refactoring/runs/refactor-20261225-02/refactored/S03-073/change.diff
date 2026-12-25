@@ -1,0 +1,80 @@
+--- original
++++ refactored
+@@ -38,6 +38,13 @@
+     private static final String NEWEST_POST = "how-reading-time-is-measured";
+     private static final String BREAKS_POST = "taking-breaks-seriously";
+ 
++    private static final int SEEDED_POST_COUNT = 4;
++    private static final int MINIMUM_BREAKS_POST_WORD_COUNT = 100;
++    private static final int FULL_SCROLL_PERCENT = 100;
++    private static final int PARTIAL_SCROLL_PERCENT = 10;
++    private static final int ENGAGEMENT_SCROLL_PERCENT = 30;
++    private static final int UNREAD_POST_COUNT_AFTER_READING = 2;
++
+     /** Past the one second the integration test profile needs for a check and a finished read. */
+     private static final long ONE_SECOND_AND_A_BIT = 1_200;
+ 
+@@ -94,7 +101,7 @@
+                 .when().get( POSTS_URL )
+                 .then()
+                 .statusCode( 200 )
+-                .body( "totalElements", equalTo( 4 ) )
++                .body( "totalElements", equalTo( SEEDED_POST_COUNT ) )
+                 .body( "content[0].slug", equalTo( NEWEST_POST ) )
+                 .body( "content[0].body", nullValue() )
+                 .body( "content[0].estimatedReadingMinutes", equalTo( 1 ) )
+@@ -150,7 +157,7 @@
+                 .statusCode( 200 )
+                 .body( "title", equalTo( "Taking breaks seriously" ) )
+                 .body( "body", notNullValue() )
+-                .body( "wordCount", greaterThanOrEqualTo( 100 ) );
++                .body( "wordCount", greaterThanOrEqualTo( MINIMUM_BREAKS_POST_WORD_COUNT ) );
+ 
+         api( user.getToken() ).when().get( POSTS_URL + "/no-such-post" ).then().statusCode( 404 );
+     }
+@@ -167,23 +174,23 @@
+         AuthResponse user = registerAndLogIn( "blogfilter" );
+         String token = user.getToken();
+ 
+-        JsonPath finished = readFor( token, BREAKS_POST, 100 );
++        JsonPath finished = readFor( token, BREAKS_POST, FULL_SCROLL_PERCENT );
+         assertThat( finished.getBoolean( "completed" ) ).isTrue();
+ 
+         // Opened and credited, but scrolled only a little way down.
+         long started = open( token, postIdOf( token, NEWEST_POST ) ).getLong( "id" );
+         Thread.sleep( ONE_SECOND_AND_A_BIT );
+-        heartbeat( token, started, 10 );
++        heartbeat( token, started, PARTIAL_SCROLL_PERCENT );
+ 
+         assertThat( slugsFor( token, "?progress=FINISHED" ) ).containsExactly( BREAKS_POST );
+         assertThat( slugsFor( token, "?progress=IN_PROGRESS" ) ).containsExactly( NEWEST_POST );
+         assertThat( slugsFor( token, "?progress=UNREAD" ) )
+-                .hasSize( 2 )
++                .hasSize( UNREAD_POST_COUNT_AFTER_READING )
+                 .doesNotContain( BREAKS_POST, NEWEST_POST );
+ 
+         // And somebody else's reading does not leak into a new reader's filter.
+         AuthResponse newcomer = registerAndLogIn( "blogfilternew" );
+-        assertThat( slugsFor( newcomer.getToken(), "?progress=UNREAD" ) ).hasSize( 4 );
++        assertThat( slugsFor( newcomer.getToken(), "?progress=UNREAD" ) ).hasSize( SEEDED_POST_COUNT );
+     }
+ 
+ 
+@@ -242,7 +249,7 @@
+ 
+         AuthResponse user = registerAndLogIn( "blogcheck" );
+ 
+-        JsonPath afterReading = readFor( user.getToken(), NEWEST_POST, 30 );
++        JsonPath afterReading = readFor( user.getToken(), NEWEST_POST, ENGAGEMENT_SCROLL_PERCENT );
+ 
+         long readingId = afterReading.getLong( "id" );
+         String checkToken = afterReading.getString( "engagementCheck.token" );
+@@ -312,7 +319,7 @@
+                 .body( "totalActiveSeconds", equalTo( 0 ) )
+                 .body( "engagementRate", nullValue() );
+ 
+-        readFor( user.getToken(), BREAKS_POST, 100 );
++        readFor( user.getToken(), BREAKS_POST, FULL_SCROLL_PERCENT );
+ 
+         api( user.getToken() )
+                 .when().get( SUMMARY_URL )

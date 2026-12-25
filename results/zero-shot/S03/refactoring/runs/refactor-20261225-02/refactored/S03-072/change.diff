@@ -1,0 +1,149 @@
+--- original
++++ refactored
+@@ -94,11 +94,11 @@
+                 .when().get( POSTS_URL )
+                 .then()
+                 .statusCode( 200 )
+-                .body( "totalElements", equalTo( 4 ) )
+-                .body( "content[0].slug", equalTo( NEWEST_POST ) )
+-                .body( "content[0].body", nullValue() )
+-                .body( "content[0].estimatedReadingMinutes", equalTo( 1 ) )
+-                .body( "content.myProgress", everyItem( equalTo( "UNREAD" ) ) );
++                .body( "The post listing should contain all seeded posts", "totalElements", equalTo( 4 ) )
++                .body( "The newest post should appear first", "content[0].slug", equalTo( NEWEST_POST ) )
++                .body( "Post listings should omit bodies", "content[0].body", nullValue() )
++                .body( "The newest post should have the expected reading estimate", "content[0].estimatedReadingMinutes", equalTo( 1 ) )
++                .body( "New readers should have unread progress for every post", "content.myProgress", everyItem( equalTo( "UNREAD" ) ) );
+     }
+ 
+ 
+@@ -108,8 +108,8 @@
+ 
+         AuthResponse user = registerAndLogIn( "blogkeyword" );
+ 
+-        assertThat( slugsFor( user.getToken(), "?keyword=BREAKS" ) ).containsExactly( BREAKS_POST );
+-        assertThat( slugsFor( user.getToken(), "?keyword=100%25" ) ).isEmpty();
++        assertThat( slugsFor( user.getToken(), "?keyword=BREAKS" ) ).as( "Keyword search should find the breaks post" ).containsExactly( BREAKS_POST );
++        assertThat( slugsFor( user.getToken(), "?keyword=100%25" ) ).as( "Percent should be treated literally" ).isEmpty();
+     }
+ 
+ 
+@@ -123,7 +123,7 @@
+                 .when().get( POSTS_URL + "?maxReadingMinutes=0" )
+                 .then()
+                 .statusCode( 422 )
+-                .body( "fieldErrors[0].field", equalTo( "maxReadingMinutes" ) );
++                .body( "The validation error should identify the reading time field", "fieldErrors[0].field", equalTo( "maxReadingMinutes" ) );
+     }
+ 
+ 
+@@ -148,9 +148,9 @@
+                 .when().get( POSTS_URL + "/" + BREAKS_POST )
+                 .then()
+                 .statusCode( 200 )
+-                .body( "title", equalTo( "Taking breaks seriously" ) )
+-                .body( "body", notNullValue() )
+-                .body( "wordCount", greaterThanOrEqualTo( 100 ) );
++                .body( "The post should have the expected title", "title", equalTo( "Taking breaks seriously" ) )
++                .body( "The post detail should include its body", "body", notNullValue() )
++                .body( "The post should meet the minimum word count", "wordCount", greaterThanOrEqualTo( 100 ) );
+ 
+         api( user.getToken() ).when().get( POSTS_URL + "/no-such-post" ).then().statusCode( 404 );
+     }
+@@ -168,22 +168,23 @@
+         String token = user.getToken();
+ 
+         JsonPath finished = readFor( token, BREAKS_POST, 100 );
+-        assertThat( finished.getBoolean( "completed" ) ).isTrue();
++        assertThat( finished.getBoolean( "completed" ) ).as( "The fully read post should be completed" ).isTrue();
+ 
+         // Opened and credited, but scrolled only a little way down.
+         long started = open( token, postIdOf( token, NEWEST_POST ) ).getLong( "id" );
+         Thread.sleep( ONE_SECOND_AND_A_BIT );
+         heartbeat( token, started, 10 );
+ 
+-        assertThat( slugsFor( token, "?progress=FINISHED" ) ).containsExactly( BREAKS_POST );
+-        assertThat( slugsFor( token, "?progress=IN_PROGRESS" ) ).containsExactly( NEWEST_POST );
++        assertThat( slugsFor( token, "?progress=FINISHED" ) ).as( "Finished progress should return the completed post" ).containsExactly( BREAKS_POST );
++        assertThat( slugsFor( token, "?progress=IN_PROGRESS" ) ).as( "In-progress results should return the partially read post" ).containsExactly( NEWEST_POST );
+         assertThat( slugsFor( token, "?progress=UNREAD" ) )
++                .as( "Unread results should exclude both opened posts" )
+                 .hasSize( 2 )
+                 .doesNotContain( BREAKS_POST, NEWEST_POST );
+ 
+         // And somebody else's reading does not leak into a new reader's filter.
+         AuthResponse newcomer = registerAndLogIn( "blogfilternew" );
+-        assertThat( slugsFor( newcomer.getToken(), "?progress=UNREAD" ) ).hasSize( 4 );
++        assertThat( slugsFor( newcomer.getToken(), "?progress=UNREAD" ) ).as( "A new reader should see every post as unread" ).hasSize( 4 );
+     }
+ 
+ 
+@@ -216,8 +217,8 @@
+                 .when().post( READING_URL + "/" + readingId + "/heartbeat" )
+                 .then()
+                 .statusCode( 200 )
+-                .body( "activeSeconds", equalTo( 0 ) )
+-                .body( "completed", equalTo( false ) );
++                .body( "The client duration should not be credited", "activeSeconds", equalTo( 0 ) )
++                .body( "The client completion flag should be ignored", "completed", equalTo( false ) );
+     }
+ 
+ 
+@@ -247,8 +248,8 @@
+         long readingId = afterReading.getLong( "id" );
+         String checkToken = afterReading.getString( "engagementCheck.token" );
+ 
+-        assertThat( checkToken ).isNotBlank();
+-        assertThat( afterReading.getInt( "engagementCheck.secondsRemaining" ) ).isPositive();
++        assertThat( checkToken ).as( "An engagement check should include a token" ).isNotBlank();
++        assertThat( afterReading.getInt( "engagementCheck.secondsRemaining" ) ).as( "The engagement check should have time remaining" ).isPositive();
+ 
+         api( user.getToken() )
+                 .body( "{ \"token\": \"not-the-token\" }" )
+@@ -260,9 +261,9 @@
+                 .when().post( READING_URL + "/" + readingId + "/engagement" )
+                 .then()
+                 .statusCode( 200 )
+-                .body( "engagementChecksPassed", equalTo( 1 ) )
+-                .body( "engagementCheck", nullValue() )
+-                .body( "timerPaused", equalTo( false ) );
++                .body( "The accepted check should count as one pass", "engagementChecksPassed", equalTo( 1 ) )
++                .body( "The accepted check should be cleared", "engagementCheck", nullValue() )
++                .body( "The timer should resume after the check", "timerPaused", equalTo( false ) );
+ 
+         // Answering the same check twice - a second tab - is a conflict, not a second pass.
+         api( user.getToken() )
+@@ -308,9 +309,9 @@
+                 .when().get( SUMMARY_URL )
+                 .then()
+                 .statusCode( 200 )
+-                .body( "postsStarted", equalTo( 0 ) )
+-                .body( "totalActiveSeconds", equalTo( 0 ) )
+-                .body( "engagementRate", nullValue() );
++                .body( "A new reader should have no started posts", "postsStarted", equalTo( 0 ) )
++                .body( "A new reader should have no active seconds", "totalActiveSeconds", equalTo( 0 ) )
++                .body( "A new reader should have no engagement rate", "engagementRate", nullValue() );
+ 
+         readFor( user.getToken(), BREAKS_POST, 100 );
+ 
+@@ -318,13 +319,13 @@
+                 .when().get( SUMMARY_URL )
+                 .then()
+                 .statusCode( 200 )
+-                .body( "postsStarted", equalTo( 1 ) )
+-                .body( "postsFinished", equalTo( 1 ) )
+-                .body( "totalActiveSeconds", greaterThanOrEqualTo( 1 ) )
+-                .body( "recent[0].slug", equalTo( BREAKS_POST ) )
+-                .body( "recent[0].completed", equalTo( true ) )
+-                .body( "mostRead.slug", hasItem( BREAKS_POST ) )
+-                .body( "mostRead.find { it.slug == '%s' }.medianActiveSeconds".formatted(
++                .body( "The summary should count the started post", "postsStarted", equalTo( 1 ) )
++                .body( "The summary should count the finished post", "postsFinished", equalTo( 1 ) )
++                .body( "The summary should include credited time", "totalActiveSeconds", greaterThanOrEqualTo( 1 ) )
++                .body( "The recent post should be the breaks post", "recent[0].slug", equalTo( BREAKS_POST ) )
++                .body( "The recent post should be completed", "recent[0].completed", equalTo( true ) )
++                .body( "The most-read report should include the breaks post", "mostRead.slug", hasItem( BREAKS_POST ) )
++                .body( "The breaks post should have a positive median reading time", "mostRead.find { it.slug == '%s' }.medianActiveSeconds".formatted(
+                         BREAKS_POST ), greaterThanOrEqualTo( 1 ) );
+     }
+ }

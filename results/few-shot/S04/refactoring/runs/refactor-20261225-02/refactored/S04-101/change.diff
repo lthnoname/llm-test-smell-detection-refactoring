@@ -1,0 +1,18 @@
+--- original
++++ refactored
+@@ -29,6 +29,7 @@
+   MyBatisArticleRepository.class
+ })
+ public class CommentQueryServiceTest extends DbTestBase {
++  private static final int EXPECTED_COMMENT_COUNT = 2;
+   @Autowired private CommentRepository commentRepository;
+ 
+   @Autowired private UserRepository userRepository;
+@@ -71,6 +72,6 @@
+     commentRepository.save(comment2);
+ 
+     List<CommentData> comments = commentQueryService.findByArticleId(article.getId(), user);
+-    Assertions.assertEquals(comments.size(), 2);
++    Assertions.assertEquals(comments.size(), EXPECTED_COMMENT_COUNT);
+   }
+ }

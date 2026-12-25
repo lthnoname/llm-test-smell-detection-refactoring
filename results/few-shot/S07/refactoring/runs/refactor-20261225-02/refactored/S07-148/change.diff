@@ -1,0 +1,18 @@
+--- original
++++ refactored
+@@ -121,13 +121,12 @@
+     }
+ 
+     @ParameterizedTest
+-    @ValueSource(strings = {"POST", "PUT"})
++    @org.junit.jupiter.params.provider.CsvSource({"POST, /api/visits", "PUT, /api/visits/2"})
+     @WithMockUser(roles = "OWNER_ADMIN")
+-    void testBlankVisitDescriptionShouldReturnBadRequest(String method) throws Exception {
++    void testBlankVisitDescriptionShouldReturnBadRequest(String method, String path) throws Exception {
+         given(this.clinicService.findVisitById(2)).willReturn(visits.get(0));
+         Visit visit = visits.get(0);
+         visit.setDescription("   ");
+-        String path = method.equals("POST") ? "/api/visits" : "/api/visits/2";
+ 
+         this.mockMvc.perform(request(HttpMethod.valueOf(method), path)
+                 .contentType(MediaType.APPLICATION_JSON)

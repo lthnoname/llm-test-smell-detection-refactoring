@@ -1,0 +1,64 @@
+--- original
++++ refactored
+@@ -11,6 +11,7 @@
+ import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
+ import org.springframework.http.MediaType;
+ import org.springframework.test.web.servlet.MockMvc;
++import org.springframework.test.web.servlet.ResultMatcher;
+ 
+ @SpringBootTest
+ @AutoConfigureMockMvc
+@@ -18,14 +19,24 @@
+ 
+   @Autowired private MockMvc mockMvc;
+ 
++  private static ResultMatcher withMessage(String message, ResultMatcher matcher) {
++    return result -> {
++      try {
++        matcher.match(result);
++      } catch (AssertionError error) {
++        throw new AssertionError(message, error);
++      }
++    };
++  }
++
+   @Test
+   void returnsApplicationInfo() throws Exception {
+     mockMvc
+         .perform(get("/api/v1"))
+-        .andExpect(status().isOk())
+-        .andExpect(jsonPath("$.name").value("Spring Boot Starter Kit"))
+-        .andExpect(jsonPath("$.version").value("0.1.0"))
+-        .andExpect(jsonPath("$.status").value("UP"));
++        .andExpect(withMessage("Application info should return HTTP 200", status().isOk()))
++        .andExpect(withMessage("Application name should match", jsonPath("$.name").value("Spring Boot Starter Kit")))
++        .andExpect(withMessage("Application version should match", jsonPath("$.version").value("0.1.0")))
++        .andExpect(withMessage("Application status should be UP", jsonPath("$.status").value("UP")));
+   }
+ 
+   @Test
+@@ -40,8 +51,8 @@
+                                   "message": "Hello AllyDevs"
+                                 }
+                                 """))
+-        .andExpect(status().isOk())
+-        .andExpect(jsonPath("$.message").value("Hello AllyDevs"));
++        .andExpect(withMessage("Valid echo should return HTTP 200", status().isOk()))
++        .andExpect(withMessage("Echoed message should match", jsonPath("$.message").value("Hello AllyDevs")));
+   }
+ 
+   @Test
+@@ -56,9 +67,9 @@
+                                   "message": ""
+                                 }
+                                 """))
+-        .andExpect(status().isBadRequest())
+-        .andExpect(jsonPath("$.title").value("Invalid request"))
+-        .andExpect(jsonPath("$.detail").value("Request validation failed"))
+-        .andExpect(jsonPath("$.errors.message").value("message must not be blank"));
++        .andExpect(withMessage("Invalid echo should return HTTP 400", status().isBadRequest()))
++        .andExpect(withMessage("Validation error title should match", jsonPath("$.title").value("Invalid request")))
++        .andExpect(withMessage("Validation error detail should match", jsonPath("$.detail").value("Request validation failed")))
++        .andExpect(withMessage("Message validation error should match", jsonPath("$.errors.message").value("message must not be blank")));
+   }
+ }

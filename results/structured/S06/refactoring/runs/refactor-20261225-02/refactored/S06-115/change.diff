@@ -1,0 +1,13 @@
+--- original
++++ refactored
+@@ -31,8 +31,8 @@
+ 
+ 		owner.addPet(pet);
+ 
+-		assertTrue(owner.getPets().contains(pet));
+-		assertEquals(1, owner.getPets().size());
++		assertTrue(owner.getPets().contains(pet), "Owner should contain the added pet");
++		assertEquals(1, owner.getPets().size(), "Owner should have exactly one pet");
+ 	}
+ 
+ 	@Test

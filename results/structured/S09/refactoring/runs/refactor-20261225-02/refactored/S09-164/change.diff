@@ -1,0 +1,137 @@
+--- original
++++ refactored
+@@ -40,6 +40,14 @@
+ 
+ @ExtendWith(MockitoExtension.class)
+ public class CartServiceImplTest {
++	private static final long CART_ID = CART_ID;
++	private static final long CART_ITEM_ID = CART_ITEM_ID;
++	private static final long MISSING_PRODUCT_ID = MISSING_PRODUCT_ID;
++	private static final int PRODUCT_STOCK = 40;
++	private static final int INITIAL_ITEM_QUANTITY = 2;
++	private static final int ADD_QUANTITY = 2;
++	private static final int UPDATED_QUANTITY = 5;
++	private static final int EXCESSIVE_QUANTITY = 5;
+ 	@Mock
+ 	private CartRepository cartRepo;
+ 	
+@@ -83,26 +91,26 @@
+         product.setProductId(1L);
+         product.setProductName("MacBook Pro");
+         product.setPrice(new BigDecimal("2499.99"));
+-        product.setStockQuantity(40);
++        product.setStockQuantity(PRODUCT_STOCK);
+         product.setActive(true);
+         product.setCategory(category);
+         
+         cart = new Cart();
+-        cart.setCartId(101L);
++        cart.setCartId(CART_ID);
+         cart.setUser(user);
+         cart.setCartItems(new ArrayList<>());
+         cart.setTotalAmount(BigDecimal.ZERO);
+         
+         cartItem = new CartItem();
+-        cartItem.setCartItemId(201L);
++        cartItem.setCartItemId(CART_ITEM_ID);
+         cartItem.setCart(cart);
+         cartItem.setProduct(product);
+-        cartItem.setQuantity(2);
++        cartItem.setQuantity(INITIAL_ITEM_QUANTITY);
+         cartItem.setPrice(new BigDecimal("2499.99"));
+         
+         addToCartReqDTO = new AddToCartRequestDTO();
+         addToCartReqDTO.setProductId(1L);
+-        addToCartReqDTO.setQuantity(2);
++        addToCartReqDTO.setQuantity(ADD_QUANTITY);
+ 	}
+ 	
+ 	@Test
+@@ -130,7 +138,7 @@
+ 		when(userRepo.findByUserId("U0001")).thenReturn(Optional.of(user));
+         when(prodRepo.findById(1L)).thenReturn(Optional.of(product));
+         when(cartRepo.findByUserId(1L)).thenReturn(Optional.of(cart));
+-        when(cartItemRepo.findByCartCartIdAndProductProductId(101L, 1L))
++        when(cartItemRepo.findByCartCartIdAndProductProductId(CART_ID, 1L))
+             .thenReturn(Optional.empty());
+         when(cartItemRepo.save(any(CartItem.class))).thenReturn(cartItem);
+         when(cartRepo.save(any(Cart.class))).thenReturn(cart);
+@@ -148,12 +156,12 @@
+ 	@Test
+ 	public void addToCart_ShouldUpdateQuantity_WhenProductExists() {
+ 		cart.getCartItems().add(cartItem);
+-		cartItem.setQuantity(2);
++		cartItem.setQuantity(INITIAL_ITEM_QUANTITY);
+ 		
+ 		when(userRepo.findByUserId("U0001")).thenReturn(Optional.of(user));
+ 		when(prodRepo.findById(1L)).thenReturn(Optional.of(product));
+ 		when(cartRepo.findByUserId(1L)).thenReturn(Optional.of(cart));
+-		when(cartItemRepo.findByCartCartIdAndProductProductId(101L, 1L))
++		when(cartItemRepo.findByCartCartIdAndProductProductId(CART_ID, 1L))
+ 		.thenReturn(Optional.of(cartItem));
+ 		when(cartItemRepo.save(any(CartItem.class))).thenReturn(cartItem);
+ 		when(cartRepo.save(any(Cart.class))).thenReturn(cart);
+@@ -161,7 +169,7 @@
+ 		CartResponseDTO res = cartServ.addToCart("U0001", addToCartReqDTO);
+ 		
+ 		assertNotNull(res);
+-		assertEquals(4, cartItem.getQuantity());
++		assertEquals(INITIAL_ITEM_QUANTITY + ADD_QUANTITY, cartItem.getQuantity());
+ 		verify(cartItemRepo, times(1)).save(any(CartItem.class));
+ 	}
+ 	
+@@ -179,14 +187,14 @@
+ 	@Test
+ 	public void addToCart_ShouldFail_WhenProductNotFound() {
+ 		when(userRepo.findByUserId("U0001")).thenReturn(Optional.of(user));
+-		when(prodRepo.findById(999L)).thenReturn(Optional.empty());
+-		
+-		addToCartReqDTO.setProductId(999L);
++		when(prodRepo.findById(MISSING_PRODUCT_ID)).thenReturn(Optional.empty());
++		
++		addToCartReqDTO.setProductId(MISSING_PRODUCT_ID);
+ 		
+ 		assertThrows(ResourceNotFoundException.class,
+ 				() -> cartServ.addToCart("U0001", addToCartReqDTO));
+ 		
+-		verify(prodRepo, times(1)).findById(999L);
++		verify(prodRepo, times(1)).findById(MISSING_PRODUCT_ID);
+ 		verify(cartItemRepo, never()).save(any(CartItem.class));
+ 	}
+ 	
+@@ -194,7 +202,7 @@
+ 	public void addToCart_ShouldFail_WhenInsufficientStock() {
+         // Arrange
+         product.setStockQuantity(1);  // Only 1 in stock
+-        addToCartReqDTO.setQuantity(5);  // Trying to add 5
++        addToCartReqDTO.setQuantity(EXCESSIVE_QUANTITY);  // Trying to add 5
+         
+         when(userRepo.findByUserId("U0001")).thenReturn(Optional.of(user));
+         when(prodRepo.findById(1L)).thenReturn(Optional.of(product));
+@@ -248,7 +256,7 @@
+     	CartResponseDTO result = cartServ.getCart("U0001");
+     	
+     	assertNotNull(result);
+-    	assertEquals(101L, result.getCartId());
++    	assertEquals(CART_ID, result.getCartId());
+     	assertEquals("U0001", result.getUserId());
+     	assertEquals(1, result.getItemCount());
+     	
+@@ -259,7 +267,7 @@
+     public void updateCartItem_ShouldUpdateQuantity() {
+     	cart.getCartItems().add(cartItem);
+     	UpdateCartItemRequestDTO updateReq = new UpdateCartItemRequestDTO();
+-    	updateReq.setQuantity(5);
++    	updateReq.setQuantity(UPDATED_QUANTITY);
+     	
+     	when(userRepo.findByUserId("U0001")).thenReturn(Optional.of(user));
+     	when(cartRepo.findByUserId(1L)).thenReturn(Optional.of(cart));
+@@ -270,7 +278,7 @@
+         CartResponseDTO result = cartServ.updateCartItem("U0001", 1L, updateReq);
+         
+         assertNotNull(result);
+-        assertEquals(5, cartItem.getQuantity());
++        assertEquals(UPDATED_QUANTITY, cartItem.getQuantity());
+         
+         verify(cartItemRepo, times(1)).save(any(CartItem.class));
+     }

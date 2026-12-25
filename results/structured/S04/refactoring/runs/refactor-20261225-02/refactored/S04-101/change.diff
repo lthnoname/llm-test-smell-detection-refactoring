@@ -1,0 +1,11 @@
+--- original
++++ refactored
+@@ -71,6 +71,7 @@
+     commentRepository.save(comment2);
+ 
+     List<CommentData> comments = commentQueryService.findByArticleId(article.getId(), user);
+-    Assertions.assertEquals(comments.size(), 2);
++    int expectedCommentCount = 2;
++    Assertions.assertEquals(comments.size(), expectedCommentCount);
+   }
+ }

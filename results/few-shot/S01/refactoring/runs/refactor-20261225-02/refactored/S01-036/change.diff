@@ -1,0 +1,19 @@
+--- original
++++ refactored
+@@ -14,6 +14,7 @@
+ import static org.mockito.Mockito.*;
+ 
+ class IdentityProfileTests {
++    private static final int OVERLONG_NAME_LENGTH = 151;
+     final IdentityRepository repository = mock(IdentityRepository.class);
+     final IdentityService identity = new IdentityService(repository, mock(PasswordEncoder.class), mock(IdentityMail.class));
+     final UUID id = UUID.randomUUID();
+@@ -36,7 +37,7 @@
+         when(repository.byId(id)).thenReturn(Optional.of(account(role)));
+         assertThrows(IdentityException.class, () -> identity.updateProfile(id, " ", ""));
+         assertThrows(IdentityException.class, () -> identity.updateProfile(id, "Customer", "not-a-phone"));
+-        assertThrows(IdentityException.class, () -> identity.updateProfile(id, "x".repeat(151), ""));
++        assertThrows(IdentityException.class, () -> identity.updateProfile(id, "x".repeat(OVERLONG_NAME_LENGTH), ""));
+         verify(repository, never()).updateProfile(any(), any(), any());
+     }
+ 

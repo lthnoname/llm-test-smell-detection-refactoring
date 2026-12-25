@@ -1,0 +1,69 @@
+--- original
++++ refactored
+@@ -59,6 +59,17 @@
+ 
+     private List<PetDto> pets;
+ 
++    private static org.springframework.test.web.servlet.ResultMatcher expectWithMessage(
++            String message, org.springframework.test.web.servlet.ResultMatcher matcher) {
++        return result -> {
++            try {
++                matcher.match(result);
++            } catch (AssertionError error) {
++                throw new AssertionError(message, error);
++            }
++        };
++    }
++
+     @BeforeEach
+     void initOwners() {
+         this.mockMvc = MockMvcBuilders.standaloneSetup(ownerRestControllerV2, petRestControllerV2)
+@@ -102,16 +113,16 @@
+             .willReturn(new PageImpl<>(pageOwners, pageRequest, owners.size()));
+         this.mockMvc.perform(get("/api/v2/owners?page=0&size=2")
+                 .accept(MediaType.APPLICATION_JSON))
+-            .andExpect(status().isOk())
+-            .andExpect(content().contentType("application/json"))
+-            .andExpect(jsonPath("$.content[0].id").value(1))
+-            .andExpect(jsonPath("$.content[0].firstName").value("George"))
+-            .andExpect(jsonPath("$.content[1].id").value(2))
+-            .andExpect(jsonPath("$.content[1].firstName").value("Betty"))
+-            .andExpect(jsonPath("$.page").value(0))
+-            .andExpect(jsonPath("$.size").value(2))
+-            .andExpect(jsonPath("$.totalElements").value(4))
+-            .andExpect(jsonPath("$.totalPages").value(2));
++            .andExpect(expectWithMessage("Owner page status", status().isOk()))
++            .andExpect(expectWithMessage("Owner page content type", content().contentType("application/json")))
++            .andExpect(expectWithMessage("First owner ID", jsonPath("$.content[0].id").value(1)))
++            .andExpect(expectWithMessage("First owner name", jsonPath("$.content[0].firstName").value("George")))
++            .andExpect(expectWithMessage("Second owner ID", jsonPath("$.content[1].id").value(2)))
++            .andExpect(expectWithMessage("Second owner name", jsonPath("$.content[1].firstName").value("Betty")))
++            .andExpect(expectWithMessage("Owner page number", jsonPath("$.page").value(0)))
++            .andExpect(expectWithMessage("Owner page size", jsonPath("$.size").value(2)))
++            .andExpect(expectWithMessage("Total owner count", jsonPath("$.totalElements").value(4)))
++            .andExpect(expectWithMessage("Total owner pages", jsonPath("$.totalPages").value(2)));
+     }
+ 
+     @Test
+@@ -123,13 +134,13 @@
+             .willReturn(new PageImpl<>(pagePets, pageRequest, pets.size()));
+         this.mockMvc.perform(get("/api/v2/pets?page=0&size=5")
+                 .accept(MediaType.APPLICATION_JSON))
+-            .andExpect(status().isOk())
+-            .andExpect(content().contentType("application/json"))
+-            .andExpect(jsonPath("$.content[0].id").value(3))
+-            .andExpect(jsonPath("$.content[0].name").value("Rosy"))
+-            .andExpect(jsonPath("$.page").value(0))
+-            .andExpect(jsonPath("$.size").value(5))
+-            .andExpect(jsonPath("$.totalElements").value(2))
+-            .andExpect(jsonPath("$.totalPages").value(1));
++            .andExpect(expectWithMessage("Pet page status", status().isOk()))
++            .andExpect(expectWithMessage("Pet page content type", content().contentType("application/json")))
++            .andExpect(expectWithMessage("First pet ID", jsonPath("$.content[0].id").value(3)))
++            .andExpect(expectWithMessage("First pet name", jsonPath("$.content[0].name").value("Rosy")))
++            .andExpect(expectWithMessage("Pet page number", jsonPath("$.page").value(0)))
++            .andExpect(expectWithMessage("Pet page size", jsonPath("$.size").value(5)))
++            .andExpect(expectWithMessage("Total pet count", jsonPath("$.totalElements").value(2)))
++            .andExpect(expectWithMessage("Total pet pages", jsonPath("$.totalPages").value(1)));
+     }
+ }

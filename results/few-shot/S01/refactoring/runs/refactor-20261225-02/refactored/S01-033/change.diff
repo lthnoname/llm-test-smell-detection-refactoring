@@ -1,0 +1,32 @@
+--- original
++++ refactored
+@@ -110,17 +110,21 @@
+         verifyNoInteractions(mail);
+     }
+ 
+-    @ParameterizedTest @ValueSource(longs = {1799, 1800, 1801})
+-    void customerResetUsesStrictThirtyMinuteExpiry(long elapsedSeconds) {
++    @ParameterizedTest @ValueSource(longs = {1799})
++    void customerResetBeforeThirtyMinuteExpirySucceeds(long elapsedSeconds) {
+         var customer = account("ACTIVE");
+         prepareReset(customer, EMAIL, Instant.EPOCH.plusSeconds(1800), false);
+         when(accounts.now()).thenReturn(Instant.EPOCH.plusSeconds(elapsedSeconds));
+-        if (elapsedSeconds < 1800) {
+-            identity.resetPassword("opaque-test-token", "ChangedPassword123");
+-            verify(accounts).changePassword(eq(customer.id()), any(), eq(Instant.EPOCH.plusSeconds(elapsedSeconds)));
+-        } else {
+-            assertInvalidReset();
+-        }
++        identity.resetPassword("opaque-test-token", "ChangedPassword123");
++        verify(accounts).changePassword(eq(customer.id()), any(), eq(Instant.EPOCH.plusSeconds(elapsedSeconds)));
++    }
++
++    @ParameterizedTest @ValueSource(longs = {1800, 1801})
++    void customerResetAtOrAfterThirtyMinuteExpiryIsRejected(long elapsedSeconds) {
++        var customer = account("ACTIVE");
++        prepareReset(customer, EMAIL, Instant.EPOCH.plusSeconds(1800), false);
++        when(accounts.now()).thenReturn(Instant.EPOCH.plusSeconds(elapsedSeconds));
++        assertInvalidReset();
+     }
+ 
+     @ParameterizedTest

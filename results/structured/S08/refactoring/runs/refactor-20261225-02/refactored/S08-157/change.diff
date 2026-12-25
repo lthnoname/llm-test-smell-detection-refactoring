@@ -1,0 +1,19 @@
+--- original
++++ refactored
+@@ -19,6 +19,7 @@
+ 
+     @Test
+     void listProducts_shouldReturnPagedResponse() throws Exception {
++        final int expectedPageSize = 2;
+         mockMvc.perform(get("/api/products")
+                         .param("page", "0")
+                         .param("size", "2")
+@@ -28,7 +29,7 @@
+                 .andExpect(content().contentTypeCompatibleWith(MediaType.APPLICATION_JSON))
+                 .andExpect(jsonPath("$.code").value(0))
+                 .andExpect(jsonPath("$.data.page").value(0))
+-                .andExpect(jsonPath("$.data.size").value(2))
++                .andExpect(jsonPath("$.data.size").value(expectedPageSize))
+                 .andExpect(jsonPath("$.data.items").isArray());
+     }
+ }

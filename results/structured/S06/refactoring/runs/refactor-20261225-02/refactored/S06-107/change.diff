@@ -1,0 +1,50 @@
+--- original
++++ refactored
+@@ -36,14 +36,14 @@
+ 	public void testDuplicatePetNameRaceConditionIsBlocked() throws Exception {
+ 		int ownerId = 1;
+ 		Optional<Owner> initialOwnerOpt = ownerRepository.findById(ownerId);
+-		assertThat(initialOwnerOpt).isPresent();
++		assertThat(initialOwnerOpt).as("Initial owner exists").isPresent();
+ 		Owner owner = initialOwnerOpt.get();
+ 
+ 		int initialPetCount = owner.getPets().size();
+ 		String duplicatePetName = "ConcurrencyTestPet";
+ 
+ 		// Ensure duplicate pet name does not exist yet
+-		assertThat(owner.getPet(duplicatePetName)).isNull();
++		assertThat(owner.getPet(duplicatePetName)).as("Duplicate pet name is initially absent").isNull();
+ 
+ 		RestClient restClient = RestClient.builder().baseUrl("http://localhost:" + port).build();
+ 
+@@ -102,10 +102,10 @@
+ 
+ 		try {
+ 			boolean ready = readyLatch.await(10, TimeUnit.SECONDS);
+-			assertThat(ready).isTrue();
++			assertThat(ready).as("All request threads are ready").isTrue();
+ 			startLatch.countDown();
+ 			boolean completed = doneLatch.await(10, TimeUnit.SECONDS);
+-			assertThat(completed).isTrue();
++			assertThat(completed).as("All request threads complete").isTrue();
+ 		}
+ 		finally {
+ 			executorService.shutdown();
+@@ -121,14 +121,14 @@
+ 		System.out.println("Final Pet Count: " + newPetCount);
+ 
+ 		// With the fix, exactly ONE concurrent request must succeed
+-		assertThat(successCount.get()).isEqualTo(1);
+-		assertThat(newPetCount).isEqualTo(initialPetCount + 1);
++		assertThat(successCount.get()).as("Successful concurrent requests").isEqualTo(1);
++		assertThat(newPetCount).as("Pet count after concurrent requests").isEqualTo(initialPetCount + 1);
+ 
+ 		long countWithDuplicateName = updatedOwner.getPets()
+ 			.stream()
+ 			.filter(p -> duplicatePetName.equalsIgnoreCase(p.getName()))
+ 			.count();
+-		assertThat(countWithDuplicateName).isEqualTo(1);
++		assertThat(countWithDuplicateName).as("Pets with the duplicate name").isEqualTo(1);
+ 	}
+ 
+ }

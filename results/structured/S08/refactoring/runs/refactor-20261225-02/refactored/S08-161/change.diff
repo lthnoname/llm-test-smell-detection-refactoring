@@ -1,0 +1,24 @@
+--- original
++++ refactored
+@@ -8,6 +8,7 @@
+ import org.springframework.http.MediaType;
+ import org.springframework.test.web.servlet.MockMvc;
+ 
++import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
+ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
+ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
+ 
+@@ -38,8 +39,11 @@
+                         .contentType(MediaType.APPLICATION_JSON)
+                         .content(invalidBody)
+                         .accept(MediaType.APPLICATION_JSON))
+-                .andExpect(status().isBadRequest())
+-                .andExpect(content().contentTypeCompatibleWith(MediaType.APPLICATION_JSON));
++                .andExpect(result -> assertDoesNotThrow(() -> status().isBadRequest().match(result),
++                        "Invalid product payload should return HTTP 400"))
++                .andExpect(result -> assertDoesNotThrow(
++                        () -> content().contentTypeCompatibleWith(MediaType.APPLICATION_JSON).match(result),
++                        "Validation response should be JSON"));
+     }
+ 
+     private String loginAsAdminAndGetJwt() throws Exception {

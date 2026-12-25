@@ -1,0 +1,57 @@
+--- original
++++ refactored
+@@ -29,6 +29,7 @@
+ import org.springframework.test.context.bean.override.mockito.MockitoBean;
+ import org.springframework.test.web.servlet.MockMvc;
+ import org.springframework.test.web.servlet.ResultActions;
++import org.springframework.test.web.servlet.ResultMatcher;
+ import org.springframework.test.web.servlet.request.MockMvcRequestBuilders;
+ 
+ import java.util.List;
+@@ -85,9 +86,9 @@
+ 	void showVetListHtml() throws Exception {
+ 
+ 		mockMvc.perform(MockMvcRequestBuilders.get("/vets.html?page=1"))
+-			.andExpect(status().isOk())
+-			.andExpect(model().attributeExists("listVets"))
+-			.andExpect(view().name("vets/vetList"));
++			.andExpect(described("Vet list status", status().isOk()))
++			.andExpect(described("Vet list model", model().attributeExists("listVets")))
++			.andExpect(described("Vet list view", view().name("vets/vetList")));
+ 
+ 	}
+ 
+@@ -95,17 +96,28 @@
+ 	void showVetListRedirectsOutOfBoundsPageToFirstPage() throws Exception {
+ 		for (int page : List.of(0, 2)) {
+ 			mockMvc.perform(get("/vets.html").param("page", Integer.toString(page)))
+-				.andExpect(status().is3xxRedirection())
+-				.andExpect(redirectedUrl("/vets.html?page=1"));
++				.andExpect(described("Redirect status for page " + page, status().is3xxRedirection()))
++				.andExpect(described("Redirect destination for page " + page, redirectedUrl("/vets.html?page=1")));
+ 		}
+ 	}
+ 
+ 	@Test
+ 	void showResourcesVetList() throws Exception {
+ 		ResultActions actions = mockMvc.perform(get("/vets").accept(MediaType.APPLICATION_JSON))
+-			.andExpect(status().isOk());
+-		actions.andExpect(content().contentType(MediaType.APPLICATION_JSON))
+-			.andExpect(jsonPath("$.vetList[0].id").value(1));
++			.andExpect(described("Vet resources status", status().isOk()));
++		actions.andExpect(described("Vet resources content type", content().contentType(MediaType.APPLICATION_JSON)))
++			.andExpect(described("First vet ID", jsonPath("$.vetList[0].id").value(1)));
++	}
++
++	private static ResultMatcher described(String description, ResultMatcher matcher) {
++		return result -> {
++			try {
++				matcher.match(result);
++			}
++			catch (AssertionError ex) {
++				throw new AssertionError(description, ex);
++			}
++		};
+ 	}
+ 
+ }

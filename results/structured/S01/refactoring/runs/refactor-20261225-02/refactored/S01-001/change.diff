@@ -1,0 +1,14 @@
+--- original
++++ refactored
+@@ -18,8 +18,8 @@
+             "SPRING_DATASOURCE_HIKARI_IDLE_TIMEOUT", "60000")));
+         var config = new HikariConfig();
+         Binder.get(environment).bind("spring.datasource.hikari", Bindable.ofInstance(config));
+-        assertEquals(4, config.getMaximumPoolSize());
+-        assertEquals(0, config.getMinimumIdle());
+-        assertEquals(60000, config.getIdleTimeout());
++        assertEquals(4, config.getMaximumPoolSize(), "Maximum pool size");
++        assertEquals(0, config.getMinimumIdle(), "Minimum idle connections");
++        assertEquals(60000, config.getIdleTimeout(), "Idle timeout in milliseconds");
+     }
+ }

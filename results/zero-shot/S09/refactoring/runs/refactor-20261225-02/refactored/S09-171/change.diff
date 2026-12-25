@@ -1,0 +1,96 @@
+--- original
++++ refactored
+@@ -101,12 +101,12 @@
+ 		
+ 		UserResponseDTO res = userServ.registerUser(userReqDTO);
+ 		
+-		assertNotNull(res);
+-		assertEquals("U0003", res.getUserId());
+-		assertEquals("alice@example.com", res.getEmail());
+-        assertEquals("Alice", res.getFirstname());
+-        assertEquals("CUSTOMER", res.getRole());
+-        assertTrue(res.getActive());
++		assertNotNull(res, "Expected a result");
++		assertEquals("U0003", res.getUserId(), "Registered user ID");
++		assertEquals("alice@example.com", res.getEmail(), "Registered user email");
++        assertEquals("Alice", res.getFirstname(), "Registered user first name");
++        assertEquals("CUSTOMER", res.getRole(), "Registered user role");
++        assertTrue(res.getActive(), "Registered user should be active");
+         
+         verify(userRepo, times(1)).existsByEmail("alice@example.com");
+         verify(passwordEncoder, times(1)).encode("pass123");
+@@ -119,10 +119,11 @@
+ 		
+ 		BadRequestException ex = assertThrows(
+ 				BadRequestException.class,
+-				() -> userServ.registerUser(userReqDTO)
++				() -> userServ.registerUser(userReqDTO),
++				"Duplicate email should be rejected"
+ 		);
+ 		
+-		assertTrue(ex.getMessage().contains("already registered"));
++		assertTrue(ex.getMessage().contains("already registered"), "Expected duplicate registration message");
+ 		verify(userRepo, times(1)).existsByEmail("alice@example.com");
+ 		verify(userRepo, never()).save(any(User.class));
+ 	}
+@@ -133,10 +134,10 @@
+ 		
+ 		List<UserResponseDTO> res = userServ.getAllUsers();
+ 		
+-		assertNotNull(res);
+-		assertEquals(2, res.size());
+-		assertEquals("U0001", res.get(0).getUserId());
+-		assertEquals("U0002", res.get(1).getUserId());
++		assertNotNull(res, "Expected a result");
++		assertEquals(2, res.size(), "Expected two users");
++		assertEquals("U0001", res.get(0).getUserId(), "First user ID");
++		assertEquals("U0002", res.get(1).getUserId(), "Second user ID");
+ 		
+ 		verify(userRepo, times(1)).findAll();
+ 	}
+@@ -147,10 +148,10 @@
+ 		
+ 		UserResponseDTO res = userServ.getUserByUserId("U0001");
+ 		
+-		assertNotNull(res);
+-		assertEquals("U0001", res.getUserId());
+-		assertEquals("john@example.com", res.getEmail());
+-        assertEquals("John", res.getFirstname());
++		assertNotNull(res, "Expected a result");
++		assertEquals("U0001", res.getUserId(), "Retrieved user ID");
++		assertEquals("john@example.com", res.getEmail(), "Retrieved user email");
++        assertEquals("John", res.getFirstname(), "Retrieved user first name");
+         
+         verify(userRepo, times(1)).findByUserId("U0001");
+ 	}
+@@ -182,7 +183,7 @@
+ 		
+ 		UserResponseDTO res = userServ.updateUser("U0001", "U0001", updateDTO);
+ 		
+-		assertNotNull(res);
++		assertNotNull(res, "Expected a result");
+         
+         verify(userRepo, times(2)).findByUserId("U0001");
+         verify(userRepo, times(1)).existsByEmail("john.updated@example.com");
+@@ -215,8 +216,8 @@
+ 		
+ 		String res = userServ.deleteUser("U0001");
+ 		
+-		assertTrue(res.contains("deactivated"));
+-		assertFalse(user1.getActive());
++		assertTrue(res.contains("deactivated"), "Expected deactivation confirmation");
++		assertFalse(user1.getActive(), "Deleted user should be inactive");
+ 		
+ 		verify(userRepo, times(1)).findByUserId("U0001");
+ 		verify(userRepo, times(1)).save(any(User.class));
+@@ -231,8 +232,8 @@
+ 		
+ 		UserResponseDTO res = userServ.toggleUserStatus("U0001");
+ 		
+-		assertNotNull(res);
+-		assertEquals(!originalStatus, user1.getActive());
++		assertNotNull(res, "Expected a result");
++		assertEquals(!originalStatus, user1.getActive(), "User active status should toggle");
+ 		
+ 		verify(userRepo, times(1)).findByUserId("U0001");
+ 		verify(userRepo, times(1)).save(any(User.class));

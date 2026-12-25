@@ -1,0 +1,16 @@
+--- original
++++ refactored
+@@ -71,10 +71,13 @@
+     void namesTheField() {
+ 
+         assertThatThrownBy( () -> validator.validate( 1 ) )
++                .as( "duration validation exception" )
+                 .isInstanceOfSatisfying( ValidationException.class, exception ->
+                         assertThat( exception.getFieldErrors() )
++                                .as( "duration field errors" )
+                                 .singleElement()
+                                 .satisfies( error -> assertThat( error.getField() )
++                                        .as( "rejected field name" )
+                                         .isEqualTo( "plannedDurationSeconds" ) ) );
+     }
+ 

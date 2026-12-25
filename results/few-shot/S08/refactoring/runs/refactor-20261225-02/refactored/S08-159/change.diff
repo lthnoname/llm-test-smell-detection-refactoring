@@ -1,0 +1,39 @@
+--- original
++++ refactored
+@@ -15,6 +15,11 @@
+ @AutoConfigureMockMvc
+ class ProductReadIT {
+ 
++    private static final int MIN_SEEDED_CATEGORIES = 3;
++    private static final int PAGE_SIZE = 2;
++    private static final int SEEDED_PRODUCT_COUNT = 4;
++    private static final int EXPECTED_PAGE_COUNT = 2;
++
+     @Autowired
+     private MockMvc mockMvc;
+ 
+@@ -26,7 +31,7 @@
+                 .andExpect(jsonPath("$.code").value(0))
+                 .andExpect(jsonPath("$.message").value("OK"))
+                 .andExpect(jsonPath("$.data").isArray())
+-                .andExpect(jsonPath("$.data.length()", greaterThanOrEqualTo(3)))
++                .andExpect(jsonPath("$.data.length()", greaterThanOrEqualTo(MIN_SEEDED_CATEGORIES)))
+                 .andExpect(jsonPath("$.data[0].code").isNotEmpty())
+                 .andExpect(jsonPath("$.data[0].name").isNotEmpty());
+     }
+@@ -43,11 +48,11 @@
+                 .andExpect(jsonPath("$.code").value(0))
+                 .andExpect(jsonPath("$.message").value("OK"))
+                 .andExpect(jsonPath("$.data.items").isArray())
+-                .andExpect(jsonPath("$.data.items.length()", is(2)))
++                .andExpect(jsonPath("$.data.items.length()", is(PAGE_SIZE)))
+                 .andExpect(jsonPath("$.data.page").value(0))
+-                .andExpect(jsonPath("$.data.size").value(2))
+-                .andExpect(jsonPath("$.data.totalItems").value(4))
+-                .andExpect(jsonPath("$.data.totalPages").value(2))
++                .andExpect(jsonPath("$.data.size").value(PAGE_SIZE))
++                .andExpect(jsonPath("$.data.totalItems").value(SEEDED_PRODUCT_COUNT))
++                .andExpect(jsonPath("$.data.totalPages").value(EXPECTED_PAGE_COUNT))
+                 .andExpect(jsonPath("$.data.hasNext").value(true))
+                 .andExpect(jsonPath("$.data.hasPrevious").value(false))
+                 .andExpect(jsonPath("$.data.sort", containsString("price: DESC")));

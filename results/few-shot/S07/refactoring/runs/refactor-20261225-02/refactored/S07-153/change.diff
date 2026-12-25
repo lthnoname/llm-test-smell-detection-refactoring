@@ -1,0 +1,12 @@
+--- original
++++ refactored
+@@ -29,7 +29,7 @@
+         user.addRole("OWNER_ADMIN");
+ 
+         userService.saveUser(user);
+-        assertThat(user.getRoles().parallelStream().allMatch(role -> role.getName().startsWith("ROLE_")), is(true));
+-        assertThat(user.getRoles().parallelStream().allMatch(role -> role.getUser() != null), is(true));
++        assertThat("Role names must start with ROLE_", user.getRoles().parallelStream().allMatch(role -> role.getName().startsWith("ROLE_")), is(true));
++        assertThat("Each role must reference a user", user.getRoles().parallelStream().allMatch(role -> role.getUser() != null), is(true));
+     }
+ }

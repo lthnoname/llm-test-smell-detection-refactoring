@@ -1,0 +1,45 @@
+--- original
++++ refactored
+@@ -41,19 +41,25 @@
+ 
+     @Test void secretKeyStaysInApiKeyHeaderAndUploadReturnsStablePublicUrl() {
+         byte[] image = {1, 2, 3};
+-        assertEquals(origin + "/storage/v1/object/public/movie-posters/" + object, storage("sb_secret_test", "").put(object, image, "image/png"));
+-        assertEquals("sb_secret_test", apiKey.get()); assertNull(auth.get());
+-        assertEquals("image/png", type.get()); assertEquals("false", upsert.get()); assertArrayEquals(image, content.get());
++        assertEquals(origin + "/storage/v1/object/public/movie-posters/" + object, storage("sb_secret_test", "").put(object, image, "image/png"), "Public URL");
++        assertEquals("sb_secret_test", apiKey.get(), "API key header");
++        assertNull(auth.get(), "Authorization header must be absent");
++        assertEquals("image/png", type.get(), "Content type header");
++        assertEquals("false", upsert.get(), "Upsert header");
++        assertArrayEquals(image, content.get(), "Uploaded image bytes");
+     }
+     @Test void legacyServiceRoleKeyUsesCompatibleAuthentication() {
+         storage("", "legacy-key").put(object, new byte[] {1}, "image/png");
+-        assertEquals("legacy-key", apiKey.get()); assertEquals("Bearer legacy-key", auth.get());
++        assertEquals("legacy-key", apiKey.get(), "Legacy API key header");
++        assertEquals("Bearer legacy-key", auth.get(), "Legacy authorization header");
+     }
+     @ParameterizedTest @ValueSource(ints = {400, 401, 403, 429, 500})
+     void providerErrorsAreSanitizedAndNeverAutomaticallyRetried(int providerStatus) {
+         status = providerStatus; body = "{\"message\":\"private-provider-details\"}";
+         var error = assertThrows(MoviePosters.StorageUnavailable.class, () -> storage("sb_secret_test", "").put(object, new byte[] {1}, "image/png"));
+-        assertFalse(error.getMessage().contains("private-provider")); assertNull(error.getCause()); assertEquals(1, calls.get());
++        assertFalse(error.getMessage().contains("private-provider"), "Provider details must be sanitized");
++        assertNull(error.getCause(), "Provider exception must not be exposed");
++        assertEquals(1, calls.get(), "Storage must not retry");
+     }
+     @ParameterizedTest @ValueSource(strings = {"{}", "null", "{\"Key\":\"other/object.png\"}", "invalid-json"})
+     void malformedSuccessDoesNotInventAnUploadedPoster(String response) {
+@@ -61,8 +67,8 @@
+         assertThrows(MoviePosters.StorageUnavailable.class, () -> storage("sb_secret_test", "").put(object, new byte[] {1}, "image/png"));
+     }
+     @Test void missingConfigurationAndUntrustedPathsNeverContactStorage() {
+-        assertThrows(MoviePosters.StorageUnavailable.class, () -> storage("", "").put(object, new byte[] {1}, "image/png"));
+-        assertThrows(MoviePosters.StorageUnavailable.class, () -> storage("sb_secret_test", "").put("../../other/file.png", new byte[] {1}, "image/png"));
+-        assertEquals(0, calls.get());
++        assertThrows(MoviePosters.StorageUnavailable.class, () -> storage("", "").put(object, new byte[] {1}, "image/png"), "Missing configuration");
++        assertThrows(MoviePosters.StorageUnavailable.class, () -> storage("sb_secret_test", "").put("../../other/file.png", new byte[] {1}, "image/png"), "Untrusted path");
++        assertEquals(0, calls.get(), "Storage must not be contacted");
+     }
+ }

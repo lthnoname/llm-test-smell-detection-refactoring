@@ -1,0 +1,31 @@
+--- original
++++ refactored
+@@ -35,10 +35,10 @@
+   public void should_create_and_fetch_article_success() {
+     articleRepository.save(article);
+     Optional<Article> optional = articleRepository.findById(article.getId());
+-    Assertions.assertTrue(optional.isPresent());
+-    Assertions.assertEquals(optional.get(), article);
+-    Assertions.assertTrue(optional.get().getTags().contains(new Tag("java")));
+-    Assertions.assertTrue(optional.get().getTags().contains(new Tag("spring")));
++    Assertions.assertTrue(optional.isPresent(), "Created article must be present");
++    Assertions.assertEquals(optional.get(), article, "Fetched article must match the saved article");
++    Assertions.assertTrue(optional.get().getTags().contains(new Tag("java")), "Article must contain the java tag");
++    Assertions.assertTrue(optional.get().getTags().contains(new Tag("spring")), "Article must contain the spring tag");
+   }
+ 
+   @Test
+@@ -50,10 +50,10 @@
+     articleRepository.save(article);
+     System.out.println(article.getSlug());
+     Optional<Article> optional = articleRepository.findBySlug(article.getSlug());
+-    Assertions.assertTrue(optional.isPresent());
++    Assertions.assertTrue(optional.isPresent(), "Updated article must be present");
+     Article fetched = optional.get();
+-    Assertions.assertEquals(fetched.getTitle(), newTitle);
+-    Assertions.assertNotEquals(fetched.getBody(), "");
++    Assertions.assertEquals(fetched.getTitle(), newTitle, "Article title must match the updated title");
++    Assertions.assertNotEquals(fetched.getBody(), "", "Article body must not be empty");
+   }
+ 
+   @Test

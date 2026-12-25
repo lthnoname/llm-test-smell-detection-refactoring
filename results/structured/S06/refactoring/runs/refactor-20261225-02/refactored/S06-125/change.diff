@@ -1,0 +1,32 @@
+--- original
++++ refactored
+@@ -22,6 +22,7 @@
+ import org.springframework.boot.webmvc.test.autoconfigure.WebMvcTest;
+ import org.springframework.test.context.aot.DisabledInAotMode;
+ import org.springframework.test.web.servlet.MockMvc;
++import org.springframework.test.web.servlet.ResultMatcher;
+ 
+ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
+ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
+@@ -37,7 +38,20 @@
+ 
+ 	@Test
+ 	void welcome() throws Exception {
+-		mockMvc.perform(get("/")).andExpect(status().isOk()).andExpect(view().name("welcome"));
++		mockMvc.perform(get("/"))
++			.andExpect(described("Welcome page status", status().isOk()))
++			.andExpect(described("Welcome page view", view().name("welcome")));
++	}
++
++	private static ResultMatcher described(String description, ResultMatcher matcher) {
++		return result -> {
++			try {
++				matcher.match(result);
++			}
++			catch (AssertionError ex) {
++				throw new AssertionError(description, ex);
++			}
++		};
+ 	}
+ 
+ }

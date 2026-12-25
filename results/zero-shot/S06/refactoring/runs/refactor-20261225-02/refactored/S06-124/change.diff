@@ -1,0 +1,24 @@
+--- original
++++ refactored
+@@ -48,6 +48,10 @@
+ 				.toList();
+ 		}
+ 
++		checkFilesForNonInternationalizedStrings(files);
++	}
++
++	private void checkFilesForNonInternationalizedStrings(List<Path> files) throws Exception {
+ 		StringBuilder report = new StringBuilder();
+ 
+ 		for (Path file : files) {
+@@ -92,6 +96,10 @@
+ 				.toList();
+ 		}
+ 
++		checkPropertyFilesAreInSync(propertyFiles);
++	}
++
++	private void checkPropertyFilesAreInSync(List<Path> propertyFiles) throws Exception {
+ 		Map<String, Properties> localeToProps = new HashMap<>();
+ 
+ 		for (Path path : propertyFiles) {

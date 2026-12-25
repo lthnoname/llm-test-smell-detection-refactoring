@@ -1,0 +1,40 @@
+--- original
++++ refactored
+@@ -47,9 +47,9 @@
+     @Test void cannotBypassRegistrationVerification() {
+         when(identities.byId(target)).thenReturn(Optional.of(account("PENDING_VERIFICATION", false)));
+         for (String status : List.of("ACTIVE", "SUSPENSE"))
+-            assertEquals("EMAIL_NOT_VERIFIED", assertThrows(IdentityException.class, () -> service.update(actor, target, status)).code());
++            assertEquals("EMAIL_NOT_VERIFIED", assertThrows(IdentityException.class, () -> service.update(actor, target, status), "Unverified account update to " + status).code(), "Verification error for " + status);
+         when(identities.byId(target)).thenReturn(Optional.of(account("DISABLED", false)));
+-        assertThrows(IdentityException.class, () -> service.update(actor, target, "ACTIVE"));
++        assertThrows(IdentityException.class, () -> service.update(actor, target, "ACTIVE"), "Disabled unverified account cannot be activated");
+         verifyNoInteractions(accounts);
+     }
+     @Test void unknownAccountIsNotFound() {
+@@ -65,9 +65,9 @@
+         when(identities.byId(target)).thenReturn(Optional.of(suspended));
+         when(identities.byGoogleSubject("google-subject")).thenReturn(Optional.of(suspended));
+         when(passwords.matches(anyString(), eq("hash"))).thenReturn(true);
+-        assertEquals("ACCOUNT_SUSPENDED", assertThrows(IdentityException.class, () -> identity.authenticate(suspended.email(), "Password123")).code());
+-        assertEquals("ACCOUNT_UNAVAILABLE", assertThrows(IdentityException.class, () -> identity.google("google-subject", suspended.email(), "Customer", true, null)).code());
+-        assertEquals(401, assertThrows(IdentityException.class, () -> identity.current(target)).status());
++        assertEquals("ACCOUNT_SUSPENDED", assertThrows(IdentityException.class, () -> identity.authenticate(suspended.email(), "Password123")).code(), "Password authentication error");
++        assertEquals("ACCOUNT_UNAVAILABLE", assertThrows(IdentityException.class, () -> identity.google("google-subject", suspended.email(), "Customer", true, null)).code(), "Google authentication error");
++        assertEquals(401, assertThrows(IdentityException.class, () -> identity.current(target)).status(), "Current session status");
+         verify(identities, never()).create(anyString(), any(), anyString(), anyBoolean(), any());
+     }
+     @Test void userListUsesBoundedPagesAndNormalizedServerSearch() {
+@@ -75,9 +75,9 @@
+         when(accounts.list("customer", 25, 25)).thenReturn(List.of());
+         when(accounts.matchingCount("customer")).thenReturn(51L);
+         var result = reads.list(1, 25, " CUSTOMER ");
+-        assertEquals(51, result.total());
++        assertEquals(51, result.total(), "Matching account count");
+         verify(accounts).list("customer", 25, 25);
+-        assertThrows(IdentityException.class, () -> reads.list(-1, 25, ""));
+-        assertThrows(IdentityException.class, () -> reads.list(0, 101, ""));
++        assertThrows(IdentityException.class, () -> reads.list(-1, 25, ""), "Negative page index");
++        assertThrows(IdentityException.class, () -> reads.list(0, 101, ""), "Excessive page size");
+     }
+ }

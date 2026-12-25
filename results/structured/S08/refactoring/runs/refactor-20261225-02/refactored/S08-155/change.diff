@@ -1,0 +1,30 @@
+--- original
++++ refactored
+@@ -17,6 +17,11 @@
+     @Autowired
+     private MockMvc mockMvc;
+ 
++    private static org.springframework.test.web.servlet.ResultMatcher checked(
++            String message, org.springframework.test.web.servlet.ResultMatcher matcher) {
++        return result -> org.junit.jupiter.api.Assertions.assertDoesNotThrow(() -> matcher.match(result), message);
++    }
++
+     @Test
+     void login_withValidAdminCredentials_returnsJwtToken() throws Exception {
+ 
+@@ -30,10 +35,10 @@
+         mockMvc.perform(post("/api/auth/login")
+                         .contentType(MediaType.APPLICATION_JSON)
+                         .content(body))
+-                .andExpect(status().isOk())
+-                .andExpect(jsonPath("$.code").value(0))
+-                .andExpect(jsonPath("$.message").value("OK"))
+-                .andExpect(jsonPath("$.data.tokenType").value("Bearer"))
+-                .andExpect(jsonPath("$.data.accessToken").isNotEmpty());
++                .andExpect(checked("Login should succeed", status().isOk()))
++                .andExpect(checked("Login response code should be 0", jsonPath("$.code").value(0)))
++                .andExpect(checked("Login message should be OK", jsonPath("$.message").value("OK")))
++                .andExpect(checked("Token type should be Bearer", jsonPath("$.data.tokenType").value("Bearer")))
++                .andExpect(checked("Access token should be present", jsonPath("$.data.accessToken").isNotEmpty()));
+     }
+ }

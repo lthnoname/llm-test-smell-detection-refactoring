@@ -1,0 +1,352 @@
+--- original
++++ refactored
+@@ -1,5 +1,6 @@
+ package org.pomodoro.session;
+ 
++import static org.hamcrest.Matchers.describedAs;
+ import static org.hamcrest.Matchers.containsStringIgnoringCase;
+ import static org.hamcrest.Matchers.equalTo;
+ import static org.hamcrest.Matchers.greaterThanOrEqualTo;
+@@ -31,13 +32,13 @@
+                 .when()
+                 .post( SESSIONS_URL )
+                 .then()
+-                .statusCode( 201 )
+-                .body( "id", notNullValue() )
+-                .body( "status", equalTo( "ACTIVE" ) )
+-                .body( "type", equalTo( "WORK" ) )
+-                .body( "startedAt", notNullValue() )
+-                .body( "endedAt", nullValue() )
+-                .body( "elapsedSeconds", nullValue() );
++                .statusCode( describedAs( "Expected HTTP 201", equalTo( 201 ) ) )
++                .body( "id", describedAs( "Session id must exist", notNullValue() ) )
++                .body( "status", describedAs( "Session must be active", equalTo( "ACTIVE" ) ) )
++                .body( "type", describedAs( "Session type must be WORK", equalTo( "WORK" ) ) )
++                .body( "startedAt", describedAs( "Session start time must exist", notNullValue() ) )
++                .body( "endedAt", describedAs( "Unfinished session must have no end time", nullValue() ) )
++                .body( "elapsedSeconds", describedAs( "Unfinished session must have no elapsed time", nullValue() ) );
+     }
+ 
+ 
+@@ -60,13 +61,13 @@
+                         .when()
+                         .post( SESSIONS_URL )
+                         .then()
+-                        .statusCode( 201 )
+-                        .body( "status", equalTo( "ACTIVE" ) )
++                        .statusCode( describedAs( "Expected HTTP 201", equalTo( 201 ) ) )
++                        .body( "status", describedAs( "Session must be active", equalTo( "ACTIVE" ) ) )
+                         .extract()
+                         .jsonPath()
+                         .getString( "startedAt" );
+ 
+-        org.assertj.core.api.Assertions.assertThat( startedAt ).doesNotContain( "1999" );
++        org.assertj.core.api.Assertions.assertThat( startedAt ).as( "Client start time must be ignored" ).doesNotContain( "1999" );
+     }
+ 
+ 
+@@ -81,10 +82,10 @@
+                 .when()
+                 .post( SESSIONS_URL + "/" + sessionId + "/complete" )
+                 .then()
+-                .statusCode( 200 )
+-                .body( "status", equalTo( "COMPLETED" ) )
+-                .body( "endedAt", notNullValue() )
+-                .body( "elapsedSeconds", greaterThanOrEqualTo( 0 ) );
++                .statusCode( describedAs( "Expected HTTP 200", equalTo( 200 ) ) )
++                .body( "status", describedAs( "Session must be completed", equalTo( "COMPLETED" ) ) )
++                .body( "endedAt", describedAs( "Completed session must have an end time", notNullValue() ) )
++                .body( "elapsedSeconds", describedAs( "Elapsed time must be nonnegative", greaterThanOrEqualTo( 0 ) ) );
+     }
+ 
+ 
+@@ -99,8 +100,8 @@
+                 .when()
+                 .post( SESSIONS_URL + "/" + sessionId + "/abandon" )
+                 .then()
+-                .statusCode( 200 )
+-                .body( "status", equalTo( "ABANDONED" ) );
++                .statusCode( describedAs( "Expected HTTP 200", equalTo( 200 ) ) )
++                .body( "status", describedAs( "Session must be abandoned", equalTo( "ABANDONED" ) ) );
+     }
+ 
+ 
+@@ -118,7 +119,7 @@
+                 .when()
+                 .post( SESSIONS_URL )
+                 .then()
+-                .statusCode( 409 );
++                .statusCode( describedAs( "Expected HTTP 409", equalTo( 409 ) ) );
+     }
+ 
+ 
+@@ -130,10 +131,10 @@
+         long sessionId = startSession( user.getToken(), "WORK", 1500 );
+ 
+         api( user.getToken() ).when().post( SESSIONS_URL + "/" + sessionId + "/complete" )
+-                .then().statusCode( 200 );
++                .then().statusCode( describedAs( "Expected HTTP 200", equalTo( 200 ) ) );
+ 
+         api( user.getToken() ).when().post( SESSIONS_URL + "/" + sessionId + "/complete" )
+-                .then().statusCode( 409 );
++                .then().statusCode( describedAs( "Expected HTTP 409", equalTo( 409 ) ) );
+     }
+ 
+ 
+@@ -150,10 +151,10 @@
+                 .when()
+                 .post( SESSIONS_URL )
+                 .then()
+-                .statusCode( 422 )
+-                .body( "fieldErrors[0].field", equalTo( "plannedDurationSeconds" ) )
+-                .body( "fieldErrors[0].message", equalTo(
+-                        "A session must be at least 60 seconds long." ) );
++                .statusCode( describedAs( "Expected HTTP 422", equalTo( 422 ) ) )
++                .body( "fieldErrors[0].field", describedAs( "Duration must be the invalid field", equalTo( "plannedDurationSeconds" ) ) )
++                .body( "fieldErrors[0].message", describedAs( "Validation must report the minimum duration", equalTo(
++                        "A session must be at least 60 seconds long." ) ) );
+     }
+ 
+ 
+@@ -170,7 +171,7 @@
+                 .when()
+                 .post( SESSIONS_URL )
+                 .then()
+-                .statusCode( 400 );
++                .statusCode( describedAs( "Expected HTTP 400", equalTo( 400 ) ) );
+     }
+ 
+ 
+@@ -180,7 +181,7 @@
+ 
+         AuthResponse user = registerAndLogIn( "active" );
+ 
+-        api( user.getToken() ).when().get( ACTIVE_SESSION_URL ).then().statusCode( 204 );
++        api( user.getToken() ).when().get( ACTIVE_SESSION_URL ).then().statusCode( describedAs( "Expected HTTP 204", equalTo( 204 ) ) );
+ 
+         long sessionId = startSession( user.getToken(), "WORK", 1500 );
+ 
+@@ -188,13 +189,13 @@
+                 .when()
+                 .get( ACTIVE_SESSION_URL )
+                 .then()
+-                .statusCode( 200 )
+-                .body( "id", equalTo( ( int ) sessionId ) );
++                .statusCode( describedAs( "Expected HTTP 200", equalTo( 200 ) ) )
++                .body( "id", describedAs( "Response must identify the expected session", equalTo( ( int ) sessionId ) ) );
+ 
+         api( user.getToken() ).when().post( SESSIONS_URL + "/" + sessionId + "/complete" )
+-                .then().statusCode( 200 );
+-
+-        api( user.getToken() ).when().get( ACTIVE_SESSION_URL ).then().statusCode( 204 );
++                .then().statusCode( describedAs( "Expected HTTP 200", equalTo( 200 ) ) );
++
++        api( user.getToken() ).when().get( ACTIVE_SESSION_URL ).then().statusCode( describedAs( "Expected HTTP 204", equalTo( 204 ) ) );
+     }
+ 
+ 
+@@ -207,7 +208,7 @@
+ 
+         long firstSession = startSession( mine.getToken(), "WORK", 1500 );
+         api( mine.getToken() ).when().post( SESSIONS_URL + "/" + firstSession + "/complete" )
+-                .then().statusCode( 200 );
++                .then().statusCode( describedAs( "Expected HTTP 200", equalTo( 200 ) ) );
+ 
+         long secondSession = startSession( mine.getToken(), "SHORT_BREAK", 300 );
+ 
+@@ -217,10 +218,10 @@
+                 .when()
+                 .get( SESSIONS_URL )
+                 .then()
+-                .statusCode( 200 )
+-                .body( "totalElements", equalTo( 2 ) )
+-                .body( "content[0].id", equalTo( ( int ) secondSession ) )
+-                .body( "content[1].id", equalTo( ( int ) firstSession ) );
++                .statusCode( describedAs( "Expected HTTP 200", equalTo( 200 ) ) )
++                .body( "totalElements", describedAs( "History must contain two sessions", equalTo( 2 ) ) )
++                .body( "content[0].id", describedAs( "Newest session must appear first", equalTo( ( int ) secondSession ) ) )
++                .body( "content[1].id", describedAs( "Older session must appear second", equalTo( ( int ) firstSession ) ) );
+     }
+ 
+ 
+@@ -237,15 +238,15 @@
+                 .when()
+                 .post( SESSIONS_URL + "/" + sessionId + "/complete" )
+                 .then()
+-                .statusCode( 404 );
++                .statusCode( describedAs( "Expected HTTP 404", equalTo( 404 ) ) );
+ 
+         // And the owner's session is untouched.
+         api( owner.getToken() )
+                 .when()
+                 .get( ACTIVE_SESSION_URL )
+                 .then()
+-                .statusCode( 200 )
+-                .body( "id", equalTo( ( int ) sessionId ) );
++                .statusCode( describedAs( "Expected HTTP 200", equalTo( 200 ) ) )
++                .body( "id", describedAs( "Response must identify the expected session", equalTo( ( int ) sessionId ) ) );
+     }
+ 
+ 
+@@ -260,11 +261,11 @@
+                 .when()
+                 .post( SESSIONS_URL + "/" + sessionId + "/pause" )
+                 .then()
+-                .statusCode( 200 )
+-                .body( "status", equalTo( "PAUSED" ) )
+-                .body( "pausedAt", notNullValue() )
+-                .body( "endedAt", nullValue() )
+-                .body( "elapsedSeconds", nullValue() );
++                .statusCode( describedAs( "Expected HTTP 200", equalTo( 200 ) ) )
++                .body( "status", describedAs( "Session must be paused", equalTo( "PAUSED" ) ) )
++                .body( "pausedAt", describedAs( "Paused session must have a pause time", notNullValue() ) )
++                .body( "endedAt", describedAs( "Unfinished session must have no end time", nullValue() ) )
++                .body( "elapsedSeconds", describedAs( "Unfinished session must have no elapsed time", nullValue() ) );
+     }
+ 
+ 
+@@ -283,15 +284,15 @@
+                 .when()
+                 .post( SESSIONS_URL + "/" + sessionId + "/pause" )
+                 .then()
+-                .statusCode( 200 );
++                .statusCode( describedAs( "Expected HTTP 200", equalTo( 200 ) ) );
+ 
+         api( user.getToken() )
+                 .when()
+                 .get( ACTIVE_SESSION_URL )
+                 .then()
+-                .statusCode( 200 )
+-                .body( "id", equalTo( ( int ) sessionId ) )
+-                .body( "status", equalTo( "PAUSED" ) );
++                .statusCode( describedAs( "Expected HTTP 200", equalTo( 200 ) ) )
++                .body( "id", describedAs( "Response must identify the expected session", equalTo( ( int ) sessionId ) ) )
++                .body( "status", describedAs( "Session must be paused", equalTo( "PAUSED" ) ) );
+ 
+         api( user.getToken() )
+                 .body( """
+@@ -300,8 +301,8 @@
+                 .when()
+                 .post( SESSIONS_URL )
+                 .then()
+-                .statusCode( 409 )
+-                .body( "message", containsStringIgnoringCase( "paused" ) );
++                .statusCode( describedAs( "Expected HTTP 409", equalTo( 409 ) ) )
++                .body( "message", describedAs( "Conflict must mention the paused session", containsStringIgnoringCase( "paused" ) ) );
+     }
+ 
+ 
+@@ -316,16 +317,16 @@
+                 .when()
+                 .post( SESSIONS_URL + "/" + sessionId + "/pause" )
+                 .then()
+-                .statusCode( 200 );
++                .statusCode( describedAs( "Expected HTTP 200", equalTo( 200 ) ) );
+ 
+         api( user.getToken() )
+                 .when()
+                 .post( SESSIONS_URL + "/" + sessionId + "/resume" )
+                 .then()
+-                .statusCode( 200 )
+-                .body( "status", equalTo( "ACTIVE" ) )
+-                .body( "pausedAt", nullValue() )
+-                .body( "accumulatedPausedSeconds", greaterThanOrEqualTo( 0 ) );
++                .statusCode( describedAs( "Expected HTTP 200", equalTo( 200 ) ) )
++                .body( "status", describedAs( "Session must be active", equalTo( "ACTIVE" ) ) )
++                .body( "pausedAt", describedAs( "Session must have no open pause", nullValue() ) )
++                .body( "accumulatedPausedSeconds", describedAs( "Accumulated pause time must be nonnegative", greaterThanOrEqualTo( 0 ) ) );
+     }
+ 
+ 
+@@ -340,19 +341,19 @@
+                 .when()
+                 .post( SESSIONS_URL + "/" + sessionId + "/pause" )
+                 .then()
+-                .statusCode( 200 );
++                .statusCode( describedAs( "Expected HTTP 200", equalTo( 200 ) ) );
+ 
+         api( user.getToken() )
+                 .when()
+                 .post( SESSIONS_URL + "/" + sessionId + "/complete" )
+                 .then()
+-                .statusCode( 200 )
+-                .body( "status", equalTo( "COMPLETED" ) )
++                .statusCode( describedAs( "Expected HTTP 200", equalTo( 200 ) ) )
++                .body( "status", describedAs( "Session must be completed", equalTo( "COMPLETED" ) ) )
+                 // The database rejects a finished row that still claims an open pause, so this
+                 // being null is the schema agreeing, not just the DTO.
+-                .body( "pausedAt", nullValue() )
+-                .body( "endedAt", notNullValue() )
+-                .body( "elapsedSeconds", greaterThanOrEqualTo( 0 ) );
++                .body( "pausedAt", describedAs( "Session must have no open pause", nullValue() ) )
++                .body( "endedAt", describedAs( "Completed session must have an end time", notNullValue() ) )
++                .body( "elapsedSeconds", describedAs( "Elapsed time must be nonnegative", greaterThanOrEqualTo( 0 ) ) );
+     }
+ 
+ 
+@@ -367,21 +368,21 @@
+                 .when()
+                 .post( SESSIONS_URL + "/" + sessionId + "/resume" )
+                 .then()
+-                .statusCode( 409 )
+-                .body( "message", containsStringIgnoringCase( "already running" ) );
+-
+-        api( user.getToken() )
+-                .when()
+-                .post( SESSIONS_URL + "/" + sessionId + "/pause" )
+-                .then()
+-                .statusCode( 200 );
+-
+-        api( user.getToken() )
+-                .when()
+-                .post( SESSIONS_URL + "/" + sessionId + "/pause" )
+-                .then()
+-                .statusCode( 409 )
+-                .body( "message", containsStringIgnoringCase( "already paused" ) );
++                .statusCode( describedAs( "Expected HTTP 409", equalTo( 409 ) ) )
++                .body( "message", describedAs( "Conflict must explain the session is already running", containsStringIgnoringCase( "already running" ) ) );
++
++        api( user.getToken() )
++                .when()
++                .post( SESSIONS_URL + "/" + sessionId + "/pause" )
++                .then()
++                .statusCode( describedAs( "Expected HTTP 200", equalTo( 200 ) ) );
++
++        api( user.getToken() )
++                .when()
++                .post( SESSIONS_URL + "/" + sessionId + "/pause" )
++                .then()
++                .statusCode( describedAs( "Expected HTTP 409", equalTo( 409 ) ) )
++                .body( "message", describedAs( "Conflict must explain the session is already paused", containsStringIgnoringCase( "already paused" ) ) );
+     }
+ 
+ 
+@@ -396,13 +397,13 @@
+                 .when()
+                 .post( SESSIONS_URL + "/" + sessionId + "/complete" )
+                 .then()
+-                .statusCode( 200 );
+-
+-        api( user.getToken() )
+-                .when()
+-                .post( SESSIONS_URL + "/" + sessionId + "/pause" )
+-                .then()
+-                .statusCode( 409 );
++                .statusCode( describedAs( "Expected HTTP 200", equalTo( 200 ) ) );
++
++        api( user.getToken() )
++                .when()
++                .post( SESSIONS_URL + "/" + sessionId + "/pause" )
++                .then()
++                .statusCode( describedAs( "Expected HTTP 409", equalTo( 409 ) ) );
+     }
+ 
+ 
+@@ -419,6 +420,6 @@
+                 .when()
+                 .post( SESSIONS_URL + "/" + sessionId + "/pause" )
+                 .then()
+-                .statusCode( 404 );
++                .statusCode( describedAs( "Expected HTTP 404", equalTo( 404 ) ) );
+     }
+ }

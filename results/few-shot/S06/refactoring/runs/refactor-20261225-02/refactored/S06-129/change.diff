@@ -1,0 +1,18 @@
+--- original
++++ refactored
+@@ -25,12 +25,14 @@
+  */
+ class VetTests {
+ 
++	private static final int VET_ID = 123;
++
+ 	@Test
+ 	void serialization() {
+ 		Vet vet = new Vet();
+ 		vet.setFirstName("Zaphod");
+ 		vet.setLastName("Beeblebrox");
+-		vet.setId(123);
++		vet.setId(VET_ID);
+ 		@SuppressWarnings("deprecation")
+ 		Vet other = (Vet) SerializationUtils.deserialize(SerializationUtils.serialize(vet));
+ 		assertThat(other.getFirstName()).isEqualTo(vet.getFirstName());

@@ -1,0 +1,73 @@
+--- original
++++ refactored
+@@ -23,6 +23,7 @@
+     private final PasswordEncoder passwords = mock(PasswordEncoder.class);
+     private IdentityService identity;
+     private static final String EMAIL = "customer@example.com";
++    private static final long RESET_LIFETIME_SECONDS = 1800;
+ 
+     @BeforeEach
+     void setup() {
+@@ -100,7 +101,7 @@
+     void validResetChangesOnlyPasswordForTheSameVerifiedAccount(String role) {
+         var account = new Account(UUID.randomUUID(), EMAIL, "old-hash", "Account", role, "ACTIVE",
+             Instant.EPOCH, Instant.EPOCH);
+-        prepareReset(account, EMAIL, Instant.EPOCH.plusSeconds(1800), false);
++        prepareReset(account, EMAIL, Instant.EPOCH.plusSeconds(RESET_LIFETIME_SECONDS), false);
+         when(passwords.encode("ChangedPassword123")).thenReturn("new-bcrypt-hash");
+ 
+         identity.resetPassword("opaque-test-token", "ChangedPassword123");
+@@ -110,12 +111,12 @@
+         verifyNoInteractions(mail);
+     }
+ 
+-    @ParameterizedTest @ValueSource(longs = {1799, 1800, 1801})
++    @ParameterizedTest @ValueSource(longs = {RESET_LIFETIME_SECONDS - 1, RESET_LIFETIME_SECONDS, RESET_LIFETIME_SECONDS + 1})
+     void customerResetUsesStrictThirtyMinuteExpiry(long elapsedSeconds) {
+         var customer = account("ACTIVE");
+-        prepareReset(customer, EMAIL, Instant.EPOCH.plusSeconds(1800), false);
++        prepareReset(customer, EMAIL, Instant.EPOCH.plusSeconds(RESET_LIFETIME_SECONDS), false);
+         when(accounts.now()).thenReturn(Instant.EPOCH.plusSeconds(elapsedSeconds));
+-        if (elapsedSeconds < 1800) {
++        if (elapsedSeconds < RESET_LIFETIME_SECONDS) {
+             identity.resetPassword("opaque-test-token", "ChangedPassword123");
+             verify(accounts).changePassword(eq(customer.id()), any(), eq(Instant.EPOCH.plusSeconds(elapsedSeconds)));
+         } else {
+@@ -127,14 +128,14 @@
+     @ValueSource(strings = {"ADMIN", "CINEMA_STAFF", "UNKNOWN"})
+     void unsupportedRoleCannotRedeemEvenAnUnexpiredReset(String role) {
+         prepareReset(new Account(UUID.randomUUID(), EMAIL, "hash", "Account", role, "ACTIVE",
+-            Instant.EPOCH, Instant.EPOCH), EMAIL, Instant.EPOCH.plusSeconds(1800), false);
++            Instant.EPOCH, Instant.EPOCH), EMAIL, Instant.EPOCH.plusSeconds(RESET_LIFETIME_SECONDS), false);
+         assertInvalidReset();
+     }
+ 
+     @Test
+     void unverifiedAdminCannotRedeemReset() {
+         prepareReset(new Account(UUID.randomUUID(), EMAIL, "hash", "Admin", "ADMIN", "ACTIVE",
+-            null, Instant.EPOCH), EMAIL, Instant.EPOCH.plusSeconds(1800), false);
++            null, Instant.EPOCH), EMAIL, Instant.EPOCH.plusSeconds(RESET_LIFETIME_SECONDS), false);
+         assertInvalidReset();
+     }
+ 
+@@ -147,7 +148,7 @@
+         assertEquals("ACCOUNT_UNAVAILABLE", assertThrows(IdentityException.class,
+             () -> identity.requestPasswordReset(EMAIL)).code());
+         verifyNoReset();
+-        prepareReset(admin, EMAIL, Instant.EPOCH.plusSeconds(1800), false);
++        prepareReset(admin, EMAIL, Instant.EPOCH.plusSeconds(RESET_LIFETIME_SECONDS), false);
+         assertInvalidReset();
+     }
+ 
+@@ -157,9 +158,9 @@
+             Instant.EPOCH, Instant.EPOCH);
+         prepareReset(admin, EMAIL, Instant.EPOCH, false);
+         assertInvalidReset();
+-        prepareReset(admin, EMAIL, Instant.EPOCH.plusSeconds(1800), true);
++        prepareReset(admin, EMAIL, Instant.EPOCH.plusSeconds(RESET_LIFETIME_SECONDS), true);
+         assertInvalidReset();
+-        prepareReset(admin, "previous@example.test", Instant.EPOCH.plusSeconds(1800), false);
++        prepareReset(admin, "previous@example.test", Instant.EPOCH.plusSeconds(RESET_LIFETIME_SECONDS), false);
+         assertInvalidReset();
+     }
+ 

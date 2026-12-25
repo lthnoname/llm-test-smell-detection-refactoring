@@ -1,0 +1,105 @@
+{
+  "cases": [
+    {
+      "case_id": "S07-136",
+      "status": "refactored",
+      "edits": [
+        {
+          "old_text": "    private ResultActions postPetType(PetType newPetType) throws Exception {",
+          "new_text": "    private static org.springframework.test.web.servlet.ResultMatcher described(\n            String message, org.springframework.test.web.servlet.ResultMatcher matcher) {\n        return result -> {\n            try {\n                matcher.match(result);\n            } catch (AssertionError error) {\n                throw new AssertionError(message, error);\n            }\n        };\n    }\n\n    private ResultActions postPetType(PetType newPetType) throws Exception {",
+          "replace_all": false
+        },
+        {
+          "old_text": ".andExpect(status().isBadRequest())\n        .andExpect(jsonPath(\"$.schemaValidationErrors[0].field\")",
+          "new_text": ".andExpect(described(\"Blank names must return Bad Request\", status().isBadRequest()))\n        .andExpect(jsonPath(\"$.schemaValidationErrors[0].field\")",
+          "replace_all": false
+        },
+        {
+          "old_text": ".andExpect(status().isBadRequest())\n            .andExpect(jsonPath(\"$.title\")",
+          "new_text": ".andExpect(described(\"Invalid names must return Bad Request\", status().isBadRequest()))\n            .andExpect(jsonPath(\"$.title\")",
+          "replace_all": false
+        },
+        {
+          "old_text": ".andExpect(status().isOk())",
+          "new_text": ".andExpect(described(\"Request must return OK\", status().isOk()))",
+          "replace_all": true
+        },
+        {
+          "old_text": ".andExpect(content().contentType(\"application/json\"))",
+          "new_text": ".andExpect(described(\"Response must have JSON content type\", content().contentType(\"application/json\")))",
+          "replace_all": true
+        },
+        {
+          "old_text": ".andExpect(jsonPath(\"$.title\").value(\"MethodArgumentNotValidException\"))",
+          "new_text": ".andExpect(described(\"Response must identify the validation exception\", jsonPath(\"$.title\").value(\"MethodArgumentNotValidException\")))",
+          "replace_all": true
+        },
+        {
+          "old_text": ".andExpect(jsonPath(\"$.schemaValidationErrors[0].field\").value(\"name\"))",
+          "new_text": ".andExpect(described(\"Validation must identify the name field\", jsonPath(\"$.schemaValidationErrors[0].field\").value(\"name\")))",
+          "replace_all": true
+        },
+        {
+          "old_text": ".andExpect(jsonPath(\"$.id\").value(1))",
+          "new_text": ".andExpect(described(\"Pet type ID must be 1\", jsonPath(\"$.id\").value(1)))",
+          "replace_all": true
+        },
+        {
+          "old_text": ".andExpect(jsonPath(\"$.name\").value(\"cat\"))",
+          "new_text": ".andExpect(described(\"Pet type name must be cat\", jsonPath(\"$.name\").value(\"cat\")))",
+          "replace_all": true
+        },
+        {
+          "old_text": ".andExpect(jsonPath(\"$.[0].id\").value(2))",
+          "new_text": ".andExpect(described(\"First pet type ID must be 2\", jsonPath(\"$.[0].id\").value(2)))",
+          "replace_all": true
+        },
+        {
+          "old_text": ".andExpect(jsonPath(\"$.[0].name\").value(\"dog\"))",
+          "new_text": ".andExpect(described(\"First pet type name must be dog\", jsonPath(\"$.[0].name\").value(\"dog\")))",
+          "replace_all": true
+        },
+        {
+          "old_text": ".andExpect(jsonPath(\"$.[1].id\").value(4))",
+          "new_text": ".andExpect(described(\"Second pet type ID must be 4\", jsonPath(\"$.[1].id\").value(4)))",
+          "replace_all": true
+        },
+        {
+          "old_text": ".andExpect(jsonPath(\"$.[1].name\").value(\"snake\"))",
+          "new_text": ".andExpect(described(\"Second pet type name must be snake\", jsonPath(\"$.[1].name\").value(\"snake\")))",
+          "replace_all": true
+        },
+        {
+          "old_text": ".andExpect(jsonPath(\"$.id\").value(2))",
+          "new_text": ".andExpect(described(\"Updated pet type ID must be 2\", jsonPath(\"$.id\").value(2)))",
+          "replace_all": true
+        },
+        {
+          "old_text": ".andExpect(jsonPath(\"$.name\").value(\"dog I\"))",
+          "new_text": ".andExpect(described(\"Updated pet type name must be dog I\", jsonPath(\"$.name\").value(\"dog I\")))",
+          "replace_all": true
+        },
+        {
+          "old_text": ".andExpect(status().isNoContent());\n\n",
+          "new_text": ".andExpect(described(\"Update must return No Content\", status().isNoContent()));\n\n",
+          "replace_all": false
+        }
+      ]
+    ,
+      "summary": "Added individual diagnostics to chained checks, preserving their matchers and values. Also labeled the update's No Content check."
+    },
+    {
+      "case_id": "S07-137",
+      "status": "refactored",
+      "edits": [
+        {
+          "old_text": "    @ParameterizedTest\n    @ValueSource(strings = {\"POST\", \"PUT\"})\n    @WithMockUser(roles = \"VET_ADMIN\")\n    void testBlankPetTypeNameShouldReturnBadRequest(String method) throws Exception {\n        given(this.clinicService.findPetTypeById(1)).willReturn(petTypes.get(0));\n        PetType petType = petTypes.get(0);\n        petType.setName(\"   \");\n        String path = method.equals(\"POST\") ? \"/api/pettypes\" : \"/api/pettypes/1\";\n\n        this.mockMvc.perform(request(HttpMethod.valueOf(method), path)\n            .contentType(MediaType.APPLICATION_JSON)\n            .content(new ObjectMapper().writeValueAsString(\n                method.equals(\"POST\")\n                    ? petTypeMapper.toPetTypeFieldsDto(petType)\n                    : petTypeMapper.toPetTypeDto(petType))))\n        .andExpect(status().isBadRequest())\n        .andExpect(jsonPath(\"$.schemaValidationErrors[0].field\").value(\"name\"));\n        verify(this.clinicService, never()).savePetType(any());\n    }",
+          "new_text": "    @Test\n    @WithMockUser(roles = \"VET_ADMIN\")\n    void testCreateBlankPetTypeNameShouldReturnBadRequest() throws Exception {\n        given(this.clinicService.findPetTypeById(1)).willReturn(petTypes.get(0));\n        PetType petType = petTypes.get(0);\n        petType.setName(\"   \");\n\n        this.mockMvc.perform(request(HttpMethod.POST, \"/api/pettypes\")\n            .contentType(MediaType.APPLICATION_JSON)\n            .content(new ObjectMapper().writeValueAsString(petTypeMapper.toPetTypeFieldsDto(petType))))\n        .andExpect(status().isBadRequest())\n        .andExpect(jsonPath(\"$.schemaValidationErrors[0].field\").value(\"name\"));\n        verify(this.clinicService, never()).savePetType(any());\n    }\n\n    @Test\n    @WithMockUser(roles = \"VET_ADMIN\")\n    void testUpdateBlankPetTypeNameShouldReturnBadRequest() throws Exception {\n        given(this.clinicService.findPetTypeById(1)).willReturn(petTypes.get(0));\n        PetType petType = petTypes.get(0);\n        petType.setName(\"   \");\n\n        this.mockMvc.perform(request(HttpMethod.PUT, \"/api/pettypes/1\")\n            .contentType(MediaType.APPLICATION_JSON)\n            .content(new ObjectMapper().writeValueAsString(petTypeMapper.toPetTypeDto(petType))))\n        .andExpect(status().isBadRequest())\n        .andExpect(jsonPath(\"$.schemaValidationErrors[0].field\").value(\"name\"));\n        verify(this.clinicService, never()).savePetType(any());\n    }",
+          "replace_all": false
+        }
+      ]
+    ,
+      "summary": "Split POST and PUT into separate tests with their original DTOs, paths, assertions and verification."
+    }
+  ]
+}

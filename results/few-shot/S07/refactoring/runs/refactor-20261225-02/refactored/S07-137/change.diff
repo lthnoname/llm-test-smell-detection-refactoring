@@ -1,0 +1,44 @@
+--- original
++++ refactored
+@@ -103,21 +103,31 @@
+     	petTypes.add(petType);
+     }
+ 
+-    @ParameterizedTest
+-    @ValueSource(strings = {"POST", "PUT"})
++    @Test
+     @WithMockUser(roles = "VET_ADMIN")
+-    void testBlankPetTypeNameShouldReturnBadRequest(String method) throws Exception {
++    void testCreateBlankPetTypeNameShouldReturnBadRequest() throws Exception {
+         given(this.clinicService.findPetTypeById(1)).willReturn(petTypes.get(0));
+         PetType petType = petTypes.get(0);
+         petType.setName("   ");
+-        String path = method.equals("POST") ? "/api/pettypes" : "/api/pettypes/1";
+-
+-        this.mockMvc.perform(request(HttpMethod.valueOf(method), path)
++
++        this.mockMvc.perform(request(HttpMethod.POST, "/api/pettypes")
+             .contentType(MediaType.APPLICATION_JSON)
+-            .content(new ObjectMapper().writeValueAsString(
+-                method.equals("POST")
+-                    ? petTypeMapper.toPetTypeFieldsDto(petType)
+-                    : petTypeMapper.toPetTypeDto(petType))))
++            .content(new ObjectMapper().writeValueAsString(petTypeMapper.toPetTypeFieldsDto(petType))))
++        .andExpect(status().isBadRequest())
++        .andExpect(jsonPath("$.schemaValidationErrors[0].field").value("name"));
++        verify(this.clinicService, never()).savePetType(any());
++    }
++
++    @Test
++    @WithMockUser(roles = "VET_ADMIN")
++    void testUpdateBlankPetTypeNameShouldReturnBadRequest() throws Exception {
++        given(this.clinicService.findPetTypeById(1)).willReturn(petTypes.get(0));
++        PetType petType = petTypes.get(0);
++        petType.setName("   ");
++
++        this.mockMvc.perform(request(HttpMethod.PUT, "/api/pettypes/1")
++            .contentType(MediaType.APPLICATION_JSON)
++            .content(new ObjectMapper().writeValueAsString(petTypeMapper.toPetTypeDto(petType))))
+         .andExpect(status().isBadRequest())
+         .andExpect(jsonPath("$.schemaValidationErrors[0].field").value("name"));
+         verify(this.clinicService, never()).savePetType(any());

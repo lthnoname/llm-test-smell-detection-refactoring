@@ -1,0 +1,20 @@
+--- original
++++ refactored
+@@ -21,6 +21,8 @@
+ 
+ 	@InjectMocks
+ 	private ExchangeRatesServiceImpl ratesService;
++
++	private static final int CONVERSION_AMOUNT = 100;
+ 
+ 	@Mock
+ 	private ExchangeRatesClient client;
+@@ -80,7 +82,7 @@
+ 
+ 		when(client.getRates(Currency.getBase())).thenReturn(container);
+ 
+-		final BigDecimal amount = new BigDecimal(100);
++		final BigDecimal amount = new BigDecimal(CONVERSION_AMOUNT);
+ 		final BigDecimal expectedConvertionResult = new BigDecimal("1.25");
+ 
+ 		BigDecimal result = ratesService.convert(Currency.RUB, Currency.USD, amount);

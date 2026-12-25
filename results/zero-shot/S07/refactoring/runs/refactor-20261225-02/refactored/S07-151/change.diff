@@ -1,0 +1,21 @@
+--- original
++++ refactored
+@@ -517,12 +517,12 @@
+         Collection<Specialty> actualSpecialties = this.clinicService.findSpecialtiesByNameIn(specialtyNames);
+         assertThat(actualSpecialties).isNotNull();
+         assertThat(actualSpecialties.size()).isEqualTo(expectedSpecialties.size());
+-        for (Specialty expected : expectedSpecialties) {
+-            assertThat(actualSpecialties.stream()
+-                .anyMatch(
+-                    actual -> actual.getName().equals(expected.getName())
+-                    && actual.getId().equals(expected.getId()))).isTrue();
+-        }
++        assertThat(actualSpecialties)
++            .extracting(Specialty::getName, Specialty::getId)
++            .containsExactlyInAnyOrder(
++                org.assertj.core.groups.Tuple.tuple(specialty1.getName(), specialty1.getId()),
++                org.assertj.core.groups.Tuple.tuple(specialty2.getName(), specialty2.getId()),
++                org.assertj.core.groups.Tuple.tuple(specialty3.getName(), specialty3.getId()));
+     }
+ 
+     void clearCache() {}

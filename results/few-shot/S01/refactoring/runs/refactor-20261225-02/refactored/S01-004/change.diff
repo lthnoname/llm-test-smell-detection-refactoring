@@ -1,0 +1,49 @@
+--- original
++++ refactored
+@@ -14,6 +14,10 @@
+ import static org.mockito.Mockito.*;
+ 
+ class AdminBookingsTests {
++    private static final int PAGE_SIZE = 25;
++    private static final long TOTAL_BOOKINGS = 80L;
++    private static final int TICKET_COUNT = 2;
++    private static final int OVERSIZED_PAGE = 101;
+     final AdminBookingRepository bookings = mock(AdminBookingRepository.class);
+     final AdminAccounts accounts = mock(AdminAccounts.class);
+     final AdminCatalog catalog = mock(AdminCatalog.class);
+@@ -22,27 +26,27 @@
+     @Test void listIncludesOldUnconfirmedBookingsWithOriginalMoneyAndAllPages() {
+         UUID customer = UUID.randomUUID(), showtime = UUID.randomUUID(), movie = UUID.randomUUID(),booking=UUID.randomUUID();
+         var old = Instant.parse("2024-01-01T00:00:00Z");
+-        when(bookings.list(25, 25)).thenReturn(List.of(new AdminBookingRepository.Recent(booking, customer, showtime,
+-            old, 2, new BigDecimal("12.50"), "USD", "CANCELLED", null)));
+-        when(bookings.count()).thenReturn(80L);
++        when(bookings.list(PAGE_SIZE, PAGE_SIZE)).thenReturn(List.of(new AdminBookingRepository.Recent(booking, customer, showtime,
++            old, TICKET_COUNT, new BigDecimal("12.50"), "USD", "CANCELLED", null)));
++        when(bookings.count()).thenReturn(TOTAL_BOOKINGS);
+         when(accounts.names(any())).thenReturn(Map.of(customer, "Customer"));
+         when(bookings.capturedVersions(any())).thenReturn(Map.of(booking,1L));
+         when(screenings.movieIdsAtRevision(any())).thenReturn(Map.of(new AdminScreenings.Revision(showtime,1), movie));
+         when(catalog.movies(any())).thenReturn(Map.of(movie, new AdminCatalog.Movie(movie, "Archived movie", "", "Drama")));
+-        var result = service.list(1, 25);
+-        assertEquals(80, result.total());
++        var result = service.list(1, PAGE_SIZE);
++        assertEquals(TOTAL_BOOKINGS, result.total());
+         assertEquals("CANCELLED", result.items().getFirst().status());
+         assertEquals("USD", result.items().getFirst().currency());
+         assertEquals(new BigDecimal("12.50"), result.items().getFirst().amount());
+         assertEquals(old, result.items().getFirst().createdAt());
+         assertEquals("Archived movie", result.items().getFirst().movie());
+-        verify(bookings).list(25, 25);
++        verify(bookings).list(PAGE_SIZE, PAGE_SIZE);
+         verify(bookings, never()).recent(any(), any());
+     }
+     @Test void invalidPagesDoNotReadRepositories() {
+-        assertThrows(IllegalArgumentException.class, () -> service.list(-1, 25));
++        assertThrows(IllegalArgumentException.class, () -> service.list(-1, PAGE_SIZE));
+         assertThrows(IllegalArgumentException.class, () -> service.list(0, 0));
+-        assertThrows(IllegalArgumentException.class, () -> service.list(0, 101));
++        assertThrows(IllegalArgumentException.class, () -> service.list(0, OVERSIZED_PAGE));
+         verifyNoInteractions(bookings, accounts, catalog, screenings);
+     }
+ }

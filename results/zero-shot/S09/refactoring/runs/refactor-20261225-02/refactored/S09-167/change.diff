@@ -1,0 +1,81 @@
+--- original
++++ refactored
+@@ -137,8 +137,8 @@
+         
+         OrderResponseDTO result = orderService.placeOrder("U0001", placeOrderRequest);
+         
+-        assertNotNull(result);
+-        assertEquals("ORD-test-uuid", result.getOrderId());
++        assertNotNull(result, "Result must not be null");
++        assertEquals("ORD-test-uuid", result.getOrderId(), "Returned order ID must match");
+         
+         verify(userRepo, times(1)).findByUserId("U0001");
+         verify(cartRepo, times(1)).findByUserId(1L);
+@@ -197,8 +197,8 @@
+         
+         OrderResponseDTO result = orderService.getOrderById("U0001", "ORD-test-uuid");
+         
+-        assertNotNull(result);
+-        assertEquals("ORD-test-uuid", result.getOrderId());
++        assertNotNull(result, "Result must not be null");
++        assertEquals("ORD-test-uuid", result.getOrderId(), "Returned order ID must match");
+         
+         verify(orderRepo, times(1)).findByOrderId("ORD-test-uuid");
+     }
+@@ -210,8 +210,8 @@
+         
+         OrderResponseDTO result = orderService.getOrderById("U0002", "ORD-test-uuid");
+         
+-        assertNotNull(result);
+-        assertEquals("ORD-test-uuid", result.getOrderId());
++        assertNotNull(result, "Result must not be null");
++        assertEquals("ORD-test-uuid", result.getOrderId(), "Returned order ID must match");
+     }
+     
+     @Test
+@@ -239,8 +239,8 @@
+         
+         List<OrderResponseDTO> result = orderService.getOrdersByUser("U0001");
+         
+-        assertNotNull(result);
+-        assertEquals(1, result.size());
++        assertNotNull(result, "Result must not be null");
++        assertEquals(1, result.size(), "Exactly one order must be returned");
+         assertEquals("ORD-test-uuid", result.get(0).getOrderId());
+         
+         verify(orderRepo, times(1)).findByUserId(1L);
+@@ -252,8 +252,8 @@
+         
+         List<OrderResponseDTO> result = orderService.getAllOrders();
+         
+-        assertNotNull(result);
+-        assertEquals(1, result.size());
++        assertNotNull(result, "Result must not be null");
++        assertEquals(1, result.size(), "Exactly one order must be returned");
+         
+         verify(orderRepo, times(1)).findAll();
+     }
+@@ -267,8 +267,8 @@
+         when(orderRepo.save(any(Order.class))).thenReturn(order);
+         
+         OrderResponseDTO result = orderService.updateOrderStatus("ORD-test-uuid", statusRequest);
+-        assertNotNull(result);
+-        assertEquals(Order.OrderStatus.CONFIRMED, order.getStatus());
++        assertNotNull(result, "Result must not be null");
++        assertEquals(Order.OrderStatus.CONFIRMED, order.getStatus(), "Order must be confirmed");
+         
+         verify(orderRepo, times(1)).save(any(Order.class));
+     }
+@@ -323,9 +323,9 @@
+         
+         OrderResponseDTO result = orderService.cancelOrder("U0001", "ORD-test-uuid");
+         
+-        assertNotNull(result);
+-        assertEquals(Order.OrderStatus.CANCELLED, order.getStatus());
+-        assertEquals(50, product.getStockQuantity());  // Stock restored (48 + 2 = 50)
++        assertNotNull(result, "Result must not be null");
++        assertEquals(Order.OrderStatus.CANCELLED, order.getStatus(), "Order must be cancelled");
++        assertEquals(50, product.getStockQuantity(), "Stock must be restored after cancellation");  // Stock restored (48 + 2 = 50)
+         
+         verify(prodRepo, times(1)).save(any(Product.class));  // Stock restoration
+         verify(orderRepo, times(1)).save(any(Order.class));

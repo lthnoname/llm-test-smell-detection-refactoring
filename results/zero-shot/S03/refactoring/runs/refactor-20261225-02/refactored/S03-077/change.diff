@@ -1,0 +1,114 @@
+--- original
++++ refactored
+@@ -21,6 +21,9 @@
+ class StreakCalculatorTest {
+ 
+     private static final LocalDate TODAY = LocalDate.of( 2026, 9, 8 );
++    private static final int TWO_DAYS = 2;
++    private static final int THREE_DAYS = 3;
++    private static final int FOUR_DAYS = 4;
+ 
+     private final StreakCalculator calculator = new StreakCalculatorImpl();
+ 
+@@ -49,10 +52,10 @@
+     void consecutiveDaysEndingToday() {
+ 
+         Streaks streaks = calculator.calculate(
+-                Set.of( TODAY.minusDays( 2 ), TODAY.minusDays( 1 ), TODAY ), TODAY );
++                Set.of( TODAY.minusDays( TWO_DAYS ), TODAY.minusDays( 1 ), TODAY ), TODAY );
+ 
+-        assertThat( streaks.currentDays() ).isEqualTo( 3 );
+-        assertThat( streaks.longestDays() ).isEqualTo( 3 );
++        assertThat( streaks.currentDays() ).isEqualTo( THREE_DAYS );
++        assertThat( streaks.longestDays() ).isEqualTo( THREE_DAYS );
+     }
+ 
+ 
+@@ -61,10 +64,10 @@
+     void yesterdayKeepsTheStreakAlive() {
+ 
+         Streaks streaks = calculator.calculate(
+-                Set.of( TODAY.minusDays( 2 ), TODAY.minusDays( 1 ) ), TODAY );
++                Set.of( TODAY.minusDays( TWO_DAYS ), TODAY.minusDays( 1 ) ), TODAY );
+ 
+-        assertThat( streaks.currentDays() ).isEqualTo( 2 );
+-        assertThat( streaks.longestDays() ).isEqualTo( 2 );
++        assertThat( streaks.currentDays() ).isEqualTo( TWO_DAYS );
++        assertThat( streaks.longestDays() ).isEqualTo( TWO_DAYS );
+     }
+ 
+ 
+@@ -73,10 +76,10 @@
+     void aGapBreaksTheCurrentStreak() {
+ 
+         Streaks streaks = calculator.calculate(
+-                Set.of( TODAY.minusDays( 3 ), TODAY.minusDays( 2 ) ), TODAY );
++                Set.of( TODAY.minusDays( THREE_DAYS ), TODAY.minusDays( TWO_DAYS ) ), TODAY );
+ 
+         assertThat( streaks.currentDays() ).isZero();
+-        assertThat( streaks.longestDays() ).isEqualTo( 2 );
++        assertThat( streaks.longestDays() ).isEqualTo( TWO_DAYS );
+     }
+ 
+ 
+@@ -84,19 +87,21 @@
+     @DisplayName( "the longest streak is remembered even when a later run is shorter" )
+     void longestIsNotTheMostRecent() {
+ 
++        int daysSinceLongRunStarted = 10;
++        LocalDate longRunStart = TODAY.minusDays( daysSinceLongRunStarted );
+         List<LocalDate> days = List.of(
+-                TODAY.minusDays( 10 ),
+-                TODAY.minusDays( 9 ),
+-                TODAY.minusDays( 8 ),
+-                TODAY.minusDays( 7 ),
++                longRunStart,
++                longRunStart.plusDays( 1 ),
++                longRunStart.plusDays( TWO_DAYS ),
++                longRunStart.plusDays( THREE_DAYS ),
+                 // gap
+                 TODAY.minusDays( 1 ),
+                 TODAY );
+ 
+         Streaks streaks = calculator.calculate( days, TODAY );
+ 
+-        assertThat( streaks.currentDays() ).isEqualTo( 2 );
+-        assertThat( streaks.longestDays() ).isEqualTo( 4 );
++        assertThat( streaks.currentDays() ).isEqualTo( TWO_DAYS );
++        assertThat( streaks.longestDays() ).isEqualTo( FOUR_DAYS );
+     }
+ 
+ 
+@@ -107,8 +112,8 @@
+         Streaks streaks = calculator.calculate(
+                 List.of( TODAY, TODAY, TODAY.minusDays( 1 ) ), TODAY );
+ 
+-        assertThat( streaks.currentDays() ).isEqualTo( 2 );
+-        assertThat( streaks.longestDays() ).isEqualTo( 2 );
++        assertThat( streaks.currentDays() ).isEqualTo( TWO_DAYS );
++        assertThat( streaks.longestDays() ).isEqualTo( TWO_DAYS );
+     }
+ 
+ 
+@@ -117,9 +122,9 @@
+     void orderDoesNotMatter() {
+ 
+         List<LocalDate> shuffled = List.of(
+-                TODAY, TODAY.minusDays( 2 ), TODAY.minusDays( 1 ) );
++                TODAY, TODAY.minusDays( TWO_DAYS ), TODAY.minusDays( 1 ) );
+ 
+-        assertThat( calculator.calculate( shuffled, TODAY ).currentDays() ).isEqualTo( 3 );
++        assertThat( calculator.calculate( shuffled, TODAY ).currentDays() ).isEqualTo( THREE_DAYS );
+     }
+ 
+ 
+@@ -143,7 +148,7 @@
+                 Set.of( firstOfSeptember.minusDays( 1 ), firstOfSeptember ),
+                 firstOfSeptember );
+ 
+-        assertThat( streaks.currentDays() ).isEqualTo( 2 );
+-        assertThat( streaks.longestDays() ).isEqualTo( 2 );
++        assertThat( streaks.currentDays() ).isEqualTo( TWO_DAYS );
++        assertThat( streaks.longestDays() ).isEqualTo( TWO_DAYS );
+     }
+ }

@@ -1,0 +1,148 @@
+{
+  "cases": [
+    {
+      "case_id": "S03-087",
+      "status": "refactored",
+      "edits": [
+        {
+          "old_text": "    private static final Instant NOW = Instant.parse( \"2026-09-08T09:00:00Z\" );",
+          "new_text": "    private static final Instant NOW = Instant.parse( \"2026-09-08T09:00:00Z\" );\n    private static final long SESSION_ID = 10L;\n    private static final long MISSING_SESSION_ID = 99L;\n    private static final int WORK_SECONDS = 1500;\n    private static final int WORK_MINUTES = 25;\n    private static final int SHORT_BREAK_SECONDS = 300;\n    private static final int FIVE_MINUTE_PAUSE_SECONDS = 300;\n    private static final int TEN_MINUTE_PAUSE_SECONDS = 600;\n    private static final long FOCUS_AFTER_FIVE_MINUTE_PAUSE_SECONDS = 1200L;\n    private static final long FOCUS_AFTER_TEN_MINUTE_PAUSE_SECONDS = 900L;",
+          "replace_all": false
+        },
+        {
+          "old_text": "10L",
+          "new_text": "SESSION_ID",
+          "replace_all": true
+        },
+        {
+          "old_text": "99L",
+          "new_text": "MISSING_SESSION_ID",
+          "replace_all": true
+        },
+        {
+          "old_text": "plannedDurationSeconds( 1500 )",
+          "new_text": "plannedDurationSeconds( WORK_SECONDS )",
+          "replace_all": true
+        },
+        {
+          "old_text": "validate( 1500 )",
+          "new_text": "validate( WORK_SECONDS )",
+          "replace_all": true
+        },
+        {
+          "old_text": "isEqualTo( 1500L )",
+          "new_text": "isEqualTo( (long) WORK_SECONDS )",
+          "replace_all": true
+        },
+        {
+          "old_text": "Duration.ofMinutes( 25 )",
+          "new_text": "Duration.ofMinutes( WORK_MINUTES )",
+          "replace_all": true
+        },
+        {
+          "old_text": "plannedDurationSeconds( 300 )",
+          "new_text": "plannedDurationSeconds( SHORT_BREAK_SECONDS )",
+          "replace_all": true
+        },
+        {
+          "old_text": "assertThat( saved.getPlannedDurationSeconds() ).isEqualTo( 300 )",
+          "new_text": "assertThat( saved.getPlannedDurationSeconds() ).isEqualTo( SHORT_BREAK_SECONDS )",
+          "replace_all": false
+        },
+        {
+          "old_text": "getAccumulatedPausedSeconds() ).isEqualTo( 300 )",
+          "new_text": "getAccumulatedPausedSeconds() ).isEqualTo( FIVE_MINUTE_PAUSE_SECONDS )",
+          "replace_all": true
+        },
+        {
+          "old_text": "getAccumulatedPausedSeconds() ).isEqualTo( 600 )",
+          "new_text": "getAccumulatedPausedSeconds() ).isEqualTo( TEN_MINUTE_PAUSE_SECONDS )",
+          "replace_all": true
+        },
+        {
+          "old_text": "isEqualTo( 1200L )",
+          "new_text": "isEqualTo( FOCUS_AFTER_FIVE_MINUTE_PAUSE_SECONDS )",
+          "replace_all": true
+        },
+        {
+          "old_text": "isEqualTo( 900L )",
+          "new_text": "isEqualTo( FOCUS_AFTER_TEN_MINUTE_PAUSE_SECONDS )",
+          "replace_all": true
+        },
+        {
+          "old_text": "Duration.ofMinutes( 5 )",
+          "new_text": "Duration.ofSeconds( FIVE_MINUTE_PAUSE_SECONDS )",
+          "replace_all": true
+        },
+        {
+          "old_text": "Duration.ofMinutes( 10 )",
+          "new_text": "Duration.ofSeconds( TEN_MINUTE_PAUSE_SECONDS )",
+          "replace_all": true
+        },
+        {
+          "old_text": "    private static final int WORK_MINUTES = 25;",
+          "new_text": "    private static final int WORK_MINUTES = 25;\n    private static final int FIRST_PAUSE_START_MINUTES_AGO = 20;\n    private static final int FIRST_PAUSE_END_MINUTES_AGO = 18;\n    private static final int SECOND_PAUSE_START_MINUTES_AGO = 9;\n    private static final int SECOND_PAUSE_END_MINUTES_AGO = 6;\n    private static final int REPEATED_PAUSE_MINUTES = 3;",
+          "replace_all": false
+        },
+        {
+          "old_text": "Duration.ofMinutes( 20 )",
+          "new_text": "Duration.ofMinutes( FIRST_PAUSE_START_MINUTES_AGO )",
+          "replace_all": true
+        },
+        {
+          "old_text": "Duration.ofMinutes( 18 )",
+          "new_text": "Duration.ofMinutes( FIRST_PAUSE_END_MINUTES_AGO )",
+          "replace_all": true
+        },
+        {
+          "old_text": "Duration.ofMinutes( 9 )",
+          "new_text": "Duration.ofMinutes( SECOND_PAUSE_START_MINUTES_AGO )",
+          "replace_all": true
+        },
+        {
+          "old_text": "Duration.ofMinutes( 6 )",
+          "new_text": "Duration.ofMinutes( SECOND_PAUSE_END_MINUTES_AGO )",
+          "replace_all": true
+        },
+        {
+          "old_text": "Duration.ofMinutes( 3 )",
+          "new_text": "Duration.ofMinutes( REPEATED_PAUSE_MINUTES )",
+          "replace_all": true
+        }
+      ]
+    ,
+      "summary": "Named session identifiers, durations, and expected elapsed times."
+    },
+    {
+      "case_id": "S03-088",
+      "status": "refactored",
+      "edits": [
+        {
+          "old_text": "        assertThatThrownBy( () -> validator.validate( 1 ) )\n                .isInstanceOfSatisfying( ValidationException.class, exception ->\n                        assertThat( exception.getFieldErrors() )\n                                .singleElement()\n                                .satisfies( error -> assertThat( error.getField() )\n                                        .isEqualTo( \"plannedDurationSeconds\" ) ) );",
+          "new_text": "        assertThatThrownBy( () -> validator.validate( 1 ) )\n                .as( \"duration validation exception\" )\n                .isInstanceOfSatisfying( ValidationException.class, exception ->\n                        assertThat( exception.getFieldErrors() )\n                                .as( \"duration field errors\" )\n                                .singleElement()\n                                .satisfies( error -> assertThat( error.getField() )\n                                        .as( \"rejected field name\" )\n                                        .isEqualTo( \"plannedDurationSeconds\" ) ) );",
+          "replace_all": false
+        }
+      ]
+    ,
+      "summary": "Added diagnostic descriptions to the nested assertions."
+    },
+    {
+      "case_id": "S03-089",
+      "status": "refactored",
+      "edits": [
+        {
+          "old_text": "    private static final int MAXIMUM = 14400;",
+          "new_text": "    private static final int MAXIMUM = 14400;\n    private static final int WORK_DURATION_SECONDS = 1500;",
+          "replace_all": false
+        },
+        {
+          "old_text": "@ValueSource( ints = { MINIMUM, 1500, MAXIMUM } )",
+          "new_text": "@ValueSource( ints = { MINIMUM, WORK_DURATION_SECONDS, MAXIMUM } )",
+          "replace_all": false
+        }
+      ]
+    ,
+      "summary": "Named the representative valid duration."
+    }
+  ]
+}

@@ -1,0 +1,258 @@
+{
+  "cases": [
+    {
+      "case_id": "S01-041",
+      "status": "refactored",
+      "edits": [
+        {
+          "old_text": "            assertTrue(code.matches(\"MT[0-9A-Z]{25}\"));assertEquals(27,code.length());assertTrue(codes.add(code));",
+          "new_text": "            assertTrue(code.matches(\"MT[0-9A-Z]{25}\"), \"Code must use the expected uppercase base36 format\");assertEquals(27,code.length(), \"Code must have 27 characters\");assertTrue(codes.add(code), \"Each UUID must produce a unique code\");",
+          "replace_all": false
+        },
+        {
+          "old_text": "            assertEquals(new java.math.BigInteger(id.toString().replace(\"-\",\"\"),16),new java.math.BigInteger(code.substring(2),36));",
+          "new_text": "            assertEquals(new java.math.BigInteger(id.toString().replace(\"-\",\"\"),16),new java.math.BigInteger(code.substring(2),36), \"Code must preserve the full UUID\");",
+          "replace_all": false
+        },
+        {
+          "old_text": "            assertEquals(code,checkout.orderReference());assertTrue(checkout.qrUrl().contains(\"des=\"+code));",
+          "new_text": "            assertEquals(code,checkout.orderReference(), \"Checkout must retain the generated code\");assertTrue(checkout.qrUrl().contains(\"des=\"+code), \"QR URL must contain the generated code\");",
+          "replace_all": false
+        },
+        {
+          "old_text": "        assertTrue(providers.methods().isEmpty());",
+          "new_text": "        assertTrue(providers.methods().isEmpty(), \"No payment methods should be enabled by default\");",
+          "replace_all": false
+        },
+        {
+          "old_text": "        assertThrows(IllegalArgumentException.class,()->providers.get(\"PAYPAL\",\"LIVE\"));",
+          "new_text": "        assertThrows(IllegalArgumentException.class,()->providers.get(\"PAYPAL\",\"LIVE\"), \"Live PayPal must be rejected\");",
+          "replace_all": false
+        },
+        {
+          "old_text": "        env.setProperty(\"payment.fake.enabled\",\"true\");assertTrue(providers.methods().contains(\"FAKE\"));",
+          "new_text": "        env.setProperty(\"payment.fake.enabled\",\"true\");assertTrue(providers.methods().contains(\"FAKE\"), \"Fake payments should be available when enabled\");",
+          "replace_all": false
+        },
+        {
+          "old_text": "        env.setActiveProfiles(\"prod\");assertFalse(providers.methods().contains(\"FAKE\"));",
+          "new_text": "        env.setActiveProfiles(\"prod\");assertFalse(providers.methods().contains(\"FAKE\"), \"Fake payments must be disabled in production\");",
+          "replace_all": false
+        },
+        {
+          "old_text": "        assertEquals(new BigDecimal(\"10.00\"),q.amount());assertEquals(\"SANDBOX\",q.environment());assertEquals(\"USD\",q.currency());",
+          "new_text": "        assertEquals(new BigDecimal(\"10.00\"),q.amount(), \"Quote must use the configured exchange rate\");assertEquals(\"SANDBOX\",q.environment(), \"Quote must use the sandbox environment\");assertEquals(\"USD\",q.currency(), \"Quote must be denominated in USD\");",
+          "replace_all": false
+        },
+        {
+          "old_text": "        assertFalse(new SePayTestProvider(\"test-account\",\"test-bank\",\"test-token\").capabilities().refund());",
+          "new_text": "        assertFalse(new SePayTestProvider(\"test-account\",\"test-bank\",\"test-token\").capabilities().refund(), \"SePay test provider must not support refunds\");",
+          "replace_all": false
+        },
+        {
+          "old_text": "        assertThrows(IllegalArgumentException.class,()->new FakePaymentProvider(\"https://example.test\",\"secret\"));",
+          "new_text": "        assertThrows(IllegalArgumentException.class,()->new FakePaymentProvider(\"https://example.test\",\"secret\"), \"Fake provider must reject this base URL\");",
+          "replace_all": false
+        }
+      ]
+    
+    , "summary": ""
+    },
+    {
+      "case_id": "S01-042",
+      "status": "refactored",
+      "edits": [
+        {
+          "old_text": "    @Test void sepayCodePreservesFullUuidInExactly25UppercaseBase36Characters() throws Exception {",
+          "new_text": "    @Test void sepayCodePreservesFullUuidInExactly25UppercaseBase36Characters() throws Exception {\n        verifySepayCodes();\n        writeSepaySample();\n    }\n    private void verifySepayCodes() {",
+          "replace_all": false
+        },
+        {
+          "old_text": "        String sampleFile=System.getProperty(\"sepay.code.sample\");",
+          "new_text": "    }\n    private void writeSepaySample() throws Exception {\n        String sampleFile=System.getProperty(\"sepay.code.sample\");",
+          "replace_all": false
+        }
+      ]
+    ,
+      "summary": ""
+    },
+    {
+      "case_id": "S01-043",
+      "status": "refactored",
+      "edits": [
+        {
+          "old_text": "class PaymentProvidersTests {",
+          "new_text": "class PaymentProvidersTests {\n    private static final int RANDOM_UUID_SAMPLE_COUNT = 100;\n    private static final int EXPECTED_SEPAY_CODE_LENGTH = 27;\n    private static final int HEX_RADIX = 16;\n    private static final int BASE36_RADIX = 36;",
+          "replace_all": false
+        },
+        {
+          "old_text": "        for(int n=0;n<100;n++)ids.add(java.util.UUID.randomUUID());",
+          "new_text": "        for(int n=0;n<RANDOM_UUID_SAMPLE_COUNT;n++)ids.add(java.util.UUID.randomUUID());",
+          "replace_all": false
+        },
+        {
+          "old_text": "            assertTrue(code.matches(\"MT[0-9A-Z]{25}\"));assertEquals(27,code.length());assertTrue(codes.add(code));",
+          "new_text": "            assertTrue(code.matches(\"MT[0-9A-Z]{25}\"));assertEquals(EXPECTED_SEPAY_CODE_LENGTH,code.length());assertTrue(codes.add(code));",
+          "replace_all": false
+        },
+        {
+          "old_text": "            assertEquals(new java.math.BigInteger(id.toString().replace(\"-\",\"\"),16),new java.math.BigInteger(code.substring(2),36));",
+          "new_text": "            assertEquals(new java.math.BigInteger(id.toString().replace(\"-\",\"\"),HEX_RADIX),new java.math.BigInteger(code.substring(2),BASE36_RADIX));",
+          "replace_all": false
+        }
+      ],
+      "summary": ""
+    },
+    {
+      "case_id": "S01-044",
+      "status": "refactored",
+      "edits": [
+        {
+          "old_text": "        assertEquals(\"PARTIALLY_USED\", ticket.status());\n        assertEquals(2, ticket.remainingAdmissions());\n        assertEquals(starts.minusSeconds(30 * 60), ticket.checkInOpensAt());",
+          "new_text": "        assertEquals(\"PARTIALLY_USED\", ticket.status(), \"Partially admitted ticket must remain usable\");\n        assertEquals(2, ticket.remainingAdmissions(), \"Two admissions must remain after three check-ins\");\n        assertEquals(starts.minusSeconds(30 * 60), ticket.checkInOpensAt(), \"Check-in must open 30 minutes before the screening\");",
+          "replace_all": false
+        },
+        {
+          "old_text": "        assertEquals(\"EXPIRED\", service.forCustomer(customer).tickets().getFirst().status());",
+          "new_text": "        assertEquals(\"EXPIRED\", service.forCustomer(customer).tickets().getFirst().status(), \"Ticket must expire after the closing boundary\");",
+          "replace_all": false
+        },
+        {
+          "old_text": "        assertEquals(\"USED\", ticket.status());\n        assertEquals(0, ticket.remainingAdmissions());",
+          "new_text": "        assertEquals(\"USED\", ticket.status(), \"Fully admitted ticket must be used\");\n        assertEquals(0, ticket.remainingAdmissions(), \"Fully admitted ticket must have no remaining admissions\");",
+          "replace_all": false
+        },
+        {
+          "old_text": "        assertEquals(1, service.forCustomer(customer).tickets().size());\n        assertEquals(1, service.forCustomer(customer).tickets().size());\n        assertTrue(service.forCustomer(customer).tickets().isEmpty());",
+          "new_text": "        assertEquals(1, service.forCustomer(customer).tickets().size(), \"Ticket must be included before the screening\");\n        assertEquals(1, service.forCustomer(customer).tickets().size(), \"Ticket must be included at the history cutoff\");\n        assertTrue(service.forCustomer(customer).tickets().isEmpty(), \"Ticket must be excluded after the history cutoff\");",
+          "replace_all": false
+        },
+        {
+          "old_text": "        assertEquals(\"AWAITING_REFUND\", ticket.status());\n        assertEquals(2, ticket.blockedCount());\n        assertEquals(0, ticket.remainingAdmissions());\n        assertEquals(\"original-qr\", ticket.qrToken());",
+          "new_text": "        assertEquals(\"AWAITING_REFUND\", ticket.status(), \"Pending refund must retain its status\");\n        assertEquals(2, ticket.blockedCount(), \"Pending refund must retain the blocked count\");\n        assertEquals(0, ticket.remainingAdmissions(), \"Pending refund must have no remaining admissions\");\n        assertEquals(\"original-qr\", ticket.qrToken(), \"Original QR token must be retained\");",
+          "replace_all": false
+        },
+        {
+          "old_text": "        when(repository.now()).thenReturn(starts.plus(31, ChronoUnit.DAYS), starts.plus(31, ChronoUnit.DAYS).plusNanos(1));\n        assertEquals(1, service.forCustomer(customer).tickets().size());\n        assertTrue(service.forCustomer(customer).tickets().isEmpty());",
+          "new_text": "        when(repository.now()).thenReturn(starts.plus(31, ChronoUnit.DAYS), starts.plus(31, ChronoUnit.DAYS).plusNanos(1));\n        assertEquals(1, service.forCustomer(customer).tickets().size(), \"Ticket must remain visible at the extended closing boundary\");\n        assertTrue(service.forCustomer(customer).tickets().isEmpty(), \"Ticket must be excluded after the extended closing boundary\");",
+          "replace_all": false
+        },
+        {
+          "old_text": "        assertTrue(service.forCustomer(customer).tickets().isEmpty());\n        verify(repository, never()).forBooking(any());",
+          "new_text": "        assertTrue(service.forCustomer(customer).tickets().isEmpty(), \"No tickets should be returned without confirmed bookings\");\n        verify(repository, never()).forBooking(any());",
+          "replace_all": false
+        }
+      ],
+      "summary": ""
+    },
+    {
+      "case_id": "S01-045",
+      "status": "refactored",
+      "edits": [
+        {
+          "old_text": "class MyTicketsTests {",
+          "new_text": "class MyTicketsTests {\n    private static final int PURCHASED_ADMISSIONS = 5;\n    private static final int CHECK_IN_EARLY_MINUTES = 30;\n    private static final int CHECK_IN_LATE_MINUTES = 15;\n    private static final int SECONDS_PER_MINUTE = 60;\n    private static final int MINUTES_PER_DAY = 24 * 60;\n    private static final int HISTORY_LOOKBACK_DAYS = 60;\n    private static final int HISTORY_CUTOFF_DAYS = 30;\n    private static final int EXTENDED_WINDOW_DAYS = 31;\n    private static final int PARTIALLY_ADMITTED = 3;\n    private static final int BLOCKED_ADMISSIONS = 2;",
+          "replace_all": false
+        },
+        {
+          "old_text": "        when(bookings.confirmed(customer)).thenReturn(List.of(new CustomerBookings.Purchase(booking, showtime, 5)));",
+          "new_text": "        when(bookings.confirmed(customer)).thenReturn(List.of(new CustomerBookings.Purchase(booking, showtime, PURCHASED_ADMISSIONS)));",
+          "replace_all": false
+        },
+        {
+          "old_text": "        when(venues.forHall(hall)).thenReturn(new TicketVenues.AdmissionWindow(30, 15));",
+          "new_text": "        when(venues.forHall(hall)).thenReturn(new TicketVenues.AdmissionWindow(CHECK_IN_EARLY_MINUTES, CHECK_IN_LATE_MINUTES));",
+          "replace_all": false
+        },
+        {
+          "old_text": "            UUID.randomUUID(), booking, \"Original customer name\", \"{}\", admitted, 0, 0, 5 - admitted,\n            admitted == 5 ? \"USED\" : admitted == 0 ? \"VALID\" : \"PARTIALLY_USED\", new byte[0], \"v1\", \"hash\")));",
+          "new_text": "            UUID.randomUUID(), booking, \"Original customer name\", \"{}\", admitted, 0, 0, PURCHASED_ADMISSIONS - admitted,\n            admitted == PURCHASED_ADMISSIONS ? \"USED\" : admitted == 0 ? \"VALID\" : \"PARTIALLY_USED\", new byte[0], \"v1\", \"hash\")));",
+          "replace_all": false
+        },
+        {
+          "old_text": "        stored(3);\n        when(repository.now()).thenReturn(starts.plusSeconds(15 * 60));",
+          "new_text": "        stored(PARTIALLY_ADMITTED);\n        when(repository.now()).thenReturn(starts.plusSeconds(CHECK_IN_LATE_MINUTES * SECONDS_PER_MINUTE));",
+          "replace_all": false
+        },
+        {
+          "old_text": "        assertEquals(2, ticket.remainingAdmissions());",
+          "new_text": "        assertEquals(PURCHASED_ADMISSIONS - PARTIALLY_ADMITTED, ticket.remainingAdmissions());",
+          "replace_all": false
+        },
+        {
+          "old_text": "        assertEquals(starts.minusSeconds(30 * 60), ticket.checkInOpensAt());",
+          "new_text": "        assertEquals(starts.minusSeconds(CHECK_IN_EARLY_MINUTES * SECONDS_PER_MINUTE), ticket.checkInOpensAt());",
+          "replace_all": false
+        },
+        {
+          "old_text": "        when(repository.now()).thenReturn(starts.plusSeconds(15 * 60 + 1));",
+          "new_text": "        when(repository.now()).thenReturn(starts.plusSeconds(CHECK_IN_LATE_MINUTES * SECONDS_PER_MINUTE + 1));",
+          "replace_all": false
+        },
+        {
+          "old_text": "        stored(5);",
+          "new_text": "        stored(PURCHASED_ADMISSIONS);",
+          "replace_all": false
+        },
+        {
+          "old_text": "        when(repository.now()).thenReturn(starts.minus(60, ChronoUnit.DAYS), starts.plus(30, ChronoUnit.DAYS),\n            starts.plus(30, ChronoUnit.DAYS).plusNanos(1));",
+          "new_text": "        when(repository.now()).thenReturn(starts.minus(HISTORY_LOOKBACK_DAYS, ChronoUnit.DAYS), starts.plus(HISTORY_CUTOFF_DAYS, ChronoUnit.DAYS),\n            starts.plus(HISTORY_CUTOFF_DAYS, ChronoUnit.DAYS).plusNanos(1));",
+          "replace_all": false
+        },
+        {
+          "old_text": "            UUID.randomUUID(), booking, \"Original customer name\", \"{}\", 3, 0, 2, 0, \"AWAITING_REFUND\",",
+          "new_text": "            UUID.randomUUID(), booking, \"Original customer name\", \"{}\", PARTIALLY_ADMITTED, 0, BLOCKED_ADMISSIONS, 0, \"AWAITING_REFUND\",",
+          "replace_all": false
+        },
+        {
+          "old_text": "        assertEquals(2, ticket.blockedCount());",
+          "new_text": "        assertEquals(BLOCKED_ADMISSIONS, ticket.blockedCount());",
+          "replace_all": false
+        },
+        {
+          "old_text": "        when(venues.forHall(hall)).thenReturn(new TicketVenues.AdmissionWindow(30, 31 * 24 * 60));",
+          "new_text": "        when(venues.forHall(hall)).thenReturn(new TicketVenues.AdmissionWindow(CHECK_IN_EARLY_MINUTES, EXTENDED_WINDOW_DAYS * MINUTES_PER_DAY));",
+          "replace_all": false
+        },
+        {
+          "old_text": "        when(repository.now()).thenReturn(starts.plus(31, ChronoUnit.DAYS), starts.plus(31, ChronoUnit.DAYS).plusNanos(1));",
+          "new_text": "        when(repository.now()).thenReturn(starts.plus(EXTENDED_WINDOW_DAYS, ChronoUnit.DAYS), starts.plus(EXTENDED_WINDOW_DAYS, ChronoUnit.DAYS).plusNanos(1));",
+          "replace_all": false
+        }
+      ],
+      "summary": ""
+    },
+    {
+      "case_id": "S01-046",
+      "status": "refactored",
+      "edits": [
+        {
+          "old_text": "        assertEquals(\"test-ticket-secret\", qr.recover(packed, \"v1\", hash));",
+          "new_text": "        assertEquals(\"test-ticket-secret\", qr.recover(packed, \"v1\", hash), \"Valid token must be recovered\");",
+          "replace_all": false
+        },
+        {
+          "old_text": "        assertNull(qr.recover(packed, \"v2\", hash));",
+          "new_text": "        assertNull(qr.recover(packed, \"v2\", hash), \"Unknown key version must be rejected\");",
+          "replace_all": false
+        },
+        {
+          "old_text": "        assertNull(new TicketQrTokens(\"\").recover(packed, \"v1\", hash));",
+          "new_text": "        assertNull(new TicketQrTokens(\"\").recover(packed, \"v1\", hash), \"Missing key must be rejected\");",
+          "replace_all": false
+        },
+        {
+          "old_text": "        assertNull(qr.recover(packed, \"v1\", \"00\".repeat(32)));",
+          "new_text": "        assertNull(qr.recover(packed, \"v1\", \"00\".repeat(32)), \"Mismatched hash must be rejected\");",
+          "replace_all": false
+        },
+        {
+          "old_text": "        assertNull(qr.recover(packed, \"v1\", hash));",
+          "new_text": "        assertNull(qr.recover(packed, \"v1\", hash), \"Tampered token must be rejected\");",
+          "replace_all": false
+        }
+      ],
+      "summary": ""
+    }
+  ]
+}

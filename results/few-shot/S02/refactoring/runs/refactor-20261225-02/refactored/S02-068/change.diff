@@ -1,0 +1,57 @@
+--- original
++++ refactored
+@@ -34,6 +34,13 @@
+ import static org.mockito.MockitoAnnotations.initMocks;
+ 
+ public class StatisticsServiceImplTest {
++
++	private static final int MONTHLY_SALARY_AMOUNT = 9100;
++	private static final int DAILY_GROCERY_AMOUNT = 500;
++	private static final int YEARLY_VACATION_AMOUNT = 3400;
++	private static final int SAVING_PRINCIPAL = 1000;
++	private static final double SAVING_INTEREST = 3.2;
++	private static final int CONVERSION_SCALE = 4;
+ 
+ 	@InjectMocks
+ 	private StatisticsServiceImpl statisticsService;
+@@ -77,26 +84,26 @@
+ 
+ 		Item salary = new Item();
+ 		salary.setTitle("Salary");
+-		salary.setAmount(new BigDecimal(9100));
++		salary.setAmount(new BigDecimal(MONTHLY_SALARY_AMOUNT));
+ 		salary.setCurrency(Currency.USD);
+ 		salary.setPeriod(TimePeriod.MONTH);
+ 
+ 		Item grocery = new Item();
+ 		grocery.setTitle("Grocery");
+-		grocery.setAmount(new BigDecimal(500));
++		grocery.setAmount(new BigDecimal(DAILY_GROCERY_AMOUNT));
+ 		grocery.setCurrency(Currency.RUB);
+ 		grocery.setPeriod(TimePeriod.DAY);
+ 
+ 		Item vacation = new Item();
+ 		vacation.setTitle("Vacation");
+-		vacation.setAmount(new BigDecimal(3400));
++		vacation.setAmount(new BigDecimal(YEARLY_VACATION_AMOUNT));
+ 		vacation.setCurrency(Currency.EUR);
+ 		vacation.setPeriod(TimePeriod.YEAR);
+ 
+ 		Saving saving = new Saving();
+-		saving.setAmount(new BigDecimal(1000));
++		saving.setAmount(new BigDecimal(SAVING_PRINCIPAL));
+ 		saving.setCurrency(Currency.EUR);
+-		saving.setInterest(new BigDecimal(3.2));
++		saving.setInterest(new BigDecimal(SAVING_INTEREST));
+ 		saving.setDeposit(true);
+ 		saving.setCapitalization(false);
+ 
+@@ -117,7 +124,7 @@
+ 
+ 		when(ratesService.convert(any(Currency.class),any(Currency.class),any(BigDecimal.class)))
+ 				.then(i -> ((BigDecimal)i.getArgument(2))
+-						.divide(rates.get(i.getArgument(0)), 4, RoundingMode.HALF_UP));
++						.divide(rates.get(i.getArgument(0)), CONVERSION_SCALE, RoundingMode.HALF_UP));
+ 
+ 		when(ratesService.getCurrentRates()).thenReturn(rates);
+ 

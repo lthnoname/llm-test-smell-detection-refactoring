@@ -1,0 +1,12 @@
+--- original
++++ refactored
+@@ -30,7 +30,8 @@
+ 		Vet vet = new Vet();
+ 		vet.setFirstName("Zaphod");
+ 		vet.setLastName("Beeblebrox");
+-		vet.setId(123);
++		final int vetId = 123;
++		vet.setId(vetId);
+ 		@SuppressWarnings("deprecation")
+ 		Vet other = (Vet) SerializationUtils.deserialize(SerializationUtils.serialize(vet));
+ 		assertThat(other.getFirstName()).isEqualTo(vet.getFirstName());

@@ -1,0 +1,70 @@
+--- original
++++ refactored
+@@ -56,13 +56,22 @@
+  */
+ abstract class AbstractClinicServiceTests {
+ 
++    private static final int DAVIS_OWNER_COUNT = 2;
++    private static final int DOUGLAS_SPECIALTY_COUNT = 2;
++    private static final int PET_SEVEN_VISIT_COUNT = 2;
++    private static final int TOTAL_OWNER_COUNT = 10;
++    private static final int OWNER_PAGE_SIZE = 3;
++    private static final int OWNER_PAGE_COUNT = 4;
++    private static final int DAVIS_PAGE_SIZE = 1;
++    private static final int DAVIS_PAGE_COUNT = 2;
++
+     @Autowired
+     protected ClinicService clinicService;
+ 
+     @Test
+     void shouldFindOwnersByLastName() {
+         Collection<Owner> owners = this.clinicService.findOwnerByLastName("Davis");
+-        assertThat(owners.size()).isEqualTo(2);
++        assertThat(owners.size()).isEqualTo(DAVIS_OWNER_COUNT);
+ 
+         owners = this.clinicService.findOwnerByLastName("Daviss");
+         assertThat(owners.isEmpty()).isTrue();
+@@ -172,7 +181,7 @@
+ 
+         Vet vet = EntityUtils.getById(vets, Vet.class, 3);
+         assertThat(vet.getLastName()).isEqualTo("Douglas");
+-        assertThat(vet.getNrOfSpecialties()).isEqualTo(2);
++        assertThat(vet.getNrOfSpecialties()).isEqualTo(DOUGLAS_SPECIALTY_COUNT);
+         assertThat(vet.getSpecialties().get(0).getName()).isEqualTo("dentistry");
+         assertThat(vet.getSpecialties().get(1).getName()).isEqualTo("surgery");
+     }
+@@ -197,7 +206,7 @@
+     @Test
+        void shouldFindVisitsByPetId() throws Exception {
+         Collection<Visit> visits = this.clinicService.findVisitsByPetId(7);
+-        assertThat(visits.size()).isEqualTo(2);
++        assertThat(visits.size()).isEqualTo(PET_SEVEN_VISIT_COUNT);
+         Visit[] visitArr = visits.toArray(new Visit[visits.size()]);
+         assertThat(visitArr[0].getPet()).isNotNull();
+         assertThat(visitArr[0].getDate()).isNotNull();
+@@ -348,9 +357,9 @@
+ 
+     @Test
+     void shouldFindOwnersPage(){
+-        Page<Owner> owners = this.clinicService.findOwners(null, PageRequest.of(0, 3, Sort.by("id")));
+-        assertThat(owners.getTotalElements()).isEqualTo(10);
+-        assertThat(owners.getTotalPages()).isEqualTo(4);
++        Page<Owner> owners = this.clinicService.findOwners(null, PageRequest.of(0, OWNER_PAGE_SIZE, Sort.by("id")));
++        assertThat(owners.getTotalElements()).isEqualTo(TOTAL_OWNER_COUNT);
++        assertThat(owners.getTotalPages()).isEqualTo(OWNER_PAGE_COUNT);
+         assertThat(owners.getContent())
+             .extracting(Owner::getFirstName)
+             .containsExactly("George", "Betty", "Eduardo");
+@@ -358,9 +367,9 @@
+ 
+     @Test
+     void shouldFindOwnersPageByLastName(){
+-        Page<Owner> owners = this.clinicService.findOwners("Davis", PageRequest.of(0, 1, Sort.by("id")));
+-        assertThat(owners.getTotalElements()).isEqualTo(2);
+-        assertThat(owners.getTotalPages()).isEqualTo(2);
++        Page<Owner> owners = this.clinicService.findOwners("Davis", PageRequest.of(0, DAVIS_PAGE_SIZE, Sort.by("id")));
++        assertThat(owners.getTotalElements()).isEqualTo(DAVIS_OWNER_COUNT);
++        assertThat(owners.getTotalPages()).isEqualTo(DAVIS_PAGE_COUNT);
+         assertThat(owners.getContent())
+             .extracting(Owner::getFirstName)
+             .containsExactly("Betty");

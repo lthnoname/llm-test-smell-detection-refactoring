@@ -1,0 +1,34 @@
+--- original
++++ refactored
+@@ -17,6 +17,9 @@
+ import org.junit.jupiter.api.Test;
+ 
+ class ReportWorkbookTests {
++    private static final YearMonth REPORT_MONTH = YearMonth.of(2026, 11);
++    private static final double EXPECTED_PROFIT_AMOUNT = -300.25;
++    private static final long VIEW_EXPIRY_SECONDS = 60;
+     @Test void workbookPreservesVersionAmountsAndFormulaLikeReferencesAsText() throws Exception {
+         var actor = UUID.randomUUID();
+         var cinema = UUID.randomUUID();
+@@ -25,18 +28,18 @@
+         var input = new ProfitReports.Input(UUID.randomUUID(), cinema, "source", 1, "B",
+             new BigDecimal("100.25"), LocalDate.parse("2026-11-09"), "=1+1", actor,
+             OffsetDateTime.parse("2026-11-30T12:00:00Z"));
+-        var report = new ProfitReports.Profit(cinema, YearMonth.of(2026, 11), Map.of("I", new BigDecimal("-300.25")),
++        var report = new ProfitReports.Profit(cinema, REPORT_MONTH, Map.of("I", new BigDecimal("-300.25")),
+             List.of(), List.of(input), List.of(), Map.of(), List.of());
+         var views = mock(ReportViews.class);
+         when(views.retrieve(actor, id)).thenReturn(new ReportViews.Saved(actor, new ReportViews.View<>(id, 1, cutoff, report),
+-            Map.of(cinema, "+Cinema"), cutoff.plusSeconds(60)));
++            Map.of(cinema, "+Cinema"), cutoff.plusSeconds(VIEW_EXPIRY_SECONDS)));
+ 
+         var workbook = new ReportWorkbook(views).export(actor, id);
+         try (var result = new XSSFWorkbook(new ByteArrayInputStream(workbook))) {
+             var summary = result.getSheet("Summary");
+             assertEquals(id.toString(), summary.getRow(0).getCell(1).getStringCellValue());
+             assertEquals(cutoff.toString(), summary.getRow(2).getCell(1).getStringCellValue());
+-            assertEquals(-300.25, summary.getRow(8).getCell(1).getNumericCellValue());
++            assertEquals(EXPECTED_PROFIT_AMOUNT, summary.getRow(8).getCell(1).getNumericCellValue());
+             var reference = result.getSheet("External inputs").getRow(1).getCell(7);
+             assertEquals(CellType.STRING, reference.getCellType());
+             assertEquals("=1+1", reference.getStringCellValue());

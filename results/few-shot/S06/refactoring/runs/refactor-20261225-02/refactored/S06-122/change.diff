@@ -1,0 +1,122 @@
+--- original
++++ refactored
+@@ -75,6 +75,14 @@
+ // @TestPropertySource("/application-postgres.properties")
+ class ClinicServiceTests {
+ 
++	private static final int OWNER_ID = 6;
++	private static final int PET_ID = 7;
++	private static final int SNAKE_TYPE_ID = 4;
++	private static final int PET_TYPE_ID = 2;
++	private static final int VET_ID = 3;
++	private static final int EXPECTED_SPECIALTY_COUNT = 2;
++	private static final int EXPECTED_VISIT_COUNT = 2;
++
+ 	@Autowired
+ 	protected OwnerRepository owners;
+ 
+@@ -150,14 +158,14 @@
+ 
+ 		PetType petType1 = EntityUtils.getById(petTypes, PetType.class, 1);
+ 		assertThat(petType1.getName()).isEqualTo("cat");
+-		PetType petType4 = EntityUtils.getById(petTypes, PetType.class, 4);
++		PetType petType4 = EntityUtils.getById(petTypes, PetType.class, SNAKE_TYPE_ID);
+ 		assertThat(petType4.getName()).isEqualTo("snake");
+ 	}
+ 
+ 	@Test
+ 	@Transactional
+ 	void shouldInsertPetIntoDatabaseAndGenerateId() {
+-		Optional<Owner> optionalOwner = this.owners.findById(6);
++		Optional<Owner> optionalOwner = this.owners.findById(OWNER_ID);
+ 		assertThat(optionalOwner).isPresent();
+ 		Owner owner6 = optionalOwner.get();
+ 
+@@ -166,14 +174,14 @@
+ 		Pet pet = new Pet();
+ 		pet.setName("bowser");
+ 		Collection<PetType> types = this.types.findPetTypes();
+-		pet.setType(EntityUtils.getById(types, PetType.class, 2));
++		pet.setType(EntityUtils.getById(types, PetType.class, PET_TYPE_ID));
+ 		pet.setBirthDate(LocalDate.now());
+ 		owner6.addPet(pet);
+ 		assertThat(owner6.getPets()).hasSize(found + 1);
+ 
+ 		this.owners.save(owner6);
+ 
+-		optionalOwner = this.owners.findById(6);
++		optionalOwner = this.owners.findById(OWNER_ID);
+ 		assertThat(optionalOwner).isPresent();
+ 		owner6 = optionalOwner.get();
+ 		assertThat(owner6.getPets()).hasSize(found + 1);
+@@ -185,21 +193,21 @@
+ 	@Test
+ 	@Transactional
+ 	void shouldUpdatePetName() {
+-		Optional<Owner> optionalOwner = this.owners.findById(6);
++		Optional<Owner> optionalOwner = this.owners.findById(OWNER_ID);
+ 		assertThat(optionalOwner).isPresent();
+ 		Owner owner6 = optionalOwner.get();
+ 
+-		Pet pet7 = owner6.getPet(7);
++		Pet pet7 = owner6.getPet(PET_ID);
+ 		String oldName = pet7.getName();
+ 
+ 		String newName = oldName + "X";
+ 		pet7.setName(newName);
+ 		this.owners.save(owner6);
+ 
+-		optionalOwner = this.owners.findById(6);
++		optionalOwner = this.owners.findById(OWNER_ID);
+ 		assertThat(optionalOwner).isPresent();
+ 		owner6 = optionalOwner.get();
+-		pet7 = owner6.getPet(7);
++		pet7 = owner6.getPet(PET_ID);
+ 		assertThat(pet7.getName()).isEqualTo(newName);
+ 	}
+ 
+@@ -207,9 +215,9 @@
+ 	void shouldFindVets() {
+ 		Collection<Vet> vets = this.vets.findAll();
+ 
+-		Vet vet = EntityUtils.getById(vets, Vet.class, 3);
++		Vet vet = EntityUtils.getById(vets, Vet.class, VET_ID);
+ 		assertThat(vet.getLastName()).isEqualTo("Douglas");
+-		assertThat(vet.getNrOfSpecialties()).isEqualTo(2);
++		assertThat(vet.getNrOfSpecialties()).isEqualTo(EXPECTED_SPECIALTY_COUNT);
+ 		assertThat(vet.getSpecialties().get(0).getName()).isEqualTo("dentistry");
+ 		assertThat(vet.getSpecialties().get(1).getName()).isEqualTo("surgery");
+ 	}
+@@ -217,11 +225,11 @@
+ 	@Test
+ 	@Transactional
+ 	void shouldAddNewVisitForPet() {
+-		Optional<Owner> optionalOwner = this.owners.findById(6);
++		Optional<Owner> optionalOwner = this.owners.findById(OWNER_ID);
+ 		assertThat(optionalOwner).isPresent();
+ 		Owner owner6 = optionalOwner.get();
+ 
+-		Pet pet7 = owner6.getPet(7);
++		Pet pet7 = owner6.getPet(PET_ID);
+ 		int found = pet7.getVisits().size();
+ 		Visit visit = new Visit();
+ 		visit.setDescription("test");
+@@ -236,15 +244,15 @@
+ 
+ 	@Test
+ 	void shouldFindVisitsByPetId() {
+-		Optional<Owner> optionalOwner = this.owners.findById(6);
++		Optional<Owner> optionalOwner = this.owners.findById(OWNER_ID);
+ 		assertThat(optionalOwner).isPresent();
+ 		Owner owner6 = optionalOwner.get();
+ 
+-		Pet pet7 = owner6.getPet(7);
++		Pet pet7 = owner6.getPet(PET_ID);
+ 		Collection<Visit> visits = pet7.getVisits();
+ 
+ 		assertThat(visits) //
+-			.hasSize(2) //
++			.hasSize(EXPECTED_VISIT_COUNT) //
+ 			.element(0)
+ 			.extracting(Visit::getDate)
+ 			.isNotNull();

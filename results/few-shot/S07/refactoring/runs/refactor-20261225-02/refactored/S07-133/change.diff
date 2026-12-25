@@ -1,0 +1,189 @@
+--- original
++++ refactored
+@@ -72,6 +72,20 @@
+ @WebAppConfiguration
+ class OwnerRestControllerV1Tests {
+ 
++    private static final int SECOND_OWNER_ID = 2;
++    private static final int THIRD_OWNER_ID = 3;
++    private static final int FOURTH_OWNER_ID = 4;
++    private static final int DOG_TYPE_ID = 2;
++    private static final int ROSY_PET_ID = 3;
++    private static final int JEWEL_PET_ID = 4;
++    private static final int RABIES_VISIT_ID = 2;
++    private static final int NEUTERED_VISIT_ID = 3;
++    private static final int NEW_ENTITY_BODY_ID = 999;
++    private static final int MISSING_OWNER_ID = 999;
++    private static final int UNKNOWN_OWNER_ID = 1000000;
++    private static final LocalDate UPDATED_PET_BIRTH_DATE = LocalDate.of(2020, 1, 15);
++    private static final LocalDate GHOST_PET_BIRTH_DATE = LocalDate.of(2020, 1, 1);
++
+     @Autowired
+     private OwnerRestControllerV1 ownerRestControllerV1;
+ 
+@@ -105,39 +119,39 @@
+         OwnerDto ownerWithPet = new OwnerDto();
+         owners.add(ownerWithPet.id(1).firstName("George").lastName("Franklin").address("110 W. Liberty St.").city("Madison").telephone("6085551023").addPetsItem(getTestPetWithIdAndName(1, "Rosy")));
+         OwnerDto owner = new OwnerDto();
+-        owners.add(owner.id(2).firstName("Betty").lastName("Davis").address("638 Cardinal Ave.").city("Sun Prairie").telephone("6085551749"));
++        owners.add(owner.id(SECOND_OWNER_ID).firstName("Betty").lastName("Davis").address("638 Cardinal Ave.").city("Sun Prairie").telephone("6085551749"));
+         owner = new OwnerDto();
+-        owners.add(owner.id(3).firstName("Eduardo").lastName("Rodriquez").address("2693 Commerce St.").city("McFarland").telephone("6085558763"));
++        owners.add(owner.id(THIRD_OWNER_ID).firstName("Eduardo").lastName("Rodriquez").address("2693 Commerce St.").city("McFarland").telephone("6085558763"));
+         owner = new OwnerDto();
+-        owners.add(owner.id(4).firstName("Harold").lastName("Davis").address("563 Friendly St.").city("Windsor").telephone("6085553198"));
++        owners.add(owner.id(FOURTH_OWNER_ID).firstName("Harold").lastName("Davis").address("563 Friendly St.").city("Windsor").telephone("6085553198"));
+ 
+         PetTypeDto petType = new PetTypeDto();
+-        petType.id(2)
++        petType.id(DOG_TYPE_ID)
+             .name("dog");
+ 
+         pets = new ArrayList<>();
+         PetDto pet = new PetDto();
+-        pets.add(pet.id(3)
++        pets.add(pet.id(ROSY_PET_ID)
+             .name("Rosy")
+             .birthDate(LocalDate.now())
+             .type(petType));
+ 
+         pet = new PetDto();
+-        pets.add(pet.id(4)
++        pets.add(pet.id(JEWEL_PET_ID)
+             .name("Jewel")
+             .birthDate(LocalDate.now())
+             .type(petType));
+ 
+         visits = new ArrayList<>();
+         VisitDto visit = new VisitDto();
+-        visit.setId(2);
++        visit.setId(RABIES_VISIT_ID);
+         visit.setPetId(pet.getId());
+         visit.setDate(LocalDate.now());
+         visit.setDescription("rabies shot");
+         visits.add(visit);
+ 
+         visit = new VisitDto();
+-        visit.setId(3);
++        visit.setId(NEUTERED_VISIT_ID);
+         visit.setPetId(pet.getId());
+         visit.setDate(LocalDate.now());
+         visit.setDescription("neutered");
+@@ -169,7 +183,7 @@
+     @WithMockUser(roles = "OWNER_ADMIN")
+     void testBlankPetNameShouldReturnBadRequest(String method) throws Exception {
+         given(this.clinicService.findOwnerById(1)).willReturn(ownerMapper.toOwner(owners.get(0)));
+-        given(this.clinicService.findPetById(3)).willReturn(petMapper.toPet(pets.get(0)));
++        given(this.clinicService.findPetById(ROSY_PET_ID)).willReturn(petMapper.toPet(pets.get(0)));
+         PetDto pet = pets.get(0);
+         pet.setName("   ");
+         String path = method.equals("POST") ? "/api/owners/1/pets" : "/api/owners/1/pets/3";
+@@ -199,7 +213,7 @@
+     private PetDto getTestPetWithIdAndName(final int id, final String name) {
+         PetTypeDto petType = new PetTypeDto();
+         PetDto pet = new PetDto();
+-        pet.id(id).name(name).birthDate(LocalDate.now()).type(petType.id(2).name("dog")).addVisitsItem(getTestVisitForPet(1));
++        pet.id(id).name(name).birthDate(LocalDate.now()).type(petType.id(DOG_TYPE_ID).name("dog")).addVisitsItem(getTestVisitForPet(1));
+         return pet;
+     }
+ 
+@@ -223,7 +237,7 @@
+     @Test
+     @WithMockUser(roles = "OWNER_ADMIN")
+     void testGetOwnerNotFound() throws Exception {
+-        given(this.clinicService.findOwnerById(2)).willReturn(null);
++        given(this.clinicService.findOwnerById(SECOND_OWNER_ID)).willReturn(null);
+         this.mockMvc.perform(get("/api/owners/2")
+                 .accept(MediaType.APPLICATION_JSON))
+             .andExpect(status().isNotFound());
+@@ -239,9 +253,9 @@
+                 .accept(MediaType.APPLICATION_JSON))
+             .andExpect(status().isOk())
+             .andExpect(content().contentType("application/json"))
+-            .andExpect(jsonPath("$.[0].id").value(2))
++            .andExpect(jsonPath("$.[0].id").value(SECOND_OWNER_ID))
+             .andExpect(jsonPath("$.[0].firstName").value("Betty"))
+-            .andExpect(jsonPath("$.[1].id").value(4))
++            .andExpect(jsonPath("$.[1].id").value(FOURTH_OWNER_ID))
+             .andExpect(jsonPath("$.[1].firstName").value("Harold"));
+     }
+ 
+@@ -265,9 +279,9 @@
+                 .accept(MediaType.APPLICATION_JSON))
+             .andExpect(status().isOk())
+             .andExpect(content().contentType("application/json"))
+-            .andExpect(jsonPath("$.[0].id").value(2))
++            .andExpect(jsonPath("$.[0].id").value(SECOND_OWNER_ID))
+             .andExpect(jsonPath("$.[0].firstName").value("Betty"))
+-            .andExpect(jsonPath("$.[1].id").value(4))
++            .andExpect(jsonPath("$.[1].id").value(FOURTH_OWNER_ID))
+             .andExpect(jsonPath("$.[1].firstName").value("Harold"));
+     }
+ 
+@@ -394,8 +408,8 @@
+         OwnerDto newOwnerDto = owners.get(0);
+         ObjectMapper mapper = new ObjectMapper();
+         String newOwnerAsJSON = mapper.writeValueAsString(newOwnerDto);
+-        given(this.clinicService.findOwnerById(999)).willReturn(null);
+-        this.mockMvc.perform(delete("/api/owners/999")
++        given(this.clinicService.findOwnerById(MISSING_OWNER_ID)).willReturn(null);
++        this.mockMvc.perform(delete("/api/owners/" + MISSING_OWNER_ID)
+                 .content(newOwnerAsJSON).accept(MediaType.APPLICATION_JSON_VALUE).contentType(MediaType.APPLICATION_JSON_VALUE))
+             .andExpect(status().isNotFound());
+     }
+@@ -406,7 +420,7 @@
+         final Owner owner = ownerMapper.toOwner(owners.get(0));
+         given(this.clinicService.findOwnerById(1)).willReturn(owner);
+         PetDto newPet = pets.get(0);
+-        newPet.setId(999);
++        newPet.setId(NEW_ENTITY_BODY_ID);
+         ObjectMapper mapper = new ObjectMapper();
+         String newPetAsJSON = mapper.writeValueAsString(newPet);
+         System.err.println("--> newPetAsJSON=" + newPetAsJSON);
+@@ -490,8 +504,8 @@
+         newPet.setId(null);
+         ObjectMapper mapper = new ObjectMapper();
+         String newPetAsJSON = mapper.writeValueAsString(newPet);
+-        given(this.clinicService.findOwnerById(1000000)).willReturn(null);
+-        this.mockMvc.perform(post("/api/owners/1000000/pets")
++        given(this.clinicService.findOwnerById(UNKNOWN_OWNER_ID)).willReturn(null);
++        this.mockMvc.perform(post("/api/owners/" + UNKNOWN_OWNER_ID + "/pets")
+                 .content(newPetAsJSON).accept(MediaType.APPLICATION_JSON_VALUE).contentType(MediaType.APPLICATION_JSON_VALUE))
+             .andExpect(status().isNotFound());
+     }
+@@ -600,7 +614,7 @@
+     @WithMockUser(roles = "OWNER_ADMIN")
+     void testCreateVisitSuccess() throws Exception {
+         VisitDto newVisit = visits.get(0);
+-        newVisit.setId(999);
++        newVisit.setId(NEW_ENTITY_BODY_ID);
+         ObjectMapper mapper = new ObjectMapper();
+         String newVisitAsJSON = mapper.writeValueAsString(visitMapper.toVisit(newVisit));
+         System.out.println("newVisitAsJSON " + newVisitAsJSON);
+@@ -628,7 +642,7 @@
+     @WithMockUser(roles = "OWNER_ADMIN")
+     void testGetOwnerPetSuccess() throws Exception {
+         var owner = ownerMapper.toOwner(owners.get(0));
+-        given(this.clinicService.findOwnerById(2)).willReturn(owner);
++        given(this.clinicService.findOwnerById(SECOND_OWNER_ID)).willReturn(owner);
+         var pet = petMapper.toPet(pets.get(0));
+         pet.setOwner(owner);
+         given(this.clinicService.findPetById(1)).willReturn(pet);
+@@ -668,7 +682,7 @@
+         given(this.clinicService.findPetById(petId)).willReturn(petMapper.toPet(pets.get(0)));
+         PetDto updatedPetDto = pets.get(0);
+         updatedPetDto.setName("Rex");
+-        updatedPetDto.setBirthDate(LocalDate.of(2020, 1, 15));
++        updatedPetDto.setBirthDate(UPDATED_PET_BIRTH_DATE);
+         ObjectMapper mapper = new ObjectMapper();
+         String updatedPetAsJSON = mapper.writeValueAsString(updatedPetDto);
+         this.mockMvc.perform(put("/api/owners/" + ownerId + "/pets/" + petId)
+@@ -703,7 +717,7 @@
+         given(this.clinicService.findPetById(petId)).willReturn(null);
+         PetDto petDto = pets.get(0);
+         petDto.setName("Ghost");
+-        petDto.setBirthDate(LocalDate.of(2020, 1, 1));
++        petDto.setBirthDate(GHOST_PET_BIRTH_DATE);
+         ObjectMapper mapper = new ObjectMapper();
+         String updatedPetAsJSON = mapper.writeValueAsString(petDto);
+         this.mockMvc.perform(put("/api/owners/" + ownerId + "/pets/" + petId)

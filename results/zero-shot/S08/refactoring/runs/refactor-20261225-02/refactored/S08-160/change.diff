@@ -1,0 +1,42 @@
+--- original
++++ refactored
+@@ -9,6 +9,7 @@
+ import org.springframework.http.HttpHeaders;
+ import org.springframework.http.MediaType;
+ import org.springframework.test.web.servlet.MockMvc;
++import org.springframework.test.web.servlet.ResultMatcher;
+ import org.springframework.test.web.servlet.MvcResult;
+ 
+ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
+@@ -23,6 +24,16 @@
+ 
+     @Autowired
+     private ObjectMapper objectMapper;
++
++    private static ResultMatcher described(String message, ResultMatcher matcher) {
++        return result -> {
++            try {
++                matcher.match(result);
++            } catch (AssertionError error) {
++                throw new AssertionError(message, error);
++            }
++        };
++    }
+ 
+     @Test
+     void createProduct_withoutToken_isForbidden() throws Exception {
+@@ -42,10 +53,10 @@
+                         .header(HttpHeaders.AUTHORIZATION, "Bearer " + token)
+                         .contentType(MediaType.APPLICATION_JSON)
+                         .content("{}"))
+-                .andExpect(status().isBadRequest())
+-                .andExpect(jsonPath("$.code").value(1))
+-                .andExpect(jsonPath("$.message").value("Validation failed"))
+-                .andExpect(jsonPath("$.data").isMap());
++                .andExpect(described("Validation status", status().isBadRequest()))
++                .andExpect(described("Response code", jsonPath("$.code").value(1)))
++                .andExpect(described("Validation message", jsonPath("$.message").value("Validation failed")))
++                .andExpect(described("Validation error data", jsonPath("$.data").isMap()));
+     }
+ 
+     private String loginAndGetToken(String username, String password) throws Exception {

@@ -1,0 +1,68 @@
+--- original
++++ refactored
+@@ -139,11 +139,12 @@
+ 
+ 	@Test
+ 	void processCreationFormRejectsCityLongerThanColumn() throws Exception {
++		int cityLengthExceedingColumn = 81;
+ 		mockMvc
+ 			.perform(post("/owners/new").param("firstName", "Joe")
+ 				.param("lastName", "Bloggs")
+ 				.param("address", "123 Caramel Street")
+-				.param("city", "C".repeat(81))
++				.param("city", "C".repeat(cityLengthExceedingColumn))
+ 				.param("telephone", "1316761638"))
+ 			.andExpect(status().isOk())
+ 			.andExpect(model().attributeHasErrors("owner"))
+@@ -154,10 +155,11 @@
+ 
+ 	@Test
+ 	void processCreationFormRejectsAddressLongerThanColumn() throws Exception {
++		int addressLengthExceedingColumn = 256;
+ 		mockMvc
+ 			.perform(post("/owners/new").param("firstName", "Joe")
+ 				.param("lastName", "Bloggs")
+-				.param("address", "A".repeat(256))
++				.param("address", "A".repeat(addressLengthExceedingColumn))
+ 				.param("city", "London")
+ 				.param("telephone", "1316761638"))
+ 			.andExpect(status().isOk())
+@@ -184,10 +186,13 @@
+ 
+ 	@Test
+ 	void paginationLinksPreserveLastName() throws Exception {
+-		Pageable page = PageRequest.of(1, 5);
++		int pageSize = 5;
++		int totalOwners = 11;
++		int linksPerDestination = 3;
++		Pageable page = PageRequest.of(1, pageSize);
+ 
+ 		given(this.owners.findByLastNameStartingWith("Franklin", page))
+-			.willReturn(new PageImpl<>(List.of(george()), page, 11));
++			.willReturn(new PageImpl<>(List.of(george()), page, totalOwners));
+ 
+ 		String html = mockMvc.perform(get("/owners").param("page", "2").param("lastName", "Franklin"))
+ 			.andExpect(status().isOk())
+@@ -196,9 +201,9 @@
+ 			.getContentAsString();
+ 
+ 		// Each destination has a numbered link and two navigation arrows.
+-		assertThat(StringUtils.countOccurrencesOf(html, "href=\"/owners?page=1&amp;lastName=Franklin\"")).isEqualTo(3);
+-
+-		assertThat(StringUtils.countOccurrencesOf(html, "href=\"/owners?page=3&amp;lastName=Franklin\"")).isEqualTo(3);
++		assertThat(StringUtils.countOccurrencesOf(html, "href=\"/owners?page=1&amp;lastName=Franklin\"")).isEqualTo(linksPerDestination);
++
++		assertThat(StringUtils.countOccurrencesOf(html, "href=\"/owners?page=3&amp;lastName=Franklin\"")).isEqualTo(linksPerDestination);
+ 	}
+ 
+ 	@Test
+@@ -323,7 +328,8 @@
+ 		int pathOwnerId = 1;
+ 
+ 		Owner owner = new Owner();
+-		owner.setId(2);
++		int mismatchedOwnerId = 2;
++		owner.setId(mismatchedOwnerId);
+ 		owner.setFirstName("John");
+ 		owner.setLastName("Doe");
+ 		owner.setAddress("Center Street");

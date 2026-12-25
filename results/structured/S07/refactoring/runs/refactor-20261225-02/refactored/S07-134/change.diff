@@ -1,0 +1,113 @@
+--- original
++++ refactored
+@@ -75,6 +75,17 @@
+ 
+     private List<PetDto> pets;
+ 
++    private static org.springframework.test.web.servlet.ResultMatcher expectWithMessage(
++            String message, org.springframework.test.web.servlet.ResultMatcher matcher) {
++        return result -> {
++            try {
++                matcher.match(result);
++            } catch (AssertionError error) {
++                throw new AssertionError(message, error);
++            }
++        };
++    }
++
+     @BeforeEach
+     void initPets() {
+         this.mockMvc = MockMvcBuilders.standaloneSetup(petRestControllerV1)
+@@ -112,10 +123,10 @@
+         given(this.clinicService.findPetById(3)).willReturn(petMapper.toPet(pets.get(0)));
+         this.mockMvc.perform(get("/api/pets/3")
+                 .accept(MediaType.APPLICATION_JSON_VALUE))
+-            .andExpect(status().isOk())
+-            .andExpect(content().contentType("application/json"))
+-            .andExpect(jsonPath("$.id").value(3))
+-            .andExpect(jsonPath("$.name").value("Rosy"));
++            .andExpect(expectWithMessage("Pet retrieval status", status().isOk()))
++            .andExpect(expectWithMessage("Pet response content type", content().contentType("application/json")))
++            .andExpect(expectWithMessage("Pet identifier", jsonPath("$.id").value(3)))
++            .andExpect(expectWithMessage("Pet name", jsonPath("$.name").value("Rosy")));
+     }
+ 
+     @Test
+@@ -135,12 +146,12 @@
+ 
+         this.mockMvc.perform(get("/api/pets")
+                 .accept(MediaType.APPLICATION_JSON))
+-            .andExpect(status().isOk())
+-            .andExpect(content().contentType("application/json"))
+-            .andExpect(jsonPath("$.[0].id").value(3))
+-            .andExpect(jsonPath("$.[0].name").value("Rosy"))
+-            .andExpect(jsonPath("$.[1].id").value(4))
+-            .andExpect(jsonPath("$.[1].name").value("Jewel"));
++            .andExpect(expectWithMessage("All pets retrieval status", status().isOk()))
++            .andExpect(expectWithMessage("All pets response content type", content().contentType("application/json")))
++            .andExpect(expectWithMessage("First pet identifier", jsonPath("$.[0].id").value(3)))
++            .andExpect(expectWithMessage("First pet name", jsonPath("$.[0].name").value("Rosy")))
++            .andExpect(expectWithMessage("Second pet identifier", jsonPath("$.[1].id").value(4)))
++            .andExpect(expectWithMessage("Second pet name", jsonPath("$.[1].name").value("Jewel")));
+     }
+ 
+     @Test
+@@ -164,15 +175,15 @@
+         String newPetAsJSON = mapper.writeValueAsString(newPet);
+         this.mockMvc.perform(put("/api/pets/3")
+                 .content(newPetAsJSON).accept(MediaType.APPLICATION_JSON_VALUE).contentType(MediaType.APPLICATION_JSON_VALUE))
+-            .andExpect(content().contentType("application/json"))
+-            .andExpect(status().isNoContent());
++            .andExpect(expectWithMessage("Update response content type", content().contentType("application/json")))
++            .andExpect(expectWithMessage("Update response status", status().isNoContent()));
+ 
+         this.mockMvc.perform(get("/api/pets/3")
+                 .accept(MediaType.APPLICATION_JSON).contentType(MediaType.APPLICATION_JSON_VALUE))
+-            .andExpect(status().isOk())
+-            .andExpect(content().contentType("application/json"))
+-            .andExpect(jsonPath("$.id").value(3))
+-            .andExpect(jsonPath("$.name").value("Rosy I"));
++            .andExpect(expectWithMessage("Updated pet retrieval status", status().isOk()))
++            .andExpect(expectWithMessage("Updated pet response content type", content().contentType("application/json")))
++            .andExpect(expectWithMessage("Updated pet identifier", jsonPath("$.id").value(3)))
++            .andExpect(expectWithMessage("Updated pet name", jsonPath("$.name").value("Rosy I")));
+ 
+     }
+ 
+@@ -209,9 +220,9 @@
+                 .content(newPetAsJSON)
+                 .accept(MediaType.APPLICATION_JSON_VALUE)
+                 .contentType(MediaType.APPLICATION_JSON_VALUE))
+-            .andExpect(status().isBadRequest())
+-            .andExpect(jsonPath("$.title").value("MethodArgumentNotValidException"))
+-            .andExpect(jsonPath("$.schemaValidationErrors[0].field").value("name"));
++            .andExpect(expectWithMessage("Invalid name response status", status().isBadRequest()))
++            .andExpect(expectWithMessage("Invalid name exception title", jsonPath("$.title").value("MethodArgumentNotValidException")))
++            .andExpect(expectWithMessage("Invalid name validation field", jsonPath("$.schemaValidationErrors[0].field").value("name")));
+     }
+ 
+     @Test
+@@ -224,9 +235,9 @@
+ 
+         this.mockMvc.perform(put("/api/pets/3")
+                 .content(newPetAsJSON).accept(MediaType.APPLICATION_JSON_VALUE).contentType(MediaType.APPLICATION_JSON_VALUE))
+-            .andExpect(status().isBadRequest())
+-            .andExpect(jsonPath("$.title").value("MethodArgumentNotValidException"))
+-            .andExpect(jsonPath("$.schemaValidationErrors[0].field").value("birthDate"));
++            .andExpect(expectWithMessage("Missing birth date response status", status().isBadRequest()))
++            .andExpect(expectWithMessage("Missing birth date exception title", jsonPath("$.title").value("MethodArgumentNotValidException")))
++            .andExpect(expectWithMessage("Missing birth date validation field", jsonPath("$.schemaValidationErrors[0].field").value("birthDate")));
+     }
+ 
+     @Test
+@@ -239,8 +250,8 @@
+         this.mockMvc.perform(put("/api/pets/3")
+                 .contentType(MediaType.APPLICATION_JSON)
+                 .content(new ObjectMapper().writeValueAsString(pet)))
+-            .andExpect(status().isBadRequest())
+-            .andExpect(jsonPath("$.schemaValidationErrors[0].field").value("name"));
++            .andExpect(expectWithMessage("Blank name response status", status().isBadRequest()))
++            .andExpect(expectWithMessage("Blank name validation field", jsonPath("$.schemaValidationErrors[0].field").value("name")));
+         verify(this.clinicService, never()).savePet(any());
+     }
+ 

@@ -1,0 +1,47 @@
+--- original
++++ refactored
+@@ -33,11 +33,12 @@
+     void missingAccountReportsNotFoundWithoutIssuingReset() {
+         when(accounts.byEmail(EMAIL)).thenReturn(Optional.empty());
+ 
+-        var error = assertThrows(IdentityException.class, () -> identity.requestPasswordReset(EMAIL));
++        var error = assertThrows(IdentityException.class, () -> identity.requestPasswordReset(EMAIL),
++            "Missing accounts must reject password reset requests");
+ 
+-        assertEquals(404, error.status());
+-        assertEquals("ACCOUNT_NOT_FOUND", error.code());
+-        assertEquals("This account does not exist.", error.getMessage());
++        assertEquals(404, error.status(), "Missing accounts must return 404");
++        assertEquals("ACCOUNT_NOT_FOUND", error.code(), "Missing accounts must report ACCOUNT_NOT_FOUND");
++        assertEquals("This account does not exist.", error.getMessage(), "Missing accounts must explain the error");
+         verifyNoReset();
+     }
+ 
+@@ -46,11 +47,13 @@
+     void inactiveAccountMustContactAdministrator(String status) {
+         when(accounts.byEmail(EMAIL)).thenReturn(Optional.of(account(status)));
+ 
+-        var error = assertThrows(IdentityException.class, () -> identity.requestPasswordReset(EMAIL));
++        var error = assertThrows(IdentityException.class, () -> identity.requestPasswordReset(EMAIL),
++            "Inactive accounts must reject password reset requests");
+ 
+-        assertEquals(403, error.status());
+-        assertEquals("ACCOUNT_UNAVAILABLE", error.code());
+-        assertEquals("This account is not active. Please contact an administrator.", error.getMessage());
++        assertEquals(403, error.status(), "Inactive accounts must return 403");
++        assertEquals("ACCOUNT_UNAVAILABLE", error.code(), "Inactive accounts must report ACCOUNT_UNAVAILABLE");
++        assertEquals("This account is not active. Please contact an administrator.", error.getMessage(),
++            "Inactive accounts must direct the user to an administrator");
+         verifyNoReset();
+     }
+ 
+@@ -145,7 +148,8 @@
+             Instant.EPOCH, Instant.EPOCH);
+         when(accounts.byEmail(EMAIL)).thenReturn(Optional.of(admin));
+         assertEquals("ACCOUNT_UNAVAILABLE", assertThrows(IdentityException.class,
+-            () -> identity.requestPasswordReset(EMAIL)).code());
++            () -> identity.requestPasswordReset(EMAIL), "Inactive admins must reject reset requests").code(),
++            "Inactive admins must report ACCOUNT_UNAVAILABLE");
+         verifyNoReset();
+         prepareReset(admin, EMAIL, Instant.EPOCH.plusSeconds(1800), false);
+         assertInvalidReset();

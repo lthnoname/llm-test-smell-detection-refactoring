@@ -1,0 +1,213 @@
+--- original
++++ refactored
+@@ -18,6 +18,10 @@
+  */
+ class SessionIT extends BaseIT {
+ 
++    private static final int WORK_DURATION_SECONDS = 1500;
++    private static final int SHORT_BREAK_DURATION_SECONDS = 300;
++    private static final int INVALID_DURATION_SECONDS = 30;
++
+     @Test
+     @DisplayName( "starting a session stamps a server side startedAt and no end" )
+     void startsASession() {
+@@ -26,8 +30,8 @@
+ 
+         api( user.getToken() )
+                 .body( """
+-                        { "type": "WORK", "plannedDurationSeconds": 1500 }
+-                        """ )
++                        { "type": "WORK", "plannedDurationSeconds": %d }
++                        """.formatted( WORK_DURATION_SECONDS ) )
+                 .when()
+                 .post( SESSIONS_URL )
+                 .then()
+@@ -52,11 +56,11 @@
+                         .body( """
+                                 {
+                                   "type": "WORK",
+-                                  "plannedDurationSeconds": 1500,
++                                  "plannedDurationSeconds": %d,
+                                   "startedAt": "1999-01-01T00:00:00Z",
+                                   "status": "COMPLETED"
+                                 }
+-                                """ )
++                                """.formatted( WORK_DURATION_SECONDS ) )
+                         .when()
+                         .post( SESSIONS_URL )
+                         .then()
+@@ -75,7 +79,7 @@
+     void completesASession() {
+ 
+         AuthResponse user = registerAndLogIn( "complete" );
+-        long sessionId = startSession( user.getToken(), "WORK", 1500 );
++        long sessionId = startSession( user.getToken(), "WORK", WORK_DURATION_SECONDS );
+ 
+         api( user.getToken() )
+                 .when()
+@@ -93,7 +97,7 @@
+     void abandonsASession() {
+ 
+         AuthResponse user = registerAndLogIn( "abandon" );
+-        long sessionId = startSession( user.getToken(), "WORK", 1500 );
++        long sessionId = startSession( user.getToken(), "WORK", WORK_DURATION_SECONDS );
+ 
+         api( user.getToken() )
+                 .when()
+@@ -109,12 +113,12 @@
+     void refusesTwoActiveSessions() {
+ 
+         AuthResponse user = registerAndLogIn( "twotimers" );
+-        startSession( user.getToken(), "WORK", 1500 );
++        startSession( user.getToken(), "WORK", WORK_DURATION_SECONDS );
+ 
+         api( user.getToken() )
+                 .body( """
+-                        { "type": "WORK", "plannedDurationSeconds": 1500 }
+-                        """ )
++                        { "type": "WORK", "plannedDurationSeconds": %d }
++                        """.formatted( WORK_DURATION_SECONDS ) )
+                 .when()
+                 .post( SESSIONS_URL )
+                 .then()
+@@ -127,7 +131,7 @@
+     void refusesToCompleteTwice() {
+ 
+         AuthResponse user = registerAndLogIn( "twice" );
+-        long sessionId = startSession( user.getToken(), "WORK", 1500 );
++        long sessionId = startSession( user.getToken(), "WORK", WORK_DURATION_SECONDS );
+ 
+         api( user.getToken() ).when().post( SESSIONS_URL + "/" + sessionId + "/complete" )
+                 .then().statusCode( 200 );
+@@ -145,8 +149,8 @@
+ 
+         api( user.getToken() )
+                 .body( """
+-                        { "type": "WORK", "plannedDurationSeconds": 30 }
+-                        """ )
++                        { "type": "WORK", "plannedDurationSeconds": %d }
++                        """.formatted( INVALID_DURATION_SECONDS ) )
+                 .when()
+                 .post( SESSIONS_URL )
+                 .then()
+@@ -165,8 +169,8 @@
+ 
+         api( user.getToken() )
+                 .body( """
+-                        { "type": "NAPPING", "plannedDurationSeconds": 1500 }
+-                        """ )
++                        { "type": "NAPPING", "plannedDurationSeconds": %d }
++                        """.formatted( WORK_DURATION_SECONDS ) )
+                 .when()
+                 .post( SESSIONS_URL )
+                 .then()
+@@ -182,7 +186,7 @@
+ 
+         api( user.getToken() ).when().get( ACTIVE_SESSION_URL ).then().statusCode( 204 );
+ 
+-        long sessionId = startSession( user.getToken(), "WORK", 1500 );
++        long sessionId = startSession( user.getToken(), "WORK", WORK_DURATION_SECONDS );
+ 
+         api( user.getToken() )
+                 .when()
+@@ -205,13 +209,13 @@
+         AuthResponse mine = registerAndLogIn( "mine" );
+         AuthResponse theirs = registerAndLogIn( "theirs" );
+ 
+-        long firstSession = startSession( mine.getToken(), "WORK", 1500 );
++        long firstSession = startSession( mine.getToken(), "WORK", WORK_DURATION_SECONDS );
+         api( mine.getToken() ).when().post( SESSIONS_URL + "/" + firstSession + "/complete" )
+                 .then().statusCode( 200 );
+ 
+-        long secondSession = startSession( mine.getToken(), "SHORT_BREAK", 300 );
+-
+-        startSession( theirs.getToken(), "WORK", 1500 );
++        long secondSession = startSession( mine.getToken(), "SHORT_BREAK", SHORT_BREAK_DURATION_SECONDS );
++
++        startSession( theirs.getToken(), "WORK", WORK_DURATION_SECONDS );
+ 
+         api( mine.getToken() )
+                 .when()
+@@ -231,7 +235,7 @@
+         AuthResponse owner = registerAndLogIn( "owner" );
+         AuthResponse intruder = registerAndLogIn( "intruder" );
+ 
+-        long sessionId = startSession( owner.getToken(), "WORK", 1500 );
++        long sessionId = startSession( owner.getToken(), "WORK", WORK_DURATION_SECONDS );
+ 
+         api( intruder.getToken() )
+                 .when()
+@@ -254,7 +258,7 @@
+     void pausesASession() {
+ 
+         AuthResponse user = registerAndLogIn( "pause" );
+-        long sessionId = startSession( user.getToken(), "WORK", 1500 );
++        long sessionId = startSession( user.getToken(), "WORK", WORK_DURATION_SECONDS );
+ 
+         api( user.getToken() )
+                 .when()
+@@ -277,7 +281,7 @@
+     void aPausedSessionStillHoldsTheSlot() {
+ 
+         AuthResponse user = registerAndLogIn( "pausedslot" );
+-        long sessionId = startSession( user.getToken(), "WORK", 1500 );
++        long sessionId = startSession( user.getToken(), "WORK", WORK_DURATION_SECONDS );
+ 
+         api( user.getToken() )
+                 .when()
+@@ -295,8 +299,8 @@
+ 
+         api( user.getToken() )
+                 .body( """
+-                        { "type": "WORK", "plannedDurationSeconds": 1500 }
+-                        """ )
++                        { "type": "WORK", "plannedDurationSeconds": %d }
++                        """.formatted( WORK_DURATION_SECONDS ) )
+                 .when()
+                 .post( SESSIONS_URL )
+                 .then()
+@@ -310,7 +314,7 @@
+     void resumesAPausedSession() {
+ 
+         AuthResponse user = registerAndLogIn( "resume" );
+-        long sessionId = startSession( user.getToken(), "WORK", 1500 );
++        long sessionId = startSession( user.getToken(), "WORK", WORK_DURATION_SECONDS );
+ 
+         api( user.getToken() )
+                 .when()
+@@ -334,7 +338,7 @@
+     void completesStraightFromAPause() {
+ 
+         AuthResponse user = registerAndLogIn( "pausecomplete" );
+-        long sessionId = startSession( user.getToken(), "WORK", 1500 );
++        long sessionId = startSession( user.getToken(), "WORK", WORK_DURATION_SECONDS );
+ 
+         api( user.getToken() )
+                 .when()
+@@ -361,7 +365,7 @@
+     void refusesNonsensicalTransitions() {
+ 
+         AuthResponse user = registerAndLogIn( "pausetwice" );
+-        long sessionId = startSession( user.getToken(), "WORK", 1500 );
++        long sessionId = startSession( user.getToken(), "WORK", WORK_DURATION_SECONDS );
+ 
+         api( user.getToken() )
+                 .when()
+@@ -390,7 +394,7 @@
+     void refusesToPauseAFinishedSession() {
+ 
+         AuthResponse user = registerAndLogIn( "pausefinished" );
+-        long sessionId = startSession( user.getToken(), "WORK", 1500 );
++        long sessionId = startSession( user.getToken(), "WORK", WORK_DURATION_SECONDS );
+ 
+         api( user.getToken() )
+                 .when()
+@@ -413,7 +417,7 @@
+         AuthResponse owner = registerAndLogIn( "pauseowner" );
+         AuthResponse stranger = registerAndLogIn( "pausestranger" );
+ 
+-        long sessionId = startSession( owner.getToken(), "WORK", 1500 );
++        long sessionId = startSession( owner.getToken(), "WORK", WORK_DURATION_SECONDS );
+ 
+         api( stranger.getToken() )
+                 .when()

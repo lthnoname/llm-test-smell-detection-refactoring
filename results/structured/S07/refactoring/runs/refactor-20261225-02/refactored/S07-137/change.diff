@@ -1,0 +1,33 @@
+--- original
++++ refactored
+@@ -110,18 +110,26 @@
+         given(this.clinicService.findPetTypeById(1)).willReturn(petTypes.get(0));
+         PetType petType = petTypes.get(0);
+         petType.setName("   ");
+-        String path = method.equals("POST") ? "/api/pettypes" : "/api/pettypes/1";
++        String path = petTypePath(method);
+ 
+         this.mockMvc.perform(request(HttpMethod.valueOf(method), path)
+             .contentType(MediaType.APPLICATION_JSON)
+             .content(new ObjectMapper().writeValueAsString(
+-                method.equals("POST")
+-                    ? petTypeMapper.toPetTypeFieldsDto(petType)
+-                    : petTypeMapper.toPetTypeDto(petType))))
++                petTypeRequestBody(method, petType))))
+         .andExpect(status().isBadRequest())
+         .andExpect(jsonPath("$.schemaValidationErrors[0].field").value("name"));
+         verify(this.clinicService, never()).savePetType(any());
+     }
++    private String petTypePath(String method) {
++        return method.equals("POST") ? "/api/pettypes" : "/api/pettypes/1";
++    }
++
++    private Object petTypeRequestBody(String method, PetType petType) {
++        return method.equals("POST")
++            ? petTypeMapper.toPetTypeFieldsDto(petType)
++            : petTypeMapper.toPetTypeDto(petType);
++    }
++
+     private ResultActions postPetType(PetType newPetType) throws Exception {
+         ObjectMapper mapper = new ObjectMapper();
+         String newPetTypeAsJSON = mapper.writeValueAsString(petTypeMapper.toPetTypeFieldsDto(newPetType));

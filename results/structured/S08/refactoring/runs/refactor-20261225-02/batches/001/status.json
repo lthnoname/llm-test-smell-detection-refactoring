@@ -1,0 +1,18 @@
+{
+  "status": "complete",
+  "strategy": "structured",
+  "project": "S08",
+  "run_id": "refactor-20261225-02",
+  "model": "gpt-6-luna",
+  "reasoning_effort": "high",
+  "attempt": 1,
+  "prompt_sha256": "a5ab533369a8c68eebf76e78c0005bcf54a7055ab808e95d858acf1d341a6143",
+  "case_ids": [
+    "S08-155",
+    "S08-156",
+    "S08-157",
+    "S08-158",
+    "S08-159",
+    "S08-160"
+  ]
+}

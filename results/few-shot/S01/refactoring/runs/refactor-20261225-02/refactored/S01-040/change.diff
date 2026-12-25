@@ -1,0 +1,20 @@
+--- original
++++ refactored
+@@ -121,11 +121,12 @@
+ 
+     @Test
+     void missingCredentialsOrSenderDoesNotContactProvider() {
+-        for (var config : new String[][] {{"", "cinema@example.test"}, {"test-key", ""}}) {
+-            var mail = new ResendIdentityMail(config[0], config[1], baseUrl, "http://localhost:5173");
+-            assertThrows(IdentityMail.DeliveryUnavailable.class,
+-                () -> mail.verification("customer@example.test", "012345"));
+-        }
++        var missingKey = new ResendIdentityMail("", "cinema@example.test", baseUrl, "http://localhost:5173");
++        assertThrows(IdentityMail.DeliveryUnavailable.class,
++            () -> missingKey.verification("customer@example.test", "012345"));
++        var missingSender = new ResendIdentityMail("test-key", "", baseUrl, "http://localhost:5173");
++        assertThrows(IdentityMail.DeliveryUnavailable.class,
++            () -> missingSender.verification("customer@example.test", "012345"));
+         assertEquals(0, requests.get());
+     }
+ 

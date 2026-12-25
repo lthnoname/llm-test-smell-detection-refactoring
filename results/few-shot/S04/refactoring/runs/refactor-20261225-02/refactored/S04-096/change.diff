@@ -1,0 +1,13 @@
+--- original
++++ refactored
+@@ -57,8 +57,8 @@
+         .get("/profiles/{username}", profileData.getUsername())
+         .prettyPeek()
+         .then()
+-        .statusCode(200)
+-        .body("profile.username", equalTo(profileData.getUsername()));
++        .statusCode(org.hamcrest.core.DescribedAs.describedAs("Profile response status", equalTo(200)))
++        .body("profile.username", org.hamcrest.core.DescribedAs.describedAs("Profile username", equalTo(profileData.getUsername())));
+   }
+ 
+   @Test

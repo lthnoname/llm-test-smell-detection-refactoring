@@ -1,0 +1,73 @@
+--- original
++++ refactored
+@@ -350,7 +350,11 @@
+     @Test void codeFailuresCommitAndLockOutAndExpiredCodesDoNotActivate() {
+         UUID challenge = register();
+         String wrong = "000000".equals(sentCode) ? "111111" : "000000";
+-        for (int i = 0; i < 5; i++) assertThrows(RuntimeException.class, () -> identity.verify(challenge, wrong));
++        assertThrows(RuntimeException.class, () -> identity.verify(challenge, wrong));
++        assertThrows(RuntimeException.class, () -> identity.verify(challenge, wrong));
++        assertThrows(RuntimeException.class, () -> identity.verify(challenge, wrong));
++        assertThrows(RuntimeException.class, () -> identity.verify(challenge, wrong));
++        assertThrows(RuntimeException.class, () -> identity.verify(challenge, wrong));
+         assertEquals(5, jdbc.queryForObject("select failed_attempts from movie_app.email_verifications", Integer.class));
+         assertThrows(RuntimeException.class, () -> identity.verify(challenge, sentCode));
+         assertEquals("PENDING_VERIFICATION", jdbc.queryForObject("select status from movie_app.users", String.class));
+@@ -430,14 +434,19 @@
+     }
+ 
+     @ParameterizedTest
+-    @ValueSource(strings = {"audience", "issuer", "signature", "nonce"})
+-    void invalidIdTokensNeverProvisionCustomer(String invalid) throws Exception {
++    @org.junit.jupiter.params.provider.CsvSource({
++        "wrong-client, https://accounts.google.com, false, false",
++        "test-client, https://evil.example, false, false",
++        "test-client, https://accounts.google.com, true, false",
++        "test-client, https://accounts.google.com, false, true"
++    })
++    void invalidIdTokensNeverProvisionCustomer(String tokenAudience, String tokenIssuer, boolean invalidSignature, boolean invalidNonce) throws Exception {
+         var start = startGoogle(null, "login", "/");
+         var params = query(start.getResponse().getRedirectedUrl());
+-        nonce = "nonce".equals(invalid) ? "wrong-nonce" : params.get("nonce");
+-        if ("audience".equals(invalid)) audience = "wrong-client";
+-        if ("issuer".equals(invalid)) issuer = "https://evil.example";
+-        if ("signature".equals(invalid)) wrongSignature = true;
++        nonce = Map.of(false, params.get("nonce"), true, "wrong-nonce").get(invalidNonce);
++        audience = tokenAudience;
++        issuer = tokenIssuer;
++        wrongSignature = invalidSignature;
+         mvc.perform(get("/login/oauth2/code/google").session((MockHttpSession) start.getRequest().getSession())
+             .param("code", "test-code").param("state", params.get("state")))
+             .andExpect(status().is3xxRedirection()).andExpect(redirectedUrl("http://localhost:5173/login?oauthError=GOOGLE_LOGIN_FAILED"));
+@@ -478,7 +487,9 @@
+         jdbc.update("update movie_app.users set role='CINEMA_STAFF'");
+         var login = postJson("login", Map.of("email", email, "password", "Password123"), null);
+         assertEquals("CINEMA_STAFF", body(login).get("user").get("role").asText());
+-        mvc.perform(get("/api/v1/admin/movies").session((MockHttpSession) login.getRequest().getSession())).andExpect(status().isForbidden());
++        var staffSession = (MockHttpSession) login.getRequest().getSession();
++        assertEquals(403, postJson("profile", Map.of("fullName", "  Updated team member  ", "phone", "+84 901234567"), staffSession).getResponse().getStatus());
++        mvc.perform(get("/api/v1/admin/movies").session(staffSession)).andExpect(status().isForbidden());
+         mvc.perform(get("/api/v1/identity/me").session(session)).andExpect(status().isUnauthorized());
+     }
+ 
+@@ -531,8 +542,9 @@
+             int firstStatus = responses.get(0).get();
+             int secondStatus = responses.get(1).get();
+             assertEquals(List.of(200, 401), Stream.of(firstStatus, secondStatus).sorted().toList());
+-            identity.authenticate(email, firstStatus == 200 ? "First123" : "Second123");
+-            assertThrows(RuntimeException.class, () -> identity.authenticate(email, firstStatus == 200 ? "Second123" : "First123"));
++            var passwordsByStatus = Map.of(firstStatus, "First123", secondStatus, "Second123");
++            identity.authenticate(email, passwordsByStatus.get(200));
++            assertThrows(RuntimeException.class, () -> identity.authenticate(email, passwordsByStatus.get(401)));
+         }
+     }
+ 
+@@ -622,8 +634,6 @@
+         assertNull(jdbc.queryForObject("select phone from movie_app.users", String.class));
+         mvc.perform(post("/api/v1/identity/profile").session(session).contentType("application/json")
+             .content("{\"fullName\":\"Forged\"}")).andExpect(status().isForbidden());
+-        if ("CINEMA_STAFF".equals(role))
+-            mvc.perform(get("/api/v1/admin/movies").session(session)).andExpect(status().isForbidden());
+         mvc.perform(get("/api/v1/tickets/mine").session(session)).andExpect(status().isForbidden());
+     }
+ 

@@ -1,0 +1,39 @@
+--- original
++++ refactored
+@@ -32,10 +32,10 @@
+     void confirmationUsesStrictServerExpiry(long second) {
+         when(accounts.now()).thenReturn(created.plusSeconds(second));
+         if (second < 600) {
+-            assertEquals("new@example.test", service.confirm(actor, UUID.randomUUID(), challenge, "123456").email());
++            assertEquals("new@example.test", service.confirm(actor, UUID.randomUUID(), challenge, "123456").email(), "Confirmation before expiry must update the email");
+             verify(repository).complete(any(), eq(created.plusSeconds(second)));
+         } else {
+-            assertEquals("EXPIRED_VERIFICATION_CODE", assertThrows(IdentityException.class, () -> service.confirm(actor, UUID.randomUUID(), challenge, "123456")).code());
++            assertEquals("EXPIRED_VERIFICATION_CODE", assertThrows(IdentityException.class, () -> service.confirm(actor, UUID.randomUUID(), challenge, "123456")).code(), "Confirmation at or after expiry must report an expired code");
+             verify(repository, never()).complete(any(), any());
+         }
+     }
+@@ -43,19 +43,19 @@
+     void resendUsesInclusiveSixtySecondBoundary(long second) {
+         when(accounts.now()).thenReturn(created.plusSeconds(second));
+         if (second < 60) {
+-            assertEquals(429, assertThrows(IdentityException.class, () -> service.resend(actor, UUID.randomUUID(), challenge)).status());
++            assertEquals(429, assertThrows(IdentityException.class, () -> service.resend(actor, UUID.randomUUID(), challenge)).status(), "Resending before the cooldown ends must be rate limited");
+             verifyNoInteractions(mail);
+         } else {
+             var result = service.resend(actor, UUID.randomUUID(), challenge);
+-            assertEquals(created.plusSeconds(second + 600), result.expiresAt());
++            assertEquals(created.plusSeconds(second + 600), result.expiresAt(), "Resending after the cooldown must set the expected expiry");
+             verify(mail).verification(eq("new@example.test"), matches("[0-9]{6}"));
+         }
+     }
+     @ParameterizedTest @ValueSource(strings = {"ADMIN", "CINEMA_STAFF"})
+     void roleChecksAlsoProtectConfirmAndResend(String role) {
+         when(accounts.byId(actor)).thenReturn(Optional.of(new Account(actor, "old@example.test", "hash", "Provisioned", role, "ACTIVE", created, created)));
+-        assertEquals(403, assertThrows(IdentityException.class, () -> service.confirm(actor, UUID.randomUUID(), challenge, "123456")).status());
+-        assertEquals(403, assertThrows(IdentityException.class, () -> service.resend(actor, UUID.randomUUID(), challenge)).status());
++        assertEquals(403, assertThrows(IdentityException.class, () -> service.confirm(actor, UUID.randomUUID(), challenge, "123456")).status(), "Provisioned roles must be forbidden from confirming an email change");
++        assertEquals(403, assertThrows(IdentityException.class, () -> service.resend(actor, UUID.randomUUID(), challenge)).status(), "Provisioned roles must be forbidden from resending an email change code");
+         verify(repository, never()).complete(any(), any());
+         verify(repository, never()).issue(any(), any(), any(), any(), any());
+         verifyNoInteractions(mail);

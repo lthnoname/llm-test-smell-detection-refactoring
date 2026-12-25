@@ -1,0 +1,72 @@
+--- original
++++ refactored
+@@ -24,13 +24,25 @@
+ class ReadingTimeTrackerTest {
+ 
+     private static final Instant T0 = Instant.parse( "2026-09-10T09:00:00Z" );
++    private static final int WORDS_PER_MINUTE = 200;
++    private static final double REQUIRED_READING_FRACTION = 0.5;
++    private static final int REQUIRED_SCROLL_PERCENT = 90;
++    private static final int MINIMUM_READING_SECONDS = 10;
++    private static final int HEARTBEAT_INTERVAL_SECONDS = 15;
++    private static final int HEARTBEAT_GRACE_SECONDS = 10;
++    private static final int ENGAGEMENT_INTERVAL_SECONDS = 90;
++    private static final int ENGAGEMENT_TIMEOUT_SECONDS = 30;
++    private static final int POST_WORD_COUNT = 400;
+ 
+     /**
+      * 200 words a minute, so a 400 word post is estimated at 120 seconds and counts as read after
+      * half of that: 60 seconds. One heartbeat gap is worth at most 15 + 10 = 25 seconds. A check is
+      * issued after 90 seconds of reading and must be answered within 30.
+      */
+-    private static final ReadingRules RULES = new ReadingRules( 200, 0.5, 90, 10, 15, 10, 90, 30 );
++    private static final ReadingRules RULES = new ReadingRules(
++            WORDS_PER_MINUTE, REQUIRED_READING_FRACTION, REQUIRED_SCROLL_PERCENT,
++            MINIMUM_READING_SECONDS, HEARTBEAT_INTERVAL_SECONDS, HEARTBEAT_GRACE_SECONDS,
++            ENGAGEMENT_INTERVAL_SECONDS, ENGAGEMENT_TIMEOUT_SECONDS );
+ 
+     private ReadingTimeTracker tracker;
+     private ReadingSession session;
+@@ -41,7 +53,7 @@
+         tracker = new ReadingTimeTrackerImpl( RULES );
+ 
+         session = ReadingSession.builder()
+-                .post( BlogPost.builder().id( 1L ).wordCount( 400 ).build() )
++                .post( BlogPost.builder().id( 1L ).wordCount( POST_WORD_COUNT ).build() )
+                 .lastHeartbeatAt( T0 )
+                 .build();
+     }
+@@ -56,7 +68,7 @@
+     /** Heartbeats every 15 seconds from `fromSecond` up to and including `toSecond`. */
+     private void readSteadily( long fromSecond, long toSecond, int scrollPercent ) {
+ 
+-        for ( long second = fromSecond; second <= toSecond; second += 15 ) {
++        for ( long second = fromSecond; second <= toSecond; second += HEARTBEAT_INTERVAL_SECONDS ) {
+ 
+             tracker.recordHeartbeat( session, scrollPercent, at( second ) );
+         }
+@@ -186,7 +198,7 @@
+ 
+         assertThat( session.hasPendingEngagementCheck() ).isTrue();
+         assertThat( session.getEngagementCheckIssuedAt() ).isEqualTo( at( 90 ) );
+-        assertThat( tracker.engagementCheckSecondsRemaining( session, at( 90 ) ) ).isEqualTo( 30 );
++        assertThat( tracker.engagementCheckSecondsRemaining( session, at( 90 ) ) ).isEqualTo( ENGAGEMENT_TIMEOUT_SECONDS );
+     }
+ 
+ 
+@@ -293,12 +305,12 @@
+     @DisplayName( "the reading estimates follow the configured speed" )
+     void estimates() {
+ 
+-        assertThat( RULES.estimatedReadingMinutes( 400 ) ).isEqualTo( 2 );
++        assertThat( RULES.estimatedReadingMinutes( POST_WORD_COUNT ) ).isEqualTo( 2 );
+         assertThat( RULES.estimatedReadingMinutes( 401 ) ).isEqualTo( 3 );
+         assertThat( RULES.estimatedReadingMinutes( 1 ) ).isEqualTo( 1 );
+-        assertThat( RULES.secondsRequiredToComplete( 400 ) ).isEqualTo( 60 );
++        assertThat( RULES.secondsRequiredToComplete( POST_WORD_COUNT ) ).isEqualTo( 60 );
+         // A very short post still needs the configured minimum.
+-        assertThat( RULES.secondsRequiredToComplete( 10 ) ).isEqualTo( 10 );
++        assertThat( RULES.secondsRequiredToComplete( MINIMUM_READING_SECONDS ) ).isEqualTo( 10 );
+         assertThat( RULES.maximumWordCountFor( 3 ) ).isEqualTo( 600 );
+     }
+ }

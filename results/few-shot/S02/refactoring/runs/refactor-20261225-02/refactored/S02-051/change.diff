@@ -1,0 +1,17 @@
+--- original
++++ refactored
+@@ -31,10 +31,10 @@
+ 		repository.save(stub);
+ 
+ 		Account found = repository.findByName(stub.getName());
+-		assertEquals(stub.getLastSeen(), found.getLastSeen());
+-		assertEquals(stub.getNote(), found.getNote());
+-		assertEquals(stub.getIncomes().size(), found.getIncomes().size());
+-		assertEquals(stub.getExpenses().size(), found.getExpenses().size());
++		assertEquals("Last seen must match", stub.getLastSeen(), found.getLastSeen());
++		assertEquals("Note must match", stub.getNote(), found.getNote());
++		assertEquals("Income count must match", stub.getIncomes().size(), found.getIncomes().size());
++		assertEquals("Expense count must match", stub.getExpenses().size(), found.getExpenses().size());
+ 	}
+ 
+ 	private Account getStubAccount() {

@@ -1,0 +1,42 @@
+--- original
++++ refactored
+@@ -75,28 +75,34 @@
+ 		 * Given
+ 		 */
+ 
++		final BigDecimal salaryAmount = new BigDecimal(9100);
++		final BigDecimal groceryAmount = new BigDecimal(500);
++		final BigDecimal vacationAmount = new BigDecimal(3400);
++		final BigDecimal savingAmount = new BigDecimal(1000);
++		final BigDecimal savingInterest = new BigDecimal(3.2);
++
+ 		Item salary = new Item();
+ 		salary.setTitle("Salary");
+-		salary.setAmount(new BigDecimal(9100));
++		salary.setAmount(salaryAmount);
+ 		salary.setCurrency(Currency.USD);
+ 		salary.setPeriod(TimePeriod.MONTH);
+ 
+ 		Item grocery = new Item();
+ 		grocery.setTitle("Grocery");
+-		grocery.setAmount(new BigDecimal(500));
++		grocery.setAmount(groceryAmount);
+ 		grocery.setCurrency(Currency.RUB);
+ 		grocery.setPeriod(TimePeriod.DAY);
+ 
+ 		Item vacation = new Item();
+ 		vacation.setTitle("Vacation");
+-		vacation.setAmount(new BigDecimal(3400));
++		vacation.setAmount(vacationAmount);
+ 		vacation.setCurrency(Currency.EUR);
+ 		vacation.setPeriod(TimePeriod.YEAR);
+ 
+ 		Saving saving = new Saving();
+-		saving.setAmount(new BigDecimal(1000));
++		saving.setAmount(savingAmount);
+ 		saving.setCurrency(Currency.EUR);
+-		saving.setInterest(new BigDecimal(3.2));
++		saving.setInterest(savingInterest);
+ 		saving.setDeposit(true);
+ 		saving.setCapitalization(false);
+ 

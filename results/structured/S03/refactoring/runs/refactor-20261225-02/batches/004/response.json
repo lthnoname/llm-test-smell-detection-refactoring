@@ -1,0 +1,107 @@
+{
+  "cases": [
+    {
+      "case_id": "S03-075",
+      "status": "refactored",
+      "edits": [
+        {
+          "old_text": "class SessionIT extends BaseIT {\n",
+          "new_text": "class SessionIT extends BaseIT {\n\n    private static final int WORK_DURATION_SECONDS = 1500;\n    private static final int SHORT_BREAK_DURATION_SECONDS = 300;\n",
+          "replace_all": false
+        },
+        {
+          "old_text": "\"WORK\", 1500",
+          "new_text": "\"WORK\", WORK_DURATION_SECONDS",
+          "replace_all": true
+        },
+        {
+          "old_text": "\"SHORT_BREAK\", 300",
+          "new_text": "\"SHORT_BREAK\", SHORT_BREAK_DURATION_SECONDS",
+          "replace_all": true
+        }
+      ]
+    ,
+    "summary": "Named the session duration arguments. JSON text blocks, HTTP statuses and other excluded literals remain unchanged."
+  },
+    {
+      "case_id": "S03-076",
+      "status": "refactored",
+      "edits": [
+        {
+          "old_text": "assertThat( calculator.calculate( Set.of(), TODAY ) ).isEqualTo( Streaks.none() );",
+          "new_text": "assertThat( calculator.calculate( Set.of(), TODAY ) ).as( \"empty active days\" ).isEqualTo( Streaks.none() );",
+          "replace_all": false
+        },
+        {
+          "old_text": "assertThat( calculator.calculate( null, TODAY ) ).isEqualTo( Streaks.none() );",
+          "new_text": "assertThat( calculator.calculate( null, TODAY ) ).as( \"null active days\" ).isEqualTo( Streaks.none() );",
+          "replace_all": false
+        },
+        {
+          "old_text": "assertThat( streaks.currentDays() )",
+          "new_text": "assertThat( streaks.currentDays() ).as( \"current streak days\" )",
+          "replace_all": true
+        },
+        {
+          "old_text": "assertThat( streaks.longestDays() )",
+          "new_text": "assertThat( streaks.longestDays() ).as( \"longest streak days\" )",
+          "replace_all": true
+        }
+      ]
+    ,
+    "summary": "Added diagnostic descriptions to distinguish assertion failures while preserving all checks."
+  },
+    {
+      "case_id": "S03-077",
+      "status": "refactored",
+      "edits": [
+        {
+          "old_text": "    private static final LocalDate TODAY = LocalDate.of( 2026, 9, 8 );",
+          "new_text": "    private static final int TWO_DAYS_AGO = 2;\n    private static final int THREE_DAYS_AGO = 3;\n    private static final int EARLIER_RUN_START_DAYS_AGO = 10;\n    private static final int TWO_DAY_STREAK = 2;\n    private static final int THREE_DAY_STREAK = 3;\n    private static final int FOUR_DAY_STREAK = 4;\n\n    private static final LocalDate TODAY = LocalDate.of( 2026, 9, 8 );",
+          "replace_all": false
+        },
+        {
+          "old_text": "TODAY.minusDays( 2 )",
+          "new_text": "TODAY.minusDays( TWO_DAYS_AGO )",
+          "replace_all": true
+        },
+        {
+          "old_text": "TODAY.minusDays( 3 )",
+          "new_text": "TODAY.minusDays( THREE_DAYS_AGO )",
+          "replace_all": true
+        },
+        {
+          "old_text": "        List<LocalDate> days = List.of(\n                TODAY.minusDays( 10 ),\n                TODAY.minusDays( 9 ),\n                TODAY.minusDays( 8 ),\n                TODAY.minusDays( 7 ),",
+          "new_text": "        LocalDate earlierRunStart = TODAY.minusDays( EARLIER_RUN_START_DAYS_AGO );\n        List<LocalDate> days = List.of(\n                earlierRunStart,\n                earlierRunStart.plusDays( 1 ),\n                earlierRunStart.plusDays( 2 ),\n                earlierRunStart.plusDays( 3 ),",
+          "replace_all": false
+        },
+        {
+          "old_text": "earlierRunStart.plusDays( 2 )",
+          "new_text": "earlierRunStart.plusDays( 1 ).plusDays( 1 )",
+          "replace_all": false
+        },
+        {
+          "old_text": "earlierRunStart.plusDays( 3 )",
+          "new_text": "earlierRunStart.plusDays( 1 ).plusDays( 1 ).plusDays( 1 )",
+          "replace_all": false
+        },
+        {
+          "old_text": ".isEqualTo( 2 )",
+          "new_text": ".isEqualTo( TWO_DAY_STREAK )",
+          "replace_all": true
+        },
+        {
+          "old_text": ".isEqualTo( 3 )",
+          "new_text": ".isEqualTo( THREE_DAY_STREAK )",
+          "replace_all": true
+        },
+        {
+          "old_text": ".isEqualTo( 4 )",
+          "new_text": ".isEqualTo( FOUR_DAY_STREAK )",
+          "replace_all": true
+        }
+      ],
+      "summary": "Named streak expectations and date offsets, deriving consecutive dates from the earlier run's start."
+    }
+  ]
+}

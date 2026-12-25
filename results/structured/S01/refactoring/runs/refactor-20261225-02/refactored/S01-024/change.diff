@@ -1,0 +1,26 @@
+--- original
++++ refactored
+@@ -72,12 +72,16 @@
+     }
+     @Test void userListUsesBoundedPagesAndNormalizedServerSearch() {
+         var reads = new AdminAccounts(accounts);
+-        when(accounts.list("customer", 25, 25)).thenReturn(List.of());
+-        when(accounts.matchingCount("customer")).thenReturn(51L);
+-        var result = reads.list(1, 25, " CUSTOMER ");
+-        assertEquals(51, result.total());
+-        verify(accounts).list("customer", 25, 25);
+-        assertThrows(IdentityException.class, () -> reads.list(-1, 25, ""));
+-        assertThrows(IdentityException.class, () -> reads.list(0, 101, ""));
++        int pageSize = 25;
++        int pageOffset = 25;
++        long matchingTotal = 51L;
++        int oversizedPageSize = 101;
++        when(accounts.list("customer", pageSize, pageOffset)).thenReturn(List.of());
++        when(accounts.matchingCount("customer")).thenReturn(matchingTotal);
++        var result = reads.list(1, pageSize, " CUSTOMER ");
++        assertEquals(matchingTotal, result.total());
++        verify(accounts).list("customer", pageSize, pageOffset);
++        assertThrows(IdentityException.class, () -> reads.list(-1, pageSize, ""));
++        assertThrows(IdentityException.class, () -> reads.list(0, oversizedPageSize, ""));
+     }
+ }

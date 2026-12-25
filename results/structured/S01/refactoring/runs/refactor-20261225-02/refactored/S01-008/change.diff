@@ -1,0 +1,53 @@
+--- original
++++ refactored
+@@ -28,6 +28,11 @@
+     final ReportingAdmissions admissions = mock(ReportingAdmissions.class);
+     final BookingReports reports = mock(BookingReports.class);
+     final AdminDashboard dashboard = new AdminDashboard(bookings, accounts, catalog, screenings, admissions, reports);
++    static final int WEEK_OVERVIEW_DAYS = 7;
++    static final int MONTH_OVERVIEW_DAYS = 30;
++    static final int INVALID_OVERVIEW_DAYS = 365;
++    static final int ACCEPTED_ADMISSIONS = 5;
++    static final int RECENT_BOOKING_QUANTITY = 3;
+     final Instant now = Instant.parse("2026-10-31T18:00:00Z"); // Nov 1 in Vietnam.
+     @BeforeEach void setup() {
+         when(bookings.now()).thenReturn(now);
+@@ -35,7 +40,7 @@
+         when(bookings.totals(any(), any())).thenReturn(new Totals(0, BigDecimal.ZERO));
+     }
+     @Test void emptyDatabaseReturnsEmptyOverviewAndVietnamCalendarBoundaries() {
+-        var result = dashboard.overview(7);
++        var result = dashboard.overview(WEEK_OVERVIEW_DAYS);
+         assertEquals(LocalDate.parse("2026-10-26"), result.from());
+         assertEquals(LocalDate.parse("2026-11-01"), result.through());
+         assertEquals(0, result.current().bookings());
+@@ -46,23 +51,23 @@
+     }
+     @Test void acceptedAdmissionsDrivePopularityAndRecentKeepsOriginalCurrencyAndStatus() {
+         UUID movie = UUID.randomUUID(), second = UUID.randomUUID(), customer = UUID.randomUUID();
+-        when(admissions.byMovie(any(), any())).thenReturn(Map.of(movie, 5L));
++        when(admissions.byMovie(any(), any())).thenReturn(Map.of(movie, (long) ACCEPTED_ADMISSIONS));
+         when(bookings.recent(any(), any())).thenReturn(List.of(new Recent(UUID.randomUUID(), customer, second, now,
+-            3, new BigDecimal("10.00"), "USD", "HELD", null)));
++            RECENT_BOOKING_QUANTITY, new BigDecimal("10.00"), "USD", "HELD", null)));
+         when(screenings.movieIds(any())).thenReturn(Map.of(second, movie));
+         when(catalog.movies(any())).thenReturn(Map.of(movie, new AdminCatalog.Movie(movie, "Historical movie", "/poster.png", "Drama")));
+         when(accounts.names(any())).thenReturn(Map.of(customer, "Alex"));
+-        var result = dashboard.overview(30);
++        var result = dashboard.overview(MONTH_OVERVIEW_DAYS);
+         assertEquals(1, result.topMovies().size());
+-        assertEquals(5, result.topMovies().getFirst().admissions());
+-        assertEquals(5, result.genres().getFirst().admissions());
++        assertEquals(ACCEPTED_ADMISSIONS, result.topMovies().getFirst().admissions());
++        assertEquals(ACCEPTED_ADMISSIONS, result.genres().getFirst().admissions());
+         assertEquals("Historical movie", result.recentBookings().getFirst().movie());
+         assertEquals("USD", result.recentBookings().getFirst().currency());
+         assertEquals("HELD", result.recentBookings().getFirst().status());
+         assertEquals("Alex", result.recentBookings().getFirst().customer());
+     }
+     @Test void invalidPeriodDoesNotReadData() {
+-        assertThrows(IllegalArgumentException.class, () -> dashboard.overview(365));
++        assertThrows(IllegalArgumentException.class, () -> dashboard.overview(INVALID_OVERVIEW_DAYS));
+         verifyNoInteractions(bookings, accounts, catalog, screenings, admissions, reports);
+     }
+ }

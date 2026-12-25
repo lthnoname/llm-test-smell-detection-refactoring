@@ -1,0 +1,37 @@
+--- original
++++ refactored
+@@ -25,13 +25,13 @@
+ 
+ 		ExchangeRatesContainer container = client.getRates(Currency.getBase());
+ 
+-		assertEquals(container.getDate(), LocalDate.now());
+-		assertEquals(container.getBase(), Currency.getBase());
++		assertEquals("Rates date should match today", container.getDate(), LocalDate.now());
++		assertEquals("Base currency should match", container.getBase(), Currency.getBase());
+ 
+-		assertNotNull(container.getRates());
+-		assertNotNull(container.getRates().get(Currency.USD.name()));
+-		assertNotNull(container.getRates().get(Currency.EUR.name()));
+-		assertNotNull(container.getRates().get(Currency.RUB.name()));
++		assertNotNull("Rates should be present", container.getRates());
++		assertNotNull("USD rate should be present", container.getRates().get(Currency.USD.name()));
++		assertNotNull("EUR rate should be present", container.getRates().get(Currency.EUR.name()));
++		assertNotNull("RUB rate should be present", container.getRates().get(Currency.RUB.name()));
+ 	}
+ 
+ 	@Test
+@@ -40,10 +40,10 @@
+ 		Currency requestedCurrency = Currency.EUR;
+ 		ExchangeRatesContainer container = client.getRates(Currency.getBase());
+ 
+-		assertEquals(container.getDate(), LocalDate.now());
+-		assertEquals(container.getBase(), Currency.getBase());
++		assertEquals("Rates date should match today", container.getDate(), LocalDate.now());
++		assertEquals("Base currency should match", container.getBase(), Currency.getBase());
+ 
+-		assertNotNull(container.getRates());
+-		assertNotNull(container.getRates().get(requestedCurrency.name()));
++		assertNotNull("Rates should be present", container.getRates());
++		assertNotNull("Requested currency rate should be present", container.getRates().get(requestedCurrency.name()));
+ 	}
+ }

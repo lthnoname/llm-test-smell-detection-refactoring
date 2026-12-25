@@ -1,0 +1,15 @@
+--- original
++++ refactored
+@@ -33,9 +33,9 @@
+ 		vet.setId(123);
+ 		@SuppressWarnings("deprecation")
+ 		Vet other = (Vet) SerializationUtils.deserialize(SerializationUtils.serialize(vet));
+-		assertThat(other.getFirstName()).isEqualTo(vet.getFirstName());
+-		assertThat(other.getLastName()).isEqualTo(vet.getLastName());
+-		assertThat(other.getId()).isEqualTo(vet.getId());
++		assertThat(other.getFirstName()).as("Serialized vet first name").isEqualTo(vet.getFirstName());
++		assertThat(other.getLastName()).as("Serialized vet last name").isEqualTo(vet.getLastName());
++		assertThat(other.getId()).as("Serialized vet ID").isEqualTo(vet.getId());
+ 	}
+ 
+ }

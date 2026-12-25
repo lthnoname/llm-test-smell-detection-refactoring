@@ -1,0 +1,135 @@
+--- original
++++ refactored
+@@ -39,6 +39,7 @@
+ import org.springframework.test.context.bean.override.mockito.MockitoBean;
+ import org.springframework.test.context.web.WebAppConfiguration;
+ import org.springframework.test.web.servlet.MockMvc;
++import org.springframework.test.web.servlet.ResultMatcher;
+ import org.springframework.test.web.servlet.setup.MockMvcBuilders;
+ 
+ import java.util.ArrayList;
+@@ -60,6 +61,17 @@
+ @ContextConfiguration(classes=ApplicationTestConfig.class)
+ @WebAppConfiguration
+ class SpecialtyRestControllerV1Tests {
++
++    private static ResultMatcher expectWithMessage(String message, ResultMatcher matcher) {
++        return result -> {
++            try {
++                matcher.match(result);
++            }
++            catch (AssertionError failure) {
++                throw new AssertionError(message, failure);
++            }
++        };
++    }
+ 
+     @Autowired
+     private SpecialtyRestControllerV1 specialtyRestControllerV1;
+@@ -110,8 +122,8 @@
+         this.mockMvc.perform(request(HttpMethod.valueOf(method), path)
+                 .contentType(MediaType.APPLICATION_JSON)
+                 .content(new ObjectMapper().writeValueAsString(specialtyMapper.toSpecialtyDto(specialty))))
+-            .andExpect(status().isBadRequest())
+-            .andExpect(jsonPath("$.schemaValidationErrors[0].field").value("name"));
++            .andExpect(expectWithMessage("Expected HTTP 400 Bad Request", status().isBadRequest()))
++            .andExpect(expectWithMessage("Expected a validation error for name", jsonPath("$.schemaValidationErrors[0].field").value("name")));
+         verify(this.clinicService, never()).saveSpecialty(any());
+     }
+     private ResultActions postSpecialty(Specialty newSpecialty) throws Exception {
+@@ -138,9 +150,9 @@
+         Specialty newSpecialty = new Specialty();
+         newSpecialty.setId(999);
+         newSpecialty.setName(name);
+-        postSpecialty(newSpecialty).andExpect(status().isBadRequest())
+-            .andExpect(jsonPath("$.title").value("MethodArgumentNotValidException"))
+-            .andExpect(jsonPath("$.schemaValidationErrors[0].field").value("name"));
++        postSpecialty(newSpecialty).andExpect(expectWithMessage("Expected HTTP 400 Bad Request", status().isBadRequest()))
++            .andExpect(expectWithMessage("Expected a method argument validation exception title", jsonPath("$.title").value("MethodArgumentNotValidException")))
++            .andExpect(expectWithMessage("Expected a validation error for name", jsonPath("$.schemaValidationErrors[0].field").value("name")));
+     }
+ 
+     @Test
+@@ -149,10 +161,10 @@
+     	given(this.clinicService.findSpecialtyById(1)).willReturn(specialties.get(0));
+         this.mockMvc.perform(get("/api/specialties/1")
+         	.accept(MediaType.APPLICATION_JSON_VALUE))
+-            .andExpect(status().isOk())
+-            .andExpect(content().contentType("application/json"))
+-            .andExpect(jsonPath("$.id").value(1))
+-            .andExpect(jsonPath("$.name").value("radiology"));
++            .andExpect(expectWithMessage("Expected HTTP 200 OK", status().isOk()))
++            .andExpect(expectWithMessage("Expected JSON response content type", content().contentType("application/json")))
++            .andExpect(expectWithMessage("Expected specialty ID 1", jsonPath("$.id").value(1)))
++            .andExpect(expectWithMessage("Expected specialty name radiology", jsonPath("$.name").value("radiology")));
+     }
+ 
+     @Test
+@@ -171,12 +183,12 @@
+     	given(this.clinicService.findAllSpecialties()).willReturn(specialties);
+         this.mockMvc.perform(get("/api/specialties")
+         	.accept(MediaType.APPLICATION_JSON))
+-            .andExpect(status().isOk())
+-            .andExpect(content().contentType("application/json"))
+-        	.andExpect(jsonPath("$.[0].id").value(2))
+-        	.andExpect(jsonPath("$.[0].name").value("surgery"))
+-        	.andExpect(jsonPath("$.[1].id").value(3))
+-        	.andExpect(jsonPath("$.[1].name").value("dentistry"));
++            .andExpect(expectWithMessage("Expected HTTP 200 OK", status().isOk()))
++            .andExpect(expectWithMessage("Expected JSON response content type", content().contentType("application/json")))
++        	.andExpect(expectWithMessage("Expected first specialty ID 2", jsonPath("$.[0].id").value(2)))
++        	.andExpect(expectWithMessage("Expected first specialty name surgery", jsonPath("$.[0].name").value("surgery")))
++        	.andExpect(expectWithMessage("Expected second specialty ID 3", jsonPath("$.[1].id").value(3)))
++        	.andExpect(expectWithMessage("Expected second specialty name dentistry", jsonPath("$.[1].name").value("dentistry")));
+     }
+ 
+     @Test
+@@ -211,7 +223,7 @@
+         String newSpecialtyAsJSON = mapper.writeValueAsString(specialtyMapper.toSpecialtyDto(newSpecialty));
+     	this.mockMvc.perform(post("/api/specialties")
+         		.content(newSpecialtyAsJSON).accept(MediaType.APPLICATION_JSON_VALUE).contentType(MediaType.APPLICATION_JSON_VALUE))
+-        		.andExpect(status().isBadRequest());
++        		.andExpect(expectWithMessage("Expected HTTP 400 Bad Request", status().isBadRequest()));
+      }
+ 
+     @Test
+@@ -224,15 +236,15 @@
+         String newSpecialtyAsJSON = mapper.writeValueAsString(specialtyMapper.toSpecialtyDto(newSpecialty));
+     	this.mockMvc.perform(put("/api/specialties/2")
+     		.content(newSpecialtyAsJSON).accept(MediaType.APPLICATION_JSON_VALUE).contentType(MediaType.APPLICATION_JSON_VALUE))
+-        	.andExpect(content().contentType("application/json"))
+-        	.andExpect(status().isNoContent());
++        	.andExpect(expectWithMessage("Expected JSON response content type", content().contentType("application/json")))
++        	.andExpect(expectWithMessage("Expected HTTP 204 No Content", status().isNoContent()));
+ 
+     	this.mockMvc.perform(get("/api/specialties/2")
+            	.accept(MediaType.APPLICATION_JSON).contentType(MediaType.APPLICATION_JSON_VALUE))
+-            .andExpect(status().isOk())
+-            .andExpect(content().contentType("application/json"))
+-            .andExpect(jsonPath("$.id").value(2))
+-            .andExpect(jsonPath("$.name").value("surgery I"));
++            .andExpect(expectWithMessage("Expected HTTP 200 OK", status().isOk()))
++            .andExpect(expectWithMessage("Expected JSON response content type", content().contentType("application/json")))
++            .andExpect(expectWithMessage("Expected specialty ID 2", jsonPath("$.id").value(2)))
++            .andExpect(expectWithMessage("Expected specialty name surgery I", jsonPath("$.name").value("surgery I")));
+     }
+ 
+     @Test
+@@ -244,7 +256,7 @@
+         String newSpecialtyAsJSON = mapper.writeValueAsString(specialtyMapper.toSpecialtyDto(newSpecialty));
+     	this.mockMvc.perform(put("/api/specialties/1")
+     		.content(newSpecialtyAsJSON).accept(MediaType.APPLICATION_JSON_VALUE).contentType(MediaType.APPLICATION_JSON_VALUE))
+-        	.andExpect(status().isBadRequest());
++        	.andExpect(expectWithMessage("Expected HTTP 400 Bad Request", status().isBadRequest()));
+      }
+ 
+     @Test
+@@ -256,7 +268,7 @@
+     	given(this.clinicService.findSpecialtyById(1)).willReturn(specialties.get(0));
+     	this.mockMvc.perform(delete("/api/specialties/1")
+     		.content(newSpecialtyAsJSON).accept(MediaType.APPLICATION_JSON_VALUE).contentType(MediaType.APPLICATION_JSON_VALUE))
+-        	.andExpect(status().isNoContent());
++        	.andExpect(expectWithMessage("Expected HTTP 204 No Content", status().isNoContent()));
+     }
+ 
+     @Test

@@ -1,0 +1,14 @@
+--- original
++++ refactored
+@@ -31,8 +31,8 @@
+ 		repository.save(user);
+ 
+ 		Optional<User> found = repository.findById(user.getUsername());
+-		assertTrue(found.isPresent());
+-		assertEquals(user.getUsername(), found.get().getUsername());
+-		assertEquals(user.getPassword(), found.get().getPassword());
++		assertTrue("Saved user should be present", found.isPresent());
++		assertEquals("Username should be preserved", user.getUsername(), found.get().getUsername());
++		assertEquals("Password should be preserved", user.getPassword(), found.get().getPassword());
+ 	}
+ }

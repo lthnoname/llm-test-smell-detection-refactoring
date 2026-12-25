@@ -1,0 +1,13 @@
+--- original
++++ refactored
+@@ -46,8 +46,8 @@
+     }
+     @Test void cannotBypassRegistrationVerification() {
+         when(identities.byId(target)).thenReturn(Optional.of(account("PENDING_VERIFICATION", false)));
+-        for (String status : List.of("ACTIVE", "SUSPENSE"))
+-            assertEquals("EMAIL_NOT_VERIFIED", assertThrows(IdentityException.class, () -> service.update(actor, target, status)).code());
++        assertEquals("EMAIL_NOT_VERIFIED", assertThrows(IdentityException.class, () -> service.update(actor, target, "ACTIVE")).code());
++        assertEquals("EMAIL_NOT_VERIFIED", assertThrows(IdentityException.class, () -> service.update(actor, target, "SUSPENSE")).code());
+         when(identities.byId(target)).thenReturn(Optional.of(account("DISABLED", false)));
+         assertThrows(IdentityException.class, () -> service.update(actor, target, "ACTIVE"));
+         verifyNoInteractions(accounts);

@@ -1,0 +1,95 @@
+--- original
++++ refactored
+@@ -62,6 +62,11 @@
+ @WebAppConfiguration
+ class PetTypeRestControllerV1Tests {
+ 
++    private static final int DOG_ID = 2;
++    private static final int LIZARD_ID = 3;
++    private static final int SNAKE_ID = 4;
++    private static final int MISSING_PET_TYPE_ID = 999;
++
+     @Autowired
+     private PetTypeRestControllerV1 petTypeRestControllerV1;
+ 
+@@ -88,17 +93,17 @@
+     	petTypes.add(petType);
+ 
+     	petType = new PetType();
+-    	petType.setId(2);
++    	petType.setId(DOG_ID);
+     	petType.setName("dog");
+     	petTypes.add(petType);
+ 
+     	petType = new PetType();
+-    	petType.setId(3);
++    	petType.setId(LIZARD_ID);
+     	petType.setName("lizard");
+     	petTypes.add(petType);
+ 
+     	petType = new PetType();
+-    	petType.setId(4);
++    	petType.setId(SNAKE_ID);
+     	petType.setName("snake");
+     	petTypes.add(petType);
+     }
+@@ -179,7 +184,7 @@
+     @Test
+     @WithMockUser(roles="OWNER_ADMIN")
+     void testGetPetTypeNotFound() throws Exception {
+-    	given(this.clinicService.findPetTypeById(999)).willReturn(null);
++    	given(this.clinicService.findPetTypeById(MISSING_PET_TYPE_ID)).willReturn(null);
+         this.mockMvc.perform(get("/api/pettypes/999")
+         	.accept(MediaType.APPLICATION_JSON))
+             .andExpect(status().isNotFound());
+@@ -195,9 +200,9 @@
+         	.accept(MediaType.APPLICATION_JSON))
+             .andExpect(status().isOk())
+             .andExpect(content().contentType("application/json"))
+-        	.andExpect(jsonPath("$.[0].id").value(2))
++        	.andExpect(jsonPath("$.[0].id").value(DOG_ID))
+         	.andExpect(jsonPath("$.[0].name").value("dog"))
+-        	.andExpect(jsonPath("$.[1].id").value(4))
++        	.andExpect(jsonPath("$.[1].id").value(SNAKE_ID))
+         	.andExpect(jsonPath("$.[1].name").value("snake"));
+     }
+ 
+@@ -211,9 +216,9 @@
+             .accept(MediaType.APPLICATION_JSON))
+             .andExpect(status().isOk())
+             .andExpect(content().contentType("application/json"))
+-            .andExpect(jsonPath("$.[0].id").value(2))
++            .andExpect(jsonPath("$.[0].id").value(DOG_ID))
+             .andExpect(jsonPath("$.[0].name").value("dog"))
+-            .andExpect(jsonPath("$.[1].id").value(4))
++            .andExpect(jsonPath("$.[1].id").value(SNAKE_ID))
+             .andExpect(jsonPath("$.[1].name").value("snake"));
+     }
+ 
+@@ -255,7 +260,7 @@
+     @Test
+     @WithMockUser(roles="VET_ADMIN")
+     void testUpdatePetTypeSuccess() throws Exception {
+-    	given(this.clinicService.findPetTypeById(2)).willReturn(petTypes.get(1));
++    	given(this.clinicService.findPetTypeById(DOG_ID)).willReturn(petTypes.get(1));
+     	PetType newPetType = petTypes.get(1);
+     	newPetType.setName("dog I");
+     	ObjectMapper mapper = new ObjectMapper();
+@@ -269,7 +274,7 @@
+            	.accept(MediaType.APPLICATION_JSON).contentType(MediaType.APPLICATION_JSON_VALUE))
+             .andExpect(status().isOk())
+             .andExpect(content().contentType("application/json"))
+-            .andExpect(jsonPath("$.id").value(2))
++            .andExpect(jsonPath("$.id").value(DOG_ID))
+             .andExpect(jsonPath("$.name").value("dog I"));
+     }
+ 
+@@ -303,7 +308,7 @@
+     	PetType newPetType = petTypes.get(0);
+     	ObjectMapper mapper = new ObjectMapper();
+         String newPetTypeAsJSON = mapper.writeValueAsString(petTypeMapper.toPetTypeDto(newPetType));
+-    	given(this.clinicService.findPetTypeById(999)).willReturn(null);
++    	given(this.clinicService.findPetTypeById(MISSING_PET_TYPE_ID)).willReturn(null);
+     	this.mockMvc.perform(delete("/api/pettypes/999")
+     		.content(newPetTypeAsJSON).accept(MediaType.APPLICATION_JSON_VALUE).contentType(MediaType.APPLICATION_JSON_VALUE))
+         	.andExpect(status().isNotFound());

@@ -1,0 +1,19 @@
+--- original
++++ refactored
+@@ -59,9 +59,13 @@
+                                   "active": true
+                                 }
+                                 """))
+-                .andExpect(status().isNotFound())
+-                .andExpect(jsonPath("$.code").value(1))
+-                .andExpect(jsonPath("$.message").value("Category not found: 999"));
++                .andExpect(result -> org.junit.jupiter.api.Assertions.assertDoesNotThrow(
++                        () -> status().isNotFound().match(result), "Missing category should return 404"))
++                .andExpect(result -> org.junit.jupiter.api.Assertions.assertDoesNotThrow(
++                        () -> jsonPath("$.code").value(1).match(result), "Error code should be 1"))
++                .andExpect(result -> org.junit.jupiter.api.Assertions.assertDoesNotThrow(
++                        () -> jsonPath("$.message").value("Category not found: 999").match(result),
++                        "Error message should identify the missing category"));
+     }
+ 
+     private String loginAndGetToken(String username, String password) throws Exception {

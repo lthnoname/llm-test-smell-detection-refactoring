@@ -1,0 +1,26 @@
+--- original
++++ refactored
+@@ -22,11 +22,13 @@
+ 
+ class OwnerTests {
+ 
++	private static final int PERSISTED_PET_ID = 5;
++
+ 	@Test
+ 	void addPetAddsPersistedPet() {
+ 		Owner owner = new Owner();
+ 		Pet pet = new Pet();
+-		pet.setId(5);
++		pet.setId(PERSISTED_PET_ID);
+ 		pet.setName("Buddy");
+ 
+ 		owner.addPet(pet);
+@@ -39,7 +41,7 @@
+ 	void addPetDoesNotAddDuplicatePet() {
+ 		Owner owner = new Owner();
+ 		Pet pet = new Pet();
+-		pet.setId(5);
++		pet.setId(PERSISTED_PET_ID);
+ 		pet.setName("Buddy");
+ 
+ 		owner.addPet(pet);

@@ -1,0 +1,15 @@
+--- original
++++ refactored
+@@ -44,9 +44,9 @@
+ 		Map<Currency, BigDecimal> result = ratesService.getCurrentRates();
+ 		verify(client, times(1)).getRates(Currency.getBase());
+ 
+-		assertEquals(container.getRates().get(Currency.EUR.name()), result.get(Currency.EUR));
+-		assertEquals(container.getRates().get(Currency.RUB.name()), result.get(Currency.RUB));
+-		assertEquals(BigDecimal.ONE, result.get(Currency.USD));
++		assertEquals("EUR rate should match the container", container.getRates().get(Currency.EUR.name()), result.get(Currency.EUR));
++		assertEquals("RUB rate should match the container", container.getRates().get(Currency.RUB.name()), result.get(Currency.RUB));
++		assertEquals("The USD base rate should be one", BigDecimal.ONE, result.get(Currency.USD));
+ 	}
+ 
+ 	@Test

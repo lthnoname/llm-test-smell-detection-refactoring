@@ -1,0 +1,93 @@
+package com.piggymetrics.statistics.repository;
+
+import com.google.common.collect.ImmutableMap;
+import com.google.common.collect.Sets;
+import com.piggymetrics.statistics.domain.timeseries.DataPoint;
+import com.piggymetrics.statistics.domain.timeseries.DataPointId;
+import com.piggymetrics.statistics.domain.timeseries.ItemMetric;
+import com.piggymetrics.statistics.domain.timeseries.StatisticMetric;
+import org.junit.Test;
+import org.junit.runner.RunWith;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.test.autoconfigure.data.mongo.DataMongoTest;
+import org.springframework.test.context.junit4.SpringRunner;
+
+import java.math.BigDecimal;
+import java.util.Date;
+import java.util.List;
+
+import static org.junit.Assert.assertEquals;
+
+@RunWith(SpringRunner.class)
+@DataMongoTest
+public class DataPointRepositoryTest {
+
+	private static final BigDecimal SALARY_AMOUNT = SALARY_AMOUNT;
+	private static final BigDecimal GROCERY_AMOUNT = GROCERY_AMOUNT;
+	private static final BigDecimal VACATION_AMOUNT = VACATION_AMOUNT;
+	private static final BigDecimal SAVING_STATISTIC = SAVING_STATISTIC;
+	private static final BigDecimal EXPENSES_STATISTIC = EXPENSES_STATISTIC;
+
+	@Autowired
+	private DataPointRepository repository;
+
+	@Test
+	public void shouldSaveDataPoint() {
+
+		ItemMetric salary = new ItemMetric("salary", SALARY_AMOUNT);
+
+		ItemMetric grocery = new ItemMetric("grocery", GROCERY_AMOUNT);
+		ItemMetric vacation = new ItemMetric("vacation", VACATION_AMOUNT);
+
+		DataPointId pointId = new DataPointId("test-account", new Date(0));
+
+		DataPoint point = new DataPoint();
+		point.setId(pointId);
+		point.setIncomes(Sets.newHashSet(salary));
+		point.setExpenses(Sets.newHashSet(grocery, vacation));
+		point.setStatistics(ImmutableMap.of(
+				StatisticMetric.SAVING_AMOUNT, SAVING_STATISTIC,
+				StatisticMetric.INCOMES_AMOUNT, SALARY_AMOUNT,
+				StatisticMetric.EXPENSES_AMOUNT, EXPENSES_STATISTIC
+		));
+
+		repository.save(point);
+
+		List<DataPoint> points = repository.findByIdAccount(pointId.getAccount());
+		assertEquals(1, points.size());
+		assertEquals(pointId.getDate(), points.get(0).getId().getDate());
+		assertEquals(point.getStatistics().size(), points.get(0).getStatistics().size());
+		assertEquals(point.getIncomes().size(), points.get(0).getIncomes().size());
+		assertEquals(point.getExpenses().size(), points.get(0).getExpenses().size());
+	}
+
+	@Test
+	public void shouldRewriteDataPointWithinADay() {
+
+		final BigDecimal earlyAmount = new BigDecimal(100);
+		final BigDecimal lateAmount = new BigDecimal(200);
+
+		DataPointId pointId = new DataPointId("test-account", new Date(0));
+
+		DataPoint earlier = new DataPoint();
+		earlier.setId(pointId);
+		earlier.setStatistics(ImmutableMap.of(
+				StatisticMetric.SAVING_AMOUNT, earlyAmount
+		));
+
+		repository.save(earlier);
+
+		DataPoint later = new DataPoint();
+		later.setId(pointId);
+		later.setStatistics(ImmutableMap.of(
+				StatisticMetric.SAVING_AMOUNT, lateAmount
+		));
+
+		repository.save(later);
+
+		List<DataPoint> points = repository.findByIdAccount(pointId.getAccount());
+
+		assertEquals(1, points.size());
+		assertEquals(lateAmount, points.get(0).getStatistics().get(StatisticMetric.SAVING_AMOUNT));
+	}
+}

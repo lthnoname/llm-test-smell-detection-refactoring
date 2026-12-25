@@ -1,0 +1,22 @@
+--- original
++++ refactored
+@@ -119,13 +119,12 @@
+             () -> mail().verification("customer@example.test", "012345"));
+     }
+ 
+-    @Test
+-    void missingCredentialsOrSenderDoesNotContactProvider() {
+-        for (var config : new String[][] {{"", "cinema@example.test"}, {"test-key", ""}}) {
+-            var mail = new ResendIdentityMail(config[0], config[1], baseUrl, "http://localhost:5173");
+-            assertThrows(IdentityMail.DeliveryUnavailable.class,
+-                () -> mail.verification("customer@example.test", "012345"));
+-        }
++    @ParameterizedTest
++    @org.junit.jupiter.params.provider.CsvSource({"'',cinema@example.test", "test-key,''"})
++    void missingCredentialsOrSenderDoesNotContactProvider(String apiKey, String sender) {
++        var mail = new ResendIdentityMail(apiKey, sender, baseUrl, "http://localhost:5173");
++        assertThrows(IdentityMail.DeliveryUnavailable.class,
++            () -> mail.verification("customer@example.test", "012345"));
+         assertEquals(0, requests.get());
+     }
+ 

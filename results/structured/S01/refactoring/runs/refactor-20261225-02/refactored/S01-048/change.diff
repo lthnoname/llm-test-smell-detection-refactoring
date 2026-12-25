@@ -1,0 +1,15 @@
+--- original
++++ refactored
+@@ -26,9 +26,9 @@
+         var request = new MockHttpServletRequest(method, path);
+         request.setServletPath(path);
+         new RecoveryReadOnly().doFilter(request, response, chain);
+-        assertNull(chain.getRequest());
+-        assertEquals(503, response.getStatus());
+-        assertTrue(response.getContentAsString().contains("RECOVERY_READ_ONLY"));
++        assertNull(chain.getRequest(), "Blocked requests must not reach the handler");
++        assertEquals(503, response.getStatus(), "Blocked requests must return service unavailable");
++        assertTrue(response.getContentAsString().contains("RECOVERY_READ_ONLY"), "Response must identify recovery read-only mode");
+     }
+ 
+     @ParameterizedTest

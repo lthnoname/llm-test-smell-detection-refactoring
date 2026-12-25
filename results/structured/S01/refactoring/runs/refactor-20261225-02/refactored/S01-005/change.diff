@@ -1,0 +1,16 @@
+--- original
++++ refactored
+@@ -37,8 +37,11 @@
+         verifyNoInteractions(dashboard);
+     }
+     @Test @WithMockUser(roles = "ADMIN") void adminReadsUncachedOverviewWithDefaultPeriod() throws Exception {
+-        mvc.perform(get("/api/v1/admin/dashboard")).andExpect(status().isOk())
+-            .andExpect(header().string("Cache-Control", "no-store"));
++        mvc.perform(get("/api/v1/admin/dashboard"))
++            .andExpect(result -> org.junit.jupiter.api.Assertions.assertDoesNotThrow(
++                () -> status().isOk().match(result), "Dashboard response status"))
++            .andExpect(result -> org.junit.jupiter.api.Assertions.assertDoesNotThrow(
++                () -> header().string("Cache-Control", "no-store").match(result), "Dashboard cache policy"));
+         verify(dashboard).overview(30);
+     }
+     @Test @WithMockUser(roles = "ADMIN") void adminCanChooseWeek() throws Exception {

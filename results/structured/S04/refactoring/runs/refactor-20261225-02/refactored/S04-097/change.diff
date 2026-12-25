@@ -1,0 +1,107 @@
+--- original
++++ refactored
+@@ -1,6 +1,7 @@
+ package io.spring.api;
+ 
+ import static io.restassured.module.mockmvc.RestAssuredMockMvc.given;
++import static org.hamcrest.core.DescribedAs.describedAs;
+ import static org.hamcrest.core.IsEqual.equalTo;
+ import static org.mockito.ArgumentMatchers.any;
+ import static org.mockito.ArgumentMatchers.eq;
+@@ -81,14 +82,15 @@
+         .when()
+         .post("/users")
+         .then()
+-        .statusCode(201)
+-        .body("user.email", equalTo(email))
+-        .body("user.username", equalTo(username))
+-        .body("user.bio", equalTo(""))
+-        .body("user.image", equalTo(defaultAvatar))
+-        .body("user.token", equalTo("123"));
+-
+-    verify(userService).createUser(any());
++        .statusCode(describedAs("Create user response status", equalTo(201)))
++        .body("user.email", describedAs("Returned user email", equalTo(email)))
++        .body("user.username", describedAs("Returned username", equalTo(username)))
++        .body("user.bio", describedAs("Returned user bio", equalTo("")))
++        .body("user.image", describedAs("Returned user image", equalTo(defaultAvatar)))
++        .body("user.token", describedAs("Returned user token", equalTo("123")));
++
++    verify(userService, org.mockito.Mockito.description("Registration creates the user"))
++        .createUser(any());
+   }
+ 
+   @Test
+@@ -106,8 +108,8 @@
+         .post("/users")
+         .prettyPeek()
+         .then()
+-        .statusCode(422)
+-        .body("errors.username[0]", equalTo("can't be empty"));
++        .statusCode(describedAs("Validation or authentication error response status", equalTo(422)))
++        .body("errors.username[0]", describedAs("Blank username error", equalTo("can't be empty")));
+   }
+ 
+   @Test
+@@ -124,8 +126,8 @@
+         .post("/users")
+         .prettyPeek()
+         .then()
+-        .statusCode(422)
+-        .body("errors.email[0]", equalTo("should be an email"));
++        .statusCode(describedAs("Validation or authentication error response status", equalTo(422)))
++        .body("errors.email[0]", describedAs("Invalid email error", equalTo("should be an email")));
+   }
+ 
+   @Test
+@@ -146,8 +148,8 @@
+         .post("/users")
+         .prettyPeek()
+         .then()
+-        .statusCode(422)
+-        .body("errors.username[0]", equalTo("duplicated username"));
++        .statusCode(describedAs("Validation or authentication error response status", equalTo(422)))
++        .body("errors.username[0]", describedAs("Duplicate username error", equalTo("duplicated username")));
+   }
+ 
+   @Test
+@@ -168,8 +170,8 @@
+         .when()
+         .post("/users")
+         .then()
+-        .statusCode(422)
+-        .body("errors.email[0]", equalTo("duplicated email"));
++        .statusCode(describedAs("Validation or authentication error response status", equalTo(422)))
++        .body("errors.email[0]", describedAs("Duplicate email error", equalTo("duplicated email")));
+   }
+ 
+   private HashMap<String, Object> prepareRegisterParameter(
+@@ -223,12 +225,12 @@
+         .when()
+         .post("/users/login")
+         .then()
+-        .statusCode(200)
+-        .body("user.email", equalTo(email))
+-        .body("user.username", equalTo(username))
+-        .body("user.bio", equalTo(""))
+-        .body("user.image", equalTo(defaultAvatar))
+-        .body("user.token", equalTo("123"));
++        .statusCode(describedAs("Login response status", equalTo(200)))
++        .body("user.email", describedAs("Returned user email", equalTo(email)))
++        .body("user.username", describedAs("Returned username", equalTo(username)))
++        .body("user.bio", describedAs("Returned user bio", equalTo("")))
++        .body("user.image", describedAs("Returned user image", equalTo(defaultAvatar)))
++        .body("user.token", describedAs("Returned user token", equalTo("123")));
+     ;
+   }
+ 
+@@ -265,7 +267,7 @@
+         .post("/users/login")
+         .prettyPeek()
+         .then()
+-        .statusCode(422)
+-        .body("message", equalTo("invalid email or password"));
++        .statusCode(describedAs("Validation or authentication error response status", equalTo(422)))
++        .body("message", describedAs("Invalid login credentials error", equalTo("invalid email or password")));
+   }
+ }

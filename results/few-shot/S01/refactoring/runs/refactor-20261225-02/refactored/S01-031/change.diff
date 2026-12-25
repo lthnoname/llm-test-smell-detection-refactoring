@@ -1,0 +1,108 @@
+--- original
++++ refactored
+@@ -57,6 +57,13 @@
+ @ActiveProfiles("test")
+ @EnabledIfEnvironmentVariable(named = "TEST_DB_URL", matches = "jdbc:postgresql://127\\.0\\.0\\.1:15432/identity_tests.*")
+ class IdentityIntegrationTests {
++    private static final int RSA_KEY_BITS = 2048;
++    private static final int TOKEN_LIFETIME_SECONDS = 300;
++    private static final int MOVIE_DURATION_MINUTES = 125;
++    private static final double INVALID_MOVIE_DURATION = 1.5;
++    private static final int MAX_VERIFICATION_ATTEMPTS = 5;
++    private static final int CONCURRENT_WORKERS = 2;
++    private static final int MULTIBYTE_PASSWORD_CHARACTER_COUNT = 24;
+     @Autowired MockMvc mvc;
+     @Autowired JdbcTemplate jdbc;
+     @Autowired IdentityService identity;
+@@ -78,8 +85,8 @@
+ 
+     static {
+         try {
+-            KEY = new RSAKeyGenerator(2048).keyID("test-key").generate();
+-            WRONG_KEY = new RSAKeyGenerator(2048).keyID("test-key").generate();
++            KEY = new RSAKeyGenerator(RSA_KEY_BITS).keyID("test-key").generate();
++            WRONG_KEY = new RSAKeyGenerator(RSA_KEY_BITS).keyID("test-key").generate();
+             GOOGLE = HttpServer.create(new InetSocketAddress("127.0.0.1", 0), 0);
+             GOOGLE.createContext("/jwks", exchange -> {
+                 byte[] body = new JWKSet(KEY.toPublicJWK()).toString().getBytes(StandardCharsets.UTF_8);
+@@ -90,13 +97,13 @@
+             GOOGLE.createContext("/token", exchange -> {
+                 try {
+                     var claims = new JWTClaimsSet.Builder().issuer(issuer).subject(subject).audience(audience)
+-                        .issueTime(new Date()).expirationTime(Date.from(Instant.now().plusSeconds(300)))
++                        .issueTime(new Date()).expirationTime(Date.from(Instant.now().plusSeconds(TOKEN_LIFETIME_SECONDS)))
+                         .claim("email", email).claim("email_verified", includeVerification ? verified : null).claim("name", "Google Customer")
+                         .claim("nonce", nonce).build();
+                     var jwt = new SignedJWT(new JWSHeader.Builder(JWSAlgorithm.RS256).keyID("test-key").build(), claims);
+                     jwt.sign(new RSASSASigner(wrongSignature ? WRONG_KEY : KEY));
+                     byte[] body = JSON.writeValueAsBytes(Map.of("access_token", "test-access-token", "token_type", "Bearer",
+-                        "expires_in", 300, "scope", "openid profile email", "id_token", jwt.serialize()));
++                        "expires_in", TOKEN_LIFETIME_SECONDS, "scope", "openid profile email", "id_token", jwt.serialize()));
+                     exchange.getResponseHeaders().set("Content-Type", "application/json");
+                     exchange.sendResponseHeaders(200, body.length);
+                     exchange.getResponseBody().write(body);
+@@ -182,7 +189,7 @@
+     @Test void adminMovieCreationPersistsGenresAndRejectsDuplicateOrInvalidRequests() throws Exception {
+         var customerSession = passwordSession();
+         String slug = "test-movie-" + UUID.randomUUID(), genre = "Drama " + UUID.randomUUID();
+-        var payload = Map.of("title", "Test movie", "slug", slug, "description", "A new film.", "durationMinutes", 125,
++        var payload = Map.of("title", "Test movie", "slug", slug, "description", "A new film.", "durationMinutes", MOVIE_DURATION_MINUTES,
+             "ageRating", "T13", "posterUrl", "https://cinema.example.test/poster.jpg", "releaseDate", "2026-10-24", "genres", List.of(genre, genre));
+         try {
+             var token = csrf(customerSession);
+@@ -195,7 +202,7 @@
+             token = csrf(session);
+             mvc.perform(post("/api/v1/admin/movies").session(token.session()).header("X-CSRF-TOKEN", token.value())
+                 .contentType("application/json").content(JSON.writeValueAsString(payload))).andExpect(status().isCreated())
+-                .andExpect(jsonPath("$.status").value("ACTIVE")).andExpect(jsonPath("$.durationMinutes").value(125))
++                .andExpect(jsonPath("$.status").value("ACTIVE")).andExpect(jsonPath("$.durationMinutes").value(MOVIE_DURATION_MINUTES))
+                 .andExpect(jsonPath("$.releaseDate").value("2026-10-24")).andExpect(jsonPath("$.genres.length()").value(1));
+             mvc.perform(get("/api/v1/admin/movies").session(session).param("q", slug)).andExpect(status().isOk())
+                 .andExpect(jsonPath("$.total").value(1)).andExpect(jsonPath("$.items[0].slug").value(slug));
+@@ -206,7 +213,7 @@
+             mvc.perform(post("/api/v1/admin/movies").session(token.session()).header("X-CSRF-TOKEN", token.value())
+                 .contentType("application/json").content(JSON.writeValueAsString(second))).andExpect(status().isCreated());
+             assertEquals(1, jdbc.queryForObject("select count(*) from movie_app.genres where name = ?", Integer.class, genre));
+-            second.put("slug", slug + "-invalid"); second.put("durationMinutes", 1.5);
++            second.put("slug", slug + "-invalid"); second.put("durationMinutes", INVALID_MOVIE_DURATION);
+             mvc.perform(post("/api/v1/admin/movies").session(token.session()).header("X-CSRF-TOKEN", token.value())
+                 .contentType("application/json").content(JSON.writeValueAsString(second))).andExpect(status().isBadRequest());
+             assertEquals(0, jdbc.queryForObject("select count(*) from movie_app.movies where slug = ?", Integer.class, slug + "-invalid"));
+@@ -350,8 +357,8 @@
+     @Test void codeFailuresCommitAndLockOutAndExpiredCodesDoNotActivate() {
+         UUID challenge = register();
+         String wrong = "000000".equals(sentCode) ? "111111" : "000000";
+-        for (int i = 0; i < 5; i++) assertThrows(RuntimeException.class, () -> identity.verify(challenge, wrong));
+-        assertEquals(5, jdbc.queryForObject("select failed_attempts from movie_app.email_verifications", Integer.class));
++        for (int i = 0; i < MAX_VERIFICATION_ATTEMPTS; i++) assertThrows(RuntimeException.class, () -> identity.verify(challenge, wrong));
++        assertEquals(MAX_VERIFICATION_ATTEMPTS, jdbc.queryForObject("select failed_attempts from movie_app.email_verifications", Integer.class));
+         assertThrows(RuntimeException.class, () -> identity.verify(challenge, sentCode));
+         assertEquals("PENDING_VERIFICATION", jdbc.queryForObject("select status from movie_app.users", String.class));
+         jdbc.update("update movie_app.email_verifications set created_at=now()-interval '20 minutes', expires_at=now()-interval '10 minutes'");
+@@ -445,7 +452,7 @@
+     }
+ 
+     @Test void concurrentGoogleCallbacksCreateOneCustomerAndOneLink() throws Exception {
+-        try (var workers = Executors.newFixedThreadPool(2)) {
++        try (var workers = Executors.newFixedThreadPool(CONCURRENT_WORKERS)) {
+             Callable<UUID> login = () -> identity.google(subject, email, "Customer", true, null).id();
+             var results = workers.invokeAll(java.util.List.of(login, login));
+             assertEquals(results.get(0).get(), results.get(1).get());
+@@ -500,7 +507,7 @@
+         assertEquals("INCORRECT_CURRENT_PASSWORD", body(wrong).get("code").asText());
+         assertEquals(400, postJson("password-change", Map.of("newPassword", "Replacement123"), current).getResponse().getStatus());
+         assertEquals(400, postJson("password-change",
+-            Map.of("currentPassword", "Password123", "newPassword", "密".repeat(24) + "1"), current).getResponse().getStatus());
++            Map.of("currentPassword", "Password123", "newPassword", "密".repeat(MULTIBYTE_PASSWORD_CHARACTER_COUNT) + "1"), current).getResponse().getStatus());
+         assertEquals(original, identity.authenticate(email, "Password123"));
+         mvc.perform(get("/api/v1/identity/me").session(other)).andExpect(status().isOk());
+ 
+@@ -524,7 +531,7 @@
+         jdbc.update("update movie_app.users set role='CINEMA_STAFF'");
+         var first = loginSession(email, "Password123");
+         var second = loginSession(email, "Password123");
+-        try (var workers = Executors.newFixedThreadPool(2)) {
++        try (var workers = Executors.newFixedThreadPool(CONCURRENT_WORKERS)) {
+             var responses = workers.invokeAll(List.<Callable<Integer>>of(
+                 () -> postJson("password-change", Map.of("currentPassword", "Password123", "newPassword", "First123"), first).getResponse().getStatus(),
+                 () -> postJson("password-change", Map.of("currentPassword", "Password123", "newPassword", "Second123"), second).getResponse().getStatus()));

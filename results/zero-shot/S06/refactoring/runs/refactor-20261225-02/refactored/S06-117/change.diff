@@ -1,0 +1,252 @@
+--- original
++++ refactored
+@@ -27,6 +27,7 @@
+ import org.springframework.test.context.aot.DisabledInAotMode;
+ import org.springframework.test.context.bean.override.mockito.MockitoBean;
+ import org.springframework.test.web.servlet.MockMvc;
++import org.springframework.test.web.servlet.ResultMatcher;
+ 
+ import java.time.LocalDate;
+ import java.util.List;
+@@ -57,6 +58,17 @@
+ 	private static final int TEST_OWNER_ID = 1;
+ 
+ 	private static final int TEST_PET_ID = 1;
++
++	private static ResultMatcher withMessage(String message, ResultMatcher matcher) {
++		return result -> {
++			try {
++				matcher.match(result);
++			}
++			catch (AssertionError ex) {
++				throw new AssertionError(message, ex);
++			}
++		};
++	}
+ 
+ 	@Autowired
+ 	private MockMvc mockMvc;
+@@ -89,9 +101,9 @@
+ 	@Test
+ 	void initCreationForm() throws Exception {
+ 		mockMvc.perform(get("/owners/{ownerId}/pets/new", TEST_OWNER_ID))
+-			.andExpect(status().isOk())
+-			.andExpect(view().name("pets/createOrUpdatePetForm"))
+-			.andExpect(model().attributeExists("pet"));
++			.andExpect(withMessage("Expected a successful form response", status().isOk()))
++			.andExpect(withMessage("Expected the pet form view", view().name("pets/createOrUpdatePetForm")))
++			.andExpect(withMessage("Expected the pet model attribute", model().attributeExists("pet")));
+ 	}
+ 
+ 	@Test
+@@ -100,8 +112,8 @@
+ 			.perform(post("/owners/{ownerId}/pets/new", TEST_OWNER_ID).param("name", "Betty")
+ 				.param("type", "hamster")
+ 				.param("birthDate", "2015-02-12"))
+-			.andExpect(status().is3xxRedirection())
+-			.andExpect(view().name("redirect:/owners/{ownerId}"));
++			.andExpect(withMessage("Expected a redirect after saving the pet", status().is3xxRedirection()))
++			.andExpect(withMessage("Expected a redirect to the owner", view().name("redirect:/owners/{ownerId}")));
+ 	}
+ 
+ 	@Nested
+@@ -112,12 +124,12 @@
+ 			mockMvc
+ 				.perform(post("/owners/{ownerId}/pets/new", TEST_OWNER_ID).param("name", "\t \n")
+ 					.param("birthDate", "2015-02-12"))
+-				.andExpect(model().attributeHasNoErrors("owner"))
+-				.andExpect(model().attributeHasErrors("pet"))
+-				.andExpect(model().attributeHasFieldErrors("pet", "name"))
+-				.andExpect(model().attributeHasFieldErrorCode("pet", "name", "required"))
+-				.andExpect(status().isOk())
+-				.andExpect(view().name("pets/createOrUpdatePetForm"));
++				.andExpect(withMessage("The owner should have no validation errors", model().attributeHasNoErrors("owner")))
++				.andExpect(withMessage("The pet should have validation errors", model().attributeHasErrors("pet")))
++				.andExpect(withMessage("Expected a pet name error", model().attributeHasFieldErrors("pet", "name")))
++				.andExpect(withMessage("Expected a required pet name error", model().attributeHasFieldErrorCode("pet", "name", "required")))
++				.andExpect(withMessage("Expected a successful form response", status().isOk()))
++				.andExpect(withMessage("Expected the pet form view", view().name("pets/createOrUpdatePetForm")));
+ 		}
+ 
+ 		@Test
+@@ -125,12 +137,12 @@
+ 			mockMvc
+ 				.perform(post("/owners/{ownerId}/pets/new", TEST_OWNER_ID).param("name", "petty")
+ 					.param("birthDate", "2015-02-12"))
+-				.andExpect(model().attributeHasNoErrors("owner"))
+-				.andExpect(model().attributeHasErrors("pet"))
+-				.andExpect(model().attributeHasFieldErrors("pet", "name"))
+-				.andExpect(model().attributeHasFieldErrorCode("pet", "name", "duplicate"))
+-				.andExpect(status().isOk())
+-				.andExpect(view().name("pets/createOrUpdatePetForm"));
++				.andExpect(withMessage("The owner should have no validation errors", model().attributeHasNoErrors("owner")))
++				.andExpect(withMessage("The pet should have validation errors", model().attributeHasErrors("pet")))
++				.andExpect(withMessage("Expected a pet name error", model().attributeHasFieldErrors("pet", "name")))
++				.andExpect(withMessage("Expected a duplicate pet name error", model().attributeHasFieldErrorCode("pet", "name", "duplicate")))
++				.andExpect(withMessage("Expected a successful form response", status().isOk()))
++				.andExpect(withMessage("Expected the pet form view", view().name("pets/createOrUpdatePetForm")));
+ 		}
+ 
+ 		@Test
+@@ -138,12 +150,12 @@
+ 			mockMvc
+ 				.perform(post("/owners/{ownerId}/pets/new", TEST_OWNER_ID).param("name", "Betty")
+ 					.param("birthDate", "2015-02-12"))
+-				.andExpect(model().attributeHasNoErrors("owner"))
+-				.andExpect(model().attributeHasErrors("pet"))
+-				.andExpect(model().attributeHasFieldErrors("pet", "type"))
+-				.andExpect(model().attributeHasFieldErrorCode("pet", "type", "required"))
+-				.andExpect(status().isOk())
+-				.andExpect(view().name("pets/createOrUpdatePetForm"));
++				.andExpect(withMessage("The owner should have no validation errors", model().attributeHasNoErrors("owner")))
++				.andExpect(withMessage("The pet should have validation errors", model().attributeHasErrors("pet")))
++				.andExpect(withMessage("Expected a pet type error", model().attributeHasFieldErrors("pet", "type")))
++				.andExpect(withMessage("Expected a required pet type error", model().attributeHasFieldErrorCode("pet", "type", "required")))
++				.andExpect(withMessage("Expected a successful form response", status().isOk()))
++				.andExpect(withMessage("Expected the pet form view", view().name("pets/createOrUpdatePetForm")));
+ 		}
+ 
+ 		@Test
+@@ -154,12 +166,12 @@
+ 			mockMvc
+ 				.perform(post("/owners/{ownerId}/pets/new", TEST_OWNER_ID).param("name", "Betty")
+ 					.param("birthDate", futureBirthDate))
+-				.andExpect(model().attributeHasNoErrors("owner"))
+-				.andExpect(model().attributeHasErrors("pet"))
+-				.andExpect(model().attributeHasFieldErrors("pet", "birthDate"))
+-				.andExpect(model().attributeHasFieldErrorCode("pet", "birthDate", "typeMismatch.birthDate"))
+-				.andExpect(status().isOk())
+-				.andExpect(view().name("pets/createOrUpdatePetForm"));
++				.andExpect(withMessage("The owner should have no validation errors", model().attributeHasNoErrors("owner")))
++				.andExpect(withMessage("The pet should have validation errors", model().attributeHasErrors("pet")))
++				.andExpect(withMessage("Expected a pet birth date error", model().attributeHasFieldErrors("pet", "birthDate")))
++				.andExpect(withMessage("Expected a birth date binding error", model().attributeHasFieldErrorCode("pet", "birthDate", "typeMismatch.birthDate")))
++				.andExpect(withMessage("Expected a successful form response", status().isOk()))
++				.andExpect(withMessage("Expected the pet form view", view().name("pets/createOrUpdatePetForm")));
+ 		}
+ 
+ 		@Test
+@@ -170,20 +182,20 @@
+ 				.perform(post("/owners/{ownerId}/pets/new", TEST_OWNER_ID).param("name", "Betty")
+ 					.param("type", "hamster")
+ 					.param("birthDate", "2015-02-12"))
+-				.andExpect(model().attributeHasNoErrors("owner"))
+-				.andExpect(model().attributeHasErrors("pet"))
+-				.andExpect(model().attributeHasFieldErrors("pet", "name"))
+-				.andExpect(model().attributeHasFieldErrorCode("pet", "name", "duplicate"))
+-				.andExpect(status().isOk())
+-				.andExpect(view().name("pets/createOrUpdatePetForm"));
++				.andExpect(withMessage("The owner should have no validation errors", model().attributeHasNoErrors("owner")))
++				.andExpect(withMessage("The pet should have validation errors", model().attributeHasErrors("pet")))
++				.andExpect(withMessage("Expected a pet name error", model().attributeHasFieldErrors("pet", "name")))
++				.andExpect(withMessage("Expected a duplicate pet name error", model().attributeHasFieldErrorCode("pet", "name", "duplicate")))
++				.andExpect(withMessage("Expected a successful form response", status().isOk()))
++				.andExpect(withMessage("Expected the pet form view", view().name("pets/createOrUpdatePetForm")));
+ 		}
+ 
+ 		@Test
+ 		void initUpdateForm() throws Exception {
+ 			mockMvc.perform(get("/owners/{ownerId}/pets/{petId}/edit", TEST_OWNER_ID, TEST_PET_ID))
+-				.andExpect(status().isOk())
+-				.andExpect(model().attributeExists("pet"))
+-				.andExpect(view().name("pets/createOrUpdatePetForm"));
++				.andExpect(withMessage("Expected a successful form response", status().isOk()))
++				.andExpect(withMessage("Expected the pet model attribute", model().attributeExists("pet")))
++				.andExpect(withMessage("Expected the pet form view", view().name("pets/createOrUpdatePetForm")));
+ 		}
+ 
+ 	}
+@@ -194,8 +206,8 @@
+ 			.perform(post("/owners/{ownerId}/pets/{petId}/edit", TEST_OWNER_ID, TEST_PET_ID).param("name", "Betty")
+ 				.param("type", "hamster")
+ 				.param("birthDate", "2015-02-12"))
+-			.andExpect(status().is3xxRedirection())
+-			.andExpect(view().name("redirect:/owners/{ownerId}"));
++			.andExpect(withMessage("Expected a redirect after saving the pet", status().is3xxRedirection()))
++			.andExpect(withMessage("Expected a redirect to the owner", view().name("redirect:/owners/{ownerId}")));
+ 	}
+ 
+ 	@Test
+@@ -207,8 +219,8 @@
+ 																														// pet
+ 			.param("type", "hamster")
+ 			.param("birthDate", "2015-02-12"))
+-			.andExpect(status().is3xxRedirection())
+-			.andExpect(view().name("redirect:/owners/{ownerId}"));
++			.andExpect(withMessage("Expected a redirect after saving the pet", status().is3xxRedirection()))
++			.andExpect(withMessage("Expected a redirect to the owner", view().name("redirect:/owners/{ownerId}")));
+ 	}
+ 
+ 	@Nested
+@@ -221,12 +233,12 @@
+ 					.param("name", "petty")
+ 					.param("type", "hamster")
+ 					.param("birthDate", "2015-02-12"))
+-				.andExpect(model().attributeHasNoErrors("owner"))
+-				.andExpect(model().attributeHasErrors("pet"))
+-				.andExpect(model().attributeHasFieldErrors("pet", "name"))
+-				.andExpect(model().attributeHasFieldErrorCode("pet", "name", "duplicate"))
+-				.andExpect(status().isOk())
+-				.andExpect(view().name("pets/createOrUpdatePetForm"));
++				.andExpect(withMessage("The owner should have no validation errors", model().attributeHasNoErrors("owner")))
++				.andExpect(withMessage("The pet should have validation errors", model().attributeHasErrors("pet")))
++				.andExpect(withMessage("Expected a pet name error", model().attributeHasFieldErrors("pet", "name")))
++				.andExpect(withMessage("Expected a duplicate pet name error", model().attributeHasFieldErrorCode("pet", "name", "duplicate")))
++				.andExpect(withMessage("Expected a successful form response", status().isOk()))
++				.andExpect(withMessage("Expected the pet form view", view().name("pets/createOrUpdatePetForm")));
+ 		}
+ 
+ 		@Test
+@@ -234,11 +246,11 @@
+ 			mockMvc
+ 				.perform(post("/owners/{ownerId}/pets/{petId}/edit", TEST_OWNER_ID, TEST_PET_ID).param("name", " ")
+ 					.param("birthDate", "2015/02/12"))
+-				.andExpect(model().attributeHasNoErrors("owner"))
+-				.andExpect(model().attributeHasErrors("pet"))
+-				.andExpect(model().attributeHasFieldErrors("pet", "birthDate"))
+-				.andExpect(model().attributeHasFieldErrorCode("pet", "birthDate", "typeMismatch"))
+-				.andExpect(view().name("pets/createOrUpdatePetForm"));
++				.andExpect(withMessage("The owner should have no validation errors", model().attributeHasNoErrors("owner")))
++				.andExpect(withMessage("The pet should have validation errors", model().attributeHasErrors("pet")))
++				.andExpect(withMessage("Expected a pet birth date error", model().attributeHasFieldErrors("pet", "birthDate")))
++				.andExpect(withMessage("Expected a birth date type mismatch", model().attributeHasFieldErrorCode("pet", "birthDate", "typeMismatch")))
++				.andExpect(withMessage("Expected the pet form view", view().name("pets/createOrUpdatePetForm")));
+ 		}
+ 
+ 		@Test
+@@ -246,11 +258,11 @@
+ 			mockMvc
+ 				.perform(post("/owners/{ownerId}/pets/{petId}/edit", TEST_OWNER_ID, TEST_PET_ID).param("name", "  ")
+ 					.param("birthDate", "2015-02-12"))
+-				.andExpect(model().attributeHasNoErrors("owner"))
+-				.andExpect(model().attributeHasErrors("pet"))
+-				.andExpect(model().attributeHasFieldErrors("pet", "name"))
+-				.andExpect(model().attributeHasFieldErrorCode("pet", "name", "required"))
+-				.andExpect(view().name("pets/createOrUpdatePetForm"));
++				.andExpect(withMessage("The owner should have no validation errors", model().attributeHasNoErrors("owner")))
++				.andExpect(withMessage("The pet should have validation errors", model().attributeHasErrors("pet")))
++				.andExpect(withMessage("Expected a pet name error", model().attributeHasFieldErrors("pet", "name")))
++				.andExpect(withMessage("Expected a required pet name error", model().attributeHasFieldErrorCode("pet", "name", "required")))
++				.andExpect(withMessage("Expected the pet form view", view().name("pets/createOrUpdatePetForm")));
+ 		}
+ 
+ 		@Test
+@@ -261,12 +273,12 @@
+ 				.perform(post("/owners/{ownerId}/pets/{petId}/edit", TEST_OWNER_ID, TEST_PET_ID).param("name", "Betty")
+ 					.param("type", "hamster")
+ 					.param("birthDate", "2015-02-12"))
+-				.andExpect(model().attributeHasNoErrors("owner"))
+-				.andExpect(model().attributeHasErrors("pet"))
+-				.andExpect(model().attributeHasFieldErrors("pet", "name"))
+-				.andExpect(model().attributeHasFieldErrorCode("pet", "name", "duplicate"))
+-				.andExpect(status().isOk())
+-				.andExpect(view().name("pets/createOrUpdatePetForm"));
++				.andExpect(withMessage("The owner should have no validation errors", model().attributeHasNoErrors("owner")))
++				.andExpect(withMessage("The pet should have validation errors", model().attributeHasErrors("pet")))
++				.andExpect(withMessage("Expected a pet name error", model().attributeHasFieldErrors("pet", "name")))
++				.andExpect(withMessage("Expected a duplicate pet name error", model().attributeHasFieldErrorCode("pet", "name", "duplicate")))
++				.andExpect(withMessage("Expected a successful form response", status().isOk()))
++				.andExpect(withMessage("Expected the pet form view", view().name("pets/createOrUpdatePetForm")));
+ 		}
+ 
+ 	}

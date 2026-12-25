@@ -1,0 +1,52 @@
+--- original
++++ refactored
+@@ -28,28 +28,30 @@
+         when(passwords.matches(anyString(), anyString())).thenReturn(true);
+         when(passwords.encode(anyString())).thenReturn("hash");
+     }
+-    @ParameterizedTest @ValueSource(longs = {599, 600, 601})
+-    void confirmationUsesStrictServerExpiry(long second) {
++    @ParameterizedTest @ValueSource(longs = {599})
++    void confirmationBeforeExpiry(long second) {
+         when(accounts.now()).thenReturn(created.plusSeconds(second));
+-        if (second < 600) {
+-            assertEquals("new@example.test", service.confirm(actor, UUID.randomUUID(), challenge, "123456").email());
+-            verify(repository).complete(any(), eq(created.plusSeconds(second)));
+-        } else {
+-            assertEquals("EXPIRED_VERIFICATION_CODE", assertThrows(IdentityException.class, () -> service.confirm(actor, UUID.randomUUID(), challenge, "123456")).code());
+-            verify(repository, never()).complete(any(), any());
+-        }
++        assertEquals("new@example.test", service.confirm(actor, UUID.randomUUID(), challenge, "123456").email());
++        verify(repository).complete(any(), eq(created.plusSeconds(second)));
+     }
+-    @ParameterizedTest @ValueSource(longs = {59, 60, 61})
+-    void resendUsesInclusiveSixtySecondBoundary(long second) {
++    @ParameterizedTest @ValueSource(longs = {600, 601})
++    void confirmationAtOrAfterExpiry(long second) {
+         when(accounts.now()).thenReturn(created.plusSeconds(second));
+-        if (second < 60) {
+-            assertEquals(429, assertThrows(IdentityException.class, () -> service.resend(actor, UUID.randomUUID(), challenge)).status());
+-            verifyNoInteractions(mail);
+-        } else {
+-            var result = service.resend(actor, UUID.randomUUID(), challenge);
+-            assertEquals(created.plusSeconds(second + 600), result.expiresAt());
+-            verify(mail).verification(eq("new@example.test"), matches("[0-9]{6}"));
+-        }
++        assertEquals("EXPIRED_VERIFICATION_CODE", assertThrows(IdentityException.class, () -> service.confirm(actor, UUID.randomUUID(), challenge, "123456")).code());
++        verify(repository, never()).complete(any(), any());
++    }
++    @ParameterizedTest @ValueSource(longs = {59})
++    void resendBeforeSixtySecondBoundary(long second) {
++        when(accounts.now()).thenReturn(created.plusSeconds(second));
++        assertEquals(429, assertThrows(IdentityException.class, () -> service.resend(actor, UUID.randomUUID(), challenge)).status());
++        verifyNoInteractions(mail);
++    }
++    @ParameterizedTest @ValueSource(longs = {60, 61})
++    void resendAtOrAfterSixtySecondBoundary(long second) {
++        when(accounts.now()).thenReturn(created.plusSeconds(second));
++        var result = service.resend(actor, UUID.randomUUID(), challenge);
++        assertEquals(created.plusSeconds(second + 600), result.expiresAt());
++        verify(mail).verification(eq("new@example.test"), matches("[0-9]{6}"));
+     }
+     @ParameterizedTest @ValueSource(strings = {"ADMIN", "CINEMA_STAFF"})
+     void roleChecksAlsoProtectConfirmAndResend(String role) {

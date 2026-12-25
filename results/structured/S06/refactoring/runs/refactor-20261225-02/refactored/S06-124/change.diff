@@ -1,0 +1,56 @@
+--- original
++++ refactored
+@@ -38,6 +38,12 @@
+ 
+ 	@Test
+ 	void checkNonInternationalizedStrings() throws Exception {
++		String report = findNonInternationalizedStrings();
++		org.junit.jupiter.api.Assertions.assertTrue(report.isEmpty(),
++				() -> "Hardcoded (non-internationalized) strings found:\n" + report);
++	}
++
++	private String findNonInternationalizedStrings() throws Exception {
+ 		Path root = Path.of("src/main");
+ 		List<Path> files;
+ 
+@@ -78,13 +84,17 @@
+ 			}
+ 		}
+ 
+-		if (!report.isEmpty()) {
+-			fail("Hardcoded (non-internationalized) strings found:\n" + report);
+-		}
++		return report.toString();
+ 	}
+ 
+ 	@Test
+ 	void checkI18nPropertyFilesAreInSync() throws Exception {
++		String report = findMissingTranslationKeys();
++		org.junit.jupiter.api.Assertions.assertTrue(report.isEmpty(),
++				() -> "Translation files are not in sync:\n" + report);
++	}
++
++	private String findMissingTranslationKeys() throws Exception {
+ 		List<Path> propertyFiles;
+ 		try (Stream<Path> stream = Files.walk(Path.of(I18N_DIR))) {
+ 			propertyFiles = stream.filter(p -> p.getFileName().toString().startsWith(BASE_NAME))
+@@ -106,7 +116,7 @@
+ 		Properties baseProps = localeToProps.get(baseFile);
+ 		if (baseProps == null) {
+ 			fail("Base properties file '" + baseFile + "' not found.");
+-			return;
++			return "";
+ 		}
+ 
+ 		Set<String> baseKeys = baseProps.stringPropertyNames();
+@@ -130,9 +140,7 @@
+ 			}
+ 		}
+ 
+-		if (!report.isEmpty()) {
+-			fail("Translation files are not in sync:\n" + report);
+-		}
++		return report.toString();
+ 	}
+ 
+ }

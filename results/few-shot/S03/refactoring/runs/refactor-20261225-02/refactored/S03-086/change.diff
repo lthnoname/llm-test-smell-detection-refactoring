@@ -1,0 +1,132 @@
+--- original
++++ refactored
+@@ -97,10 +97,10 @@
+                         .plannedDurationSeconds( 1500 )
+                         .build() );
+ 
+-        assertThat( response.getStartedAt() ).isEqualTo( NOW );
+-        assertThat( response.getStatus() ).isEqualTo( SessionStatus.ACTIVE );
+-        assertThat( response.getEndedAt() ).isNull();
+-        assertThat( response.getElapsedSeconds() ).isNull();
++        assertThat( response.getStartedAt() ).as( "Server start time" ).isEqualTo( NOW );
++        assertThat( response.getStatus() ).as( "Response status" ).isEqualTo( SessionStatus.ACTIVE );
++        assertThat( response.getEndedAt() ).as( "Response end time" ).isNull();
++        assertThat( response.getElapsedSeconds() ).as( "Elapsed focus seconds" ).isNull();
+     }
+ 
+ 
+@@ -154,9 +154,9 @@
+ 
+         SessionResponse response = sessionService.complete( user, 10L );
+ 
+-        assertThat( response.getStatus() ).isEqualTo( SessionStatus.COMPLETED );
+-        assertThat( response.getEndedAt() ).isEqualTo( NOW );
+-        assertThat( response.getElapsedSeconds() ).isEqualTo( 1500L );
++        assertThat( response.getStatus() ).as( "Response status" ).isEqualTo( SessionStatus.COMPLETED );
++        assertThat( response.getEndedAt() ).as( "Response end time" ).isEqualTo( NOW );
++        assertThat( response.getElapsedSeconds() ).as( "Elapsed focus seconds" ).isEqualTo( 1500L );
+     }
+ 
+ 
+@@ -172,8 +172,8 @@
+ 
+         SessionResponse response = sessionService.abandon( user, 10L );
+ 
+-        assertThat( response.getStatus() ).isEqualTo( SessionStatus.ABANDONED );
+-        assertThat( response.getEndedAt() ).isEqualTo( NOW );
++        assertThat( response.getStatus() ).as( "Response status" ).isEqualTo( SessionStatus.ABANDONED );
++        assertThat( response.getEndedAt() ).as( "Response end time" ).isEqualTo( NOW );
+     }
+ 
+ 
+@@ -191,7 +191,7 @@
+                 .isInstanceOf( ConflictException.class )
+                 .hasMessageContaining( "already been completed" );
+ 
+-        assertThat( session.getEndedAt() ).isEqualTo( firstEnd );
++        assertThat( session.getEndedAt() ).as( "Original end time preserved" ).isEqualTo( firstEnd );
+         verify( sessionRepository, never() ).save( any() );
+     }
+ 
+@@ -242,9 +242,9 @@
+         verify( sessionRepository ).save( captor.capture() );
+ 
+         PomodoroSession saved = captor.getValue();
+-        assertThat( saved.getType() ).isEqualTo( SessionType.SHORT_BREAK );
+-        assertThat( saved.getPlannedDurationSeconds() ).isEqualTo( 300 );
+-        assertThat( saved.getUser() ).isEqualTo( user );
++        assertThat( saved.getType() ).as( "Saved session type" ).isEqualTo( SessionType.SHORT_BREAK );
++        assertThat( saved.getPlannedDurationSeconds() ).as( "Saved planned duration" ).isEqualTo( 300 );
++        assertThat( saved.getUser() ).as( "Saved session owner" ).isEqualTo( user );
+     }
+ 
+ 
+@@ -260,10 +260,10 @@
+ 
+         SessionResponse response = sessionService.pause( user, 10L );
+ 
+-        assertThat( response.getStatus() ).isEqualTo( SessionStatus.PAUSED );
+-        assertThat( response.getPausedAt() ).isEqualTo( NOW );
+-        assertThat( response.getAccumulatedPausedSeconds() ).isZero();
+-        assertThat( response.getEndedAt() ).isNull();
++        assertThat( response.getStatus() ).as( "Response status" ).isEqualTo( SessionStatus.PAUSED );
++        assertThat( response.getPausedAt() ).as( "Response pause time" ).isEqualTo( NOW );
++        assertThat( response.getAccumulatedPausedSeconds() ).as( "Accumulated paused seconds" ).isZero();
++        assertThat( response.getEndedAt() ).as( "Response end time" ).isNull();
+     }
+ 
+ 
+@@ -284,14 +284,14 @@
+ 
+         SessionResponse resumed = sessionService.resume( user, 10L );
+ 
+-        assertThat( resumed.getStatus() ).isEqualTo( SessionStatus.ACTIVE );
+-        assertThat( resumed.getPausedAt() ).isNull();
+-        assertThat( resumed.getAccumulatedPausedSeconds() ).isEqualTo( 300 );
++        assertThat( resumed.getStatus() ).as( "Resumed session status" ).isEqualTo( SessionStatus.ACTIVE );
++        assertThat( resumed.getPausedAt() ).as( "Pause time cleared on resume" ).isNull();
++        assertThat( resumed.getAccumulatedPausedSeconds() ).as( "Pause duration banked on resume" ).isEqualTo( 300 );
+ 
+         SessionResponse completed = sessionService.complete( user, 10L );
+ 
+         // Started 25 minutes ago, 5 of them paused.
+-        assertThat( completed.getElapsedSeconds() ).isEqualTo( 1200L );
++        assertThat( completed.getElapsedSeconds() ).as( "Focus seconds excluding the pause" ).isEqualTo( 1200L );
+     }
+ 
+ 
+@@ -308,10 +308,10 @@
+ 
+         SessionResponse response = sessionService.complete( user, 10L );
+ 
+-        assertThat( response.getStatus() ).isEqualTo( SessionStatus.COMPLETED );
+-        assertThat( response.getPausedAt() ).isNull();
+-        assertThat( response.getAccumulatedPausedSeconds() ).isEqualTo( 600 );
+-        assertThat( response.getElapsedSeconds() ).isEqualTo( 900L );
++        assertThat( response.getStatus() ).as( "Response status" ).isEqualTo( SessionStatus.COMPLETED );
++        assertThat( response.getPausedAt() ).as( "Response pause time" ).isNull();
++        assertThat( response.getAccumulatedPausedSeconds() ).as( "Accumulated paused seconds" ).isEqualTo( 600 );
++        assertThat( response.getElapsedSeconds() ).as( "Elapsed focus seconds" ).isEqualTo( 900L );
+     }
+ 
+ 
+@@ -332,8 +332,8 @@
+         SessionResponse response = sessionService.complete( user, 10L );
+ 
+         // Two pauses, of 2 and 3 minutes, inside a 25 minute session.
+-        assertThat( response.getAccumulatedPausedSeconds() ).isEqualTo( 300 );
+-        assertThat( response.getElapsedSeconds() ).isEqualTo( 1200L );
++        assertThat( response.getAccumulatedPausedSeconds() ).as( "Accumulated paused seconds" ).isEqualTo( 300 );
++        assertThat( response.getElapsedSeconds() ).as( "Elapsed focus seconds" ).isEqualTo( 1200L );
+     }
+ 
+ 
+@@ -351,7 +351,7 @@
+                 .isInstanceOf( ConflictException.class )
+                 .hasMessageContaining( "already paused" );
+ 
+-        assertThat( session.getPausedAt() ).isEqualTo( firstPause );
++        assertThat( session.getPausedAt() ).as( "Original pause time preserved" ).isEqualTo( firstPause );
+         verify( sessionRepository, never() ).save( any() );
+     }
+ 

@@ -1,0 +1,17 @@
+--- original
++++ refactored
+@@ -100,11 +100,12 @@
+ 			});
+ 		}
+ 
++		long latchTimeoutSeconds = 10;
+ 		try {
+-			boolean ready = readyLatch.await(10, TimeUnit.SECONDS);
++			boolean ready = readyLatch.await(latchTimeoutSeconds, TimeUnit.SECONDS);
+ 			assertThat(ready).isTrue();
+ 			startLatch.countDown();
+-			boolean completed = doneLatch.await(10, TimeUnit.SECONDS);
++			boolean completed = doneLatch.await(latchTimeoutSeconds, TimeUnit.SECONDS);
+ 			assertThat(completed).isTrue();
+ 		}
+ 		finally {

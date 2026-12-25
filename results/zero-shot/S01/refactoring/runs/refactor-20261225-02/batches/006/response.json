@@ -1,0 +1,636 @@
+{
+  "cases": [
+    {
+      "case_id": "S01-029",
+      "status": "refactored",
+      "edits": [
+        {
+          "old_text": "assertEquals(0, jdbc.queryForObject(\"select count(*) from movie_app.movies where slug = ?\", Integer.class, slug));",
+          "new_text": "assertEquals(0, jdbc.queryForObject(\"select count(*) from movie_app.movies where slug = ?\", Integer.class, slug), \"Forbidden requests must not create a movie\");",
+          "replace_all": false
+        },
+        {
+          "old_text": "assertEquals(1, jdbc.queryForObject(\"select count(*) from movie_app.movies where slug = ?\", Integer.class, slug));",
+          "new_text": "assertEquals(1, jdbc.queryForObject(\"select count(*) from movie_app.movies where slug = ?\", Integer.class, slug), \"Duplicate requests must leave exactly one movie\");",
+          "replace_all": false
+        },
+        {
+          "old_text": "assertEquals(1, jdbc.queryForObject(\"select count(*) from movie_app.genres where name = ?\", Integer.class, genre));",
+          "new_text": "assertEquals(1, jdbc.queryForObject(\"select count(*) from movie_app.genres where name = ?\", Integer.class, genre), \"Repeated genres must be stored only once\");",
+          "replace_all": false
+        },
+        {
+          "old_text": "assertEquals(0, jdbc.queryForObject(\"select count(*) from movie_app.movies where slug = ?\", Integer.class, slug + \"-invalid\"));",
+          "new_text": "assertEquals(0, jdbc.queryForObject(\"select count(*) from movie_app.movies where slug = ?\", Integer.class, slug + \"-invalid\"), \"Invalid movie data must not be persisted\");",
+          "replace_all": false
+        },
+        {
+          "old_text": "assertEquals(\"SUSPENSE\", jdbc.queryForObject(\"select status from movie_app.users where id = ?\", String.class, customer.id()));",
+          "new_text": "assertEquals(\"SUSPENSE\", jdbc.queryForObject(\"select status from movie_app.users where id = ?\", String.class, customer.id()), \"Suspension must be persisted\");",
+          "replace_all": false
+        },
+        {
+          "old_text": "() -> identity.authenticate(email, \"Password123\")).code());",
+          "new_text": "() -> identity.authenticate(email, \"Password123\")).code(), \"Suspended password login must report ACCOUNT_SUSPENDED\");",
+          "replace_all": false
+        },
+        {
+          "old_text": "assertThrows(RuntimeException.class, () -> identity.google(subject, email, \"Customer\", true, null));",
+          "new_text": "assertThrows(RuntimeException.class, () -> identity.google(subject, email, \"Customer\", true, null), \"Google login must reject an ineligible account\");",
+          "replace_all": true
+        },
+        {
+          "old_text": "assertEquals(customer.id(), identity.authenticate(email, \"Password123\").id());",
+          "new_text": "assertEquals(customer.id(), identity.authenticate(email, \"Password123\").id(), \"Reactivated customer must retain their password identity\");",
+          "replace_all": false
+        },
+        {
+          "old_text": "assertEquals(customer.id(), identity.google(subject, email, \"Customer\", true, null).id());",
+          "new_text": "assertEquals(customer.id(), identity.google(subject, email, \"Customer\", true, null).id(), \"Reactivated customer must retain their Google identity\");",
+          "replace_all": false
+        },
+        {
+          "old_text": "assertEquals(1, jdbc.queryForObject(\"select count(*) from movie_app.user_identities where user_id = ?\", Integer.class, customer.id()));",
+          "new_text": "assertEquals(1, jdbc.queryForObject(\"select count(*) from movie_app.user_identities where user_id = ?\", Integer.class, customer.id()), \"Reactivation must preserve the existing identity link\");",
+          "replace_all": false
+        },
+        {
+          "old_text": "assertTrue(sentCode.matches(\"[0-9]{6}\"));",
+          "new_text": "assertTrue(sentCode.matches(\"[0-9]{6}\"), \"Verification email must contain a six-digit code\");",
+          "replace_all": false
+        },
+        {
+          "old_text": "assertFalse(jdbc.queryForObject(\"select password_hash from movie_app.users\", String.class).contains(\"Password123\"));",
+          "new_text": "assertFalse(jdbc.queryForObject(\"select password_hash from movie_app.users\", String.class).contains(\"Password123\"), \"Stored password hash must not contain the plaintext password\");",
+          "replace_all": false
+        },
+        {
+          "old_text": "assertEquals(\"EMAIL_NOT_VERIFIED\", body(login).get(\"code\").asText());",
+          "new_text": "assertEquals(\"EMAIL_NOT_VERIFIED\", body(login).get(\"code\").asText(), \"Login must reject an unverified email\");",
+          "replace_all": false
+        },
+        {
+          "old_text": "assertEquals(200, postJson(\"email-verification/confirm\", Map.of(\"challengeId\", challenge, \"code\", sentCode), null).getResponse().getStatus());",
+          "new_text": "assertEquals(200, postJson(\"email-verification/confirm\", Map.of(\"challengeId\", challenge, \"code\", sentCode), null).getResponse().getStatus(), \"Valid verification code must be accepted\");",
+          "replace_all": false
+        },
+        {
+          "old_text": "assertTrue(login.getResponse().getHeaders(\"Set-Cookie\").stream().anyMatch(c -> c.contains(\"HttpOnly\") && c.contains(\"Max-Age=604800\")));",
+          "new_text": "assertTrue(login.getResponse().getHeaders(\"Set-Cookie\").stream().anyMatch(c -> c.contains(\"HttpOnly\") && c.contains(\"Max-Age=604800\")), \"Remembered login must issue an HttpOnly cookie with the expected lifetime\");",
+          "replace_all": false
+        },
+        {
+          "old_text": "assertEquals(200, postJson(\"logout\", Map.of(), session).getResponse().getStatus());",
+          "new_text": "assertEquals(200, postJson(\"logout\", Map.of(), session).getResponse().getStatus(), \"Logout must succeed for the authenticated session\");",
+          "replace_all": false
+        },
+        {
+          "old_text": "assertEquals(400, postJson(\"register\", Map.of(\"fullName\", \"Customer\", \"email\", email, \"password\", \"Password123\", \"acceptedTerms\", false), null).getResponse().getStatus());",
+          "new_text": "assertEquals(400, postJson(\"register\", Map.of(\"fullName\", \"Customer\", \"email\", email, \"password\", \"Password123\", \"acceptedTerms\", false), null).getResponse().getStatus(), \"Registration without accepted terms must be rejected\");",
+          "replace_all": false
+        },
+        {
+          "old_text": "assertFalse(response.has(\"code\"));",
+          "new_text": "assertFalse(response.has(\"code\"), \"Registration response must omit the verification code\");",
+          "replace_all": false
+        },
+        {
+          "old_text": "assertFalse(response.has(\"token\"));",
+          "new_text": "assertFalse(response.has(\"token\"), \"Registration response must omit credential tokens\");",
+          "replace_all": false
+        },
+        {
+          "old_text": "assertTrue(encoder.matches(password, jdbc.queryForObject(\"select password_hash from movie_app.users\", String.class)));",
+          "new_text": "assertTrue(encoder.matches(password, jdbc.queryForObject(\"select password_hash from movie_app.users\", String.class)), \"Stored password hash must match the supplied password\");",
+          "replace_all": false
+        },
+        {
+          "old_text": "assertTrue(encoder.matches(code, jdbc.queryForObject(\"select token_hash from movie_app.email_verifications\", String.class)));",
+          "new_text": "assertTrue(encoder.matches(code, jdbc.queryForObject(\"select token_hash from movie_app.email_verifications\", String.class)), \"Stored verification hash must match the delivered code\");",
+          "replace_all": false
+        },
+        {
+          "old_text": "response.path(\"challengeId\").asText(), \"code\", code), null).getResponse().getStatus());",
+          "new_text": "response.path(\"challengeId\").asText(), \"code\", code), null).getResponse().getStatus(), \"Delivered verification code must be accepted\");",
+          "replace_all": false
+        },
+        {
+          "old_text": "assertFalse(reset.getResponse().getContentAsString().contains(sentReset));",
+          "new_text": "assertFalse(reset.getResponse().getContentAsString().contains(sentReset), \"Reset response must not expose the reset token\");",
+          "replace_all": false
+        },
+        {
+          "old_text": "assertEquals(digest, jdbc.queryForObject(\"select token_hash from movie_app.password_reset_tokens\", String.class));",
+          "new_text": "assertEquals(digest, jdbc.queryForObject(\"select token_hash from movie_app.password_reset_tokens\", String.class), \"Reset token must be stored as its SHA-256 digest\");",
+          "replace_all": false
+        },
+        {
+          "old_text": "assertFalse(output.getAll().contains(password));",
+          "new_text": "assertFalse(output.getAll().contains(password), \"Logs must not contain the plaintext password\");",
+          "replace_all": false
+        },
+        {
+          "old_text": "assertFalse(output.getAll().contains(sentReset));",
+          "new_text": "assertFalse(output.getAll().contains(sentReset), \"Logs must not contain the reset token\");",
+          "replace_all": false
+        },
+        {
+          "old_text": "assertFalse(output.getAll().contains(code));",
+          "new_text": "assertFalse(output.getAll().contains(code), \"Logs must not contain the verification code\");",
+          "replace_all": false
+        },
+        {
+          "old_text": "assertThrows(com.se113.movie_ticket_ms.modules.identity.application.IdentityException.class, () -> register());",
+          "new_text": "assertThrows(com.se113.movie_ticket_ms.modules.identity.application.IdentityException.class, () -> register(), \"Duplicate email registration must be rejected\");",
+          "replace_all": false
+        },
+        {
+          "old_text": "var result = postJson(\"login\", Map.of(\"email\", email, \"password\", \"WrongPassword1\"), null);\n        assertEquals(401, result.getResponse().getStatus());",
+          "new_text": "var result = postJson(\"login\", Map.of(\"email\", email, \"password\", \"WrongPassword1\"), null);\n        assertEquals(401, result.getResponse().getStatus(), \"Invalid credentials must be rejected after duplicate registration\");",
+          "replace_all": false
+        },
+        {
+          "old_text": "assertEquals(401, result.getResponse().getStatus());",
+          "new_text": "assertEquals(401, result.getResponse().getStatus(), \"Verified customers must still provide the correct password\");",
+          "replace_all": false
+        },
+        {
+          "old_text": "assertEquals(5, jdbc.queryForObject(\"select failed_attempts from movie_app.email_verifications\", Integer.class));",
+          "new_text": "assertEquals(5, jdbc.queryForObject(\"select failed_attempts from movie_app.email_verifications\", Integer.class), \"Failed verification attempts must be committed\");",
+          "replace_all": false
+        },
+        {
+          "old_text": "for (int i = 0; i < 5; i++) assertThrows(RuntimeException.class, () -> identity.verify(challenge, wrong));",
+          "new_text": "for (int i = 0; i < 5; i++) assertThrows(RuntimeException.class, () -> identity.verify(challenge, wrong), \"Incorrect verification codes must be rejected\");",
+          "replace_all": false
+        },
+        {
+          "old_text": "assertThrows(RuntimeException.class, () -> identity.verify(challenge, sentCode));\n        assertEquals(\"PENDING_VERIFICATION\", jdbc.queryForObject(\"select status from movie_app.users\", String.class));",
+          "new_text": "assertThrows(RuntimeException.class, () -> identity.verify(challenge, sentCode), \"Locked challenges must reject even the correct code\");\n        assertEquals(\"PENDING_VERIFICATION\", jdbc.queryForObject(\"select status from movie_app.users\", String.class), \"Locked verification must not activate the user\");",
+          "replace_all": false
+        },
+        {
+          "old_text": "expires_at=now()-interval '10 minutes'\");\n        assertThrows(RuntimeException.class, () -> identity.verify(challenge, sentCode));",
+          "new_text": "expires_at=now()-interval '10 minutes'\");\n        assertThrows(RuntimeException.class, () -> identity.verify(challenge, sentCode), \"Expired verification codes must be rejected\");",
+          "replace_all": false
+        },
+        {
+          "old_text": "assertThrows(RuntimeException.class, () -> identity.resend(old));",
+          "new_text": "assertThrows(RuntimeException.class, () -> identity.resend(old), \"Resending before the cooldown must be rejected\");",
+          "replace_all": false
+        },
+        {
+          "old_text": "assertNotEquals(old, next);",
+          "new_text": "assertNotEquals(old, next, \"Resending must create a new challenge\");",
+          "replace_all": false
+        },
+        {
+          "old_text": "assertThrows(RuntimeException.class, () -> identity.verify(old, oldCode));",
+          "new_text": "assertThrows(RuntimeException.class, () -> identity.verify(old, oldCode), \"Superseded challenges must be rejected\");",
+          "replace_all": false
+        },
+        {
+          "old_text": "assertEquals(\"ACTIVE\", jdbc.queryForObject(\"select status from movie_app.users\", String.class));",
+          "new_text": "assertEquals(\"ACTIVE\", jdbc.queryForObject(\"select status from movie_app.users\", String.class), \"Successfully verified users must be active\");",
+          "replace_all": true
+        },
+        {
+          "old_text": "assertEquals(\"http://localhost:5173/movie-list\", callback.getResponse().getRedirectedUrl());",
+          "new_text": "assertEquals(\"http://localhost:5173/movie-list\", callback.getResponse().getRedirectedUrl(), \"Google registration must redirect to the requested local path\");",
+          "replace_all": false
+        },
+        {
+          "old_text": "assertEquals(\"CUSTOMER\", body(me).get(\"user\").get(\"role\").asText());",
+          "new_text": "assertEquals(\"CUSTOMER\", body(me).get(\"user\").get(\"role\").asText(), \"Google registration must provision a customer\");",
+          "replace_all": false
+        },
+        {
+          "old_text": "assertEquals(0, jdbc.queryForObject(\"select count(*) from movie_app.email_verifications\", Integer.class));",
+          "new_text": "assertEquals(0, jdbc.queryForObject(\"select count(*) from movie_app.email_verifications\", Integer.class), \"This flow must not create email verification challenges\");",
+          "replace_all": true
+        },
+        {
+          "old_text": "verifyNoInteractions(mail);\n        String id = body(me)",
+          "new_text": "verifyNoInteractions(mail);\n        String id = body(me)",
+          "replace_all": false
+        },
+        {
+          "old_text": "assertEquals(id, body(me).get(\"user\").get(\"id\").asText());",
+          "new_text": "assertEquals(id, body(me).get(\"user\").get(\"id\").asText(), \"Google login must preserve the user ID when the provider email changes\");",
+          "replace_all": false
+        },
+        {
+          "old_text": "assertNotEquals(email, body(me).get(\"user\").get(\"email\").asText());",
+          "new_text": "assertNotEquals(email, body(me).get(\"user\").get(\"email\").asText(), \"Provider email changes must not overwrite the stored email\");",
+          "replace_all": false
+        },
+        {
+          "old_text": "assertTrue(result.getResponse().getRedirectedUrl().contains(\"GOOGLE_EMAIL_NOT_VERIFIED\"));",
+          "new_text": "assertTrue(result.getResponse().getRedirectedUrl().contains(\"GOOGLE_EMAIL_NOT_VERIFIED\"), \"Unverified Google claims must be rejected\");",
+          "replace_all": false
+        },
+        {
+          "old_text": "assertEquals(0, jdbc.queryForObject(\"select count(*) from movie_app.users\", Integer.class));",
+          "new_text": "assertEquals(0, jdbc.queryForObject(\"select count(*) from movie_app.users\", Integer.class), \"No user account should have been created\");",
+          "replace_all": true
+        },
+        {
+          "old_text": "assertTrue(collision.getResponse().getRedirectedUrl().contains(\"ACCOUNT_LINK_REQUIRED\"));",
+          "new_text": "assertTrue(collision.getResponse().getRedirectedUrl().contains(\"ACCOUNT_LINK_REQUIRED\"), \"Email collisions must require explicit linking\");",
+          "replace_all": false
+        },
+        {
+          "old_text": "assertEquals(0, jdbc.queryForObject(\"select count(*) from movie_app.user_identities\", Integer.class));",
+          "new_text": "assertEquals(0, jdbc.queryForObject(\"select count(*) from movie_app.user_identities\", Integer.class), \"Rejected Google linking must not create an identity\");",
+          "replace_all": true
+        },
+        {
+          "old_text": "assertEquals(\"http://localhost:5173/movie-list\", linked.getResponse().getRedirectedUrl());",
+          "new_text": "assertEquals(\"http://localhost:5173/movie-list\", linked.getResponse().getRedirectedUrl(), \"Authenticated linking must return to the requested local path\");",
+          "replace_all": false
+        },
+        {
+          "old_text": "assertEquals(id, jdbc.queryForObject(\"select user_id from movie_app.user_identities\", UUID.class));",
+          "new_text": "assertEquals(id, jdbc.queryForObject(\"select user_id from movie_app.user_identities\", UUID.class), \"Google identity must link to the authenticated customer\");",
+          "replace_all": false
+        },
+        {
+          "old_text": "assertTrue(mismatch.getResponse().getRedirectedUrl().contains(\"GOOGLE_EMAIL_MISMATCH\"));",
+          "new_text": "assertTrue(mismatch.getResponse().getRedirectedUrl().contains(\"GOOGLE_EMAIL_MISMATCH\"), \"Different Google email must produce a linking mismatch\");",
+          "replace_all": false
+        },
+        {
+          "old_text": "assertEquals(\"http://localhost:5173/account?googleLinkError=GOOGLE_EMAIL_MISMATCH\", mismatch.getResponse().getRedirectedUrl());",
+          "new_text": "assertEquals(\"http://localhost:5173/account?googleLinkError=GOOGLE_EMAIL_MISMATCH\", mismatch.getResponse().getRedirectedUrl(), \"Linking mismatch must redirect to the account error page\");",
+          "replace_all": false
+        },
+        {
+          "old_text": "assertEquals(\"http://localhost:5173/\", success.getResponse().getRedirectedUrl());",
+          "new_text": "assertEquals(\"http://localhost:5173/\", success.getResponse().getRedirectedUrl(), \"External return URLs must fall back to the home page\");",
+          "replace_all": false
+        },
+        {
+          "old_text": "assertEquals(results.get(0).get(), results.get(1).get());",
+          "new_text": "assertEquals(results.get(0).get(), results.get(1).get(), \"Concurrent Google callbacks must resolve to the same customer\");",
+          "replace_all": false
+        },
+        {
+          "old_text": "assertEquals(1, jdbc.queryForObject(\"select count(*) from movie_app.users\", Integer.class));",
+          "new_text": "assertEquals(1, jdbc.queryForObject(\"select count(*) from movie_app.users\", Integer.class), \"The flow must create exactly one user account\");",
+          "replace_all": true
+        },
+        {
+          "old_text": "assertEquals(1, jdbc.queryForObject(\"select count(*) from movie_app.user_identities\", Integer.class));",
+          "new_text": "assertEquals(1, jdbc.queryForObject(\"select count(*) from movie_app.user_identities\", Integer.class), \"The flow must create exactly one identity link\");",
+          "replace_all": true
+        },
+        {
+          "old_text": "assertEquals(\"DISABLED\", jdbc.queryForObject(\"select status from movie_app.users where id=?\", String.class, customer.id()));",
+          "new_text": "assertEquals(\"DISABLED\", jdbc.queryForObject(\"select status from movie_app.users where id=?\", String.class, customer.id()), \"Google login must not reactivate a disabled customer\");",
+          "replace_all": false
+        },
+        {
+          "old_text": "assertEquals(\"ADMIN\", jdbc.queryForObject(\"select role from movie_app.users where id=?\", String.class, customer.id()));",
+          "new_text": "assertEquals(\"ADMIN\", jdbc.queryForObject(\"select role from movie_app.users where id=?\", String.class, customer.id()), \"Google login must preserve the provisioned admin role\");",
+          "replace_all": false
+        },
+        {
+          "old_text": "assertEquals(\"CINEMA_STAFF\", body(login).get(\"user\").get(\"role\").asText());",
+          "new_text": "assertEquals(\"CINEMA_STAFF\", body(login).get(\"user\").get(\"role\").asText(), \"Password login must preserve the provisioned staff role\");",
+          "replace_all": false
+        },
+        {
+          "old_text": "assertEquals(403, postJson(\"password-change\", change, customer).getResponse().getStatus());",
+          "new_text": "assertEquals(403, postJson(\"password-change\", change, customer).getResponse().getStatus(), \"Customers must not use the workspace password change endpoint\");",
+          "replace_all": false
+        },
+        {
+          "old_text": "assertEquals(401, postJson(\"password-change\", change, null).getResponse().getStatus());",
+          "new_text": "assertEquals(401, postJson(\"password-change\", change, null).getResponse().getStatus(), \"Password changes must require authentication\");",
+          "replace_all": false
+        },
+        {
+          "old_text": "assertEquals(400, wrong.getResponse().getStatus());",
+          "new_text": "assertEquals(400, wrong.getResponse().getStatus(), \"An incorrect current password must be rejected\");",
+          "replace_all": false
+        },
+        {
+          "old_text": "assertEquals(\"INCORRECT_CURRENT_PASSWORD\", body(wrong).get(\"code\").asText());",
+          "new_text": "assertEquals(\"INCORRECT_CURRENT_PASSWORD\", body(wrong).get(\"code\").asText(), \"Incorrect current password must return the specific error code\");",
+          "replace_all": false
+        },
+        {
+          "old_text": "assertEquals(400, postJson(\"password-change\", Map.of(\"newPassword\", \"Replacement123\"), current).getResponse().getStatus());",
+          "new_text": "assertEquals(400, postJson(\"password-change\", Map.of(\"newPassword\", \"Replacement123\"), current).getResponse().getStatus(), \"Missing current password must be rejected\");",
+          "replace_all": false
+        },
+        {
+          "old_text": "Map.of(\"currentPassword\", \"Password123\", \"newPassword\", \"密\".repeat(24) + \"1\"), current).getResponse().getStatus());",
+          "new_text": "Map.of(\"currentPassword\", \"Password123\", \"newPassword\", \"密\".repeat(24) + \"1\"), current).getResponse().getStatus(), \"A password exceeding the byte limit must be rejected\");",
+          "replace_all": false
+        },
+        {
+          "old_text": "assertEquals(original, identity.authenticate(email, \"Password123\"));",
+          "new_text": "assertEquals(original, identity.authenticate(email, \"Password123\"), \"Rejected changes must preserve the original account\");",
+          "replace_all": false
+        },
+        {
+          "old_text": "assertEquals(200, changed.getResponse().getStatus());",
+          "new_text": "assertEquals(200, changed.getResponse().getStatus(), \"The authorized password operation must succeed\");",
+          "replace_all": true
+        },
+        {
+          "old_text": "assertEquals(\"PASSWORD_CHANGED\", body(changed).get(\"status\").asText());",
+          "new_text": "assertEquals(\"PASSWORD_CHANGED\", body(changed).get(\"status\").asText(), \"Successful password change must report its status\");",
+          "replace_all": false
+        },
+        {
+          "old_text": "assertEquals(original.id(), updated.id());",
+          "new_text": "assertEquals(original.id(), updated.id(), \"Password changes must preserve the account ID\");",
+          "replace_all": false
+        },
+        {
+          "old_text": "assertEquals(role, updated.role());",
+          "new_text": "assertEquals(role, updated.role(), \"Password changes must preserve the provisioned role\");",
+          "replace_all": false
+        },
+        {
+          "old_text": "assertEquals(original.status(), updated.status());",
+          "new_text": "assertEquals(original.status(), updated.status(), \"Password changes must preserve the account status\");",
+          "replace_all": false
+        },
+        {
+          "old_text": "assertNotEquals(\"Replacement123\", updated.passwordHash());",
+          "new_text": "assertNotEquals(\"Replacement123\", updated.passwordHash(), \"The replacement password must not be stored in plaintext\");",
+          "replace_all": false
+        },
+        {
+          "old_text": "assertEquals(List.of(200, 401), Stream.of(firstStatus, secondStatus).sorted().toList());",
+          "new_text": "assertEquals(List.of(200, 401), Stream.of(firstStatus, secondStatus).sorted().toList(), \"Only one concurrent password change may succeed\");",
+          "replace_all": false
+        },
+        {
+          "old_text": "assertThrows(RuntimeException.class, () -> identity.authenticate(email, firstStatus == 200 ? \"Second123\" : \"First123\"));",
+          "new_text": "assertThrows(RuntimeException.class, () -> identity.authenticate(email, firstStatus == 200 ? \"Second123\" : \"First123\"), \"The losing password change must not take effect\");",
+          "replace_all": false
+        },
+        {
+          "old_text": "assertEquals(403, reissueStaffPassword(staffId, \"Replacement123\", staff).getResponse().getStatus());",
+          "new_text": "assertEquals(403, reissueStaffPassword(staffId, \"Replacement123\", staff).getResponse().getStatus(), \"Staff must not reset staff passwords\");",
+          "replace_all": false
+        },
+        {
+          "old_text": "assertEquals(404, reissueStaffPassword(adminId, \"Replacement123\", admin).getResponse().getStatus());",
+          "new_text": "assertEquals(404, reissueStaffPassword(adminId, \"Replacement123\", admin).getResponse().getStatus(), \"Staff reset must not target an admin account\");",
+          "replace_all": false
+        },
+        {
+          "old_text": "assertEquals(404, reissueStaffPassword(customer.id(), \"Replacement123\", admin).getResponse().getStatus());",
+          "new_text": "assertEquals(404, reissueStaffPassword(customer.id(), \"Replacement123\", admin).getResponse().getStatus(), \"Staff reset must not target a customer account\");",
+          "replace_all": false
+        },
+        {
+          "old_text": "assertEquals(1, body(changed).size());",
+          "new_text": "assertEquals(1, body(changed).size(), \"Staff reset response must contain only the status field\");",
+          "replace_all": false
+        },
+        {
+          "old_text": "assertEquals(\"STAFF_PASSWORD_RESET\", body(changed).get(\"status\").asText());",
+          "new_text": "assertEquals(\"STAFF_PASSWORD_RESET\", body(changed).get(\"status\").asText(), \"Staff reset must report its status\");",
+          "replace_all": false
+        },
+        {
+          "old_text": "assertThrows(RuntimeException.class, () -> identity.authenticate(\"staff@fixture.test\", \"Password123\"));",
+          "new_text": "assertThrows(RuntimeException.class, () -> identity.authenticate(\"staff@fixture.test\", \"Password123\"), \"The old staff password must be rejected after reset\");",
+          "replace_all": false
+        },
+        {
+          "old_text": "assertEquals(staffId, identity.authenticate(\"staff@fixture.test\", \"Replacement123\").id());",
+          "new_text": "assertEquals(staffId, identity.authenticate(\"staff@fixture.test\", \"Replacement123\").id(), \"The replacement password must authenticate the same staff account\");",
+          "replace_all": false
+        },
+        {
+          "old_text": "assertEquals(200, reissueStaffPassword(staffId, \"Suspended123\", admin).getResponse().getStatus());",
+          "new_text": "assertEquals(200, reissueStaffPassword(staffId, \"Suspended123\", admin).getResponse().getStatus(), \"Admin must be able to reset a suspended staff password\");",
+          "replace_all": false
+        },
+        {
+          "old_text": "assertEquals(\"SUSPENSE\", jdbc.queryForObject(\"select status from movie_app.users where id=?\", String.class, staffId));",
+          "new_text": "assertEquals(\"SUSPENSE\", jdbc.queryForObject(\"select status from movie_app.users where id=?\", String.class, staffId), \"Password reset must preserve staff suspension\");",
+          "replace_all": false
+        },
+        {
+          "old_text": "assertThrows(RuntimeException.class, () -> identity.authenticate(\"staff@fixture.test\", \"Suspended123\"));",
+          "new_text": "assertThrows(RuntimeException.class, () -> identity.authenticate(\"staff@fixture.test\", \"Suspended123\"), \"Reset must not grant access to suspended staff\");",
+          "replace_all": false
+        },
+        {
+          "old_text": "assertEquals(\"PROFILE_UPDATED\", body(changed).get(\"status\").asText());",
+          "new_text": "assertEquals(\"PROFILE_UPDATED\", body(changed).get(\"status\").asText(), \"Successful profile update must report its status\");",
+          "replace_all": false
+        },
+        {
+          "old_text": "assertEquals(200, profile.getResponse().getStatus());",
+          "new_text": "assertEquals(200, profile.getResponse().getStatus(), \"The current customer must be able to retrieve their profile\");",
+          "replace_all": false
+        },
+        {
+          "old_text": "assertEquals(before.get(\"id\").asText(), body(profile).get(\"id\").asText());",
+          "new_text": "assertEquals(before.get(\"id\").asText(), body(profile).get(\"id\").asText(), \"Profile updates must preserve the user ID\");",
+          "replace_all": false
+        },
+        {
+          "old_text": "assertEquals(email, body(profile).get(\"email\").asText());",
+          "new_text": "assertEquals(email, body(profile).get(\"email\").asText(), \"Profile updates must preserve the email\");",
+          "replace_all": true
+        },
+        {
+          "old_text": "assertEquals(\"Updated Customer\", body(profile).get(\"fullName\").asText());",
+          "new_text": "assertEquals(\"Updated Customer\", body(profile).get(\"fullName\").asText(), \"Updated full name must be returned in the profile\");",
+          "replace_all": false
+        },
+        {
+          "old_text": "assertEquals(\"+84 901234567\", body(profile).get(\"phone\").asText());",
+          "new_text": "assertEquals(\"+84 901234567\", body(profile).get(\"phone\").asText(), \"Updated phone must be returned in the profile\");",
+          "replace_all": false
+        },
+        {
+          "old_text": "assertEquals(\"+84 901234567\", jdbc.queryForObject(\"select phone from movie_app.users\", String.class));",
+          "new_text": "assertEquals(\"+84 901234567\", jdbc.queryForObject(\"select phone from movie_app.users\", String.class), \"Updated phone must be persisted\");",
+          "replace_all": false
+        },
+        {
+          "old_text": "assertEquals(0, body(mvc.perform(get(\"/api/v1/tickets/mine\").session(session)).andReturn()).get(\"tickets\").size());",
+          "new_text": "assertEquals(0, body(mvc.perform(get(\"/api/v1/tickets/mine\").session(session)).andReturn()).get(\"tickets\").size(), \"A customer without tickets must receive an empty list\");",
+          "replace_all": false
+        },
+        {
+          "old_text": "assertEquals(403, postJson(\"profile\", Map.of(\"fullName\", \"Staff\", \"phone\", \"\"), staffSession).getResponse().getStatus());",
+          "new_text": "assertEquals(403, postJson(\"profile\", Map.of(\"fullName\", \"Staff\", \"phone\", \"\"), staffSession).getResponse().getStatus(), \"Staff must not update customer profiles\");",
+          "replace_all": false
+        },
+        {
+          "old_text": "assertEquals(403, saved.getResponse().getStatus());",
+          "new_text": "assertEquals(403, saved.getResponse().getStatus(), \"Provisioned roles must not edit their profiles through the customer endpoint\");",
+          "replace_all": false
+        },
+        {
+          "old_text": "assertEquals(id, body(profile).get(\"id\").asText());",
+          "new_text": "assertEquals(id, body(profile).get(\"id\").asText(), \"Denied profile changes must preserve the user ID\");",
+          "replace_all": false
+        },
+        {
+          "old_text": "assertEquals(role, body(profile).get(\"role\").asText());",
+          "new_text": "assertEquals(role, body(profile).get(\"role\").asText(), \"Denied profile changes must preserve the provisioned role\");",
+          "replace_all": false
+        },
+        {
+          "old_text": "assertEquals(\"Customer\", body(profile).get(\"fullName\").asText());",
+          "new_text": "assertEquals(\"Customer\", body(profile).get(\"fullName\").asText(), \"Denied profile changes must preserve the full name\");",
+          "replace_all": false
+        },
+        {
+          "old_text": "assertNull(jdbc.queryForObject(\"select phone from movie_app.users\", String.class));",
+          "new_text": "assertNull(jdbc.queryForObject(\"select phone from movie_app.users\", String.class), \"Denied profile changes must not store a phone number\");",
+          "replace_all": false
+        },
+        {
+          "old_text": "assertTrue(identity.authenticate(email, \"ChangedPassword123\").active());",
+          "new_text": "assertTrue(identity.authenticate(email, \"ChangedPassword123\").active(), \"The reset password must authenticate the active customer\");",
+          "replace_all": false
+        },
+        {
+          "old_text": "assertEquals(accountBeforeReset.id(), identity.authenticate(email, \"ChangedPassword123\").id());",
+          "new_text": "assertEquals(accountBeforeReset.id(), identity.authenticate(email, \"ChangedPassword123\").id(), \"Password reset must preserve the customer ID\");",
+          "replace_all": false
+        },
+        {
+          "old_text": "assertEquals(role, identity.authenticate(email, \"ChangedPassword123\").role());",
+          "new_text": "assertEquals(role, identity.authenticate(email, \"ChangedPassword123\").role(), \"Password reset must preserve the customer role\");",
+          "replace_all": false
+        },
+        {
+          "old_text": "assertEquals(200, response.getResponse().getStatus());",
+          "new_text": "assertEquals(200, response.getResponse().getStatus(), \"Password reset request must return an accepted response\");",
+          "replace_all": false
+        },
+        {
+          "old_text": "assertEquals(\"REQUEST_ACCEPTED\", body(response).get(\"status\").asText());",
+          "new_text": "assertEquals(\"REQUEST_ACCEPTED\", body(response).get(\"status\").asText(), \"Reset request must return the generic acceptance status\");",
+          "replace_all": false
+        },
+        {
+          "old_text": "assertEquals(tokens, jdbc.queryForObject(\"select count(*) from movie_app.password_reset_tokens\", Integer.class));",
+          "new_text": "assertEquals(tokens, jdbc.queryForObject(\"select count(*) from movie_app.password_reset_tokens\", Integer.class), \"Provisioned roles must not receive new reset tokens\");",
+          "replace_all": false
+        },
+        {
+          "old_text": "assertEquals(400, denied.getResponse().getStatus());",
+          "new_text": "assertEquals(400, denied.getResponse().getStatus(), \"An earlier customer token must be rejected after role promotion\");",
+          "replace_all": false
+        },
+        {
+          "old_text": "assertEquals(\"INVALID_RESET_TOKEN\", body(denied).get(\"code\").asText());",
+          "new_text": "assertEquals(\"INVALID_RESET_TOKEN\", body(denied).get(\"code\").asText(), \"Rejected redemption must report an invalid reset token\");",
+          "replace_all": false
+        },
+        {
+          "old_text": "assertEquals(before.id(), identity.authenticate(email, \"Password123\").id());",
+          "new_text": "assertEquals(before.id(), identity.authenticate(email, \"Password123\").id(), \"Rejected reset must preserve the account ID\");",
+          "replace_all": false
+        },
+        {
+          "old_text": "assertEquals(before.passwordHash(), identity.authenticate(email, \"Password123\").passwordHash());",
+          "new_text": "assertEquals(before.passwordHash(), identity.authenticate(email, \"Password123\").passwordHash(), \"Rejected reset must preserve the password hash\");",
+          "replace_all": false
+        },
+        {
+          "old_text": "assertNull(account.passwordHash());",
+          "new_text": "assertNull(account.passwordHash(), \"Google-only accounts must initially have no password hash\");",
+          "replace_all": false
+        },
+        {
+          "old_text": "assertThrows(RuntimeException.class, () -> identity.authenticate(email, \"NewPassword123\"));",
+          "new_text": "assertThrows(RuntimeException.class, () -> identity.authenticate(email, \"NewPassword123\"), \"Google-only accounts must not authenticate with an unset password\");",
+          "replace_all": false
+        },
+        {
+          "old_text": "assertEquals(200, request.getResponse().getStatus());",
+          "new_text": "assertEquals(200, request.getResponse().getStatus(), \"First-password reset request must succeed\");",
+          "replace_all": false
+        },
+        {
+          "old_text": "assertEquals(\"REQUEST_ACCEPTED\", body(request).get(\"status\").asText());",
+          "new_text": "assertEquals(\"REQUEST_ACCEPTED\", body(request).get(\"status\").asText(), \"First-password request must report acceptance\");",
+          "replace_all": false
+        },
+        {
+          "old_text": "assertNotNull(token);",
+          "new_text": "assertNotNull(token, \"Password reset email must provide a token\");",
+          "replace_all": false
+        },
+        {
+          "old_text": "assertEquals(200, confirm.getResponse().getStatus());",
+          "new_text": "assertEquals(200, confirm.getResponse().getStatus(), \"First-password confirmation must succeed\");",
+          "replace_all": false
+        },
+        {
+          "old_text": "assertEquals(\"PASSWORD_RESET\", body(confirm).get(\"status\").asText());",
+          "new_text": "assertEquals(\"PASSWORD_RESET\", body(confirm).get(\"status\").asText(), \"First-password confirmation must report reset completion\");",
+          "replace_all": false
+        },
+        {
+          "old_text": "assertEquals(account.id(), identity.authenticate(email, \"NewPassword123\").id());",
+          "new_text": "assertEquals(account.id(), identity.authenticate(email, \"NewPassword123\").id(), \"The new password must authenticate the existing Google customer\");",
+          "replace_all": false
+        },
+        {
+          "old_text": "assertEquals(account.id(), identity.google(subject, email, \"Google Customer\", true, null).id());",
+          "new_text": "assertEquals(account.id(), identity.google(subject, email, \"Google Customer\", true, null).id(), \"Creating a password must preserve the Google identity\");",
+          "replace_all": false
+        },
+        {
+          "old_text": "assertThrows(RuntimeException.class, () -> identity.resetPassword(token, \"AnotherPassword123\"));",
+          "new_text": "assertThrows(RuntimeException.class, () -> identity.resetPassword(token, \"AnotherPassword123\"), \"A redeemed reset token must not be reusable\");",
+          "replace_all": true
+        },
+        {
+          "old_text": "assertEquals(400, result.getResponse().getStatus());",
+          "new_text": "assertEquals(400, result.getResponse().getStatus(), \"Expired reset tokens must be rejected\");",
+          "replace_all": false
+        },
+        {
+          "old_text": "assertEquals(\"INVALID_RESET_TOKEN\", body(result).get(\"code\").asText());",
+          "new_text": "assertEquals(\"INVALID_RESET_TOKEN\", body(result).get(\"code\").asText(), \"Expired reset tokens must report the invalid token error\");",
+          "replace_all": false
+        },
+        {
+          "old_text": "assertTrue(identity.authenticate(email, \"Password123\").active());",
+          "new_text": "assertTrue(identity.authenticate(email, \"Password123\").active(), \"The original password must still authenticate an active account\");",
+          "replace_all": true
+        },
+        {
+          "old_text": "assertEquals(503, result.getResponse().getStatus());",
+          "new_text": "assertEquals(503, result.getResponse().getStatus(), \"Mail delivery failure must return service unavailable\");",
+          "replace_all": false
+        },
+        {
+          "old_text": "assertEquals(\"EMAIL_UNAVAILABLE\", body(result).get(\"code\").asText());",
+          "new_text": "assertEquals(\"EMAIL_UNAVAILABLE\", body(result).get(\"code\").asText(), \"Mail delivery failure must report email unavailability\");",
+          "replace_all": false
+        },
+        {
+          "old_text": "assertThrows(IdentityMail.DeliveryUnavailable.class, () -> identity.resend(original));",
+          "new_text": "assertThrows(IdentityMail.DeliveryUnavailable.class, () -> identity.resend(original), \"Failed resend must report mail delivery unavailability\");",
+          "replace_all": false
+        },
+        {
+          "old_text": "assertEquals(1, jdbc.queryForObject(\"select count(*) from movie_app.email_verifications\", Integer.class));",
+          "new_text": "assertEquals(1, jdbc.queryForObject(\"select count(*) from movie_app.email_verifications\", Integer.class), \"Failed resend must preserve exactly one verification challenge\");",
+          "replace_all": false
+        }
+      ],
+      "summary": "Added individual diagnostic messages to assertions while preserving their checks and behavior. Existing MockMvc expectations and Mockito verifications remain unchanged. Tests were not executed, as requested."
+    }
+  ]
+}

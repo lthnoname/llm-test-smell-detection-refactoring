@@ -1,0 +1,93 @@
+--- original
++++ refactored
+@@ -160,8 +160,8 @@
+ 		
+ 		CartResponseDTO res = cartServ.addToCart("U0001", addToCartReqDTO);
+ 		
+-		assertNotNull(res);
+-		assertEquals(4, cartItem.getQuantity());
++		assertNotNull(res, "Adding an existing product should return a cart response");
++		assertEquals(4, cartItem.getQuantity(), "The existing item quantity should increase");
+ 		verify(cartItemRepo, times(1)).save(any(CartItem.class));
+ 	}
+ 	
+@@ -202,10 +202,11 @@
+         // Act & Assert
+         BadRequestException exception = assertThrows(
+             BadRequestException.class,
+-            () -> cartServ.addToCart("U0001", addToCartReqDTO)
++            () -> cartServ.addToCart("U0001", addToCartReqDTO),
++            "Insufficient stock should be rejected"
+         );
+         
+-        assertTrue(exception.getMessage().contains("Insufficient stock"));
++        assertTrue(exception.getMessage().contains("Insufficient stock"), "The error should explain the stock shortage");
+         verify(cartItemRepo, never()).save(any(CartItem.class));
+     }
+     
+@@ -220,10 +221,11 @@
+         // Act & Assert
+         BadRequestException exception = assertThrows(
+             BadRequestException.class,
+-            () -> cartServ.addToCart("U0001", addToCartReqDTO)
++            () -> cartServ.addToCart("U0001", addToCartReqDTO),
++            "An inactive product should be rejected"
+         );
+         
+-        assertTrue(exception.getMessage().contains("not available"));
++        assertTrue(exception.getMessage().contains("not available"), "The error should explain product unavailability");
+     }
+ 	
+     @Test
+@@ -233,9 +235,9 @@
+     	when(userRepo.findByUserId("U0001")).thenReturn(Optional.of(user));
+     	
+     	BadRequestException ex = assertThrows(BadRequestException.class,
+-    			() -> cartServ.addToCart("U0001", addToCartReqDTO));
+-    	
+-    	assertTrue(ex.getMessage().contains("inactive"));
++    			() -> cartServ.addToCart("U0001", addToCartReqDTO), "An inactive user should be rejected");
++    	
++    	assertTrue(ex.getMessage().contains("inactive"), "The error should identify the inactive user");
+     }
+     
+     @Test
+@@ -247,10 +249,10 @@
+     	
+     	CartResponseDTO result = cartServ.getCart("U0001");
+     	
+-    	assertNotNull(result);
+-    	assertEquals(101L, result.getCartId());
+-    	assertEquals("U0001", result.getUserId());
+-    	assertEquals(1, result.getItemCount());
++    	assertNotNull(result, "Getting the cart should return a response");
++    	assertEquals(101L, result.getCartId(), "The response should contain the cart ID");
++    	assertEquals("U0001", result.getUserId(), "The response should identify the user");
++    	assertEquals(1, result.getItemCount(), "The response should contain one item");
+     	
+     	verify(userRepo, times(1)).findByUserId("U0001");
+     }
+@@ -269,8 +271,8 @@
+         
+         CartResponseDTO result = cartServ.updateCartItem("U0001", 1L, updateReq);
+         
+-        assertNotNull(result);
+-        assertEquals(5, cartItem.getQuantity());
++        assertNotNull(result, "Updating the item should return a cart response");
++        assertEquals(5, cartItem.getQuantity(), "The item quantity should match the request");
+         
+         verify(cartItemRepo, times(1)).save(any(CartItem.class));
+     }
+@@ -305,9 +307,9 @@
+         String result = cartServ.clearCart("U0001");
+         
+         // Assert
+-        assertTrue(result.contains("cleared successfully"));
+-        assertTrue(cart.getCartItems().isEmpty());
+-        assertEquals(BigDecimal.ZERO, cart.getTotalAmount());
++        assertTrue(result.contains("cleared successfully"), "Clearing should report success");
++        assertTrue(cart.getCartItems().isEmpty(), "The cart should have no items after clearing");
++        assertEquals(BigDecimal.ZERO, cart.getTotalAmount(), "The cart total should be zero after clearing");
+         
+         verify(cartRepo, times(1)).save(any(Cart.class));
+     }

@@ -1,0 +1,26 @@
+--- original
++++ refactored
+@@ -22,6 +22,7 @@
+ import org.junit.jupiter.api.Test;
+ import org.junit.jupiter.params.ParameterizedTest;
+ import org.junit.jupiter.params.provider.ValueSource;
++import org.junit.jupiter.params.provider.CsvSource;
+ import org.springframework.beans.factory.annotation.Autowired;
+ import org.springframework.boot.test.context.SpringBootTest;
+ import org.springframework.http.MediaType;
+@@ -121,13 +122,12 @@
+     }
+ 
+     @ParameterizedTest
+-    @ValueSource(strings = {"POST", "PUT"})
++    @CsvSource({"POST, /api/visits", "PUT, /api/visits/2"})
+     @WithMockUser(roles = "OWNER_ADMIN")
+-    void testBlankVisitDescriptionShouldReturnBadRequest(String method) throws Exception {
++    void testBlankVisitDescriptionShouldReturnBadRequest(String method, String path) throws Exception {
+         given(this.clinicService.findVisitById(2)).willReturn(visits.get(0));
+         Visit visit = visits.get(0);
+         visit.setDescription("   ");
+-        String path = method.equals("POST") ? "/api/visits" : "/api/visits/2";
+ 
+         this.mockMvc.perform(request(HttpMethod.valueOf(method), path)
+                 .contentType(MediaType.APPLICATION_JSON)

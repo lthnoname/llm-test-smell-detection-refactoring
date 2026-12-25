@@ -1,0 +1,116 @@
+{
+  "cases": [
+    {
+      "case_id": "S04-090",
+      "status": "refactored",
+      "edits": [
+        {
+          "old_text": "import static org.hamcrest.core.IsEqual.equalTo;",
+          "new_text": "import static org.hamcrest.core.DescribedAs.describedAs;\nimport static org.hamcrest.core.IsEqual.equalTo;",
+          "replace_all": false
+        },
+        {
+          "old_text": ".statusCode(200)\n        .body(\"article.slug\", equalTo(slug))\n        .body(\"article.body\", equalTo(articleData.getBody()))\n        .body(\"article.createdAt\", equalTo(ISODateTimeFormat.dateTime().withZoneUTC().print(time)));",
+          "new_text": ".statusCode(describedAs(\"Reading the article should succeed\", equalTo(200)))\n        .body(\"article.slug\", describedAs(\"Article slug should match\", equalTo(slug)))\n        .body(\"article.body\", describedAs(\"Article body should match\", equalTo(articleData.getBody())))\n        .body(\"article.createdAt\", describedAs(\"Article creation time should match\", equalTo(ISODateTimeFormat.dateTime().withZoneUTC().print(time))));",
+          "replace_all": false
+        },
+        {
+          "old_text": ".statusCode(200)\n        .body(\"article.slug\", equalTo(updatedArticleData.getSlug()));",
+          "new_text": ".statusCode(describedAs(\"Updating the article should succeed\", equalTo(200)))\n        .body(\"article.slug\", describedAs(\"Updated article slug should match\", equalTo(updatedArticleData.getSlug())));",
+          "replace_all": false
+        },
+        {
+          "old_text": ".statusCode(204);\n\n    verify(articleRepository).remove(eq(article));",
+          "new_text": ".statusCode(describedAs(\"Deleting the article should succeed\", equalTo(204)));\n\n    verify(articleRepository, org.mockito.Mockito.description(\"The article should be removed\"))\n        .remove(eq(article));",
+          "replace_all": false
+        }
+      ]
+    ,
+      "summary": "Added individual diagnostics to grouped response and repository checks."
+    },
+    {
+      "case_id": "S04-091",
+      "status": "refactored",
+      "edits": [
+        {
+          "old_text": "import static org.hamcrest.core.IsEqual.equalTo;",
+          "new_text": "import static org.hamcrest.core.DescribedAs.describedAs;\nimport static org.hamcrest.core.IsEqual.equalTo;",
+          "replace_all": false
+        },
+        {
+          "old_text": ".statusCode(200)\n        .body(\"article.id\", equalTo(article.getId()));",
+          "new_text": ".statusCode(describedAs(\"Favorite operation should succeed\", equalTo(200)))\n        .body(\"article.id\", describedAs(\"Response should identify the article\", equalTo(article.getId())));",
+          "replace_all": true
+        },
+        {
+          "old_text": "verify(articleFavoriteRepository).save(any());",
+          "new_text": "verify(articleFavoriteRepository, org.mockito.Mockito.description(\"Favorite should be saved\"))\n        .save(any());",
+          "replace_all": false
+        },
+        {
+          "old_text": "verify(articleFavoriteRepository).remove(new ArticleFavorite(article.getId(), user.getId()));",
+          "new_text": "verify(articleFavoriteRepository, org.mockito.Mockito.description(\"Favorite should be removed\"))\n        .remove(new ArticleFavorite(article.getId(), user.getId()));",
+          "replace_all": false
+        }
+      ]
+    ,
+      "summary": "Added diagnostics to response and favorite repository checks."
+    },
+    {
+      "case_id": "S04-092",
+      "status": "refactored",
+      "edits": [
+        {
+          "old_text": "import static org.hamcrest.core.IsEqual.equalTo;",
+          "new_text": "import static org.hamcrest.core.DescribedAs.describedAs;\nimport static org.hamcrest.core.IsEqual.equalTo;",
+          "replace_all": false
+        },
+        {
+          "old_text": ".statusCode(200)\n        .body(\"article.title\", equalTo(title))\n        .body(\"article.favorited\", equalTo(false))\n        .body(\"article.body\", equalTo(body))\n        .body(\"article.favoritesCount\", equalTo(0))\n        .body(\"article.author.username\", equalTo(user.getUsername()))\n        .body(\"article.author.id\", equalTo(null));",
+          "new_text": ".statusCode(describedAs(\"Creating the article should succeed\", equalTo(200)))\n        .body(\"article.title\", describedAs(\"Article title should match\", equalTo(title)))\n        .body(\"article.favorited\", describedAs(\"New article should not be favorited\", equalTo(false)))\n        .body(\"article.body\", describedAs(\"Article body should match\", equalTo(body)))\n        .body(\"article.favoritesCount\", describedAs(\"New article should have no favorites\", equalTo(0)))\n        .body(\"article.author.username\", describedAs(\"Author username should match\", equalTo(user.getUsername())))\n        .body(\"article.author.id\", describedAs(\"Author ID should be null\", equalTo(null)));",
+          "replace_all": false
+        },
+        {
+          "old_text": "verify(articleCommandService).createArticle(any(), any());",
+          "new_text": "verify(articleCommandService, org.mockito.Mockito.description(\"Article creation should be requested\"))\n        .createArticle(any(), any());",
+          "replace_all": false
+        },
+        {
+          "old_text": ".statusCode(422)\n        .body(\"errors.body[0]\", equalTo(\"can't be empty\"));",
+          "new_text": ".statusCode(describedAs(\"An empty body should be rejected\", equalTo(422)))\n        .body(\"errors.body[0]\", describedAs(\"Body validation message should match\", equalTo(\"can't be empty\")));",
+          "replace_all": false
+        }
+      ]
+    ,
+      "summary": "Added diagnostics to grouped creation and validation checks."
+    },
+    {
+      "case_id": "S04-093",
+      "status": "refactored",
+      "edits": [
+        {
+          "old_text": "import static org.hamcrest.core.IsEqual.equalTo;",
+          "new_text": "import static org.hamcrest.core.DescribedAs.describedAs;\nimport static org.hamcrest.core.IsEqual.equalTo;",
+          "replace_all": false
+        },
+        {
+          "old_text": ".statusCode(201)\n        .body(\"comment.body\", equalTo(commentData.getBody()));",
+          "new_text": ".statusCode(describedAs(\"Creating the comment should succeed\", equalTo(201)))\n        .body(\"comment.body\", describedAs(\"Comment body should match\", equalTo(commentData.getBody())));",
+          "replace_all": false
+        },
+        {
+          "old_text": ".statusCode(422)\n        .body(\"errors.body[0]\", equalTo(\"can't be empty\"));",
+          "new_text": ".statusCode(describedAs(\"An empty comment should be rejected\", equalTo(422)))\n        .body(\"errors.body[0]\", describedAs(\"Body validation message should match\", equalTo(\"can't be empty\")));",
+          "replace_all": false
+        },
+        {
+          "old_text": ".statusCode(200)\n        .body(\"comments[0].id\", equalTo(commentData.getId()));",
+          "new_text": ".statusCode(describedAs(\"Retrieving comments should succeed\", equalTo(200)))\n        .body(\"comments[0].id\", describedAs(\"First comment ID should match\", equalTo(commentData.getId())));",
+          "replace_all": false
+        }
+      ]
+    ,
+      "summary": "Added diagnostics to grouped response checks."
+    }
+  ]
+}

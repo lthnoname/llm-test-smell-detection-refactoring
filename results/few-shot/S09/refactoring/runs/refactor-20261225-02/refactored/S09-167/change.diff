@@ -1,0 +1,152 @@
+--- original
++++ refactored
+@@ -137,8 +137,8 @@
+         
+         OrderResponseDTO result = orderService.placeOrder("U0001", placeOrderRequest);
+         
+-        assertNotNull(result);
+-        assertEquals("ORD-test-uuid", result.getOrderId());
++        assertNotNull(result, "The service should return a result");
++        assertEquals("ORD-test-uuid", result.getOrderId(), "The returned order ID should match");
+         
+         verify(userRepo, times(1)).findByUserId("U0001");
+         verify(cartRepo, times(1)).findByUserId(1L);
+@@ -169,7 +169,7 @@
+             () -> orderService.placeOrder("U0001", placeOrderRequest)
+         );
+         
+-        assertTrue(exception.getMessage().contains("Cart is empty"));
++        assertTrue(exception.getMessage().contains("Cart is empty"), "The error should explain that the cart is empty");
+         verify(orderRepo, never()).save(any(Order.class));
+     }
+     
+@@ -186,7 +186,7 @@
+             () -> orderService.placeOrder("U0001", placeOrderRequest)
+         );
+         
+-        assertTrue(exception.getMessage().contains("Insufficient stock"));
++        assertTrue(exception.getMessage().contains("Insufficient stock"), "The error should explain the stock shortage");
+         verify(orderRepo, never()).save(any(Order.class));
+     }
+     
+@@ -197,8 +197,8 @@
+         
+         OrderResponseDTO result = orderService.getOrderById("U0001", "ORD-test-uuid");
+         
+-        assertNotNull(result);
+-        assertEquals("ORD-test-uuid", result.getOrderId());
++        assertNotNull(result, "The service should return a result");
++        assertEquals("ORD-test-uuid", result.getOrderId(), "The returned order ID should match");
+         
+         verify(orderRepo, times(1)).findByOrderId("ORD-test-uuid");
+     }
+@@ -210,8 +210,8 @@
+         
+         OrderResponseDTO result = orderService.getOrderById("U0002", "ORD-test-uuid");
+         
+-        assertNotNull(result);
+-        assertEquals("ORD-test-uuid", result.getOrderId());
++        assertNotNull(result, "The service should return a result");
++        assertEquals("ORD-test-uuid", result.getOrderId(), "The returned order ID should match");
+     }
+     
+     @Test
+@@ -229,7 +229,7 @@
+             () -> orderService.getOrderById("U0003", "ORD-test-uuid")
+         );
+         
+-        assertTrue(exception.getMessage().contains("Permission denied"));
++        assertTrue(exception.getMessage().contains("Permission denied"), "The error should indicate denied permission");
+     }
+     
+     @Test
+@@ -239,8 +239,8 @@
+         
+         List<OrderResponseDTO> result = orderService.getOrdersByUser("U0001");
+         
+-        assertNotNull(result);
+-        assertEquals(1, result.size());
++        assertNotNull(result, "The service should return a result");
++        assertEquals(1, result.size(), "Exactly one order should be returned");
+         assertEquals("ORD-test-uuid", result.get(0).getOrderId());
+         
+         verify(orderRepo, times(1)).findByUserId(1L);
+@@ -252,8 +252,8 @@
+         
+         List<OrderResponseDTO> result = orderService.getAllOrders();
+         
+-        assertNotNull(result);
+-        assertEquals(1, result.size());
++        assertNotNull(result, "The service should return a result");
++        assertEquals(1, result.size(), "Exactly one order should be returned");
+         
+         verify(orderRepo, times(1)).findAll();
+     }
+@@ -267,8 +267,8 @@
+         when(orderRepo.save(any(Order.class))).thenReturn(order);
+         
+         OrderResponseDTO result = orderService.updateOrderStatus("ORD-test-uuid", statusRequest);
+-        assertNotNull(result);
+-        assertEquals(Order.OrderStatus.CONFIRMED, order.getStatus());
++        assertNotNull(result, "The service should return a result");
++        assertEquals(Order.OrderStatus.CONFIRMED, order.getStatus(), "The order should be confirmed");
+         
+         verify(orderRepo, times(1)).save(any(Order.class));
+     }
+@@ -285,7 +285,7 @@
+             () -> orderService.updateOrderStatus("ORD-test-uuid", statusRequest)
+         );
+         
+-        assertTrue(exception.getMessage().contains("Invalid status"));
++        assertTrue(exception.getMessage().contains("Invalid status"), "The error should identify the invalid status");
+     }
+     
+     @Test
+@@ -301,7 +301,7 @@
+             () -> orderService.updateOrderStatus("ORD-test-uuid", statusRequest)
+         );
+         
+-        assertTrue(exception.getMessage().contains("Cannot update status of delivered order"));
++        assertTrue(exception.getMessage().contains("Cannot update status of delivered order"), "The error should explain why the delivered order cannot be updated");
+     }
+     
+     @Test
+@@ -323,9 +323,9 @@
+         
+         OrderResponseDTO result = orderService.cancelOrder("U0001", "ORD-test-uuid");
+         
+-        assertNotNull(result);
+-        assertEquals(Order.OrderStatus.CANCELLED, order.getStatus());
+-        assertEquals(50, product.getStockQuantity());  // Stock restored (48 + 2 = 50)
++        assertNotNull(result, "The service should return a result");
++        assertEquals(Order.OrderStatus.CANCELLED, order.getStatus(), "The order should be cancelled");
++        assertEquals(50, product.getStockQuantity(), "Stock should be restored after cancellation");  // Stock restored (48 + 2 = 50)
+         
+         verify(prodRepo, times(1)).save(any(Product.class));  // Stock restoration
+         verify(orderRepo, times(1)).save(any(Order.class));
+@@ -346,7 +346,7 @@
+             () -> orderService.cancelOrder("U0003", "ORD-test-uuid")
+         );
+         
+-        assertTrue(exception.getMessage().contains("Permission denied"));
++        assertTrue(exception.getMessage().contains("Permission denied"), "The error should indicate denied permission");
+     }
+     
+     @Test
+@@ -361,7 +361,7 @@
+             () -> orderService.cancelOrder("U0001", "ORD-test-uuid")
+         );
+         
+-        assertTrue(exception.getMessage().contains("shipped or delivered"));
++        assertTrue(exception.getMessage().contains("shipped or delivered"), "The error should explain why the shipped order cannot be cancelled");
+         verify(orderRepo, never()).save(any(Order.class));
+     }
+     
+@@ -377,6 +377,6 @@
+             () -> orderService.cancelOrder("U0001", "ORD-test-uuid")
+         );
+         
+-        assertTrue(exception.getMessage().contains("already cancelled"));
++        assertTrue(exception.getMessage().contains("already cancelled"), "The error should indicate the order was already cancelled");
+     }
+ }

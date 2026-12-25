@@ -1,0 +1,92 @@
+--- original
++++ refactored
+@@ -36,6 +36,12 @@
+ 
+ @ExtendWith(MockitoExtension.class)
+ public class OrderServiceImplTest {
++    private static final long ADMIN_ID = 2L;
++    private static final long OTHER_USER_ID = 3L;
++    private static final int INITIAL_STOCK = 50;
++    private static final int ORDER_QUANTITY = 2;
++    private static final int EXCESS_QUANTITY = 5;
++    private static final int STOCK_AFTER_ORDER = 48;
+     
+     @Mock
+     private OrderRepository orderRepo;
+@@ -75,7 +81,7 @@
+         
+         // Create test admin user
+         adminUser = new User();
+-        adminUser.setId(2L);
++        adminUser.setId(ADMIN_ID);
+         adminUser.setUserId("U0002");
+         adminUser.setEmail("admin@springcart.com");
+         adminUser.setFirstName("Admin");
+@@ -93,7 +99,7 @@
+         product.setProductId(1L);
+         product.setProductName("MacBook Pro");
+         product.setPrice(new BigDecimal("2499.99"));
+-        product.setStockQuantity(50);
++        product.setStockQuantity(INITIAL_STOCK);
+         product.setActive(true);
+         product.setCategory(category);
+         
+@@ -107,7 +113,7 @@
+         cartItem.setCartItemId(1L);
+         cartItem.setCart(cart);
+         cartItem.setProduct(product);
+-        cartItem.setQuantity(2);
++        cartItem.setQuantity(ORDER_QUANTITY);
+         cartItem.setPrice(new BigDecimal("2499.99"));
+         
+         cart.setCartItems(new ArrayList<>(Arrays.asList(cartItem)));
+@@ -176,7 +182,7 @@
+     @Test
+     public void placeOrder_ShouldFail_WhenInsufficientStock() {
+         product.setStockQuantity(1);  // Only 1 in stock
+-        cartItem.setQuantity(5);  // Cart has 5
++        cartItem.setQuantity(EXCESS_QUANTITY);  // Cart has 5
+         
+         when(userRepo.findByUserId("U0001")).thenReturn(Optional.of(user));
+         when(cartRepo.findByUserId(1L)).thenReturn(Optional.of(cart));
+@@ -217,7 +223,7 @@
+     @Test
+     public void getOrderById_ShouldFail_WhenNotOwnerOrAdmin() {        
+         User anotherUser = new User();
+-        anotherUser.setId(3L);
++        anotherUser.setId(OTHER_USER_ID);
+         anotherUser.setUserId("U0003");
+         anotherUser.setRole(User.Role.CUSTOMER);
+         
+@@ -310,11 +316,11 @@
+         orderItem.setOrderItemId(1L);
+         orderItem.setOrder(order);
+         orderItem.setProduct(product);
+-        orderItem.setQuantity(2);
++        orderItem.setQuantity(ORDER_QUANTITY);
+         orderItem.setPrice(new BigDecimal("2499.99"));
+         order.setOrderItems(new ArrayList<>(Arrays.asList(orderItem)));
+         
+-        product.setStockQuantity(48);  // Stock after order
++        product.setStockQuantity(STOCK_AFTER_ORDER);  // Stock after order
+         
+         when(userRepo.findByUserId("U0001")).thenReturn(Optional.of(user));
+         when(orderRepo.findByOrderId("ORD-test-uuid")).thenReturn(Optional.of(order));
+@@ -325,7 +331,7 @@
+         
+         assertNotNull(result);
+         assertEquals(Order.OrderStatus.CANCELLED, order.getStatus());
+-        assertEquals(50, product.getStockQuantity());  // Stock restored (48 + 2 = 50)
++        assertEquals(INITIAL_STOCK, product.getStockQuantity());  // Stock restored (48 + 2 = 50)
+         
+         verify(prodRepo, times(1)).save(any(Product.class));  // Stock restoration
+         verify(orderRepo, times(1)).save(any(Order.class));
+@@ -334,7 +340,7 @@
+     @Test
+     public void cancelOrder_ShouldFail_WhenNotOwner() {
+         User otherUser = new User();
+-        otherUser.setId(3L);
++        otherUser.setId(OTHER_USER_ID);
+         otherUser.setUserId("U0003");
+         otherUser.setRole(User.Role.CUSTOMER);
+         

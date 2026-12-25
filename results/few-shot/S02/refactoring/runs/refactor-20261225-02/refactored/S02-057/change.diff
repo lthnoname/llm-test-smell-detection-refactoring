@@ -1,0 +1,32 @@
+--- original
++++ refactored
+@@ -50,21 +50,21 @@
+ 		repository.save(recipient);
+ 
+ 		Recipient found = repository.findByAccountName(recipient.getAccountName());
+-		assertEquals(recipient.getAccountName(), found.getAccountName());
+-		assertEquals(recipient.getEmail(), found.getEmail());
++		assertEquals("Account name should be preserved", recipient.getAccountName(), found.getAccountName());
++		assertEquals("Email should be preserved", recipient.getEmail(), found.getEmail());
+ 
+-		assertEquals(recipient.getScheduledNotifications().get(NotificationType.BACKUP).getActive(),
++		assertEquals("Backup active flag should be preserved", recipient.getScheduledNotifications().get(NotificationType.BACKUP).getActive(),
+ 				found.getScheduledNotifications().get(NotificationType.BACKUP).getActive());
+-		assertEquals(recipient.getScheduledNotifications().get(NotificationType.BACKUP).getFrequency(),
++		assertEquals("Backup frequency should be preserved", recipient.getScheduledNotifications().get(NotificationType.BACKUP).getFrequency(),
+ 				found.getScheduledNotifications().get(NotificationType.BACKUP).getFrequency());
+-		assertEquals(recipient.getScheduledNotifications().get(NotificationType.BACKUP).getLastNotified(),
++		assertEquals("Backup last notification date should be preserved", recipient.getScheduledNotifications().get(NotificationType.BACKUP).getLastNotified(),
+ 				found.getScheduledNotifications().get(NotificationType.BACKUP).getLastNotified());
+ 
+-		assertEquals(recipient.getScheduledNotifications().get(NotificationType.REMIND).getActive(),
++		assertEquals("Remind active flag should be preserved", recipient.getScheduledNotifications().get(NotificationType.REMIND).getActive(),
+ 				found.getScheduledNotifications().get(NotificationType.REMIND).getActive());
+-		assertEquals(recipient.getScheduledNotifications().get(NotificationType.REMIND).getFrequency(),
++		assertEquals("Remind frequency should be preserved", recipient.getScheduledNotifications().get(NotificationType.REMIND).getFrequency(),
+ 				found.getScheduledNotifications().get(NotificationType.REMIND).getFrequency());
+-		assertEquals(recipient.getScheduledNotifications().get(NotificationType.REMIND).getLastNotified(),
++		assertEquals("Remind last notification date should be preserved", recipient.getScheduledNotifications().get(NotificationType.REMIND).getLastNotified(),
+ 				found.getScheduledNotifications().get(NotificationType.REMIND).getLastNotified());
+ 	}
+ 

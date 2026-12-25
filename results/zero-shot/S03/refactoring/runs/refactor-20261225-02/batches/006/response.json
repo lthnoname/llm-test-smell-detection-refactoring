@@ -1,0 +1,187 @@
+{
+  "cases": [
+    {
+      "case_id": "S03-082",
+      "status": "refactored",
+      "edits": [
+        {
+          "old_text": "        assertThat( existing.getLastHeartbeatAt() ).isEqualTo( NOW );\n        assertThat( response.getActiveSeconds() ).isZero();\n        assertThat( response.getSecondsRequiredToComplete() ).isEqualTo( 60L );\n        assertThat( response.getHeartbeatIntervalSeconds() ).isEqualTo( 15 );",
+          "new_text": "        assertThat( existing.getLastHeartbeatAt() ).as( \"resumed heartbeat timestamp\" ).isEqualTo( NOW );\n        assertThat( response.getActiveSeconds() ).as( \"active seconds after resuming\" ).isZero();\n        assertThat( response.getSecondsRequiredToComplete() ).as( \"required reading seconds\" ).isEqualTo( 60L );\n        assertThat( response.getHeartbeatIntervalSeconds() ).as( \"heartbeat interval\" ).isEqualTo( 15 );",
+          "replace_all": false
+        },
+        {
+          "old_text": "        assertThat( response.getActiveSeconds() ).isEqualTo( 12L );\n        assertThat( response.getMaxScrollPercent() ).isEqualTo( 40 );",
+          "new_text": "        assertThat( response.getActiveSeconds() ).as( \"credited heartbeat seconds\" ).isEqualTo( 12L );\n        assertThat( response.getMaxScrollPercent() ).as( \"maximum scroll percentage\" ).isEqualTo( 40 );",
+          "replace_all": false
+        },
+        {
+          "old_text": "        assertThat( theirs.getActiveMillis() ).isZero();",
+          "new_text": "        assertThat( theirs.getActiveMillis() ).as( \"another reader's session remains uncredited\" ).isZero();",
+          "replace_all": false
+        },
+        {
+          "old_text": "        assertThat( response.getEngagementCheck().getToken() ).isEqualTo( \"token\" );\n        assertThat( response.getEngagementCheck().getSecondsRemaining() ).isEqualTo( 18L );\n        assertThat( response.getTimerPaused() ).isFalse();",
+          "new_text": "        assertThat( response.getEngagementCheck().getToken() ).as( \"pending check token\" ).isEqualTo( \"token\" );\n        assertThat( response.getEngagementCheck().getSecondsRemaining() ).as( \"pending check seconds remaining\" ).isEqualTo( 18L );\n        assertThat( response.getTimerPaused() ).as( \"timer remains running\" ).isFalse();",
+          "replace_all": false
+        }
+      ]
+    ,
+    "summary": "Added individual AssertJ descriptions to assertions in tests with multiple AssertJ checks."
+  },
+  {
+    "case_id": "S03-083",
+    "status": "refactored",
+    "edits": [
+      {
+        "old_text": "    private static final Instant NOW = Instant.parse( \"2026-09-10T09:00:00Z\" );",
+        "new_text": "    private static final long OTHER_READER_ID = 2L;\n    private static final long SESSION_ID = 10L;\n    private static final long POST_ID = 5L;\n    private static final long UNKNOWN_POST_ID = 99L;\n    private static final int POST_WORD_COUNT = 400;\n    private static final long PRIOR_HEARTBEAT_AGE_SECONDS = 3_600;\n    private static final long HEARTBEAT_GAP_SECONDS = 12;\n    private static final long RECENT_HEARTBEAT_AGE_SECONDS = 5;\n    private static final int HEARTBEAT_SCROLL_PERCENT = 40;\n    private static final int FULL_SCROLL_PERCENT = 100;\n    private static final long REQUIRED_READING_SECONDS = 60L;\n    private static final int HEARTBEAT_INTERVAL_SECONDS = 15;\n    private static final long PENDING_CHECK_SECONDS_REMAINING = 18L;\n\n    private static final Instant NOW = Instant.parse( \"2026-09-10T09:00:00Z\" );",
+        "replace_all": false
+      },
+      {
+        "old_text": ".id( 2L )",
+        "new_text": ".id( OTHER_READER_ID )",
+        "replace_all": true
+      },
+      {
+        "old_text": "10L",
+        "new_text": "SESSION_ID",
+        "replace_all": true
+      },
+      {
+        "old_text": "5L",
+        "new_text": "POST_ID",
+        "replace_all": true
+      },
+      {
+        "old_text": "99L",
+        "new_text": "UNKNOWN_POST_ID",
+        "replace_all": true
+      },
+      {
+        "old_text": ".wordCount( 400 )",
+        "new_text": ".wordCount( POST_WORD_COUNT )",
+        "replace_all": true
+      },
+      {
+        "old_text": "NOW.minusSeconds( 3_600 )",
+        "new_text": "NOW.minusSeconds( PRIOR_HEARTBEAT_AGE_SECONDS )",
+        "replace_all": true
+      },
+      {
+        "old_text": "NOW.minusSeconds( 12 )",
+        "new_text": "NOW.minusSeconds( HEARTBEAT_GAP_SECONDS )",
+        "replace_all": true
+      },
+      {
+        "old_text": "NOW.minusSeconds( 5 )",
+        "new_text": "NOW.minusSeconds( RECENT_HEARTBEAT_AGE_SECONDS )",
+        "replace_all": true
+      },
+      {
+        "old_text": ".scrollPercent( 40 )",
+        "new_text": ".scrollPercent( HEARTBEAT_SCROLL_PERCENT )",
+        "replace_all": true
+      },
+      {
+        "old_text": ".scrollPercent( 100 )",
+        "new_text": ".scrollPercent( FULL_SCROLL_PERCENT )",
+        "replace_all": true
+      },
+      {
+        "old_text": "assertThat( response.getSecondsRequiredToComplete() ).isEqualTo( 60L );",
+        "new_text": "assertThat( response.getSecondsRequiredToComplete() ).isEqualTo( REQUIRED_READING_SECONDS );",
+        "replace_all": false
+      },
+      {
+        "old_text": "assertThat( response.getHeartbeatIntervalSeconds() ).isEqualTo( 15 );",
+        "new_text": "assertThat( response.getHeartbeatIntervalSeconds() ).isEqualTo( HEARTBEAT_INTERVAL_SECONDS );",
+        "replace_all": false
+      },
+      {
+        "old_text": "assertThat( response.getActiveSeconds() ).isEqualTo( 12L );",
+        "new_text": "assertThat( response.getActiveSeconds() ).isEqualTo( HEARTBEAT_GAP_SECONDS );",
+        "replace_all": false
+      },
+      {
+        "old_text": "assertThat( response.getMaxScrollPercent() ).isEqualTo( 40 );",
+        "new_text": "assertThat( response.getMaxScrollPercent() ).isEqualTo( HEARTBEAT_SCROLL_PERCENT );",
+        "replace_all": false
+      },
+      {
+        "old_text": "assertThat( response.getEngagementCheck().getSecondsRemaining() ).isEqualTo( 18L );",
+        "new_text": "assertThat( response.getEngagementCheck().getSecondsRemaining() ).isEqualTo( PENDING_CHECK_SECONDS_REMAINING );",
+        "replace_all": false
+      }
+    ]
+  ,
+  "summary": "Named test fixture values and expected outcomes. Left the existing ReadingRules configuration intact because its constructor parameter names are unavailable."
+  },
+  {
+    "case_id": "S03-084",
+    "status": "refactored",
+    "edits": [
+      {
+        "old_text": "        assertThat( session.getActiveMillis() ).isEqualTo( 10_000L );\n        assertThat( session.getLastHeartbeatAt() ).isEqualTo( at( 10 ) );",
+        "new_text": "        assertThat( session.getActiveMillis() ).as( \"credited heartbeat milliseconds\" ).isEqualTo( 10_000L );\n        assertThat( session.getLastHeartbeatAt() ).as( \"last heartbeat timestamp\" ).isEqualTo( at( 10 ) );",
+        "replace_all": false
+      },
+      {
+        "old_text": "        assertThat( session.getMaxScrollPercent() ).isEqualTo( 60 );",
+        "new_text": "        assertThat( session.getMaxScrollPercent() ).as( \"furthest scroll survives a smaller heartbeat\" ).isEqualTo( 60 );",
+        "replace_all": false
+      },
+      {
+        "old_text": "        assertThat( session.getMaxScrollPercent() ).isEqualTo( 100 );",
+        "new_text": "        assertThat( session.getMaxScrollPercent() ).as( \"scroll is clamped to 100 percent\" ).isEqualTo( 100 );",
+        "replace_all": false
+      },
+      {
+        "old_text": "        assertThat( session.getActiveMillis() ).isEqualTo( 75_000L );\n        assertThat( session.getCompleted() ).isFalse();",
+        "new_text": "        assertThat( session.getActiveMillis() ).as( \"credited reading time\" ).isEqualTo( 75_000L );\n        assertThat( session.getCompleted() ).as( \"reading remains incomplete without sufficient scroll\" ).isFalse();",
+        "replace_all": false
+      },
+      {
+        "old_text": "        assertThat( session.getCompleted() ).isTrue();\n        assertThat( session.getCompletedAt() ).isEqualTo( at( 60 ) );",
+        "new_text": "        assertThat( session.getCompleted() ).as( \"reading completes after sufficient time and scroll\" ).isTrue();\n        assertThat( session.getCompletedAt() ).as( \"completion timestamp\" ).isEqualTo( at( 60 ) );",
+        "replace_all": false
+      },
+      {
+        "old_text": "        assertThat( session.getCompleted() ).isTrue();\n        assertThat( session.getCompletedAt() ).isEqualTo( finishedAt );",
+        "new_text": "        assertThat( session.getCompleted() ).as( \"reading stays completed\" ).isTrue();\n        assertThat( session.getCompletedAt() ).as( \"original completion timestamp is retained\" ).isEqualTo( finishedAt );",
+        "replace_all": false
+      },
+      {
+        "old_text": "        assertThat( session.hasPendingEngagementCheck() ).isFalse();\n\n        tracker.recordHeartbeat( session, 0, at( 90 ) );\n\n        assertThat( session.hasPendingEngagementCheck() ).isTrue();\n        assertThat( session.getEngagementCheckIssuedAt() ).isEqualTo( at( 90 ) );\n        assertThat( tracker.engagementCheckSecondsRemaining( session, at( 90 ) ) ).isEqualTo( 30 );",
+        "new_text": "        assertThat( session.hasPendingEngagementCheck() ).as( \"no check before the interval\" ).isFalse();\n\n        tracker.recordHeartbeat( session, 0, at( 90 ) );\n\n        assertThat( session.hasPendingEngagementCheck() ).as( \"check is pending at the interval\" ).isTrue();\n        assertThat( session.getEngagementCheckIssuedAt() ).as( \"check issuance timestamp\" ).isEqualTo( at( 90 ) );\n        assertThat( tracker.engagementCheckSecondsRemaining( session, at( 90 ) ) ).as( \"initial response window\" ).isEqualTo( 30 );",
+        "replace_all": false
+      },
+      {
+        "old_text": "        assertThat( accepted ).isTrue();\n        assertThat( session.getEngagementChecksPassed() ).isEqualTo( 1 );\n        assertThat( session.getEngagementChecksMissed() ).isZero();\n        assertThat( session.hasPendingEngagementCheck() ).isFalse();\n        assertThat( session.getMillisSinceEngagementCheck() ).isZero();\n        // The ten seconds spent reading the prompt are reading too.\n        assertThat( session.getActiveMillis() ).isEqualTo( 100_000L );",
+        "new_text": "        assertThat( accepted ).as( \"timely confirmation is accepted\" ).isTrue();\n        assertThat( session.getEngagementChecksPassed() ).as( \"passed checks\" ).isEqualTo( 1 );\n        assertThat( session.getEngagementChecksMissed() ).as( \"missed checks\" ).isZero();\n        assertThat( session.hasPendingEngagementCheck() ).as( \"pending check is cleared\" ).isFalse();\n        assertThat( session.getMillisSinceEngagementCheck() ).as( \"check interval is reset\" ).isZero();\n        // The ten seconds spent reading the prompt are reading too.\n        assertThat( session.getActiveMillis() ).as( \"reading time includes the prompt\" ).isEqualTo( 100_000L );",
+        "replace_all": false
+      },
+      {
+        "old_text": "        assertThat( tracker.confirmEngagement( session, \"not-the-token\", at( 95 ) ) ).isFalse();\n\n        assertThat( session.getEngagementCheckToken() ).isEqualTo( token );\n        assertThat( session.getEngagementChecksPassed() ).isZero();\n        assertThat( session.getActiveMillis() ).isEqualTo( 90_000L );",
+        "new_text": "        assertThat( tracker.confirmEngagement( session, \"not-the-token\", at( 95 ) ) ).as( \"wrong token is refused\" ).isFalse();\n\n        assertThat( session.getEngagementCheckToken() ).as( \"pending token is unchanged\" ).isEqualTo( token );\n        assertThat( session.getEngagementChecksPassed() ).as( \"wrong token earns no pass\" ).isZero();\n        assertThat( session.getActiveMillis() ).as( \"reading time is unchanged\" ).isEqualTo( 90_000L );",
+        "replace_all": false
+      },
+      {
+        "old_text": "        assertThat( session.getActiveMillis() ).isEqualTo( 120_000L );\n        assertThat( session.getEngagementChecksMissed() ).isEqualTo( 1 );\n        assertThat( tracker.isPaused( session, at( 300 ) ) ).isTrue();\n        assertThat( tracker.engagementCheckSecondsRemaining( session, at( 300 ) ) ).isZero();",
+        "new_text": "        assertThat( session.getActiveMillis() ).as( \"reading time stops at the deadline\" ).isEqualTo( 120_000L );\n        assertThat( session.getEngagementChecksMissed() ).as( \"check is missed once\" ).isEqualTo( 1 );\n        assertThat( tracker.isPaused( session, at( 300 ) ) ).as( \"timer is paused\" ).isTrue();\n        assertThat( tracker.engagementCheckSecondsRemaining( session, at( 300 ) ) ).as( \"response window has expired\" ).isZero();",
+        "replace_all": false
+      },
+      {
+        "old_text": "        assertThat( tracker.confirmEngagement( session, token, at( 390 ) ) ).isTrue();\n\n        assertThat( session.getActiveMillis() ).isEqualTo( 120_000L );\n        assertThat( session.getEngagementChecksPassed() ).isZero();\n        assertThat( session.getEngagementChecksMissed() ).isEqualTo( 1 );\n        assertThat( tracker.isPaused( session, at( 390 ) ) ).isFalse();\n\n        tracker.recordHeartbeat( session, 0, at( 400 ) );\n\n        assertThat( session.getActiveMillis() ).isEqualTo( 130_000L );",
+        "new_text": "        assertThat( tracker.confirmEngagement( session, token, at( 390 ) ) ).as( \"late confirmation is accepted\" ).isTrue();\n\n        assertThat( session.getActiveMillis() ).as( \"paused time is not credited\" ).isEqualTo( 120_000L );\n        assertThat( session.getEngagementChecksPassed() ).as( \"late confirmation earns no pass\" ).isZero();\n        assertThat( session.getEngagementChecksMissed() ).as( \"late check counts as missed\" ).isEqualTo( 1 );\n        assertThat( tracker.isPaused( session, at( 390 ) ) ).as( \"timer resumes\" ).isFalse();\n\n        tracker.recordHeartbeat( session, 0, at( 400 ) );\n\n        assertThat( session.getActiveMillis() ).as( \"reading time after resuming\" ).isEqualTo( 130_000L );",
+        "replace_all": false
+      },
+      {
+        "old_text": "        assertThat( RULES.estimatedReadingMinutes( 400 ) ).isEqualTo( 2 );\n        assertThat( RULES.estimatedReadingMinutes( 401 ) ).isEqualTo( 3 );\n        assertThat( RULES.estimatedReadingMinutes( 1 ) ).isEqualTo( 1 );\n        assertThat( RULES.secondsRequiredToComplete( 400 ) ).isEqualTo( 60 );\n        // A very short post still needs the configured minimum.\n        assertThat( RULES.secondsRequiredToComplete( 10 ) ).isEqualTo( 10 );\n        assertThat( RULES.maximumWordCountFor( 3 ) ).isEqualTo( 600 );",
+        "new_text": "        assertThat( RULES.estimatedReadingMinutes( 400 ) ).as( \"estimate for an exact two minutes\" ).isEqualTo( 2 );\n        assertThat( RULES.estimatedReadingMinutes( 401 ) ).as( \"estimate rounds up to three minutes\" ).isEqualTo( 3 );\n        assertThat( RULES.estimatedReadingMinutes( 1 ) ).as( \"minimum reading estimate\" ).isEqualTo( 1 );\n        assertThat( RULES.secondsRequiredToComplete( 400 ) ).as( \"required seconds for 400 words\" ).isEqualTo( 60 );\n        // A very short post still needs the configured minimum.\n        assertThat( RULES.secondsRequiredToComplete( 10 ) ).as( \"minimum completion time\" ).isEqualTo( 10 );\n        assertThat( RULES.maximumWordCountFor( 3 ) ).as( \"maximum words in three minutes\" ).isEqualTo( 600 );",
+        "replace_all": false
+      }
+    ]
+ 
+  ,
+  "summary": "Added individual AssertJ descriptions to multi-assertion tests. Single-assertion tests and helper logic remain unchanged."
+}]}

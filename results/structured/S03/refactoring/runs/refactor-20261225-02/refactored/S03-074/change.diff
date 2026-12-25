@@ -1,0 +1,187 @@
+--- original
++++ refactored
+@@ -1,6 +1,7 @@
+ package org.pomodoro.session;
+ 
+ import static org.hamcrest.Matchers.containsStringIgnoringCase;
++import static org.hamcrest.Matchers.describedAs;
+ import static org.hamcrest.Matchers.equalTo;
+ import static org.hamcrest.Matchers.greaterThanOrEqualTo;
+ import static org.hamcrest.Matchers.notNullValue;
+@@ -32,12 +33,12 @@
+                 .post( SESSIONS_URL )
+                 .then()
+                 .statusCode( 201 )
+-                .body( "id", notNullValue() )
+-                .body( "status", equalTo( "ACTIVE" ) )
+-                .body( "type", equalTo( "WORK" ) )
+-                .body( "startedAt", notNullValue() )
+-                .body( "endedAt", nullValue() )
+-                .body( "elapsedSeconds", nullValue() );
++                .body( "id", describedAs( "Session id must be present", notNullValue() ) )
++                .body( "status", describedAs( "Session status must be ACTIVE", equalTo( "ACTIVE" ) ) )
++                .body( "type", describedAs( "Session type must be WORK", equalTo( "WORK" ) ) )
++                .body( "startedAt", describedAs( "Session must have a start time", notNullValue() ) )
++                .body( "endedAt", describedAs( "Unfinished session must have no end time", nullValue() ) )
++                .body( "elapsedSeconds", describedAs( "Unfinished session must have no elapsed time", nullValue() ) );
+     }
+ 
+ 
+@@ -61,7 +62,7 @@
+                         .post( SESSIONS_URL )
+                         .then()
+                         .statusCode( 201 )
+-                        .body( "status", equalTo( "ACTIVE" ) )
++                        .body( "status", describedAs( "Session status must be ACTIVE", equalTo( "ACTIVE" ) ) )
+                         .extract()
+                         .jsonPath()
+                         .getString( "startedAt" );
+@@ -82,9 +83,9 @@
+                 .post( SESSIONS_URL + "/" + sessionId + "/complete" )
+                 .then()
+                 .statusCode( 200 )
+-                .body( "status", equalTo( "COMPLETED" ) )
+-                .body( "endedAt", notNullValue() )
+-                .body( "elapsedSeconds", greaterThanOrEqualTo( 0 ) );
++                .body( "status", describedAs( "Session status must be COMPLETED", equalTo( "COMPLETED" ) ) )
++                .body( "endedAt", describedAs( "Completed session must have an end time", notNullValue() ) )
++                .body( "elapsedSeconds", describedAs( "Elapsed time must be nonnegative", greaterThanOrEqualTo( 0 ) ) );
+     }
+ 
+ 
+@@ -100,7 +101,7 @@
+                 .post( SESSIONS_URL + "/" + sessionId + "/abandon" )
+                 .then()
+                 .statusCode( 200 )
+-                .body( "status", equalTo( "ABANDONED" ) );
++                .body( "status", describedAs( "Session status must be ABANDONED", equalTo( "ABANDONED" ) ) );
+     }
+ 
+ 
+@@ -151,9 +152,9 @@
+                 .post( SESSIONS_URL )
+                 .then()
+                 .statusCode( 422 )
+-                .body( "fieldErrors[0].field", equalTo( "plannedDurationSeconds" ) )
+-                .body( "fieldErrors[0].message", equalTo(
+-                        "A session must be at least 60 seconds long." ) );
++                .body( "fieldErrors[0].field", describedAs( "Duration must be the invalid field", equalTo( "plannedDurationSeconds" ) ) )
++                .body( "fieldErrors[0].message", describedAs( "Duration error must quote the minimum bound", equalTo(
++                        "A session must be at least 60 seconds long." ) ) );
+     }
+ 
+ 
+@@ -189,7 +190,7 @@
+                 .get( ACTIVE_SESSION_URL )
+                 .then()
+                 .statusCode( 200 )
+-                .body( "id", equalTo( ( int ) sessionId ) );
++                .body( "id", describedAs( "Active session must have the expected id", equalTo( ( int ) sessionId ) ) );
+ 
+         api( user.getToken() ).when().post( SESSIONS_URL + "/" + sessionId + "/complete" )
+                 .then().statusCode( 200 );
+@@ -218,9 +219,9 @@
+                 .get( SESSIONS_URL )
+                 .then()
+                 .statusCode( 200 )
+-                .body( "totalElements", equalTo( 2 ) )
+-                .body( "content[0].id", equalTo( ( int ) secondSession ) )
+-                .body( "content[1].id", equalTo( ( int ) firstSession ) );
++                .body( "totalElements", describedAs( "History must contain only the caller's two sessions", equalTo( 2 ) ) )
++                .body( "content[0].id", describedAs( "Newest history entry must be the second session", equalTo( ( int ) secondSession ) ) )
++                .body( "content[1].id", describedAs( "Second history entry must be the first session", equalTo( ( int ) firstSession ) ) );
+     }
+ 
+ 
+@@ -245,7 +246,7 @@
+                 .get( ACTIVE_SESSION_URL )
+                 .then()
+                 .statusCode( 200 )
+-                .body( "id", equalTo( ( int ) sessionId ) );
++                .body( "id", describedAs( "Active session must have the expected id", equalTo( ( int ) sessionId ) ) );
+     }
+ 
+ 
+@@ -261,10 +262,10 @@
+                 .post( SESSIONS_URL + "/" + sessionId + "/pause" )
+                 .then()
+                 .statusCode( 200 )
+-                .body( "status", equalTo( "PAUSED" ) )
+-                .body( "pausedAt", notNullValue() )
+-                .body( "endedAt", nullValue() )
+-                .body( "elapsedSeconds", nullValue() );
++                .body( "status", describedAs( "Session status must be PAUSED", equalTo( "PAUSED" ) ) )
++                .body( "pausedAt", describedAs( "Paused session must have a pause time", notNullValue() ) )
++                .body( "endedAt", describedAs( "Unfinished session must have no end time", nullValue() ) )
++                .body( "elapsedSeconds", describedAs( "Unfinished session must have no elapsed time", nullValue() ) );
+     }
+ 
+ 
+@@ -290,8 +291,8 @@
+                 .get( ACTIVE_SESSION_URL )
+                 .then()
+                 .statusCode( 200 )
+-                .body( "id", equalTo( ( int ) sessionId ) )
+-                .body( "status", equalTo( "PAUSED" ) );
++                .body( "id", describedAs( "Active session must have the expected id", equalTo( ( int ) sessionId ) ) )
++                .body( "status", describedAs( "Session status must be PAUSED", equalTo( "PAUSED" ) ) );
+ 
+         api( user.getToken() )
+                 .body( """
+@@ -301,7 +302,7 @@
+                 .post( SESSIONS_URL )
+                 .then()
+                 .statusCode( 409 )
+-                .body( "message", containsStringIgnoringCase( "paused" ) );
++                .body( "message", describedAs( "Conflict message must mention the paused session", containsStringIgnoringCase( "paused" ) ) );
+     }
+ 
+ 
+@@ -323,9 +324,9 @@
+                 .post( SESSIONS_URL + "/" + sessionId + "/resume" )
+                 .then()
+                 .statusCode( 200 )
+-                .body( "status", equalTo( "ACTIVE" ) )
+-                .body( "pausedAt", nullValue() )
+-                .body( "accumulatedPausedSeconds", greaterThanOrEqualTo( 0 ) );
++                .body( "status", describedAs( "Session status must be ACTIVE", equalTo( "ACTIVE" ) ) )
++                .body( "pausedAt", describedAs( "Session must have no open pause", nullValue() ) )
++                .body( "accumulatedPausedSeconds", describedAs( "Accumulated pause time must be nonnegative", greaterThanOrEqualTo( 0 ) ) );
+     }
+ 
+ 
+@@ -347,12 +348,12 @@
+                 .post( SESSIONS_URL + "/" + sessionId + "/complete" )
+                 .then()
+                 .statusCode( 200 )
+-                .body( "status", equalTo( "COMPLETED" ) )
++                .body( "status", describedAs( "Session status must be COMPLETED", equalTo( "COMPLETED" ) ) )
+                 // The database rejects a finished row that still claims an open pause, so this
+                 // being null is the schema agreeing, not just the DTO.
+-                .body( "pausedAt", nullValue() )
+-                .body( "endedAt", notNullValue() )
+-                .body( "elapsedSeconds", greaterThanOrEqualTo( 0 ) );
++                .body( "pausedAt", describedAs( "Session must have no open pause", nullValue() ) )
++                .body( "endedAt", describedAs( "Completed session must have an end time", notNullValue() ) )
++                .body( "elapsedSeconds", describedAs( "Elapsed time must be nonnegative", greaterThanOrEqualTo( 0 ) ) );
+     }
+ 
+ 
+@@ -368,7 +369,7 @@
+                 .post( SESSIONS_URL + "/" + sessionId + "/resume" )
+                 .then()
+                 .statusCode( 409 )
+-                .body( "message", containsStringIgnoringCase( "already running" ) );
++                .body( "message", describedAs( "Resume conflict must explain the session is already running", containsStringIgnoringCase( "already running" ) ) );
+ 
+         api( user.getToken() )
+                 .when()
+@@ -381,7 +382,7 @@
+                 .post( SESSIONS_URL + "/" + sessionId + "/pause" )
+                 .then()
+                 .statusCode( 409 )
+-                .body( "message", containsStringIgnoringCase( "already paused" ) );
++                .body( "message", describedAs( "Pause conflict must explain the session is already paused", containsStringIgnoringCase( "already paused" ) ) );
+     }
+ 
+ 

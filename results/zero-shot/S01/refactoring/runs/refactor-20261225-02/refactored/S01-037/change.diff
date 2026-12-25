@@ -1,0 +1,15 @@
+--- original
++++ refactored
+@@ -30,8 +30,10 @@
+         when(accounts.byId(id)).thenReturn(Optional.of(account));
+         when(accounts.now()).thenReturn(Instant.EPOCH);
+         when(passwords.matches("123456", "hash")).thenReturn(true);
+-        assertEquals("INVALID_VERIFICATION_CODE", assertThrows(IdentityException.class, () -> identity.verify(challengeId, "123456")).code());
+-        assertEquals("INVALID_VERIFICATION_CODE", assertThrows(IdentityException.class, () -> identity.resend(challengeId)).code());
++        assertEquals("INVALID_VERIFICATION_CODE", assertThrows(IdentityException.class, () -> identity.verify(challengeId, "123456")).code(),
++            "Verification must reject provisioned roles");
++        assertEquals("INVALID_VERIFICATION_CODE", assertThrows(IdentityException.class, () -> identity.resend(challengeId)).code(),
++            "Resending must reject provisioned roles");
+         verify(accounts, never()).activate(any(), any());
+         verify(accounts, never()).challenge(any(), any(), any(), any());
+         verifyNoInteractions(mail);

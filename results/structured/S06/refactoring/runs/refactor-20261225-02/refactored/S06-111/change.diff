@@ -1,0 +1,24 @@
+--- original
++++ refactored
+@@ -57,8 +57,8 @@
+ 		Set<ConstraintViolation<Person>> constraintViolations = validator.validate(person);
+ 
+ 		ConstraintViolation<Person> violation = getOnlyViolation(constraintViolations);
+-		assertThat(violation.getPropertyPath()).hasToString("firstName");
+-		assertThat(violation.getMessage()).isEqualTo("must not be blank");
++		assertThat(violation.getPropertyPath()).as("First name violation property").hasToString("firstName");
++		assertThat(violation.getMessage()).as("Blank name validation message").isEqualTo("must not be blank");
+ 	}
+ 
+ 	@Test
+@@ -73,8 +73,8 @@
+ 		Set<ConstraintViolation<Person>> constraintViolations = validator.validate(person);
+ 
+ 		ConstraintViolation<Person> violation = getOnlyViolation(constraintViolations);
+-		assertThat(violation.getPropertyPath()).hasToString("lastName");
+-		assertThat(violation.getMessage()).isEqualTo("must not be blank");
++		assertThat(violation.getPropertyPath()).as("Last name violation property").hasToString("lastName");
++		assertThat(violation.getMessage()).as("Blank name validation message").isEqualTo("must not be blank");
+ 	}
+ 
+ }

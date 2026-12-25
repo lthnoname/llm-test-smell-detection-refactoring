@@ -1,0 +1,86 @@
+--- original
++++ refactored
+@@ -56,36 +56,36 @@
+     @Test
+     void verificationUsesServerCredentialsAndPreservesLeadingZeroes() {
+         mail().verification("customer@example.test", "012345");
+-        assertEquals(1, requests.get());
+-        assertEquals("Bearer test-key", authorization.get());
+-        assertEquals("application/json", contentType.get());
+-        assertEquals("Cinema <noreply@example.test>", message.get().get("from").asText());
+-        assertEquals("customer@example.test", message.get().get("to").get(0).asText());
++        assertEquals(1, requests.get(), "Verification must send one request");
++        assertEquals("Bearer test-key", authorization.get(), "Authorization must use the server credentials");
++        assertEquals("application/json", contentType.get(), "Request must contain JSON");
++        assertEquals("Cinema <noreply@example.test>", message.get().get("from").asText(), "Sender must match configuration");
++        assertEquals("customer@example.test", message.get().get("to").get(0).asText(), "Recipient must match the customer");
+         var template = message.get().path("template");
+-        assertEquals("email-verification", template.path("id").asText());
++        assertEquals("email-verification", template.path("id").asText(), "Verification must use the published template");
+         var code = template.path("variables").path("VERIFICATION_CODE");
+-        assertTrue(code.isString());
+-        assertEquals("012345", code.asText());
+-        assertFalse(message.get().has("text"));
+-        assertFalse(message.get().has("html"));
+-        assertFalse(message.get().has("react"));
++        assertTrue(code.isString(), "Verification code must be a JSON string");
++        assertEquals("012345", code.asText(), "Verification code must retain leading zeroes");
++        assertFalse(message.get().has("text"), "Template request must omit inline text");
++        assertFalse(message.get().has("html"), "Template request must omit inline HTML");
++        assertFalse(message.get().has("react"), "Template request must omit inline React content");
+     }
+ 
+     @Test
+     void passwordResetUsesPublishedTemplateWithCustomerNameAndResetUrl() {
+         mail().passwordReset("customer@example.test", "opaque-reset-token", "Nguyễn An");
+-        assertEquals(1, requests.get());
+-        assertEquals("Bearer test-key", authorization.get());
+-        assertEquals("customer@example.test", message.get().get("to").get(0).asText());
+-        assertTrue(message.get().get("subject").asText().contains("Reset"));
++        assertEquals(1, requests.get(), "Password reset must send one request");
++        assertEquals("Bearer test-key", authorization.get(), "Authorization must use the server credentials");
++        assertEquals("customer@example.test", message.get().get("to").get(0).asText(), "Recipient must match the customer");
++        assertTrue(message.get().get("subject").asText().contains("Reset"), "Subject must identify the reset");
+         var template = message.get().get("template");
+-        assertEquals("password-reset", template.get("id").asText());
++        assertEquals("password-reset", template.get("id").asText(), "Password reset must use the published template");
+         var variables = template.get("variables");
+-        assertEquals("https://cinema.example.test/reset-password#token=opaque-reset-token", variables.get("RESET_URL").asText());
+-        assertEquals("Nguyễn An", variables.get("USER_NAME").asText());
+-        assertFalse(message.get().has("text"));
+-        assertFalse(message.get().has("html"));
+-        assertFalse(message.get().has("react"));
++        assertEquals("https://cinema.example.test/reset-password#token=opaque-reset-token", variables.get("RESET_URL").asText(), "Reset URL must contain the token");
++        assertEquals("Nguyễn An", variables.get("USER_NAME").asText(), "Template must contain the customer name");
++        assertFalse(message.get().has("text"), "Template request must omit inline text");
++        assertFalse(message.get().has("html"), "Template request must omit inline HTML");
++        assertFalse(message.get().has("react"), "Template request must omit inline React content");
+     }
+ 
+     @Test
+@@ -94,9 +94,9 @@
+         response = "{\"message\":\"private-template-details\"}";
+         var error = assertThrows(IdentityMail.DeliveryUnavailable.class,
+             () -> mail().passwordReset("customer@example.test", "opaque-reset-token", "Customer"));
+-        assertFalse(error.getMessage().contains("private-template-details"));
+-        assertNull(error.getCause());
+-        assertEquals(1, requests.get());
++        assertFalse(error.getMessage().contains("private-template-details"), "Template details must be sanitized");
++        assertNull(error.getCause(), "Provider exception must not be exposed");
++        assertEquals(1, requests.get(), "Rejected template must not be retried");
+     }
+ 
+     @ParameterizedTest
+@@ -106,9 +106,9 @@
+         response = "{\"message\":\"private-provider-details\"}";
+         var error = assertThrows(IdentityMail.DeliveryUnavailable.class,
+             () -> mail().verification("customer@example.test", "012345"));
+-        assertFalse(error.getMessage().contains("private-provider-details"));
+-        assertNull(error.getCause());
+-        assertEquals(1, requests.get());
++        assertFalse(error.getMessage().contains("private-provider-details"), "Provider details must be sanitized");
++        assertNull(error.getCause(), "Provider exception must not be exposed");
++        assertEquals(1, requests.get(), "Provider failure must not trigger a retry");
+     }
+ 
+     @ParameterizedTest

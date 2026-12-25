@@ -1,0 +1,188 @@
+{
+  "cases": [
+    {
+      "case_id": "S03-072",
+      "status": "refactored",
+      "edits": [
+        {
+          "old_text": ".body( \"totalElements\",",
+          "new_text": ".body( \"The post listing should contain all seeded posts\", \"totalElements\",",
+          "replace_all": true
+        },
+        {
+          "old_text": ".body( \"content[0].slug\",",
+          "new_text": ".body( \"The newest post should appear first\", \"content[0].slug\",",
+          "replace_all": true
+        },
+        {
+          "old_text": ".body( \"content[0].body\",",
+          "new_text": ".body( \"Post listings should omit bodies\", \"content[0].body\",",
+          "replace_all": true
+        },
+        {
+          "old_text": ".body( \"content[0].estimatedReadingMinutes\",",
+          "new_text": ".body( \"The newest post should have the expected reading estimate\", \"content[0].estimatedReadingMinutes\",",
+          "replace_all": true
+        },
+        {
+          "old_text": ".body( \"content.myProgress\",",
+          "new_text": ".body( \"New readers should have unread progress for every post\", \"content.myProgress\",",
+          "replace_all": true
+        },
+        {
+          "old_text": "assertThat( slugsFor( user.getToken(), \"?keyword=BREAKS\" ) ).containsExactly",
+          "new_text": "assertThat( slugsFor( user.getToken(), \"?keyword=BREAKS\" ) ).as( \"Keyword search should find the breaks post\" ).containsExactly",
+          "replace_all": false
+        },
+        {
+          "old_text": "assertThat( slugsFor( user.getToken(), \"?keyword=100%25\" ) ).isEmpty()",
+          "new_text": "assertThat( slugsFor( user.getToken(), \"?keyword=100%25\" ) ).as( \"Percent should be treated literally\" ).isEmpty()",
+          "replace_all": false
+        },
+        {
+          "old_text": ".body( \"fieldErrors[0].field\",",
+          "new_text": ".body( \"The validation error should identify the reading time field\", \"fieldErrors[0].field\",",
+          "replace_all": true
+        },
+        {
+          "old_text": ".body( \"title\",",
+          "new_text": ".body( \"The post should have the expected title\", \"title\",",
+          "replace_all": true
+        },
+        {
+          "old_text": ".body( \"body\",",
+          "new_text": ".body( \"The post detail should include its body\", \"body\",",
+          "replace_all": true
+        },
+        {
+          "old_text": ".body( \"wordCount\",",
+          "new_text": ".body( \"The post should meet the minimum word count\", \"wordCount\",",
+          "replace_all": true
+        },
+        {
+          "old_text": "assertThat( finished.getBoolean( \"completed\" ) ).isTrue()",
+          "new_text": "assertThat( finished.getBoolean( \"completed\" ) ).as( \"The fully read post should be completed\" ).isTrue()",
+          "replace_all": false
+        },
+        {
+          "old_text": "assertThat( slugsFor( token, \"?progress=FINISHED\" ) ).containsExactly",
+          "new_text": "assertThat( slugsFor( token, \"?progress=FINISHED\" ) ).as( \"Finished progress should return the completed post\" ).containsExactly",
+          "replace_all": false
+        },
+        {
+          "old_text": "assertThat( slugsFor( token, \"?progress=IN_PROGRESS\" ) ).containsExactly",
+          "new_text": "assertThat( slugsFor( token, \"?progress=IN_PROGRESS\" ) ).as( \"In-progress results should return the partially read post\" ).containsExactly",
+          "replace_all": false
+        },
+        {
+          "old_text": "assertThat( slugsFor( token, \"?progress=UNREAD\" ) )\n                .hasSize",
+          "new_text": "assertThat( slugsFor( token, \"?progress=UNREAD\" ) )\n                .as( \"Unread results should exclude both opened posts\" )\n                .hasSize",
+          "replace_all": false
+        },
+        {
+          "old_text": "assertThat( slugsFor( newcomer.getToken(), \"?progress=UNREAD\" ) ).hasSize",
+          "new_text": "assertThat( slugsFor( newcomer.getToken(), \"?progress=UNREAD\" ) ).as( \"A new reader should see every post as unread\" ).hasSize",
+          "replace_all": false
+        },
+        {
+          "old_text": ".body( \"activeSeconds\",",
+          "new_text": ".body( \"The client duration should not be credited\", \"activeSeconds\",",
+          "replace_all": true
+        },
+        {
+          "old_text": ".body( \"completed\",",
+          "new_text": ".body( \"The client completion flag should be ignored\", \"completed\",",
+          "replace_all": true
+        },
+        {
+          "old_text": "assertThat( checkToken ).isNotBlank()",
+          "new_text": "assertThat( checkToken ).as( \"An engagement check should include a token\" ).isNotBlank()",
+          "replace_all": false
+        },
+        {
+          "old_text": "assertThat( afterReading.getInt( \"engagementCheck.secondsRemaining\" ) ).isPositive()",
+          "new_text": "assertThat( afterReading.getInt( \"engagementCheck.secondsRemaining\" ) ).as( \"The engagement check should have time remaining\" ).isPositive()",
+          "replace_all": false
+        },
+        {
+          "old_text": ".body( \"engagementChecksPassed\",",
+          "new_text": ".body( \"The accepted check should count as one pass\", \"engagementChecksPassed\",",
+          "replace_all": true
+        },
+        {
+          "old_text": ".body( \"engagementCheck\",",
+          "new_text": ".body( \"The accepted check should be cleared\", \"engagementCheck\",",
+          "replace_all": true
+        },
+        {
+          "old_text": ".body( \"timerPaused\",",
+          "new_text": ".body( \"The timer should resume after the check\", \"timerPaused\",",
+          "replace_all": true
+        },
+        {
+          "old_text": ".body( \"postsStarted\", equalTo( 0 ) )\n                .body( \"totalActiveSeconds\", equalTo( 0 ) )\n                .body( \"engagementRate\", nullValue() )",
+          "new_text": ".body( \"A new reader should have no started posts\", \"postsStarted\", equalTo( 0 ) )\n                .body( \"A new reader should have no active seconds\", \"totalActiveSeconds\", equalTo( 0 ) )\n                .body( \"A new reader should have no engagement rate\", \"engagementRate\", nullValue() )",
+          "replace_all": false
+        },
+        {
+          "old_text": ".body( \"postsStarted\", equalTo( 1 ) )\n                .body( \"postsFinished\", equalTo( 1 ) )\n                .body( \"totalActiveSeconds\", greaterThanOrEqualTo( 1 ) )\n                .body( \"recent[0].slug\", equalTo( BREAKS_POST ) )\n                .body( \"recent[0].completed\", equalTo( true ) )\n                .body( \"mostRead.slug\", hasItem( BREAKS_POST ) )\n                .body( \"mostRead.find { it.slug == '%s' }.medianActiveSeconds\".formatted(",
+          "new_text": ".body( \"The summary should count the started post\", \"postsStarted\", equalTo( 1 ) )\n                .body( \"The summary should count the finished post\", \"postsFinished\", equalTo( 1 ) )\n                .body( \"The summary should include credited time\", \"totalActiveSeconds\", greaterThanOrEqualTo( 1 ) )\n                .body( \"The recent post should be the breaks post\", \"recent[0].slug\", equalTo( BREAKS_POST ) )\n                .body( \"The recent post should be completed\", \"recent[0].completed\", equalTo( true ) )\n                .body( \"The most-read report should include the breaks post\", \"mostRead.slug\", hasItem( BREAKS_POST ) )\n                .body( \"The breaks post should have a positive median reading time\", \"mostRead.find { it.slug == '%s' }.medianActiveSeconds\".formatted(",
+          "replace_all": false
+        }
+      ]
+   ,    "summary": ""
+    },
+    {
+      "case_id": "S03-073",
+      "status": "refactored",
+      "edits": [
+        {
+          "old_text": "    private static final String BREAKS_POST = \"taking-breaks-seriously\";",
+          "new_text": "    private static final String BREAKS_POST = \"taking-breaks-seriously\";\n\n    private static final int SEEDED_POST_COUNT = 4;\n    private static final int MINIMUM_POST_WORD_COUNT = 100;\n    private static final int UNREAD_POST_COUNT_AFTER_TWO_READS = 2;\n    private static final int PARTIAL_SCROLL_PERCENT = 10;\n    private static final int ENGAGEMENT_SCROLL_PERCENT = 30;\n    private static final int FULL_SCROLL_PERCENT = 100;",
+          "replace_all": false
+        },
+        {
+          "old_text": ".body( \"totalElements\", equalTo( 4 ) )",
+          "new_text": ".body( \"totalElements\", equalTo( SEEDED_POST_COUNT ) )",
+          "replace_all": false
+        },
+        {
+          "old_text": ".body( \"wordCount\", greaterThanOrEqualTo( 100 ) )",
+          "new_text": ".body( \"wordCount\", greaterThanOrEqualTo( MINIMUM_POST_WORD_COUNT ) )",
+          "replace_all": false
+        },
+        {
+          "old_text": "JsonPath finished = readFor( token, BREAKS_POST, 100 );",
+          "new_text": "JsonPath finished = readFor( token, BREAKS_POST, FULL_SCROLL_PERCENT );",
+          "replace_all": false
+        },
+        {
+          "old_text": "heartbeat( token, started, 10 );",
+          "new_text": "heartbeat( token, started, PARTIAL_SCROLL_PERCENT );",
+          "replace_all": false
+        },
+        {
+          "old_text": ".hasSize( 2 )\n                .doesNotContain( BREAKS_POST, NEWEST_POST )",
+          "new_text": ".hasSize( UNREAD_POST_COUNT_AFTER_TWO_READS )\n                .doesNotContain( BREAKS_POST, NEWEST_POST )",
+          "replace_all": false
+        },
+        {
+          "old_text": "assertThat( slugsFor( newcomer.getToken(), \"?progress=UNREAD\" ) ).hasSize( 4 );",
+          "new_text": "assertThat( slugsFor( newcomer.getToken(), \"?progress=UNREAD\" ) ).hasSize( SEEDED_POST_COUNT );",
+          "replace_all": false
+        },
+        {
+          "old_text": "JsonPath afterReading = readFor( user.getToken(), NEWEST_POST, 30 );",
+          "new_text": "JsonPath afterReading = readFor( user.getToken(), NEWEST_POST, ENGAGEMENT_SCROLL_PERCENT );",
+          "replace_all": false
+        },
+        {
+          "old_text": "readFor( user.getToken(), BREAKS_POST, 100 );",
+          "new_text": "readFor( user.getToken(), BREAKS_POST, FULL_SCROLL_PERCENT );",
+          "replace_all": false
+        }
+      ]
+    ,    "summary": ""
+    }
+  ]
+}

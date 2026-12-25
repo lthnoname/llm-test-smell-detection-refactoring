@@ -1,0 +1,13 @@
+--- original
++++ refactored
+@@ -25,8 +25,8 @@
+     }
+     @Test void rejectsEmptyOversizedSvgAndSpoofedImageContentWithoutUploading() {
+         for (byte[] image : new byte[][] {null, {}, new byte[MoviePosters.MAX_BYTES + 1], "<svg onload='alert(1)'/>".getBytes(StandardCharsets.UTF_8)})
+-            assertThrows(MoviePosters.InvalidPoster.class, () -> posters.upload(image, "image/png"));
+-        assertThrows(MoviePosters.InvalidPoster.class, () -> posters.upload(png, "image/jpeg"));
++            assertThrows(MoviePosters.InvalidPoster.class, () -> posters.upload(image, "image/png"), "Invalid PNG input should be rejected");
++        assertThrows(MoviePosters.InvalidPoster.class, () -> posters.upload(png, "image/jpeg"), "Mismatched image signature should be rejected");
+         verifyNoInteractions(storage);
+     }
+ }

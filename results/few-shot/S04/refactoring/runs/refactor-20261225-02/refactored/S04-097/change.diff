@@ -1,0 +1,94 @@
+--- original
++++ refactored
+@@ -81,12 +81,12 @@
+         .when()
+         .post("/users")
+         .then()
+-        .statusCode(201)
+-        .body("user.email", equalTo(email))
+-        .body("user.username", equalTo(username))
+-        .body("user.bio", equalTo(""))
+-        .body("user.image", equalTo(defaultAvatar))
+-        .body("user.token", equalTo("123"));
++        .statusCode(org.hamcrest.core.DescribedAs.describedAs("Create user response status", equalTo(201)))
++        .body("user.email", org.hamcrest.core.DescribedAs.describedAs("Created user email", equalTo(email)))
++        .body("user.username", org.hamcrest.core.DescribedAs.describedAs("Created user username", equalTo(username)))
++        .body("user.bio", org.hamcrest.core.DescribedAs.describedAs("Created user bio", equalTo("")))
++        .body("user.image", org.hamcrest.core.DescribedAs.describedAs("Created user image", equalTo(defaultAvatar)))
++        .body("user.token", org.hamcrest.core.DescribedAs.describedAs("Created user token", equalTo("123")));
+ 
+     verify(userService).createUser(any());
+   }
+@@ -106,8 +106,8 @@
+         .post("/users")
+         .prettyPeek()
+         .then()
+-        .statusCode(422)
+-        .body("errors.username[0]", equalTo("can't be empty"));
++        .statusCode(org.hamcrest.core.DescribedAs.describedAs("Validation response status", equalTo(422)))
++        .body("errors.username[0]", org.hamcrest.core.DescribedAs.describedAs("Blank username validation error", equalTo("can't be empty")));
+   }
+ 
+   @Test
+@@ -124,8 +124,8 @@
+         .post("/users")
+         .prettyPeek()
+         .then()
+-        .statusCode(422)
+-        .body("errors.email[0]", equalTo("should be an email"));
++        .statusCode(org.hamcrest.core.DescribedAs.describedAs("Validation response status", equalTo(422)))
++        .body("errors.email[0]", org.hamcrest.core.DescribedAs.describedAs("Invalid email validation error", equalTo("should be an email")));
+   }
+ 
+   @Test
+@@ -146,8 +146,8 @@
+         .post("/users")
+         .prettyPeek()
+         .then()
+-        .statusCode(422)
+-        .body("errors.username[0]", equalTo("duplicated username"));
++        .statusCode(org.hamcrest.core.DescribedAs.describedAs("Validation response status", equalTo(422)))
++        .body("errors.username[0]", org.hamcrest.core.DescribedAs.describedAs("Duplicate username validation error", equalTo("duplicated username")));
+   }
+ 
+   @Test
+@@ -168,8 +168,8 @@
+         .when()
+         .post("/users")
+         .then()
+-        .statusCode(422)
+-        .body("errors.email[0]", equalTo("duplicated email"));
++        .statusCode(org.hamcrest.core.DescribedAs.describedAs("Validation response status", equalTo(422)))
++        .body("errors.email[0]", org.hamcrest.core.DescribedAs.describedAs("Duplicate email validation error", equalTo("duplicated email")));
+   }
+ 
+   private HashMap<String, Object> prepareRegisterParameter(
+@@ -223,12 +223,12 @@
+         .when()
+         .post("/users/login")
+         .then()
+-        .statusCode(200)
+-        .body("user.email", equalTo(email))
+-        .body("user.username", equalTo(username))
+-        .body("user.bio", equalTo(""))
+-        .body("user.image", equalTo(defaultAvatar))
+-        .body("user.token", equalTo("123"));
++        .statusCode(org.hamcrest.core.DescribedAs.describedAs("Login response status", equalTo(200)))
++        .body("user.email", org.hamcrest.core.DescribedAs.describedAs("Logged-in user email", equalTo(email)))
++        .body("user.username", org.hamcrest.core.DescribedAs.describedAs("Logged-in user username", equalTo(username)))
++        .body("user.bio", org.hamcrest.core.DescribedAs.describedAs("Logged-in user bio", equalTo("")))
++        .body("user.image", org.hamcrest.core.DescribedAs.describedAs("Logged-in user image", equalTo(defaultAvatar)))
++        .body("user.token", org.hamcrest.core.DescribedAs.describedAs("Logged-in user token", equalTo("123")));
+     ;
+   }
+ 
+@@ -265,7 +265,7 @@
+         .post("/users/login")
+         .prettyPeek()
+         .then()
+-        .statusCode(422)
+-        .body("message", equalTo("invalid email or password"));
++        .statusCode(org.hamcrest.core.DescribedAs.describedAs("Validation response status", equalTo(422)))
++        .body("message", org.hamcrest.core.DescribedAs.describedAs("Invalid login credentials error", equalTo("invalid email or password")));
+   }
+ }

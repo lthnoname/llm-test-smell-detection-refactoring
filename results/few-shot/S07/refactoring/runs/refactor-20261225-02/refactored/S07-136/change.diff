@@ -1,0 +1,129 @@
+--- original
++++ refactored
+@@ -118,10 +118,21 @@
+                 method.equals("POST")
+                     ? petTypeMapper.toPetTypeFieldsDto(petType)
+                     : petTypeMapper.toPetTypeDto(petType))))
+-        .andExpect(status().isBadRequest())
+-        .andExpect(jsonPath("$.schemaValidationErrors[0].field").value("name"));
++        .andExpect(described("Blank names must return Bad Request", status().isBadRequest()))
++        .andExpect(described("Validation must identify the name field", jsonPath("$.schemaValidationErrors[0].field").value("name")));
+         verify(this.clinicService, never()).savePetType(any());
+     }
++    private static org.springframework.test.web.servlet.ResultMatcher described(
++            String message, org.springframework.test.web.servlet.ResultMatcher matcher) {
++        return result -> {
++            try {
++                matcher.match(result);
++            } catch (AssertionError error) {
++                throw new AssertionError(message, error);
++            }
++        };
++    }
++
+     private ResultActions postPetType(PetType newPetType) throws Exception {
+         ObjectMapper mapper = new ObjectMapper();
+         String newPetTypeAsJSON = mapper.writeValueAsString(petTypeMapper.toPetTypeFieldsDto(newPetType));
+@@ -147,9 +158,9 @@
+         PetType petType = new PetType();
+         petType.setId(null);
+         petType.setName(name);
+-        postPetType(petType).andExpect(status().isBadRequest())
+-            .andExpect(jsonPath("$.title").value("MethodArgumentNotValidException"))
+-            .andExpect(jsonPath("$.schemaValidationErrors[0].field").value("name"));
++        postPetType(petType).andExpect(described("Invalid names must return Bad Request", status().isBadRequest()))
++            .andExpect(described("Response must identify the validation exception", jsonPath("$.title").value("MethodArgumentNotValidException")))
++            .andExpect(described("Validation must identify the name field", jsonPath("$.schemaValidationErrors[0].field").value("name")));
+     }
+ 
+     @Test
+@@ -158,10 +169,10 @@
+     	given(this.clinicService.findPetTypeById(1)).willReturn(petTypes.get(0));
+         this.mockMvc.perform(get("/api/pettypes/1")
+         	.accept(MediaType.APPLICATION_JSON_VALUE))
+-            .andExpect(status().isOk())
+-            .andExpect(content().contentType("application/json"))
+-            .andExpect(jsonPath("$.id").value(1))
+-            .andExpect(jsonPath("$.name").value("cat"));
++            .andExpect(described("Request must return OK", status().isOk()))
++            .andExpect(described("Response must have JSON content type", content().contentType("application/json")))
++            .andExpect(described("Pet type ID must be 1", jsonPath("$.id").value(1)))
++            .andExpect(described("Pet type name must be cat", jsonPath("$.name").value("cat")));
+     }
+ 
+     @Test
+@@ -170,10 +181,10 @@
+         given(this.clinicService.findPetTypeById(1)).willReturn(petTypes.get(0));
+         this.mockMvc.perform(get("/api/pettypes/1")
+             .accept(MediaType.APPLICATION_JSON_VALUE))
+-            .andExpect(status().isOk())
+-            .andExpect(content().contentType("application/json"))
+-            .andExpect(jsonPath("$.id").value(1))
+-            .andExpect(jsonPath("$.name").value("cat"));
++            .andExpect(described("Request must return OK", status().isOk()))
++            .andExpect(described("Response must have JSON content type", content().contentType("application/json")))
++            .andExpect(described("Pet type ID must be 1", jsonPath("$.id").value(1)))
++            .andExpect(described("Pet type name must be cat", jsonPath("$.name").value("cat")));
+     }
+ 
+     @Test
+@@ -193,12 +204,12 @@
+     	given(this.clinicService.findAllPetTypes()).willReturn(petTypes);
+         this.mockMvc.perform(get("/api/pettypes")
+         	.accept(MediaType.APPLICATION_JSON))
+-            .andExpect(status().isOk())
+-            .andExpect(content().contentType("application/json"))
+-        	.andExpect(jsonPath("$.[0].id").value(2))
+-        	.andExpect(jsonPath("$.[0].name").value("dog"))
+-        	.andExpect(jsonPath("$.[1].id").value(4))
+-        	.andExpect(jsonPath("$.[1].name").value("snake"));
++            .andExpect(described("Request must return OK", status().isOk()))
++            .andExpect(described("Response must have JSON content type", content().contentType("application/json")))
++        	.andExpect(described("First pet type ID must be 2", jsonPath("$.[0].id").value(2)))
++        	.andExpect(described("First pet type name must be dog", jsonPath("$.[0].name").value("dog")))
++        	.andExpect(described("Second pet type ID must be 4", jsonPath("$.[1].id").value(4)))
++        	.andExpect(described("Second pet type name must be snake", jsonPath("$.[1].name").value("snake")));
+     }
+ 
+     @Test
+@@ -209,12 +220,12 @@
+         given(this.clinicService.findAllPetTypes()).willReturn(petTypes);
+         this.mockMvc.perform(get("/api/pettypes")
+             .accept(MediaType.APPLICATION_JSON))
+-            .andExpect(status().isOk())
+-            .andExpect(content().contentType("application/json"))
+-            .andExpect(jsonPath("$.[0].id").value(2))
+-            .andExpect(jsonPath("$.[0].name").value("dog"))
+-            .andExpect(jsonPath("$.[1].id").value(4))
+-            .andExpect(jsonPath("$.[1].name").value("snake"));
++            .andExpect(described("Request must return OK", status().isOk()))
++            .andExpect(described("Response must have JSON content type", content().contentType("application/json")))
++            .andExpect(described("First pet type ID must be 2", jsonPath("$.[0].id").value(2)))
++            .andExpect(described("First pet type name must be dog", jsonPath("$.[0].name").value("dog")))
++            .andExpect(described("Second pet type ID must be 4", jsonPath("$.[1].id").value(4)))
++            .andExpect(described("Second pet type name must be snake", jsonPath("$.[1].name").value("snake")));
+     }
+ 
+     @Test
+@@ -262,15 +273,15 @@
+         String newPetTypeAsJSON = mapper.writeValueAsString(petTypeMapper.toPetTypeDto(newPetType));
+     	this.mockMvc.perform(put("/api/pettypes/2")
+     		.content(newPetTypeAsJSON).accept(MediaType.APPLICATION_JSON_VALUE).contentType(MediaType.APPLICATION_JSON_VALUE))
+-        	.andExpect(content().contentType("application/json"))
+-        	.andExpect(status().isNoContent());
++        	.andExpect(described("Response must have JSON content type", content().contentType("application/json")))
++        	.andExpect(described("Update must return No Content", status().isNoContent()));
+ 
+     	this.mockMvc.perform(get("/api/pettypes/2")
+            	.accept(MediaType.APPLICATION_JSON).contentType(MediaType.APPLICATION_JSON_VALUE))
+-            .andExpect(status().isOk())
+-            .andExpect(content().contentType("application/json"))
+-            .andExpect(jsonPath("$.id").value(2))
+-            .andExpect(jsonPath("$.name").value("dog I"));
++            .andExpect(described("Request must return OK", status().isOk()))
++            .andExpect(described("Response must have JSON content type", content().contentType("application/json")))
++            .andExpect(described("Updated pet type ID must be 2", jsonPath("$.id").value(2)))
++            .andExpect(described("Updated pet type name must be dog I", jsonPath("$.name").value("dog I")));
+     }
+ 
+     @Test

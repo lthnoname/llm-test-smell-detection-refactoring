@@ -1,0 +1,260 @@
+--- original
++++ refactored
+@@ -38,6 +38,17 @@
+ 
+ @ExtendWith(MockitoExtension.class)
+ public class ProductServiceImplTest {
++	private static final long MACBOOK_PRODUCT_ID = MACBOOK_PRODUCT_ID;
++	private static final long IPHONE_PRODUCT_ID = IPHONE_PRODUCT_ID;
++	private static final long IPAD_PRODUCT_ID = IPAD_PRODUCT_ID;
++	private static final long MISSING_PRODUCT_ID = MISSING_PRODUCT_ID;
++	private static final long MISSING_DELETE_PRODUCT_ID = MISSING_DELETE_PRODUCT_ID;
++	private static final int MACBOOK_STOCK = 50;
++	private static final int IPHONE_STOCK = 100;
++	private static final int IPAD_STOCK = 30;
++	private static final int UPDATED_PRODUCT_STOCK = 40;
++	private static final int EXPECTED_PRODUCT_COUNT = 2;
++	private static final int PAGE_SIZE = 10;
+ 	@Mock
+ 	private ProductRepository proRepo;
+ 	
+@@ -62,20 +73,20 @@
+ 		
+ 		// Create test products
+ 		pro1 = new Product();
+-		pro1.setProductId(1001L);
++		pro1.setProductId(MACBOOK_PRODUCT_ID);
+ 		pro1.setProductName("MacBook Pro");
+ 		pro1.setDescription("16-inch laptop");
+ 		pro1.setPrice(new BigDecimal("2499.99"));
+-		pro1.setStockQuantity(50);
++		pro1.setStockQuantity(MACBOOK_STOCK);
+ 		pro1.setActive(true);
+ 		pro1.setCategory(category);
+ 		
+ 		pro2 = new Product();
+-		pro2.setProductId(1002L);
++		pro2.setProductId(IPHONE_PRODUCT_ID);
+ 		pro2.setProductName("iPhone 15");
+ 		pro2.setDescription("Latest iPhone");
+ 		pro2.setPrice(new BigDecimal("899.99"));
+-		pro2.setStockQuantity(100);
++		pro2.setStockQuantity(IPHONE_STOCK);
+ 		pro2.setActive(true);
+ 		pro2.setCategory(category);
+ 		
+@@ -84,7 +95,7 @@
+ 		proReqDTO.setProductName("iPad Pro");
+ 		proReqDTO.setDescription("12.9-inch tablet");
+ 		proReqDTO.setPrice(new BigDecimal("1099.99"));
+-		proReqDTO.setStockQuantity(30);
++		proReqDTO.setStockQuantity(IPAD_STOCK);
+ 		proReqDTO.setImageUrl("https://example.com/ipad.jpg");
+ 		proReqDTO.setCategoryId(1L);
+ 	}
+@@ -96,7 +107,7 @@
+ 		List<ProductResponseDTO> result = proServ.getAllProducts();
+ 		
+ 		assertNotNull(result);
+-		assertEquals(2, result.size());
++		assertEquals(EXPECTED_PRODUCT_COUNT, result.size());
+ 		assertEquals("MacBook Pro", result.get(0).getProductName());
+ 		assertEquals("iPhone 15", result.get(1).getProductName());
+ 		
+@@ -105,34 +116,34 @@
+ 	
+ 	@Test
+ 	public void getProductById_ShouldReturnProduct() {
+-		when(proRepo.findById(1001L)).thenReturn(Optional.of(pro1));
+-		
+-		ProductResponseDTO res = proServ.getProductById(1001L);
++		when(proRepo.findById(MACBOOK_PRODUCT_ID)).thenReturn(Optional.of(pro1));
++		
++		ProductResponseDTO res = proServ.getProductById(MACBOOK_PRODUCT_ID);
+ 		
+ 		assertNotNull(res);
+-		assertEquals(1001L, res.getProductId());
++		assertEquals(MACBOOK_PRODUCT_ID, res.getProductId());
+ 		assertEquals("MacBook Pro", res.getProductName());
+ 		assertEquals(new BigDecimal("2499.99"), res.getPrice());
+ 		
+-		verify(proRepo, times(1)).findById(1001L);
++		verify(proRepo, times(1)).findById(MACBOOK_PRODUCT_ID);
+ 	}
+ 	
+ 	@Test
+ 	public void getProductById_ShouldFail_WhenNotFound() {
+-		when(proRepo.findById(99L)).thenReturn(Optional.empty());
++		when(proRepo.findById(MISSING_PRODUCT_ID)).thenReturn(Optional.empty());
+ 		
+ 		assertThrows(
+ 				ResourceNotFoundException.class,
+-				() -> proServ.getProductById(99L)
++				() -> proServ.getProductById(MISSING_PRODUCT_ID)
+ 		);
+ 		
+-		verify(proRepo, times(1)).findById(99L);
++		verify(proRepo, times(1)).findById(MISSING_PRODUCT_ID);
+ 	}
+ 	
+ 	@Test
+ 	public void createProduct_ShouldSucess() {
+ 		Product savedProduct = new Product();
+-		savedProduct.setProductId(1003L);
++		savedProduct.setProductId(IPAD_PRODUCT_ID);
+ 		savedProduct.setProductName("iPad Pro");
+ 		savedProduct.setPrice(new BigDecimal("1099.99"));
+ 		savedProduct.setCategory(category);
+@@ -152,39 +163,39 @@
+ 	
+ 	@Test
+ 	public void createProduct_ShouldFail_WhenCategoryNotFound() {
+-		when(catRepo.findById(99L)).thenReturn(Optional.empty());
+-		proReqDTO.setCategoryId(99L);
++		when(catRepo.findById(MISSING_PRODUCT_ID)).thenReturn(Optional.empty());
++		proReqDTO.setCategoryId(MISSING_PRODUCT_ID);
+ 		
+ 		assertThrows(
+ 				ResourceNotFoundException.class,
+ 				() -> proServ.createProduct(proReqDTO)
+ 		);
+ 		
+-		verify(catRepo, times(1)).findById(99L);
++		verify(catRepo, times(1)).findById(MISSING_PRODUCT_ID);
+ 		verify(proRepo, never()).save(any(Product.class));
+ 	}
+ 	
+ 	@Test
+ 	public void deleteProduct_ShouldSuccess() {
+-		when(proRepo.findById(1001L)).thenReturn(Optional.of(pro1));
++		when(proRepo.findById(MACBOOK_PRODUCT_ID)).thenReturn(Optional.of(pro1));
+ 		doNothing().when(proRepo).delete(pro1);
+ 		
+-		String result = proServ.deleteProduct(1001L);
++		String result = proServ.deleteProduct(MACBOOK_PRODUCT_ID);
+ 		assertTrue(result.contains("deleted successfully"));
+-		verify(proRepo, times(1)).findById(1001L);
++		verify(proRepo, times(1)).findById(MACBOOK_PRODUCT_ID);
+ 		verify(proRepo, times(1)).delete(pro1);
+ 	}
+ 	
+ 	@Test
+ 	public void deleteProduct_ShouldFail_WhenNotFound() {
+ 	    // Arrange
+-	    when(proRepo.findById(999L)).thenReturn(Optional.empty());
++	    when(proRepo.findById(MISSING_DELETE_PRODUCT_ID)).thenReturn(Optional.empty());
+ 	    
+ 	    // Act & Assert
+ 	    assertThrows(ResourceNotFoundException.class,
+-	        () -> proServ.deleteProduct(999L));
+-	    
+-	    verify(proRepo, times(1)).findById(999L);
++	        () -> proServ.deleteProduct(MISSING_DELETE_PRODUCT_ID));
++	    
++	    verify(proRepo, times(1)).findById(MISSING_DELETE_PRODUCT_ID);
+ 	    verify(proRepo, never()).delete(any(Product.class));
+ 	}
+ 	
+@@ -194,39 +205,39 @@
+ 		updateDTO.setProductName("Updated MacBook Pro");
+ 	    updateDTO.setDescription("Updated 16-inch laptop");
+ 	    updateDTO.setPrice(new BigDecimal("2699.99"));
+-	    updateDTO.setStockQuantity(40);
++	    updateDTO.setStockQuantity(UPDATED_PRODUCT_STOCK);
+ 	    updateDTO.setImageUrl("https://example.com/updated.jpg");
+ 	    updateDTO.setCategoryId(1L);
+ 	    
+ 	    Product updatedProduct = new Product();
+-	    updatedProduct.setProductId(1001L);
++	    updatedProduct.setProductId(MACBOOK_PRODUCT_ID);
+ 	    updatedProduct.setProductName("Updated MacBook Pro");
+ 	    updatedProduct.setPrice(new BigDecimal("2699.99"));
+ 	    updatedProduct.setCategory(category);
+ 	    
+-	    when(proRepo.findById(1001L)).thenReturn(Optional.of(pro1));
++	    when(proRepo.findById(MACBOOK_PRODUCT_ID)).thenReturn(Optional.of(pro1));
+ 	    when(catRepo.findById(1L)).thenReturn(Optional.of(category));
+ 	    when(proRepo.save(any(Product.class))).thenReturn(updatedProduct);
+ 	    
+-	    ProductResponseDTO res = proServ.updateProduct(1001L, updateDTO);
++	    ProductResponseDTO res = proServ.updateProduct(MACBOOK_PRODUCT_ID, updateDTO);
+ 	    
+ 	    assertNotNull(res);
+ 	    assertEquals("Updated MacBook Pro", res.getProductName());
+ 	    assertEquals(new BigDecimal("2699.99"), res.getPrice());
+ 	    
+-	    verify(proRepo, times(1)).findById(1001L);
++	    verify(proRepo, times(1)).findById(MACBOOK_PRODUCT_ID);
+ 	    verify(catRepo, times(1)).findById(1L);
+ 	    verify(proRepo, times(1)).save(any(Product.class));
+ 	}
+ 	
+ 	@Test
+ 	public void updateProduct_ShouldFail_WhenProductNotFound() {
+-		when(proRepo.findById(99L)).thenReturn(Optional.empty());
++		when(proRepo.findById(MISSING_PRODUCT_ID)).thenReturn(Optional.empty());
+ 		
+ 		assertThrows(ResourceNotFoundException.class,
+-				() -> proServ.updateProduct(99L, proReqDTO));
+-		
+-		verify(proRepo, times(1)).findById(99L);
++				() -> proServ.updateProduct(MISSING_PRODUCT_ID, proReqDTO));
++		
++		verify(proRepo, times(1)).findById(MISSING_PRODUCT_ID);
+ 		verify(proRepo, never()).save(any(Product.class));
+ 	}
+ 	
+@@ -252,7 +263,7 @@
+ 		List<ProductResponseDTO> res = proServ.getProductsByCategory(1L);
+ 		
+ 		assertNotNull(res);
+-		assertEquals(2, res.size());
++		assertEquals(EXPECTED_PRODUCT_COUNT, res.size());
+ 		
+ 		verify(catRepo, times(1)).findById(1L);
+ 		verify(proRepo, times(1)).findByCategoryCategoryId(1L);
+@@ -260,17 +271,17 @@
+ 	
+ 	@Test
+ 	public void getAllProductsWithPagination_ShouldReturnPage() {
+-		Pageable pageable = PageRequest.of(0,  10);
++		Pageable pageable = PageRequest.of(0, PAGE_SIZE);
+ 		List<Product> prodList = Arrays.asList(pro1, pro2);
+-		Page<Product> productPage = new PageImpl<>(prodList, pageable, 2);
++		Page<Product> productPage = new PageImpl<>(prodList, pageable, EXPECTED_PRODUCT_COUNT);
+ 		
+ 		when(proRepo.findAll(pageable)).thenReturn(productPage);
+ 		
+ 		Page<ProductResponseDTO> result = proServ.getAllProducts(pageable);
+ 		
+ 		assertNotNull(result);
+-		assertEquals(2, result.getTotalElements());
+-		assertEquals(2, result.getContent().size());
++		assertEquals(EXPECTED_PRODUCT_COUNT, result.getTotalElements());
++		assertEquals(EXPECTED_PRODUCT_COUNT, result.getContent().size());
+ 		assertEquals("MacBook Pro", result.getContent().get(0).getProductName());
+ 		
+ 		verify(proRepo, times(1)).findAll(pageable);
+@@ -278,9 +289,9 @@
+ 	
+ 	@Test
+ 	public void getProductsByCategoryWithPagination_ShouldReturnPage() {
+-		Pageable pageable = PageRequest.of(0, 10);
++		Pageable pageable = PageRequest.of(0, PAGE_SIZE);
+ 		List<Product> prodList = Arrays.asList(pro1, pro2);
+-		Page<Product> prodPage = new PageImpl<>(prodList, pageable, 2);
++		Page<Product> prodPage = new PageImpl<>(prodList, pageable, EXPECTED_PRODUCT_COUNT);
+ 				
+ 		when(catRepo.findById(1L)).thenReturn(Optional.of(category));
+ 		when(proRepo.findByCategoryCategoryId(1L, pageable)).thenReturn(prodPage);
+@@ -288,8 +299,8 @@
+ 		Page<ProductResponseDTO> res = proServ.getProductsByCategory(1L, pageable);
+ 		
+ 		assertNotNull(res);
+-		assertEquals(2, res.getTotalElements());
+-		assertEquals(2, res.getContent().size());
++		assertEquals(EXPECTED_PRODUCT_COUNT, res.getTotalElements());
++		assertEquals(EXPECTED_PRODUCT_COUNT, res.getContent().size());
+ 		
+ 		verify(catRepo, times(1)).findById(1L);
+ 		verify(proRepo, times(1)).findByCategoryCategoryId(1L, pageable);

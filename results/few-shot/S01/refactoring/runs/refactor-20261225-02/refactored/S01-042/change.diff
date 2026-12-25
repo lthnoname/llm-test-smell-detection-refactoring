@@ -1,0 +1,22 @@
+--- original
++++ refactored
+@@ -9,6 +9,10 @@
+ 
+ class PaymentProvidersTests {
+     @Test void sepayCodePreservesFullUuidInExactly25UppercaseBase36Characters() throws Exception {
++        verifySepayCodes();
++        writeSepaySample();
++    }
++    private void verifySepayCodes() {
+         var ids=new java.util.ArrayList<java.util.UUID>(java.util.List.of(new java.util.UUID(0,0),new java.util.UUID(-1,-1)));
+         for(int n=0;n<100;n++)ids.add(java.util.UUID.randomUUID());
+         var codes=new java.util.HashSet<String>();
+@@ -20,6 +24,8 @@
+             var checkout=new SePayTestProvider("fixture-account","ACB","fixture-token").create(order);
+             assertEquals(code,checkout.orderReference());assertTrue(checkout.qrUrl().contains("des="+code));
+         }
++    }
++    private void writeSepaySample() throws Exception {
+         String sampleFile=System.getProperty("sepay.code.sample");
+         if(sampleFile!=null){
+             var id=java.util.UUID.randomUUID();var order=new com.se113.movie_ticket_ms.modules.payment.application.PaymentProvider.Order(id,java.util.UUID.randomUUID(),java.util.UUID.randomUUID(),new BigDecimal("10000"),"VND",null,null,Instant.now());

@@ -1,0 +1,42 @@
+--- original
++++ refactored
+@@ -2,6 +2,7 @@
+ 
+ import static io.restassured.module.mockmvc.RestAssuredMockMvc.given;
+ import static java.util.Arrays.asList;
++import static org.hamcrest.core.DescribedAs.describedAs;
+ import static org.hamcrest.core.IsEqual.equalTo;
+ import static org.mockito.ArgumentMatchers.any;
+ import static org.mockito.ArgumentMatchers.eq;
+@@ -83,13 +84,13 @@
+         .when()
+         .post("/articles")
+         .then()
+-        .statusCode(200)
+-        .body("article.title", equalTo(title))
+-        .body("article.favorited", equalTo(false))
+-        .body("article.body", equalTo(body))
+-        .body("article.favoritesCount", equalTo(0))
+-        .body("article.author.username", equalTo(user.getUsername()))
+-        .body("article.author.id", equalTo(null));
++        .statusCode(describedAs("Create article status", equalTo(200)))
++        .body("article.title", describedAs("Article title", equalTo(title)))
++        .body("article.favorited", describedAs("Article favorite flag", equalTo(false)))
++        .body("article.body", describedAs("Article body", equalTo(body)))
++        .body("article.favoritesCount", describedAs("Article favorites count", equalTo(0)))
++        .body("article.author.username", describedAs("Author username", equalTo(user.getUsername())))
++        .body("article.author.id", describedAs("Author ID", equalTo(null)));
+ 
+     verify(articleCommandService).createArticle(any(), any());
+   }
+@@ -110,8 +111,8 @@
+         .post("/articles")
+         .prettyPeek()
+         .then()
+-        .statusCode(422)
+-        .body("errors.body[0]", equalTo("can't be empty"));
++        .statusCode(describedAs("Invalid article status", equalTo(422)))
++        .body("errors.body[0]", describedAs("Body validation error", equalTo("can't be empty")));
+   }
+ 
+   @Test

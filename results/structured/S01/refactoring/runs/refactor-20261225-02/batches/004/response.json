@@ -1,0 +1,112 @@
+{
+  "cases": [
+    {
+      "case_id": "S01-019",
+      "status": "refactored",
+      "edits": [
+        {
+          "old_text": "        for (byte[] image : new byte[][] {null, {}, new byte[MoviePosters.MAX_BYTES + 1], \"<svg onload='alert(1)'/>\".getBytes(StandardCharsets.UTF_8)})\n            assertThrows(MoviePosters.InvalidPoster.class, () -> posters.upload(image, \"image/png\"));",
+          "new_text": "        byte[][] images = {null, {}, new byte[MoviePosters.MAX_BYTES + 1], \"<svg onload='alert(1)'/>\".getBytes(StandardCharsets.UTF_8)};\n        assertThrows(MoviePosters.InvalidPoster.class, () -> posters.upload(images[0], \"image/png\"));\n        assertThrows(MoviePosters.InvalidPoster.class, () -> posters.upload(images[1], \"image/png\"));\n        assertThrows(MoviePosters.InvalidPoster.class, () -> posters.upload(images[2], \"image/png\"));\n        assertThrows(MoviePosters.InvalidPoster.class, () -> posters.upload(images[3], \"image/png\"));",
+          "replace_all": false
+        }
+      ]
+    ,
+      "summary": "Invalid-image checks were expanded without changing inputs or assertions."
+    },
+    {
+      "case_id": "S01-020",
+      "status": "refactored",
+      "edits": [
+        {
+          "old_text": "        posters.upload(new byte[] {(byte) 255, (byte) 216, (byte) 255, 0}, \"image/jpeg\");",
+          "new_text": "        byte[] jpegSignature = {(byte) 255, (byte) 216, (byte) 255, 0};\n        posters.upload(jpegSignature, \"image/jpeg\");",
+          "replace_all": false
+        }
+      ]
+    ,
+      "summary": "Named the JPEG signature fixture while preserving its bytes. The PNG fixture is already named."
+    },
+    {
+      "case_id": "S01-021",
+      "status": "refactored",
+      "edits": [
+        {
+          "old_text": "        assertEquals(origin + \"/storage/v1/object/public/movie-posters/\" + object, storage(\"sb_secret_test\", \"\").put(object, image, \"image/png\"));\n        assertEquals(\"sb_secret_test\", apiKey.get()); assertNull(auth.get());\n        assertEquals(\"image/png\", type.get()); assertEquals(\"false\", upsert.get()); assertArrayEquals(image, content.get());",
+          "new_text": "        assertEquals(origin + \"/storage/v1/object/public/movie-posters/\" + object, storage(\"sb_secret_test\", \"\").put(object, image, \"image/png\"), \"Public URL\");\n        assertEquals(\"sb_secret_test\", apiKey.get(), \"API key header\");\n        assertNull(auth.get(), \"Authorization header must be absent\");\n        assertEquals(\"image/png\", type.get(), \"Content type header\");\n        assertEquals(\"false\", upsert.get(), \"Upsert header\");\n        assertArrayEquals(image, content.get(), \"Uploaded image bytes\");",
+          "replace_all": false
+        },
+        {
+          "old_text": "        assertEquals(\"legacy-key\", apiKey.get()); assertEquals(\"Bearer legacy-key\", auth.get());",
+          "new_text": "        assertEquals(\"legacy-key\", apiKey.get(), \"Legacy API key header\");\n        assertEquals(\"Bearer legacy-key\", auth.get(), \"Legacy authorization header\");",
+          "replace_all": false
+        },
+        {
+          "old_text": "        assertFalse(error.getMessage().contains(\"private-provider\")); assertNull(error.getCause()); assertEquals(1, calls.get());",
+          "new_text": "        assertFalse(error.getMessage().contains(\"private-provider\"), \"Provider details must be sanitized\");\n        assertNull(error.getCause(), \"Provider exception must not be exposed\");\n        assertEquals(1, calls.get(), \"Storage must not retry\");",
+          "replace_all": false
+        },
+        {
+          "old_text": "        assertThrows(MoviePosters.StorageUnavailable.class, () -> storage(\"\", \"\").put(object, new byte[] {1}, \"image/png\"));\n        assertThrows(MoviePosters.StorageUnavailable.class, () -> storage(\"sb_secret_test\", \"\").put(\"../../other/file.png\", new byte[] {1}, \"image/png\"));\n        assertEquals(0, calls.get());",
+          "new_text": "        assertThrows(MoviePosters.StorageUnavailable.class, () -> storage(\"\", \"\").put(object, new byte[] {1}, \"image/png\"), \"Missing configuration\");\n        assertThrows(MoviePosters.StorageUnavailable.class, () -> storage(\"sb_secret_test\", \"\").put(\"../../other/file.png\", new byte[] {1}, \"image/png\"), \"Untrusted path\");\n        assertEquals(0, calls.get(), \"Storage must not be contacted\");",
+          "replace_all": false
+        }
+      ]
+    ,
+      "summary": "Added individual assertion diagnostics to tests with multiple assertions."
+    },
+    {
+      "case_id": "S01-022",
+      "status": "refactored",
+      "edits": [
+        {
+          "old_text": "            assertEquals(\"EMAIL_NOT_VERIFIED\", assertThrows(IdentityException.class, () -> service.update(actor, target, status)).code());",
+          "new_text": "            assertEquals(\"EMAIL_NOT_VERIFIED\", assertThrows(IdentityException.class, () -> service.update(actor, target, status), \"Reject unverified status update: \" + status).code(), \"Error code for unverified status: \" + status);",
+          "replace_all": false
+        },
+        {
+          "old_text": "        assertThrows(IdentityException.class, () -> service.update(actor, target, \"ACTIVE\"));\n        verifyNoInteractions(accounts);",
+          "new_text": "        assertThrows(IdentityException.class, () -> service.update(actor, target, \"ACTIVE\"), \"Disabled unverified account cannot be activated\");\n        verifyNoInteractions(accounts);",
+          "replace_all": false
+        },
+        {
+          "old_text": "        assertEquals(\"ACCOUNT_SUSPENDED\", assertThrows(IdentityException.class, () -> identity.authenticate(suspended.email(), \"Password123\")).code());\n        assertEquals(\"ACCOUNT_UNAVAILABLE\", assertThrows(IdentityException.class, () -> identity.google(\"google-subject\", suspended.email(), \"Customer\", true, null)).code());\n        assertEquals(401, assertThrows(IdentityException.class, () -> identity.current(target)).status());",
+          "new_text": "        assertEquals(\"ACCOUNT_SUSPENDED\", assertThrows(IdentityException.class, () -> identity.authenticate(suspended.email(), \"Password123\"), \"Password authentication\").code(), \"Password authentication error code\");\n        assertEquals(\"ACCOUNT_UNAVAILABLE\", assertThrows(IdentityException.class, () -> identity.google(\"google-subject\", suspended.email(), \"Customer\", true, null), \"Google authentication\").code(), \"Google authentication error code\");\n        assertEquals(401, assertThrows(IdentityException.class, () -> identity.current(target), \"Current session\").status(), \"Current session status\");",
+          "replace_all": false
+        },
+        {
+          "old_text": "        assertEquals(51, result.total());\n        verify(accounts).list(\"customer\", 25, 25);\n        assertThrows(IdentityException.class, () -> reads.list(-1, 25, \"\"));\n        assertThrows(IdentityException.class, () -> reads.list(0, 101, \"\"));",
+          "new_text": "        assertEquals(51, result.total(), \"Matching account total\");\n        verify(accounts).list(\"customer\", 25, 25);\n        assertThrows(IdentityException.class, () -> reads.list(-1, 25, \"\"), \"Reject negative page\");\n        assertThrows(IdentityException.class, () -> reads.list(0, 101, \"\"), \"Reject oversized page\");",
+          "replace_all": false
+        }
+      ]
+    ,
+      "summary": "Added diagnostics identifying each expected exception, error code, and result in tests with multiple assertions."
+    },
+    {
+      "case_id": "S01-023",
+      "status": "refactored",
+      "edits": [
+        {
+          "old_text": "        for (String status : List.of(\"ACTIVE\", \"SUSPENSE\"))\n            assertEquals(\"EMAIL_NOT_VERIFIED\", assertThrows(IdentityException.class, () -> service.update(actor, target, status)).code());",
+          "new_text": "        assertEquals(\"EMAIL_NOT_VERIFIED\", assertThrows(IdentityException.class, () -> service.update(actor, target, \"ACTIVE\")).code());\n        assertEquals(\"EMAIL_NOT_VERIFIED\", assertThrows(IdentityException.class, () -> service.update(actor, target, \"SUSPENSE\")).code());",
+          "replace_all": false
+        }
+      ]
+    ,
+      "summary": "Expanded the two status checks in their original order."
+    },
+    {
+      "case_id": "S01-024",
+      "status": "refactored",
+      "edits": [
+        {
+          "old_text": "        var reads = new AdminAccounts(accounts);\n        when(accounts.list(\"customer\", 25, 25)).thenReturn(List.of());\n        when(accounts.matchingCount(\"customer\")).thenReturn(51L);\n        var result = reads.list(1, 25, \" CUSTOMER \");\n        assertEquals(51, result.total());\n        verify(accounts).list(\"customer\", 25, 25);\n        assertThrows(IdentityException.class, () -> reads.list(-1, 25, \"\"));\n        assertThrows(IdentityException.class, () -> reads.list(0, 101, \"\"));",
+          "new_text": "        var reads = new AdminAccounts(accounts);\n        int pageSize = 25;\n        int pageOffset = 25;\n        long matchingTotal = 51L;\n        int oversizedPageSize = 101;\n        when(accounts.list(\"customer\", pageSize, pageOffset)).thenReturn(List.of());\n        when(accounts.matchingCount(\"customer\")).thenReturn(matchingTotal);\n        var result = reads.list(1, pageSize, \" CUSTOMER \");\n        assertEquals(matchingTotal, result.total());\n        verify(accounts).list(\"customer\", pageSize, pageOffset);\n        assertThrows(IdentityException.class, () -> reads.list(-1, pageSize, \"\"));\n        assertThrows(IdentityException.class, () -> reads.list(0, oversizedPageSize, \"\"));",
+          "replace_all": false
+        }
+      ]
+    ,
+      "summary": "Named pagination inputs and the expected matching total, preserving their values."
+    }
+  ]
+}

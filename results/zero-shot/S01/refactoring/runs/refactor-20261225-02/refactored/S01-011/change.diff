@@ -1,0 +1,17 @@
+--- original
++++ refactored
+@@ -45,11 +45,11 @@
+             .andExpect(status().isCreated()).andReturn().getResponse().getContentAsString();
+         var replay = mvc.perform(post(path + "/archive-retrieval").with(admin).with(csrf()).header("Idempotency-Key", key))
+             .andExpect(status().isCreated()).andReturn().getResponse().getContentAsString();
+-        assertEquals(json.readTree(created), json.readTree(replay));
++        assertEquals(json.readTree(created), json.readTree(replay), "Idempotent replay should return the created response");
+         var data = json.readTree(created);
+         assertEquals(Duration.ofHours(24), Duration.between(Instant.parse(data.path("requestedAt").asText()),
+-            Instant.parse(data.path("dueAt").asText())));
+-        assertEquals(1, jdbc.queryForObject("select count(*) from movie_app.archive_retrieval_requests where id=?", Integer.class, key));
++            Instant.parse(data.path("dueAt").asText())), "Retrieval deadline should be 24 hours after request");
++        assertEquals(1, jdbc.queryForObject("select count(*) from movie_app.archive_retrieval_requests where id=?", Integer.class, key), "Idempotent requests should persist once");
+     }
+ 
+     private RequestPostProcessor principal(String role) {

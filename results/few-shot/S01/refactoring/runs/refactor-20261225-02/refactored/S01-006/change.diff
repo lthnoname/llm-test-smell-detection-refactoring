@@ -1,0 +1,25 @@
+--- original
++++ refactored
+@@ -19,6 +19,8 @@
+ @WebMvcTest(AdminDashboardController.class)
+ @Import(IdentitySecurity.class)
+ class AdminDashboardSecurityTests {
++    private static final int DEFAULT_PERIOD_DAYS = 30;
++    private static final int WEEK_PERIOD_DAYS = 7;
+     @Autowired MockMvc mvc;
+     @MockitoBean AdminDashboard dashboard;
+     @MockitoBean IdentityService identity;
+@@ -39,11 +41,11 @@
+     @Test @WithMockUser(roles = "ADMIN") void adminReadsUncachedOverviewWithDefaultPeriod() throws Exception {
+         mvc.perform(get("/api/v1/admin/dashboard")).andExpect(status().isOk())
+             .andExpect(header().string("Cache-Control", "no-store"));
+-        verify(dashboard).overview(30);
++        verify(dashboard).overview(DEFAULT_PERIOD_DAYS);
+     }
+     @Test @WithMockUser(roles = "ADMIN") void adminCanChooseWeek() throws Exception {
+         mvc.perform(get("/api/v1/admin/dashboard?days=7")).andExpect(status().isOk());
+-        verify(dashboard).overview(7);
++        verify(dashboard).overview(WEEK_PERIOD_DAYS);
+     }
+     @Test @WithMockUser(roles = "ADMIN") void unboundedPeriodIsRejected() throws Exception {
+         mvc.perform(get("/api/v1/admin/dashboard?days=36500")).andExpect(status().isBadRequest());

@@ -1,0 +1,55 @@
+--- original
++++ refactored
+@@ -19,6 +19,11 @@
+ 
+ public class ExchangeRatesServiceImplTest {
+ 
++	private static final BigDecimal EUR_RATE = new BigDecimal("0.8");
++	private static final BigDecimal RUB_RATE = new BigDecimal("80");
++	private static final BigDecimal CONVERSION_AMOUNT = new BigDecimal(100);
++	private static final BigDecimal EXPECTED_USD_AMOUNT = new BigDecimal("1.25");
++
+ 	@InjectMocks
+ 	private ExchangeRatesServiceImpl ratesService;
+ 
+@@ -35,8 +40,8 @@
+ 
+ 		ExchangeRatesContainer container = new ExchangeRatesContainer();
+ 		container.setRates(ImmutableMap.of(
+-				Currency.EUR.name(), new BigDecimal("0.8"),
+-				Currency.RUB.name(), new BigDecimal("80")
++				Currency.EUR.name(), EUR_RATE,
++				Currency.RUB.name(), RUB_RATE
+ 		));
+ 
+ 		when(client.getRates(Currency.getBase())).thenReturn(container);
+@@ -54,8 +59,8 @@
+ 
+ 		ExchangeRatesContainer container = new ExchangeRatesContainer();
+ 		container.setRates(ImmutableMap.of(
+-				Currency.EUR.name(), new BigDecimal("0.8"),
+-				Currency.RUB.name(), new BigDecimal("80")
++				Currency.EUR.name(), EUR_RATE,
++				Currency.RUB.name(), RUB_RATE
+ 		));
+ 
+ 		when(client.getRates(Currency.getBase())).thenReturn(container);
+@@ -74,14 +79,14 @@
+ 
+ 		ExchangeRatesContainer container = new ExchangeRatesContainer();
+ 		container.setRates(ImmutableMap.of(
+-				Currency.EUR.name(), new BigDecimal("0.8"),
+-				Currency.RUB.name(), new BigDecimal("80")
++				Currency.EUR.name(), EUR_RATE,
++				Currency.RUB.name(), RUB_RATE
+ 		));
+ 
+ 		when(client.getRates(Currency.getBase())).thenReturn(container);
+ 
+-		final BigDecimal amount = new BigDecimal(100);
+-		final BigDecimal expectedConvertionResult = new BigDecimal("1.25");
++		final BigDecimal amount = CONVERSION_AMOUNT;
++		final BigDecimal expectedConvertionResult = EXPECTED_USD_AMOUNT;
+ 
+ 		BigDecimal result = ratesService.convert(Currency.RUB, Currency.USD, amount);
+ 

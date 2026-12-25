@@ -1,0 +1,74 @@
+--- original
++++ refactored
+@@ -68,6 +68,18 @@
+ 
+ 	private static final int TEST_OWNER_ID = 1;
+ 
++	private static final int OVER_LIMIT_CITY_LENGTH = 81;
++
++	private static final int OVER_LIMIT_ADDRESS_LENGTH = 256;
++
++	private static final int TEST_PAGE_SIZE = 5;
++
++	private static final int TOTAL_OWNERS = 11;
++
++	private static final int EXPECTED_DESTINATION_LINKS = 3;
++
++	private static final int MISMATCHED_OWNER_ID = 2;
++
+ 	@Autowired
+ 	private MockMvc mockMvc;
+ 
+@@ -143,7 +155,7 @@
+ 			.perform(post("/owners/new").param("firstName", "Joe")
+ 				.param("lastName", "Bloggs")
+ 				.param("address", "123 Caramel Street")
+-				.param("city", "C".repeat(81))
++				.param("city", "C".repeat(OVER_LIMIT_CITY_LENGTH))
+ 				.param("telephone", "1316761638"))
+ 			.andExpect(status().isOk())
+ 			.andExpect(model().attributeHasErrors("owner"))
+@@ -157,7 +169,7 @@
+ 		mockMvc
+ 			.perform(post("/owners/new").param("firstName", "Joe")
+ 				.param("lastName", "Bloggs")
+-				.param("address", "A".repeat(256))
++				.param("address", "A".repeat(OVER_LIMIT_ADDRESS_LENGTH))
+ 				.param("city", "London")
+ 				.param("telephone", "1316761638"))
+ 			.andExpect(status().isOk())
+@@ -184,10 +196,10 @@
+ 
+ 	@Test
+ 	void paginationLinksPreserveLastName() throws Exception {
+-		Pageable page = PageRequest.of(1, 5);
++		Pageable page = PageRequest.of(1, TEST_PAGE_SIZE);
+ 
+ 		given(this.owners.findByLastNameStartingWith("Franklin", page))
+-			.willReturn(new PageImpl<>(List.of(george()), page, 11));
++			.willReturn(new PageImpl<>(List.of(george()), page, TOTAL_OWNERS));
+ 
+ 		String html = mockMvc.perform(get("/owners").param("page", "2").param("lastName", "Franklin"))
+ 			.andExpect(status().isOk())
+@@ -196,9 +208,9 @@
+ 			.getContentAsString();
+ 
+ 		// Each destination has a numbered link and two navigation arrows.
+-		assertThat(StringUtils.countOccurrencesOf(html, "href=\"/owners?page=1&amp;lastName=Franklin\"")).isEqualTo(3);
+-
+-		assertThat(StringUtils.countOccurrencesOf(html, "href=\"/owners?page=3&amp;lastName=Franklin\"")).isEqualTo(3);
++		assertThat(StringUtils.countOccurrencesOf(html, "href=\"/owners?page=1&amp;lastName=Franklin\"")).isEqualTo(EXPECTED_DESTINATION_LINKS);
++
++		assertThat(StringUtils.countOccurrencesOf(html, "href=\"/owners?page=3&amp;lastName=Franklin\"")).isEqualTo(EXPECTED_DESTINATION_LINKS);
+ 	}
+ 
+ 	@Test
+@@ -323,7 +335,7 @@
+ 		int pathOwnerId = 1;
+ 
+ 		Owner owner = new Owner();
+-		owner.setId(2);
++		owner.setId(MISMATCHED_OWNER_ID);
+ 		owner.setFirstName("John");
+ 		owner.setLastName("Doe");
+ 		owner.setAddress("Center Street");
